@@ -54,6 +54,9 @@ import { siteConfig } from '../../config/site';
         </div>
 
         <div class="btn-row no-print">
+          <button id="btn-copy-link" type="button" class="btn btn--secondary btn--sm">
+            Copy Scenario Link
+          </button>
           <button id="btn-print-brief" type="button" class="btn btn--secondary btn--sm">
             Print / PDF Brief
           </button>
@@ -896,6 +899,57 @@ import { siteConfig } from '../../config/site';
     document.getElementById('cash-form')?.addEventListener('change', renderCash);
     document.getElementById('readiness-form')?.addEventListener('change', renderReadiness);
 
+    const shareParamMap: Array<[string, string]> = [
+      ['profile', 'inp-profile'],
+      ['price', 'inp-price'],
+      ['ltv', 'inp-ltv'],
+      ['income', 'inp-income'],
+      ['age', 'inp-age'],
+      ['year', 'inp-year'],
+      ['region', 'inp-region'],
+      ['val', 'inp-valuation-pct'],
+      ['term', 'inp-term'],
+      ['rateType', 'inp-rate-type'],
+      ['rate', 'inp-rate'],
+      ['haircut', 'inp-haircut'],
+      ['debt', 'inp-debt'],
+      ['fin', 'rd-financing'],
+      ['nif', 'rd-nif'],
+      ['bank', 'rd-bank'],
+      ['corridor', 'rd-corridor'],
+      ['paperwork', 'rd-paperwork'],
+      ['licensing', 'rd-licensing'],
+      ['cpcv', 'rd-cpcv'],
+    ];
+
+    function buildShareUrl(): string {
+      const url = new URL(window.location.href);
+      url.search = '';
+      for (const [param, id] of shareParamMap) {
+        const el = g(id);
+        if (el && el.value !== '') {
+          url.searchParams.set(param, el.value);
+        }
+      }
+      url.hash = `#${activeTab}`;
+      return url.toString();
+    }
+
+    const copyBtn = document.getElementById('btn-copy-link') as HTMLButtonElement | null;
+    copyBtn?.addEventListener('click', async () => {
+      const shareUrl = buildShareUrl();
+      history.replaceState(null, '', shareUrl);
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copyBtn.textContent = 'Scenario Link Copied ✓';
+      } catch {
+        copyBtn.textContent = 'URL Updated in Address Bar';
+      }
+      window.setTimeout(() => {
+        copyBtn.textContent = 'Copy Scenario Link';
+      }, 2400);
+    });
+
     document.getElementById('btn-print-brief')?.addEventListener('click', () => window.print());
     document.getElementById('btn-carry-contact')?.addEventListener('click', () => {
       renderCash();
@@ -912,12 +966,26 @@ import { siteConfig } from '../../config/site';
       window.location.href = '/contact/#inquiry';
     });
 
-    // Apply URL preset & hash cleanly on load
+    // Apply URL preset, then any explicit share/route-finder query overrides, then hash
     const params = new URLSearchParams(window.location.search);
     const urlPreset = params.get('preset');
     if (urlPreset) {
       applyPreset(urlPreset);
-    } else {
+    }
+
+    let hydrated = false;
+    for (const [param, id] of shareParamMap) {
+      const val = params.get(param);
+      if (val !== null) {
+        const el = g(id);
+        if (el) {
+          el.value = val;
+          hydrated = true;
+        }
+      }
+    }
+
+    if (!urlPreset || hydrated) {
       renderCash();
       renderReadiness();
     }

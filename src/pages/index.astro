@@ -253,8 +253,218 @@ const personSchema = {
     </div>
   </section>
 
+  <!-- 45-SECOND INTERACTIVE ROUTE FINDER -->
+  <section id="route-finder" class="section" aria-labelledby="route-finder-heading">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__main">
+          <p class="eyebrow" style="color: var(--brass-strong);">45-Second Triage · 100% Browser-Local</p>
+          <h2 id="route-finder-heading">Generate your tailored 5-step execution route</h2>
+          <p>Select your four parameters below to see your exact sequencing order and pre-configure the Planner.</p>
+        </div>
+      </div>
+
+      <div class="route-finder">
+        <div class="route-finder__grid">
+          <form id="rf-form" class="route-finder__inputs" aria-label="Route finder parameters">
+            <div class="field-group">
+              <label class="field-label" for="rf-origin">1. Document &amp; Income Origin</label>
+              <select id="rf-origin">
+                <option value="non-eu" selected>US / UK / Non-EU (Hague Apostille required)</option>
+                <option value="eu">EU / EEA (Reg. 2016/1191 civil exemption)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="rf-tax">2. Portuguese Tax Residency History</label>
+              <select id="rf-tax">
+                <option value="non-resident" selected>Never PT tax-resident (DL 97/2026 · 7.5% flat IMT)</option>
+                <option value="non-resident-exempt">Former PT resident or mixed comunhão spouse (Circ. 40131/2026)</option>
+                <option value="resident-hpp">Already PT tax-resident (Primary home HPP)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="rf-mode">3. Transaction Structure</label>
+              <select id="rf-mode">
+                <option value="mortgage" selected>Buying with a Portuguese mortgage (60%–75% LTV)</option>
+                <option value="cash">100% Cash property purchase</option>
+                <option value="visa">Relocating / Visa-first (D7 / D8 / renting first)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="rf-timeline">4. Target Timeline</label>
+              <select id="rf-timeline">
+                <option value="urgent" selected>Viewing / signing CPCV within 60 days</option>
+                <option value="planned">3–9 months out (planning ahead)</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="route-finder__output" aria-live="polite">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <h3 style="font-size: 1.05rem;">Your Recommended 5-Step Sequence</h3>
+              <span id="rf-badge" class="badge badge--warn">Tight Timeline</span>
+            </div>
+
+            <ol id="rf-steps" class="route-step-list"></ol>
+
+            <div class="btn-row" style="padding-top: 0.35rem;">
+              <a id="rf-planner-cta" href="/planner/?profile=non-resident&ltv=70&corridor=uk-us-other#cash" class="btn btn--primary btn--sm">
+                Open Pre-Filled Planner &rarr;
+              </a>
+              <a href="/framework/" class="btn btn--secondary btn--sm">
+                Inspect Full Swimlane
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const originEl = document.getElementById('rf-origin');
+      const taxEl = document.getElementById('rf-tax');
+      const modeEl = document.getElementById('rf-mode');
+      const timeEl = document.getElementById('rf-timeline');
+      const stepsEl = document.getElementById('rf-steps');
+      const badgeEl = document.getElementById('rf-badge');
+      const ctaEl = document.getElementById('rf-planner-cta');
+      if (!originEl || !taxEl || !modeEl || !timeEl || !stepsEl || !badgeEl || !ctaEl) return;
+
+      function renderRoute() {
+        const origin = originEl.value;
+        const tax = taxEl.value;
+        const mode = modeEl.value;
+        const timeline = timeEl.value;
+
+        const steps = [];
+
+        // Step 1: NIF & Bank timing
+        if (mode === 'visa') {
+          steps.push({
+            t: 'Obtain NIF & open a funded PT bank account early',
+            n: 'Consulates require a funded traditional PT bank account upfront (Revolut PT50 requires PT tax residency).',
+          });
+        } else if (mode === 'mortgage') {
+          steps.push({
+            t: 'Get NIF now, but delay branch account until lender shortlist',
+            n: 'Your mortgage lender requires its own account—opening prematurely forces double in-person KYC.',
+          });
+        } else {
+          steps.push({
+            t: 'Get NIF + Portal senha & open PT settlement account',
+            n: 'Required before CPCV for clean IMT DUC payment and domestic cheque bancário at deed.',
+          });
+        }
+
+        // Step 2: Paperwork / Apostille
+        if (origin === 'non-eu') {
+          steps.push({
+            t: 'Start origin Hague Apostilles immediately (3–8 wk lead)',
+            n: 'Apostille civil/corporate docs in the issuing country first, then certify translations in Portugal.',
+          });
+        } else {
+          steps.push({
+            t: 'Use EU Reg. 2016/1191 multilingual forms where applicable',
+            n: 'Civil records waive apostilles across EU/EEA; align 60–90 day bank statement freshness windows.',
+          });
+        }
+
+        // Step 3: Tax & Cash Strategy
+        if (tax === 'non-resident-exempt') {
+          steps.push({
+            t: 'Document Circular 40131/2026 progressive IMT exemption',
+            n: 'Gather prior PT tax residency proof or comunhão de bens marriage certificate to avoid 7.5% flat IMT.',
+          });
+        } else if (tax === 'non-resident') {
+          steps.push({
+            t: 'Budget 7.5% flat IMT upfront (plus 2-year refund clock)',
+            n: 'Under DL 97/2026, budget 7.5% IMT upfront; if relocating within 2 years, claim refund via reclamação graciosa.',
+          });
+        } else {
+          steps.push({
+            t: 'Model progressive HPP IMT & 45% BdP stress-tested DSTI',
+            n: 'Verify marginal HPP brackets (and IMT Jovem if ≤35) plus age-capped loan maturity.',
+          });
+        }
+
+        // Step 4: Financing / Diligence before CPCV
+        if (mode === 'mortgage') {
+          steps.push({
+            t: 'Clear underwritten Pre-Approval + Post-Simplex title audit',
+            n: 'Never sign a CPCV on a Stage 1 FINE de simulação; add lawyer-drafted financing & appraisal exit clauses.',
+          });
+        } else if (mode === 'cash') {
+          steps.push({
+            t: 'Independent lawyer audit of Post-Simplex urban licensing',
+            n: 'Since Oct 2026 deeds disclose rather than verify licensing; confirm Art. 410.º n.º 3 CC signature recognition.',
+          });
+        } else {
+          steps.push({
+            t: 'Confirm 12-month registered lease & consulate filing window',
+            n: 'Ensure landlord registers lease on Portal das Finanças and test international SMS 2FA before flying home.',
+          });
+        }
+
+        // Step 5: Closing / Timeline
+        if (timeline === 'urgent') {
+          steps.push({
+            t: 'Hold deposit until 4-Gate Readiness Check passes',
+            n: 'With <60 days, use staged lawyer conta-cliente release where accepted and allow ≥7 days post-Approval FINE.',
+          });
+          badgeEl.className = 'badge badge--warn';
+          badgeEl.textContent = 'Tight Timeline · Guard CPCV';
+        } else {
+          steps.push({
+            t: 'Sequence CMVM PAI appraisal, Approval FINE & 7-day wait',
+            n: '3–9 months gives clean headroom for parallel bank comparison (no CRC score penalty) and lifecycle tax setup.',
+          });
+          badgeEl.className = 'badge badge--ok';
+          badgeEl.textContent = 'Optimal Sequencing Window';
+        }
+
+        stepsEl.replaceChildren(
+          ...steps.map((s, i) => {
+            const li = document.createElement('li');
+            li.className = 'route-step';
+            const num = document.createElement('span');
+            num.className = 'route-step__num';
+            num.textContent = `0${i + 1}`;
+            const body = document.createElement('div');
+            const title = document.createElement('div');
+            title.className = 'route-step__title';
+            title.textContent = s.t;
+            const note = document.createElement('div');
+            note.className = 'route-step__note';
+            note.textContent = s.n;
+            body.append(title, note);
+            li.append(num, body);
+            return li;
+          }),
+        );
+
+        // Build pre-filled Planner URL
+        const ltv = mode === 'cash' || mode === 'visa' ? '0' : '70';
+        const fin = mode === 'cash' ? 'cash-buyer' : 'online-sim-only';
+        const corridor = origin === 'eu' ? 'eu-eea' : 'uk-us-other';
+        const hash = timeline === 'urgent' ? '#readiness' : '#cash';
+        ctaEl.setAttribute(
+          'href',
+          `/planner/?profile=${encodeURIComponent(tax)}&ltv=${ltv}&corridor=${corridor}&fin=${fin}${hash}`,
+        );
+      }
+
+      [originEl, taxEl, modeEl, timeEl].forEach((el) => el.addEventListener('change', renderRoute));
+      renderRoute();
+    })();
+  </script>
+
   <!-- CURATED BRIEFINGS -->
-  <section class="section">
+  <section class="section section--surface">
     <div class="container">
       <div class="section-head">
         <div class="section-head__main">

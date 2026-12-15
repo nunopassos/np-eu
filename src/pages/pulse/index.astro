@@ -51,6 +51,7 @@ function getTone(status: string): BadgeTone {
           <Icon name="calculator" size={15} />
           Run Numbers in Planner
         </a>
+        <a href="#changelog" class="btn btn--secondary btn--sm">Changelog</a>
         <a href="/pulse.json" class="btn btn--secondary btn--sm">JSON Feed</a>
         <a href="/llms.txt" class="btn btn--secondary btn--sm">llms.txt</a>
       </div>
@@ -147,6 +148,42 @@ function getTone(status: string): BadgeTone {
           ))
         }
       </div>
+
+      <!-- DATED REGULATORY CHANGELOG -->
+      <section id="changelog" aria-labelledby="heading-changelog" style="display: grid; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+        <div style="display: flex; align-items: flex-start; gap: 0.85rem; max-width: 66ch;">
+          <span class="icon-badge icon-badge--info" style="margin-top: 0.1rem;">
+            <Icon name="clock" size={17} />
+          </span>
+          <div style="display: grid; gap: 0.25rem;">
+            <p class="eyebrow">Regulatory Timeline</p>
+            <h2 id="heading-changelog" style="font-size: 1.5rem;">Statutory Changelog &amp; Upcoming Effective Dates</h2>
+            <p style="font-size: 0.9rem;">
+              Key enacted and scheduled regulatory milestones affecting cross-border Portugal &amp; EU transactions.
+            </p>
+          </div>
+        </div>
+
+        <div class="changelog-list">
+          {
+            pulseData.changelog.map((entry) => {
+              const tone = getTone(entry.status);
+              return (
+                <article class="changelog-item">
+                  <span class="changelog-item__date tabular">{entry.date}</span>
+                  <div>
+                    <StatusBadge label={entry.status} tone={tone} />
+                  </div>
+                  <div style="display: grid; gap: 0.25rem;">
+                    <strong style="font-size: 0.93rem; color: var(--ink-primary);">{entry.title}</strong>
+                    <p style="font-size: 0.87rem;">{entry.summary}</p>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+      </section>
     </div>
   </section>
 

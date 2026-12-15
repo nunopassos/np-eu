@@ -296,5 +296,37 @@
       "verifiedDate": "2026-12-14",
       "highlightHome": false
     }
+  ],
+  "changelog": [
+    {
+      "date": "2026-09-04",
+      "status": "In Force",
+      "title": "AT Ofício-Circulado n.º 40131/2026 (Non-Resident IMT Clarifications)",
+      "summary": "Clarified that former PT tax residents and mixed comunhão de bens married couples remain exempt from the 7.5% flat IMT; confirmed 6-month moderate-rent start rule and reclamação graciosa refund filing."
+    },
+    {
+      "date": "2026-10-01",
+      "status": "In Force",
+      "title": "DL 97/2026 (7.5% Non-Resident IMT) & Post-Simplex Deed Disclosure",
+      "summary": "7.5% flat residential IMT for never-PT tax residents took effect alongside post-Simplex urban licensing disclosure rules at closing deeds."
+    },
+    {
+      "date": "2026-12-15",
+      "status": "Pending Promulgation",
+      "title": "OE 2027 IMT Bracket Indexation (+2.3%) Awaiting Promulgation",
+      "summary": "Parliament approved 2027 IMT bracket updates (+2.3%) and IMT Jovem ceilings; modeled separately in the Planner until Presidential promulgation."
+    },
+    {
+      "date": "2027-07-10",
+      "status": "Upcoming",
+      "title": "EU Anti-Money Laundering Regulation (AMLR) Enters Application",
+      "summary": "Directly applicable EU Single Rulebook harmonizes €10,000 cash caps and cross-border beneficial-ownership and Source-of-Funds checks across EU banks."
+    },
+    {
+      "date": "2027-12-02",
+      "status": "Upcoming",
+      "title": "EU AI Act Annex III Creditworthiness Duties (Reg. (EU) 2026/1744)",
+      "summary": "High-risk compliance obligations for automated natural-person creditworthiness scoring enter force following the Digital Omnibus on AI."
+    }
   ]
 }

@@ -126,6 +126,7 @@ import Icon from '../../components/Icon.astro';
         <a href="#eu-vs-pt">03 · EU Law vs. PT Reality</a>
         <a href="#lifecycle">04 · Closing &amp; Ownership</a>
         <a href="#governance">05 · Incentives &amp; Boundaries</a>
+        <a href="#lender-matrix">06 · Lender Matrix &amp; EU Peers</a>
       </nav>
 
       <div class="timeline-rail">
@@ -479,6 +480,106 @@ import Icon from '../../components/Icon.astro';
                 </tr>
               </tbody>
             </table>
+          </div>
+        </section>
+
+        <!-- 06: STRUCTURAL LENDER MATRIX & EU PEERS -->
+        <section id="lender-matrix" class="framework-block" style="position: relative;">
+          <span class="timeline-node" aria-hidden="true">06</span>
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <span class="icon-badge icon-badge--brass" style="margin-top: 0.15rem;">
+              <Icon name="building" size={18} />
+            </span>
+            <div style="display: grid; gap: 0.35rem;">
+              <p class="eyebrow">Stage 06 · Market Benchmarks (Informational Only)</p>
+              <h2>Structural Non-Resident Lender Criteria &amp; EU Context</h2>
+              <p>
+                Neutral structural criteria observed across Portuguese retail lenders—not specific bank quotes or credit
+                intermediation offers—followed by a high-level Portugal vs. EU peer orientation.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Borrower Profile</th>
+                  <th>Typical Non-Resident LTV</th>
+                  <th>FX / Income Haircut</th>
+                  <th>Maturity &amp; Onboarding</th>
+                  <th>Primary Friction</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>EU / EEA Salaried (EUR)</strong></td>
+                  <td class="tabular"><strong>65% – 75%</strong></td>
+                  <td>0% (EUR income)</td>
+                  <td>Max age 70–75 · In-person branch visit</td>
+                  <td>3-month bank statement freshness &amp; credit-bureau verification.</td>
+                </tr>
+                <tr>
+                  <td><strong>US / UK / Non-EU Salaried</strong></td>
+                  <td class="tabular"><strong>60% – 70%</strong></td>
+                  <td>10% – 20% FX haircut</td>
+                  <td>Max age 70–75 · Stricter central AML</td>
+                  <td>Hague Apostilles + IRS/HMRC transcript formatting + USD/GBP stress.</td>
+                </tr>
+                <tr>
+                  <td><strong>Self-Employed / Multi-Currency</strong></td>
+                  <td class="tabular"><strong>50% – 65%</strong></td>
+                  <td>15% – 25% + 2–3y avg.</td>
+                  <td>Longer underwriting (4–8 wks)</td>
+                  <td>Dividend vs. salary treatment &amp; corporate financial statement translation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="eu-peers" style="display: grid; gap: 0.65rem; margin-top: 0.5rem;">
+            <h3 style="font-size: 1.15rem;">Portugal vs. Southern EU Peers (High-Level Orientation)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jurisdiction</th>
+                    <th>Typical Non-Resident LTV</th>
+                    <th>Residential Transfer Tax</th>
+                    <th>Key Cross-Border Nuance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Portugal (Primary Hub)</strong></td>
+                    <td class="tabular">60% – 75%</td>
+                    <td>7.5% flat (<code>DL 97/2026</code>) or progressive (<code>Circ. 40131/2026</code>) + 0.8% Stamp</td>
+                    <td>7-day post-Approval FINE wait; no mandatory escrow; post-Simplex title audit essential.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Spain</strong></td>
+                    <td class="tabular">60% – 70%</td>
+                    <td>6% – 10% ITP (varies by autonomous region) or 10% VAT new-build</td>
+                    <td>NIE required early; 10-day FEIN notary reflection (14 days in Catalonia).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Italy</strong></td>
+                    <td class="tabular">50% – 60%</td>
+                    <td>9% Registro (on cadastral value for 2nd home) or 2% prima casa</td>
+                    <td>Cadastral value base often lower than price; Italian notary verifies urban compliance.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Greece</strong></td>
+                    <td class="tabular">50% – 65%</td>
+                    <td>3.09% transfer tax (on higher of price or objective value)</td>
+                    <td>Non-resident retail mortgage market is narrower; most cross-border deals close cash.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="field-hint">
+              Benchmarks are general structural ranges for orientation only—always verify regional rates and individual lender underwriting locally.
+            </p>
           </div>
         </section>
       </div>
