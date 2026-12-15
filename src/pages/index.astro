@@ -45,27 +45,20 @@ const personSchema = {
         </div>
       </div>
 
-      <!-- 4-Card Statutory Signal Grid -->
+      <!-- Unboxed 4-Metric Hairline Strip -->
       <div class="metric-strip" aria-label="Key Portugal statutory benchmarks">
         {
-          keyMetrics.map((m) => {
-            const isWarn = m.status.includes('Pending') || m.id === 'bdp-dsti-cap' || m.id === 'imt-non-resident';
-            const dotClass = isWarn ? 'status-dot--warn' : 'status-dot--ok';
-            return (
-              <div class="metric-strip__item">
-                <div class="metric-strip__head">
-                  <span class="metric-strip__label">{m.label}</span>
-                  <span class={`status-dot ${dotClass}`}>{m.status}</span>
-                </div>
-                <span class="metric-strip__val">{m.value}</span>
-                <span class="metric-strip__sub">{m.citation}</span>
-              </div>
-            );
-          })
+          keyMetrics.map((m) => (
+            <div class="metric-strip__item">
+              <span class="metric-strip__label">{m.label}</span>
+              <span class="metric-strip__val">{m.value}</span>
+              <span class="metric-strip__sub">{m.citation}</span>
+            </div>
+          ))
         }
       </div>
-      <div style="display: flex; justify-content: flex-end; padding-top: 0.85rem;">
-        <a href="/pulse/" style="font-size: 0.83rem; font-weight: 600; text-decoration: none;">
+      <div style="display: flex; justify-content: flex-end; padding-top: 0.75rem;">
+        <a href="/pulse/" style="font-size: 0.83rem; font-weight: 500; text-decoration: none;">
           Inspect all {pulseData.items.length} live rules &amp; 2027 budget status &rarr;
         </a>
       </div>
@@ -86,11 +79,6 @@ const personSchema = {
       <div class="route-finder">
         <div class="route-finder__grid">
           <form id="rf-form" class="route-finder__inputs" aria-label="Route finder parameters">
-            <div class="panel-step-head">
-              <span class="panel-step-badge">Step 01</span>
-              <span class="panel-step-title">Your Situation</span>
-            </div>
-
             <div class="field-group">
               <label class="field-label" for="rf-origin">1. Document &amp; Income Origin</label>
               <select id="rf-origin">
@@ -127,17 +115,14 @@ const personSchema = {
           </form>
 
           <div class="route-finder__output surface--priority" aria-live="polite">
-            <div class="panel-step-head panel-step-head--priority">
-              <div style="display: flex; align-items: center; gap: 0.55rem;">
-                <span class="panel-step-badge panel-step-badge--invert">Step 02</span>
-                <h3 style="font-size: 1rem;">Your Priority Sequence</h3>
-              </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <h3 style="font-size: 1.02rem;">Your Priority Sequence</h3>
               <span id="rf-badge" class="status-dot status-dot--warn">Tight Timeline · Guard Deposit</span>
             </div>
 
             <ol id="rf-steps" class="route-step-list"></ol>
 
-            <div class="btn-row" style="padding-top: 0.45rem; border-top: 1px solid var(--border);">
+            <div class="btn-row" style="padding-top: 0.4rem;">
               <a id="rf-planner-cta" href="/planner/?profile=non-resident&ltv=70&corridor=uk-us-other#cash" class="btn btn--primary btn--sm">
                 Open Pre-Filled Planner &rarr;
               </a>
@@ -151,7 +136,7 @@ const personSchema = {
     </div>
   </section>
 
-  <!-- CHAPTER 3: CURATED READING (STRUCTURED 3-CARD SEQUENCE GRID) -->
+  <!-- CHAPTER 3: CURATED READING (QUIET EDITORIAL HAIRLINE ROWS) -->
   <section class="section">
     <div class="container">
       <div class="section-head">
@@ -166,15 +151,12 @@ const personSchema = {
         {
           featuredBriefings.map((entry) => (
             <a href={`/briefings/${entry.id}/`} class="editorial-row">
-              <div class="editorial-row__top">
-                <span class="editorial-row__num">0{entry.data.order}</span>
-                <span class="badge">{entry.data.category}</span>
-              </div>
-              <div class="editorial-row__body">
+              <span class="editorial-row__num">0{entry.data.order}</span>
+              <div>
                 <div class="editorial-row__title">{entry.data.title}</div>
                 <p class="editorial-row__summary">{entry.data.summary}</p>
               </div>
-              <span class="editorial-row__meta">Read briefing · {entry.data.readingTime} &rarr;</span>
+              <span class="editorial-row__meta">{entry.data.readingTime} &rarr;</span>
             </a>
           ))
         }
