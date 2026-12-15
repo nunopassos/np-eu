@@ -2659,6 +2659,57 @@ html[data-theme='dark'] .signal-pill:hover {
   }
 }
 
+.signal-pill--static {
+  cursor: default;
+}
+
+.signal-pill--static:hover {
+  background: #14171A;
+  border-color: #24292E;
+}
+
+html[data-theme='dark'] .signal-pill--static:hover {
+  background: #161A20;
+  border-color: #2A303B;
+}
+
+.signal-pill__delta--risk {
+  color: #F87171;
+}
+
+/* Sticky Live Summary Strip inside Planner */
+.planner-live-strip {
+  position: sticky;
+  top: 4.45rem;
+  z-index: 40;
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0;
+}
+
+.planner-live-strip__track {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.planner-live-strip__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reusable Contextual Telemetry Pill Strip (Briefings & Framework Chapters) */
+.context-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+}
+
 
 
 

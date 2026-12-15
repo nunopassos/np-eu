@@ -67,6 +67,32 @@ import { siteConfig } from '../../config/site';
         </div>
       </div>
 
+      <!-- LIVE STICKY TELEMETRY SUMMARY STRIP -->
+      <div class="planner-live-strip no-print" aria-live="polite" aria-label="Live calculated scenario summary">
+        <div class="planner-live-strip__track">
+          <div class="signal-pill signal-pill--static">
+            <span class="signal-pill__name">Cash to Close</span>
+            <span id="ps-cash" class="signal-pill__val tabular">—</span>
+            <span id="ps-cash-pct" class="signal-pill__delta signal-pill__delta--neutral">—</span>
+          </div>
+          <div class="signal-pill signal-pill--static">
+            <span class="signal-pill__name">Est. Monthly</span>
+            <span id="ps-monthly" class="signal-pill__val tabular">—</span>
+            <span id="ps-ltv" class="signal-pill__delta signal-pill__delta--neutral">—</span>
+          </div>
+          <div class="signal-pill signal-pill--static">
+            <span class="signal-pill__name">BdP Stress</span>
+            <span id="ps-dsti" class="signal-pill__val tabular">—</span>
+            <span id="ps-dsti-state" class="signal-pill__delta signal-pill__delta--ok">—</span>
+          </div>
+          <div class="signal-pill signal-pill--static">
+            <span class="signal-pill__name">Readiness</span>
+            <span id="ps-ready" class="signal-pill__val tabular">0/4</span>
+            <span id="ps-ready-state" class="signal-pill__delta signal-pill__delta--warn">Gates Ready</span>
+          </div>
+        </div>
+      </div>
+
       <!-- TAB 1: CASH & DSTI SIMULATOR -->
       <div id="panel-cash" role="tabpanel" aria-labelledby="tab-btn-cash" class="workbench-grid">
         <form id="cash-form" class="card" style="gap: 1.05rem;">
@@ -688,6 +714,37 @@ import { siteConfig } from '../../config/site';
         }
       }
 
+      // Sync sticky live telemetry pills
+      const psCash = document.getElementById('ps-cash');
+      const psCashPct = document.getElementById('ps-cash-pct');
+      const psMonthly = document.getElementById('ps-monthly');
+      const psLtv = document.getElementById('ps-ltv');
+      const psDsti = document.getElementById('ps-dsti');
+      const psDstiState = document.getElementById('ps-dsti-state');
+      if (psCash) psCash.textContent = eurRound.format(res.totalCashToClose);
+      if (psCashPct) psCashPct.textContent = `${pctOfPrice.toFixed(1)}% of price`;
+      if (psMonthly) psMonthly.textContent = isCash ? '€0 / mo' : `${eurRound.format(res.baseMonthlyPayment)} / mo`;
+      if (psLtv) psLtv.textContent = isCash ? '100% Cash' : `${res.effectiveLtvOnPricePct.toFixed(0)}% LTV`;
+      if (psDsti && psDstiState) {
+        if (isCash) {
+          psDsti.textContent = 'N/A';
+          psDstiState.className = 'signal-pill__delta signal-pill__delta--neutral';
+          psDstiState.textContent = 'Cash Purchase';
+        } else {
+          psDsti.textContent = `${res.stressedDstiPct.toFixed(1)}%`;
+          if (!res.dstiPass) {
+            psDstiState.className = 'signal-pill__delta signal-pill__delta--risk';
+            psDstiState.textContent = '▲ Over 45%';
+          } else if (res.stressedDstiPct > 35) {
+            psDstiState.className = 'signal-pill__delta signal-pill__delta--warn';
+            psDstiState.textContent = '• Watch';
+          } else {
+            psDstiState.className = 'signal-pill__delta signal-pill__delta--ok';
+            psDstiState.textContent = '• Pass';
+          }
+        }
+      }
+
       const yearStatusEl = document.getElementById('out-year-status') as HTMLElement;
       yearStatusEl.textContent = `${inp.taxYear} · ${yearMeta.statusLabel}`;
       yearStatusEl.className = `badge ${inp.taxYear === '2026' ? 'badge--ok' : 'badge--warn'}`;
@@ -852,6 +909,23 @@ import { siteConfig } from '../../config/site';
       setGateTile(2, g2);
       setGateTile(3, g3);
       setGateTile(4, g4);
+
+      const okCount = [g1, g2, g3, g4].filter((g) => g === 'ok').length;
+      const psReady = document.getElementById('ps-ready');
+      const psReadyState = document.getElementById('ps-ready-state');
+      if (psReady) psReady.textContent = `${okCount}/4`;
+      if (psReadyState) {
+        if (okCount === 4) {
+          psReadyState.className = 'signal-pill__delta signal-pill__delta--ok';
+          psReadyState.textContent = '• All Clear';
+        } else if (okCount >= 2) {
+          psReadyState.className = 'signal-pill__delta signal-pill__delta--warn';
+          psReadyState.textContent = '• In Progress';
+        } else {
+          psReadyState.className = 'signal-pill__delta signal-pill__delta--risk';
+          psReadyState.textContent = '▲ Guard Deposit';
+        }
+      }
 
       const res = evaluateReadiness(inp);
 

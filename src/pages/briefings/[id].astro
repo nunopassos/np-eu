@@ -74,6 +74,48 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 3, name: entry.data.title, item: canonicalUrl },
   ],
 };
+const BRIEFING_SIGNALS: Record<
+  string,
+  Array<{ label: string; value: string; delta: string; tone: 'ok' | 'warn' | 'info' | 'neutral'; href: string }>
+> = {
+  '01-day-zero-nif-and-portuguese-bank-account': [
+    { label: 'Bank Opening', value: 'In-Branch', delta: '• KYC', tone: 'warn', href: '/pulse/#heading-day-zero-mobility' },
+    { label: 'Payee Check', value: 'SPIN + VoP', delta: '• Active', tone: 'ok', href: '/pulse/#heading-eu-horizon' },
+    { label: 'Revolut PT50', value: 'PT Residents', delta: '• Only', tone: 'neutral', href: '/pulse/#heading-day-zero-mobility' },
+  ],
+  '02-pre-approval-vs-binding-fine': [
+    { label: 'BdP DSTI Cap', value: '45%', delta: '▼ −5 pp', tone: 'warn', href: '/pulse/#heading-mortgage-macroprudential' },
+    { label: 'Rate Shock', value: '+1.5 pp', delta: '• Active', tone: 'warn', href: '/pulse/#heading-mortgage-macroprudential' },
+    { label: 'Approval FINE', value: '7 days', delta: '• Statutory', tone: 'ok', href: '/pulse/#heading-mortgage-macroprudential' },
+  ],
+  '03-dual-jurisdiction-paperwork-apostille-translations': [
+    { label: 'EU Civil Docs', value: 'Exempt', delta: '• Reg. 2016/1191', tone: 'ok', href: '/pulse/#heading-eu-horizon' },
+    { label: 'Non-EU Docs', value: 'Apostille', delta: '• 3–8 wks', tone: 'warn', href: '/pulse/#heading-day-zero-mobility' },
+    { label: 'Doc Freshness', value: '60–90d', delta: '▲ Watch', tone: 'warn', href: '/pulse/#heading-mortgage-macroprudential' },
+  ],
+  '04-non-resident-imt-and-real-cash-to-close': [
+    { label: 'Non-Res IMT', value: '7.5%', delta: '• DL 97/2026', tone: 'warn', href: '/pulse/#heading-taxes-licensing' },
+    { label: 'OE 2027 IMT', value: '+2.3%', delta: '▲ Pending', tone: 'info', href: '/pulse/#heading-taxes-licensing' },
+    { label: 'Purchase Stamp', value: '0.8%', delta: '• IS 1.1', tone: 'neutral', href: '/pulse/#heading-taxes-licensing' },
+  ],
+  '05-post-simplex-licensing-and-escrow-reality': [
+    { label: 'Escrow in PT', value: 'Rare', delta: '▲ Guard', tone: 'warn', href: '/pulse/#heading-taxes-licensing' },
+    { label: 'Deposit Law', value: 'Art. 410 n.º 3', delta: '• Civil Code', tone: 'neutral', href: '/pulse/#heading-taxes-licensing' },
+    { label: 'Appraisal', value: 'CMVM PAI', delta: '• Mandatory', tone: 'ok', href: '/pulse/#heading-mortgage-macroprudential' },
+  ],
+  '06-lifecycle-mais-valias-aimi-rental-succession': [
+    { label: 'Capital Gains', value: '50% Base', delta: '• Residents/EU', tone: 'info', href: '/pulse/#heading-taxes-licensing' },
+    { label: 'AIMI Threshold', value: '€600k', delta: '• Annual', tone: 'neutral', href: '/pulse/#heading-taxes-licensing' },
+    { label: 'Succession', value: 'EU 650/2012', delta: '• In Force', tone: 'ok', href: '/pulse/#heading-eu-horizon' },
+  ],
+  '07-insurance-health-property-and-mortgage-life': [
+    { label: 'Condo Fire', value: 'Mandatory', delta: '• Art. 1429', tone: 'ok', href: '/pulse/#heading-taxes-licensing' },
+    { label: 'Outside Insurer', value: 'Allowed', delta: '• DL 74-A Art. 11', tone: 'ok', href: '/pulse/#heading-mortgage-macroprudential' },
+    { label: 'Schengen Visa', value: '€30k Min', delta: '• Health', tone: 'info', href: '/pulse/#heading-day-zero-mobility' },
+  ],
+};
+
+const governingSignals = BRIEFING_SIGNALS[entry.id] ?? [];
 ---
 
 <BaseLayout
@@ -95,6 +137,19 @@ const breadcrumbSchema = {
       <p class="mono" style="font-size: 0.78rem; color: var(--ink-muted);">
         Updated {entry.data.updatedDate.toISOString().slice(0, 10)} · {entry.data.readingTime} · Primary Hub: Portugal
       </p>
+      {
+        governingSignals.length > 0 && (
+          <div class="context-pills" aria-label="Governing rules for this briefing">
+            {governingSignals.map((sig) => (
+              <a href={sig.href} class="signal-pill">
+                <span class="signal-pill__name">{sig.label}</span>
+                <span class="signal-pill__val tabular">{sig.value}</span>
+                <span class={`signal-pill__delta signal-pill__delta--${sig.tone}`}>{sig.delta}</span>
+              </a>
+            ))}
+          </div>
+        )
+      }
     </div>
   </section>
 
