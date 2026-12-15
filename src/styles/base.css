@@ -149,18 +149,18 @@ a:hover {
 
 .section--ink {
   background-color: var(--ink-primary);
-  color: #f7f6f2;
-  border-top: 2px solid var(--brass);
-  border-bottom: 1px solid #243347;
+  color: #f6f5f1;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid #282c30;
 }
 
 .section--ink h2,
 .section--ink h3 {
-  color: #f7f6f2;
+  color: #f6f5f1;
 }
 
 .section--ink p {
-  color: #c7d0dc;
+  color: #c6cbc8;
 }
 
 .section--ink .eyebrow {
@@ -171,7 +171,7 @@ h1 em,
 h2 em {
   font-style: italic;
   font-weight: 400;
-  color: var(--brass-strong);
+  color: var(--accent);
 }
 
 .section--ink h1 em,

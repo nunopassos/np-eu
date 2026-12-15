@@ -1650,18 +1650,19 @@ textarea:focus {
 }
 
 .brand-wordmark__name {
-  font-family: var(--font-display);
-  font-size: 1.32rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ink-primary);
   white-space: nowrap;
 }
 
 .brand-wordmark__rule {
   width: 1px;
-  height: 1.15rem;
-  background: var(--brass);
+  height: 1.05rem;
+  background: var(--accent);
   flex-shrink: 0;
 }
 
@@ -1671,22 +1672,23 @@ textarea:focus {
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--brass-strong);
+  color: var(--accent);
   white-space: nowrap;
 }
 
 @media (max-width: 520px) {
   .brand-wordmark {
-    gap: 0.5rem;
+    gap: 0.48rem;
   }
   .brand-wordmark__name {
-    font-size: 1.14rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
   }
   .brand-wordmark__rule {
-    height: 0.95rem;
+    height: 0.88rem;
   }
   .brand-wordmark__sub {
-    font-size: 0.58rem;
+    font-size: 0.56rem;
     letter-spacing: 0.05em;
   }
 }
@@ -1881,8 +1883,8 @@ textarea:focus {
 }
 
 .btn--ink-primary:hover {
-  background-color: #d6ad6e;
-  border-color: #d6ad6e;
+  background-color: #81c4b7;
+  border-color: #81c4b7;
   color: var(--ink-primary);
 }
 
