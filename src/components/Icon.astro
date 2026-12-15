@@ -1,0 +1,157 @@
+---
+export type IconName =
+  | 'compass'
+  | 'landmark'
+  | 'shield'
+  | 'scale'
+  | 'file-check'
+  | 'calculator'
+  | 'activity'
+  | 'layers'
+  | 'book'
+  | 'clock'
+  | 'alert'
+  | 'check'
+  | 'x-circle'
+  | 'globe'
+  | 'building'
+  | 'lock'
+  | 'arrow-right';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 18, class: className = '' } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={`np-icon ${className}`}
+  aria-hidden="true"
+>
+  {name === 'compass' && (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" />
+    </>
+  )}
+  {name === 'landmark' && (
+    <>
+      <path d="M3 20h18" />
+      <path d="M5 17h14" />
+      <path d="M6 17v-7" />
+      <path d="M10 17v-7" />
+      <path d="M14 17v-7" />
+      <path d="M18 17v-7" />
+      <polygon points="12 3 3.5 8.5 20.5 8.5 12 3" />
+    </>
+  )}
+  {name === 'shield' && (
+    <>
+      <path d="M12 2.8 4.5 6v5.4c0 5 3.2 8.7 7.5 9.8 4.3-1.1 7.5-4.8 7.5-9.8V6L12 2.8Z" />
+      <path d="m9 12.2 2 2 4.2-4.4" />
+    </>
+  )}
+  {name === 'scale' && (
+    <>
+      <path d="M12 3v18" />
+      <path d="M8 21h8" />
+      <path d="M4 7h16" />
+      <path d="M6 7 3.5 13h5L6 7Z" />
+      <path d="M18 7 15.5 13h5L18 7Z" />
+    </>
+  )}
+  {name === 'file-check' && (
+    <>
+      <path d="M14 2.8H6.5A1.7 1.7 0 0 0 4.8 4.5v15a1.7 1.7 0 0 0 1.7 1.7h11a1.7 1.7 0 0 0 1.7-1.7V8Z" />
+      <path d="M14 2.8V8h5.2" />
+      <path d="m9 14.5 2 2 4-4.2" />
+    </>
+  )}
+  {name === 'calculator' && (
+    <>
+      <rect x="4.5" y="2.8" width="15" height="18.4" rx="2" />
+      <rect x="7.8" y="6" width="8.4" height="3.4" rx="0.6" />
+      <path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke-width="2.1" />
+    </>
+  )}
+  {name === 'activity' && (
+    <path d="M3 12h4l2.4-6.5 4.2 13L16.5 12H21" />
+  )}
+  {name === 'layers' && (
+    <>
+      <polygon points="12 3 2.8 8 12 13 21.2 8 12 3" />
+      <path d="m2.8 12.5 9.2 5 9.2-5" />
+      <path d="m2.8 17 9.2 5 9.2-5" />
+    </>
+  )}
+  {name === 'book' && (
+    <>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
+      <path d="M8.5 7.5h7" />
+      <path d="M8.5 11.2h5" />
+    </>
+  )}
+  {name === 'clock' && (
+    <>
+      <circle cx="12" cy="12" r="9.2" />
+      <path d="M12 7v5.2l3.4 2" />
+    </>
+  )}
+  {name === 'alert' && (
+    <>
+      <path d="M10.4 3.9 2.6 18a1.7 1.7 0 0 0 1.5 2.5h15.8a1.7 1.7 0 0 0 1.5-2.5L13.6 3.9a1.8 1.8 0 0 0-3.2 0Z" />
+      <path d="M12 9.5v4.2" />
+      <path d="M12 17h.01" stroke-width="2.1" />
+    </>
+  )}
+  {name === 'check' && (
+    <>
+      <circle cx="12" cy="12" r="9.2" />
+      <path d="m8.6 12.2 2.3 2.3 4.6-4.8" />
+    </>
+  )}
+  {name === 'x-circle' && (
+    <>
+      <circle cx="12" cy="12" r="9.2" />
+      <path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6" />
+    </>
+  )}
+  {name === 'globe' && (
+    <>
+      <circle cx="12" cy="12" r="9.2" />
+      <path d="M2.8 12h18.4" />
+      <path d="M12 2.8a13.5 13.5 0 0 1 3.6 9.2 13.5 13.5 0 0 1-3.6 9.2 13.5 13.5 0 0 1-3.6-9.2A13.5 13.5 0 0 1 12 2.8Z" />
+    </>
+  )}
+  {name === 'building' && (
+    <>
+      <rect x="4.5" y="3.5" width="15" height="17" rx="1.2" />
+      <path d="M9 20.5v-4.2h6v4.2" />
+      <path d="M8.5 8h.01M12 8h.01M15.5 8h.01M8.5 11.8h.01M12 11.8h.01M15.5 11.8h.01" stroke-width="2" />
+    </>
+  )}
+  {name === 'lock' && (
+    <>
+      <rect x="4.8" y="10.5" width="14.4" height="10" rx="2" />
+      <path d="M8.2 10.5V7.5a3.8 3.8 0 0 1 7.6 0v3" />
+    </>
+  )}
+  {name === 'arrow-right' && (
+    <>
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </>
+  )}
+</svg>

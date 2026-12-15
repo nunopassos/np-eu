@@ -3,13 +3,22 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PulseStrip from '../components/PulseStrip.astro';
 import StatusBadge from '../components/StatusBadge.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import { siteConfig } from '../config/site';
 
 const featuredBriefings = (await getCollection('briefings'))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
 
-const entryPaths = [
+const entryPaths: Array<{
+  tag: string;
+  title: string;
+  summary: string;
+  action: string;
+  href: string;
+  icon: IconName;
+  tone: 'info' | 'brass' | 'warn';
+}> = [
   {
     tag: 'Path 01 · Relocation & Visa',
     title: 'Moving to Portugal (D7 / D8 / EU)',
@@ -17,14 +26,18 @@ const entryPaths = [
       'Sequence your NIF, in-person bank branch visit, and apostilled paperwork before consulate or viewing flights.',
     action: 'Start at Stage 0 Framework',
     href: '/framework/#stage-zero',
+    icon: 'compass',
+    tone: 'info',
   },
   {
     tag: 'Path 02 · Financed Purchase',
     title: 'Buying Property With a Portuguese Mortgage',
     summary:
-      'Check real 2026/2027 IMT, 45% stress-tested DSTI, and bank appraisal shortfalls before signing a CPCV deposit.',
-    action: 'Run Mortgage Cash Simulator',
+      'Model real 2026/2027 IMT, 45% stress-tested DSTI, and bank appraisal shortfalls before committing a CPCV deposit.',
+    action: 'Open Cash & DSTI Simulator',
     href: '/planner/?preset=non-resident#cash',
+    icon: 'landmark',
+    tone: 'brass',
   },
   {
     tag: 'Path 03 · Cash or Near CPCV',
@@ -33,33 +46,52 @@ const entryPaths = [
       'Audit post-Simplex urban licensing, signature formalities, and realistic deposit protection before wiring capital.',
     action: 'Run 4-Gate Readiness Check',
     href: '/planner/?preset=cash#readiness',
+    icon: 'shield',
+    tone: 'warn',
   },
 ];
 
-const sequenceSteps = [
+const sequenceSteps: Array<{
+  num: string;
+  time: string;
+  title: string;
+  note: string;
+  href: string;
+  icon: IconName;
+  isGate?: boolean;
+}> = [
   {
-    num: '00',
+    num: 'STAGE 00',
+    time: 'Weeks 1–2',
     title: 'NIF & Branch Banking',
-    note: 'Get your NIF cleanly and open your bank account at the right point—never twice.',
+    note: 'Obtain your NIF cleanly and time your in-person PT bank visit so you never duplicate KYC.',
     href: '/framework/#stage-zero',
+    icon: 'compass',
   },
   {
-    num: '01',
+    num: 'STAGE 01',
+    time: 'Weeks 2–5',
     title: 'Paperwork & Feasibility',
-    note: 'Align foreign apostilles, certified translations, and real 45% debt-service limits.',
+    note: 'Align origin apostilles, certified translations, and real 45% stress-tested debt-service limits.',
     href: '/framework/#paperwork',
+    icon: 'file-check',
   },
   {
-    num: '02',
+    num: 'CPCV RISK GATE',
+    time: 'Weeks 6–9',
     title: 'Pre-Approval & Diligence',
-    note: 'Verify legal title and urban licensing before committing a non-refundable CPCV deposit.',
+    note: 'Verify title, post-Simplex licensing, and financing conditions before signing a binding deposit.',
     href: '/framework/#ladder',
+    icon: 'alert',
+    isGate: true,
   },
   {
-    num: '03',
+    num: 'STAGE 03',
+    time: 'Closing',
     title: 'Approval FINE & Deed',
-    note: 'Clear CMVM appraisal, 7-day statutory reflection, tax DUCs, and lifecycle planning.',
+    note: 'Clear CMVM PAI appraisal, 7-day statutory reflection, IMT DUCs, and lifecycle tax planning.',
     href: '/framework/#lifecycle',
+    icon: 'scale',
   },
 ];
 
@@ -78,21 +110,73 @@ const personSchema = {
   canonicalPath="/"
   schemaData={personSchema}
 >
-  <!-- HERO -->
+  <!-- SPLIT ARCHITECTURAL HERO -->
   <section class="hero">
-    <div class="container" style="display: grid; gap: 1.5rem; max-width: 78ch;">
-      <p class="eyebrow">Portugal Hub · EU Cross-Border Context · Verified 15 Dec 2026</p>
-      <h1>
-        Move to Portugal or buy property with clarity—before capital is at risk.
-      </h1>
-      <p class="lead">
-        International deals rarely stall on interest rates alone. They stall on wrong-order banking, expired apostilles,
-        post-<em>Simplex</em> licensing gaps, and outdated tax assumptions. Start with your exact situation below.
-      </p>
-      <div class="btn-row">
-        <a href="/planner/" class="btn btn--primary">Open Interactive Planner</a>
-        <a href="/contact/" class="btn btn--secondary">Request Orientation Brief</a>
+    <div class="container hero__grid">
+      <div class="hero__stack">
+        <p class="eyebrow" style="color: var(--brass-strong);">
+          Portugal Hub · EU Cross-Border Context · Verified 15 Dec 2026
+        </p>
+        <h1>
+          Move to Portugal or buy property with clarity—before capital is at risk.
+        </h1>
+        <p class="lead">
+          International transactions rarely stall on headline rates. They stall on wrong-order banking, expired
+          apostilles, post-<em>Simplex</em> licensing gaps, and outdated tax assumptions.
+        </p>
+        <div class="btn-row">
+          <a href="/planner/" class="btn btn--primary">
+            <Icon name="calculator" size={16} />
+            Open Interactive Planner
+          </a>
+          <a href="/contact/" class="btn btn--secondary">
+            Request Orientation Brief
+          </a>
+        </div>
       </div>
+
+      <!-- Visual Cross-Border Execution Overview Panel -->
+      <aside class="hero-panel" aria-label="Cross-border execution overview">
+        <div class="hero-panel__head">
+          <span class="hero-panel__title">Execution Architecture</span>
+          <span class="hero-panel__sub">Origin &harr; PT / EU</span>
+        </div>
+        <div class="hero-panel__body">
+          <a href="/framework/#stage-zero" class="hero-track">
+            <span class="icon-badge icon-badge--info"><Icon name="compass" size={17} /></span>
+            <div>
+              <div class="hero-track__label">Day-Zero Onboarding</div>
+              <div class="hero-track__meta">NIF · In-person PT branch · VoP IBAN</div>
+            </div>
+            <span class="hero-track__metric">Stage 0</span>
+          </a>
+
+          <a href="/planner/#cash" class="hero-track">
+            <span class="icon-badge icon-badge--brass"><Icon name="landmark" size={17} /></span>
+            <div>
+              <div class="hero-track__label">Credit &amp; Tax Feasibility</div>
+              <div class="hero-track__meta">BdP 45% DSTI · DL 97/2026 IMT · Circ. 40131</div>
+            </div>
+            <span class="hero-track__metric">7.5% / Ex.</span>
+          </a>
+
+          <a href="/planner/#readiness" class="hero-track">
+            <span class="icon-badge icon-badge--warn"><Icon name="shield" size={17} /></span>
+            <div>
+              <div class="hero-track__label">CPCV &amp; Legal Gate</div>
+              <div class="hero-track__meta">Post-Simplex title · Approval FINE · 7d wait</div>
+            </div>
+            <span class="hero-track__metric">4 Gates</span>
+          </a>
+        </div>
+        <div class="hero-panel__foot">
+          <span style="display: inline-flex; align-items: center; gap: 0.35rem;">
+            <Icon name="lock" size={13} />
+            100% browser-local tools
+          </span>
+          <a href="/pulse/" style="text-decoration: none; font-weight: 500;">19 live rules &rarr;</a>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -102,11 +186,19 @@ const personSchema = {
       <div class="grid grid--3">
         {
           entryPaths.map((p) => (
-            <a href={p.href} class="path-card">
-              <span class="eyebrow">{p.tag}</span>
-              <h2 style="font-size: 1.32rem; line-height: 1.24;">{p.title}</h2>
-              <p style="font-size: 0.91rem;">{p.summary}</p>
-              <span class="path-card__action">{p.action} &rarr;</span>
+            <a href={p.href} class={`path-card path-card--${p.tone}`}>
+              <div class="path-card__head">
+                <span class="eyebrow">{p.tag}</span>
+                <span class={`icon-badge icon-badge--${p.tone}`}>
+                  <Icon name={p.icon} size={18} />
+                </span>
+              </div>
+              <h2 style="font-size: 1.28rem; line-height: 1.24;">{p.title}</h2>
+              <p style="font-size: 0.9rem;">{p.summary}</p>
+              <span class="path-card__action" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                {p.action}
+                <Icon name="arrow-right" size={15} />
+              </span>
             </a>
           ))
         }
@@ -121,29 +213,38 @@ const personSchema = {
     </div>
   </section>
 
-  <!-- STREAMLINED 4-STEP SEQUENCE -->
+  <!-- CONNECTED 4-STAGE EXECUTION FLOW RAIL -->
   <section class="section section--surface">
     <div class="container">
       <div class="section-head">
         <div class="section-head__main">
           <p class="eyebrow">The Sequence</p>
           <h2>Four gates from first step to closing deed</h2>
-          <p>A concise visual map of what happens in what order—and where international timelines usually break.</p>
+          <p>Order matters more than speed—especially at the CPCV Risk Gate where deposit capital becomes binding.</p>
         </div>
-        <a href="/framework/" class="btn btn--secondary btn--sm">Full Execution Blueprint &rarr;</a>
+        <a href="/framework/" class="btn btn--secondary btn--sm">
+          <Icon name="layers" size={15} />
+          Full Swimlane Blueprint &rarr;
+        </a>
       </div>
 
-      <div class="grid grid--4">
+      <div class="flow-rail">
         {
           sequenceSteps.map((step) => (
-            <article class="card">
-              <span class="mono" style="font-size: 0.82rem; color: var(--accent); font-weight: 600;">
-                STAGE {step.num}
-              </span>
+            <article class={`flow-step ${step.isGate ? 'flow-step--gate' : ''}`}>
+              <div class="flow-step__top">
+                <span class="flow-step__num">
+                  <Icon name={step.icon} size={15} />
+                  {step.num}
+                </span>
+                <span class="flow-step__time">{step.time}</span>
+              </div>
               <h3 class="card__title">{step.title}</h3>
-              <p style="font-size: 0.89rem;">{step.note}</p>
+              <p style="font-size: 0.88rem;">{step.note}</p>
               <div class="card__footer">
-                <a href={step.href}>Details &rarr;</a>
+                <a href={step.href} style="text-decoration: none; font-weight: 500;">
+                  Inspect gate &rarr;
+                </a>
               </div>
             </article>
           ))
@@ -160,7 +261,10 @@ const personSchema = {
           <p class="eyebrow">Deep-Dive Briefings</p>
           <h2>Ground-truth reading when you need full statutory detail</h2>
         </div>
-        <a href="/briefings/" class="btn btn--secondary btn--sm">All 6 Briefings &rarr;</a>
+        <a href="/briefings/" class="btn btn--secondary btn--sm">
+          <Icon name="book" size={15} />
+          All 6 Briefings &rarr;
+        </a>
       </div>
 
       <div class="grid grid--3">
@@ -178,8 +282,11 @@ const personSchema = {
               </h3>
               <p style="font-size: 0.89rem;">{entry.data.summary}</p>
               <div class="card__footer" style="display: flex; justify-content: space-between; align-items: center;">
-                <span>{entry.data.readingTime}</span>
-                <a href={`/briefings/${entry.id}/`}>Read &rarr;</a>
+                <span style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <Icon name="clock" size={13} />
+                  {entry.data.readingTime}
+                </span>
+                <a href={`/briefings/${entry.id}/`} style="text-decoration: none; font-weight: 500;">Read &rarr;</a>
               </div>
             </article>
           ))
@@ -194,12 +301,17 @@ const personSchema = {
       class="container"
       style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;"
     >
-      <div style="display: grid; gap: 0.4rem; max-width: 62ch;">
-        <p class="eyebrow">Alignment &amp; Privacy</p>
-        <h2 style="font-size: 1.5rem;">Direct accountability, zero lead resale, browser-local tools.</h2>
-        <p style="font-size: 0.92rem;">
-          Zero cookies, zero undisclosed legal or inspection kickbacks, and transparent Portuguese regulatory boundaries.
-        </p>
+      <div style="display: flex; align-items: flex-start; gap: 1rem; max-width: 64ch;">
+        <span class="icon-badge icon-badge--brass" style="margin-top: 0.15rem;">
+          <Icon name="lock" size={18} />
+        </span>
+        <div style="display: grid; gap: 0.35rem;">
+          <p class="eyebrow">Alignment &amp; Privacy</p>
+          <h2 style="font-size: 1.45rem;">Direct accountability, zero lead resale, browser-local tools.</h2>
+          <p style="font-size: 0.91rem;">
+            Zero cookies, zero undisclosed legal or inspection kickbacks, and transparent Portuguese regulatory boundaries.
+          </p>
+        </div>
       </div>
       <div class="btn-row">
         <a href="/about/" class="btn btn--secondary btn--sm">About &amp; Standards</a>

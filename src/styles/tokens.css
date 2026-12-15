@@ -1,36 +1,48 @@
 :root {
-  /* Institutional European Private-Advisory Palette */
-  --bg-canvas: #F8F8F6;
+  /* Architectural Bridge & Sovereign Brass Palette */
+  --bg-canvas: #F7F6F2;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F1F3F6;
-  --bg-inset: #EAECEF;
+  --bg-subtle: #EFEDE7;
+  --bg-inset: #E6E3DA;
 
-  --border: #E2E6EC;
-  --border-strong: #CBD3DF;
+  --border: #E2DFD6;
+  --border-strong: #C9C4B8;
 
-  --ink-primary: #111827;
-  --ink-secondary: #3F4B5B;
-  --ink-muted: #5C6778;
+  --ink-primary: #121E2E;
+  --ink-secondary: #3A4656;
+  --ink-muted: #616D7D;
 
-  --accent: #1D3557;
-  --accent-hover: #132641;
-  --accent-wash: #EEF2F7;
+  /* Institutional Anchor */
+  --accent: #13294B;
+  --accent-hover: #0C1C34;
+  --accent-wash: #EBF0F6;
+
+  /* Signature Brand Accent — Burnished Sovereign Brass */
+  --brass: #9A7342;
+  --brass-bright: #C89D5E;
+  --brass-strong: #7B592F;
+  --brass-wash: #F7F1E7;
+  --brass-border: #DFCDAE;
 
   /* Semantic Status Tokens */
-  --status-ok-fg: #1E5E43;
+  --status-ok-fg: #1C5A3F;
   --status-ok-bg: #ECF6F1;
-  --status-ok-border: #C5E2D4;
+  --status-ok-border: #C0E0D0;
 
-  --status-warn-fg: #8A5A12;
-  --status-warn-bg: #FDF6E9;
-  --status-warn-border: #EAD5AF;
+  --status-warn-fg: #8E5912;
+  --status-warn-bg: #FDF5E6;
+  --status-warn-border: #E8CFA2;
 
-  --status-risk-fg: #9B2C2C;
-  --status-risk-bg: #FDF0F0;
-  --status-risk-border: #EACACA;
+  --status-risk-fg: #992A2A;
+  --status-risk-bg: #FDEFEF;
+  --status-risk-border: #E7C3C3;
+
+  --status-info-fg: #1E4976;
+  --status-info-bg: #EEF4FA;
+  --status-info-border: #C3D7EB;
 
   --status-neutral-fg: #334155;
-  --status-neutral-bg: #EEF2F7;
+  --status-neutral-bg: #EEF1F4;
   --status-neutral-border: #CBD3DF;
 
   /* Typography */
@@ -44,7 +56,8 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.03), 0 8px 24px -16px rgba(17, 24, 39, 0.08);
-  --shadow-focus: 0 0 0 3px rgba(29, 53, 87, 0.16);
-  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-card: 0 1px 2px rgba(18, 30, 46, 0.03), 0 8px 24px -16px rgba(18, 30, 46, 0.08);
+  --shadow-elevated: 0 2px 6px rgba(18, 30, 46, 0.05), 0 16px 32px -18px rgba(18, 30, 46, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(154, 115, 66, 0.22);
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }

@@ -1,12 +1,34 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
 import pulseData from '../../data/pulse.json';
+
+const groupIcons: Record<string, IconName> = {
+  'rates-macro': 'activity',
+  'mortgage-macroprudential': 'landmark',
+  'taxes-licensing': 'scale',
+  'day-zero-mobility': 'compass',
+  'eu-horizon': 'globe',
+};
 
 const grouped = pulseData.groups.map((group) => ({
   ...group,
+  icon: groupIcons[group.id] ?? 'activity',
   items: pulseData.items.filter((item) => item.group === group.id),
 }));
+
+type BadgeTone = 'ok' | 'warn' | 'risk' | 'info' | 'brass' | 'neutral';
+
+function getTone(status: string): BadgeTone {
+  if (status.includes('Pending') || status.includes('Proposed') || status.includes('Upcoming') || status.includes('Deferred')) {
+    return 'warn';
+  }
+  if (status.includes('In Force') || status.includes('Active') || status.includes('Live') || status.includes('Verified')) {
+    return 'ok';
+  }
+  return 'neutral';
+}
 ---
 
 <BaseLayout
@@ -16,14 +38,19 @@ const grouped = pulseData.groups.map((group) => ({
 >
   <section class="page-header">
     <div class="container page-header__inner">
-      <p class="eyebrow">Snapshot {pulseData.snapshotDate} · Portugal &amp; EU</p>
+      <p class="eyebrow" style="color: var(--brass-strong);">
+        Snapshot {pulseData.snapshotDate} · Portugal &amp; EU
+      </p>
       <h1>Portugal Cross-Border Pulse</h1>
       <p class="lead">
-        Current rates, credit caps, tax thresholds, and onboarding timelines in one scannable reference. Expand any row
-        to inspect the exact statutory citation.
+        Current rates, credit caps, tax thresholds, and onboarding rules color-coded by legal status. Filter by domain
+        or expand any row for statutory citations.
       </p>
       <div class="btn-row" style="margin-top: 0.35rem;">
-        <a href="/planner/" class="btn btn--primary btn--sm">Run Numbers in Planner</a>
+        <a href="/planner/" class="btn btn--primary btn--sm">
+          <Icon name="calculator" size={15} />
+          Run Numbers in Planner
+        </a>
         <a href="/pulse.json" class="btn btn--secondary btn--sm">JSON Feed</a>
         <a href="/llms.txt" class="btn btn--secondary btn--sm">llms.txt</a>
       </div>
@@ -31,46 +58,112 @@ const grouped = pulseData.groups.map((group) => ({
   </section>
 
   <section class="section">
-    <div class="container" style="display: grid; gap: 2.75rem;">
-      {
-        grouped.map((section) => (
-          <section aria-labelledby={`heading-${section.id}`} style="display: grid; gap: 0.9rem;">
-            <div style="display: grid; gap: 0.25rem; max-width: 64ch;">
-              <h2 id={`heading-${section.id}`} style="font-size: 1.55rem;">{section.title}</h2>
-              <p style="font-size: 0.91rem;">{section.description}</p>
-            </div>
+    <div class="container" style="display: grid; gap: 2rem;">
+      <!-- Interactive Category Filter Bar & Status Legend -->
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+        <div class="filter-bar" role="group" aria-label="Filter indicators by category">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">
+            All Indicators
+            <span class="filter-pill__count">{pulseData.items.length}</span>
+          </button>
+          {
+            grouped.map((g) => (
+              <button type="button" class="filter-pill" data-filter={g.id} aria-pressed="false">
+                <Icon name={g.icon} size={14} />
+                {g.title.split('&')[0].trim()}
+                <span class="filter-pill__count">{g.items.length}</span>
+              </button>
+            ))
+          }
+        </div>
 
-            <div class="pulse-list">
-              {section.items.map((item) => (
-                <article class="pulse-row">
-                  <div class="pulse-row__metric">
-                    <span class="pulse-row__label">{item.label}</span>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
-                      <StatusBadge label={item.status} />
-                      <span class="badge badge--neutral">{item.category}</span>
-                    </div>
-                  </div>
+        <div class="stack-legend" style="font-size: 0.75rem;" aria-label="Status color key">
+          <span class="stack-legend__item">
+            <span class="stack-legend__dot" style="background: var(--status-ok-fg);"></span>
+            Enacted / Active
+          </span>
+          <span class="stack-legend__item">
+            <span class="stack-legend__dot" style="background: var(--status-warn-fg);"></span>
+            Proposed / Upcoming
+          </span>
+          <span class="stack-legend__item">
+            <span class="stack-legend__dot" style="background: var(--border-strong);"></span>
+            Market Benchmark
+          </span>
+        </div>
+      </div>
 
-                  <div class="pulse-row__val tabular">{item.value}</div>
+      <div id="pulse-sections" style="display: grid; gap: 2.5rem;">
+        {
+          grouped.map((section) => (
+            <section
+              class="pulse-group"
+              data-group={section.id}
+              aria-labelledby={`heading-${section.id}`}
+              style="display: grid; gap: 0.9rem;"
+            >
+              <div style="display: flex; align-items: flex-start; gap: 0.85rem; max-width: 66ch;">
+                <span class="icon-badge icon-badge--brass" style="margin-top: 0.1rem;">
+                  <Icon name={section.icon} size={17} />
+                </span>
+                <div style="display: grid; gap: 0.25rem;">
+                  <h2 id={`heading-${section.id}`} style="font-size: 1.5rem;">{section.title}</h2>
+                  <p style="font-size: 0.9rem;">{section.description}</p>
+                </div>
+              </div>
 
-                  <div class="pulse-row__note">
-                    <p style="font-size: 0.89rem; color: var(--ink-primary);">{item.takeaway}</p>
-                    <details class="disclosure disclosure--inline">
-                      <summary>Legal basis &amp; details</summary>
-                      <div class="disclosure__body">
-                        <p>{item.detail}</p>
-                        <p class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">
-                          {item.authority} · {item.citation} · Verified {item.verifiedDate}
-                        </p>
+              <div class="pulse-list">
+                {section.items.map((item) => {
+                  const tone = getTone(item.status);
+                  return (
+                    <article class="pulse-row" data-tone={tone}>
+                      <div class="pulse-row__metric">
+                        <span class="pulse-row__label">{item.label}</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                          <StatusBadge label={item.status} tone={tone} />
+                          <span class="badge badge--neutral">{item.category}</span>
+                        </div>
                       </div>
-                    </details>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))
-      }
+
+                    <div class="pulse-row__val tabular">{item.value}</div>
+
+                    <div class="pulse-row__note">
+                      <p style="font-size: 0.89rem; color: var(--ink-primary);">{item.takeaway}</p>
+                      <details class="disclosure disclosure--inline">
+                        <summary>Legal basis &amp; details</summary>
+                        <div class="disclosure__body">
+                          <p>{item.detail}</p>
+                          <p class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">
+                            {item.authority} · {item.citation} · Verified {item.verifiedDate}
+                          </p>
+                        </div>
+                      </details>
+                    </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))
+        }
+      </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      const pills = document.querySelectorAll('.filter-pill');
+      const groups = document.querySelectorAll('.pulse-group');
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const target = pill.getAttribute('data-filter');
+          pills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+          groups.forEach((g) => {
+            const show = target === 'all' || g.getAttribute('data-group') === target;
+            g.style.display = show ? 'grid' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

@@ -1,21 +1,118 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
+import Icon from '../../components/Icon.astro';
 ---
 
 <BaseLayout
   title="Cross-Border Execution Framework — Portugal & EU Context"
-  description="Concise step-by-step execution blueprint for moving to Portugal or buying property: NIF & banking sequence, mortgage approval stages, apostilles, EU vs PT rules, and incentive boundaries."
+  description="Visual dual-track execution blueprint for moving to Portugal or buying property: NIF & banking sequence, mortgage approval stages, apostilles, EU vs PT rules, and deposit protection."
   canonicalPath="/framework/"
 >
   <section class="page-header">
     <div class="container page-header__inner">
-      <p class="eyebrow">Operational Blueprint · Portugal Hub · EU Context</p>
+      <p class="eyebrow" style="color: var(--brass-strong);">Operational Blueprint · Portugal Hub · EU Context</p>
       <h1>Cross-Border Execution Framework</h1>
       <p class="lead">
-        A concise sequence of what happens in what order—keeping legal detail one click away in our{' '}
-        <a href="/briefings/">Briefings</a> so you can scan the whole roadmap in three minutes.
+        Two parallel jurisdictions—Origin and Portugal—must converge cleanly before the CPCV Risk Gate. Scan the
+        swimlane diagram below, then inspect each gate in order.
       </p>
+    </div>
+  </section>
+
+  <!-- DUAL-TRACK CRITICAL-PATH SWIMLANE DIAGRAM -->
+  <section class="section--tight">
+    <div class="container">
+      <figure class="diagram-frame" style="margin: 0;">
+        <div class="diagram-frame__head">
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <Icon name="layers" size={16} />
+            <strong style="font-size: 0.9rem;">Cross-Border Critical-Path Swimlane (Origin &harr; Portugal)</strong>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <StatusBadge label="Origin Track" tone="neutral" />
+            <StatusBadge label="CPCV Risk Gate" tone="warn" />
+            <StatusBadge label="Binding Closing" tone="ok" />
+          </div>
+        </div>
+        <div class="diagram-frame__scroll">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 920 226"
+            width="920"
+            height="226"
+            role="img"
+            aria-label="Dual-track cross-border timeline showing Origin Country and Portugal tasks converging at the CPCV Risk Gate and Closing Deed"
+            style="width: 100%; min-width: 720px; height: auto;"
+          >
+            <!-- Swimlane Backgrounds -->
+            <rect x="0" y="10" width="920" height="86" rx="6" fill="#F7F6F2" stroke="#E2DFD6" />
+            <rect x="0" y="114" width="920" height="94" rx="6" fill="#FFFFFF" stroke="#E2DFD6" />
+
+            <!-- Lane Labels -->
+            <text x="16" y="34" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#616D7D" letter-spacing="0.06em">ORIGIN COUNTRY</text>
+            <text x="16" y="50" font-family="Inter, sans-serif" font-size="11" fill="#3A4656">Docs, Apostilles &amp; FX</text>
+
+            <text x="16" y="138" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#7B592F" letter-spacing="0.06em">PORTUGAL / EU</text>
+            <text x="16" y="154" font-family="Inter, sans-serif" font-size="11" fill="#3A4656">NIF, Bank, Credit &amp; Deed</text>
+
+            <!-- CPCV RISK GATE VERTICAL LINE -->
+            <line x1="518" y1="4" x2="518" y2="220" stroke="#8E5912" stroke-width="2" stroke-dasharray="5 4" />
+            <rect x="462" y="0" width="112" height="20" rx="4" fill="#FDF5E6" stroke="#E8CFA2" />
+            <text x="518" y="13.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8E5912">CPCV RISK GATE</text>
+
+            <!-- Origin Track Nodes -->
+            <rect x="166" y="28" width="144" height="50" rx="5" fill="#FFFFFF" stroke="#C9C4B8" />
+            <text x="178" y="48" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121E2E">Income &amp; Tax Filings</text>
+            <text x="178" y="65" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#616D7D">60–90d freshness clock</text>
+
+            <line x1="310" y1="53" x2="338" y2="53" stroke="#9A7342" stroke-width="1.6" />
+            <polygon points="338,49 346,53 338,57" fill="#9A7342" />
+
+            <rect x="346" y="28" width="150" height="50" rx="5" fill="#EEF4FA" stroke="#C3D7EB" />
+            <text x="358" y="48" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1E4976">Hague Apostilles</text>
+            <text x="358" y="65" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#3A4656">Origin first · 3–8 wks</text>
+
+            <!-- Convergence Arrow from Origin to Portugal before CPCV -->
+            <path d="M421 78 V100 H494 V126" fill="none" stroke="#8E5912" stroke-width="1.5" stroke-dasharray="3 3" />
+            <polygon points="490,124 494,132 498,124" fill="#8E5912" />
+
+            <!-- Origin Source-of-Funds after CPCV -->
+            <rect x="540" y="28" width="166" height="50" rx="5" fill="#FFFFFF" stroke="#C9C4B8" />
+            <text x="552" y="48" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121E2E">FX &amp; Source of Funds</text>
+            <text x="552" y="65" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#616D7D">Pre-notify PT branch AML</text>
+
+            <path d="M706 53 H825 V126" fill="none" stroke="#1C5A3F" stroke-width="1.5" stroke-dasharray="3 3" />
+            <polygon points="821,124 825,132 829,124" fill="#1C5A3F" />
+
+            <!-- Portugal Track Nodes -->
+            <rect x="166" y="134" width="144" height="54" rx="5" fill="#F7F1E7" stroke="#DFCDAE" />
+            <text x="178" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121E2E">00 · NIF &amp; PT Bank</text>
+            <text x="178" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#7B592F">Branch visit + VoP IBAN</text>
+
+            <line x1="310" y1="161" x2="338" y2="161" stroke="#9A7342" stroke-width="1.6" />
+            <polygon points="338,157 346,161 338,165" fill="#9A7342" />
+
+            <rect x="346" y="134" width="150" height="54" rx="5" fill="#FDF5E6" stroke="#E8CFA2" />
+            <text x="358" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#8E5912">Pre-Approval &amp; Title</text>
+            <text x="358" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8E5912">45% DSTI + Simplex check</text>
+
+            <line x1="496" y1="161" x2="532" y2="161" stroke="#8E5912" stroke-width="1.8" />
+            <polygon points="532,157 540,161 532,165" fill="#8E5912" />
+
+            <rect x="540" y="134" width="166" height="54" rx="5" fill="#FFFFFF" stroke="#13294B" stroke-width="1.4" />
+            <text x="552" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121E2E">PAI Appraisal &amp; FINE</text>
+            <text x="552" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#3A4656">Approval FINE + 7d wait</text>
+
+            <line x1="706" y1="161" x2="734" y2="161" stroke="#1C5A3F" stroke-width="1.8" />
+            <polygon points="734,157 742,161 734,165" fill="#1C5A3F" />
+
+            <rect x="742" y="134" width="162" height="54" rx="5" fill="#ECF6F1" stroke="#C0E0D0" stroke-width="1.5" />
+            <text x="754" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1C5A3F">Deed &amp; IMT DUC</text>
+            <text x="754" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1C5A3F">Ownership + Registry</text>
+          </svg>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -31,16 +128,22 @@ import StatusBadge from '../../components/StatusBadge.astro';
         <a href="#governance">05 · Incentives &amp; Boundaries</a>
       </nav>
 
-      <div class="framework-sections">
+      <div class="timeline-rail">
         <!-- 00: DAY-ZERO -->
-        <section id="stage-zero" class="framework-block">
-          <div style="display: grid; gap: 0.35rem;">
-            <p class="eyebrow">Stage 00 · Foundation</p>
-            <h2>NIF &amp; Portuguese Bank Account Sequence</h2>
-            <p>
-              Non-resident accounts normally require an <strong>in-person branch visit</strong> (plus 1–4 weeks of central
-              AML review). Sequence your bank opening by your actual goal so you do not pay twice.
-            </p>
+        <section id="stage-zero" class="framework-block" style="position: relative;">
+          <span class="timeline-node" aria-hidden="true">00</span>
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <span class="icon-badge icon-badge--info" style="margin-top: 0.15rem;">
+              <Icon name="compass" size={18} />
+            </span>
+            <div style="display: grid; gap: 0.35rem;">
+              <p class="eyebrow">Stage 00 · Foundation</p>
+              <h2>NIF &amp; Portuguese Bank Account Sequence</h2>
+              <p>
+                Non-resident accounts normally require an <strong>in-person branch visit</strong> (plus 1–4 weeks of central
+                AML review). Sequence your bank opening by your actual goal so you do not pay twice.
+              </p>
+            </div>
           </div>
 
           <div class="table-wrap">
@@ -55,17 +158,17 @@ import StatusBadge from '../../components/StatusBadge.astro';
               <tbody>
                 <tr>
                   <td><strong>Visa-First (D7 / D8 / D2)</strong></td>
-                  <td>Early (before consulate)</td>
+                  <td><StatusBadge label="Early (Before Consulate)" tone="info" /></td>
                   <td>Consulates require a funded PT bank account upfront; Revolut <code>PT50</code> requires PT tax residency.</td>
                 </tr>
                 <tr>
                   <td><strong>Mortgage Buyer</strong></td>
-                  <td><strong>After</strong> shortlisting lenders</td>
+                  <td><StatusBadge label="After Shortlisting Lenders" tone="warn" /></td>
                   <td>Your mortgage lender mandates its own account anyway—open directly there to avoid double KYC.</td>
                 </tr>
                 <tr>
                   <td><strong>Cash Buyer</strong></td>
-                  <td>Before CPCV &amp; tax DUC</td>
+                  <td><StatusBadge label="Before CPCV & Tax DUC" tone="ok" /></td>
                   <td>Needed for clean IMT settlement and domestic <em>cheque bancário</em> at deed.</td>
                 </tr>
               </tbody>
@@ -89,15 +192,21 @@ import StatusBadge from '../../components/StatusBadge.astro';
         </section>
 
         <!-- 01: MORTGAGE LADDER -->
-        <section id="ladder" class="framework-block">
-          <div style="display: grid; gap: 0.35rem;">
-            <p class="eyebrow">Stage 01 · Financing Mechanics</p>
-            <h2>The 4-Stage Mortgage Ladder (Simulation vs. Approval FINE)</h2>
-            <p>
-              Portuguese banks issue <strong>two</strong> FINEs: a non-binding <em>FINE de simulação</em> and a binding{' '}
-              <em>FINE de aprovação</em> delivered with the draft contract (<em>minuta</em>). Never commit a CPCV deposit on
-              Stage 1 alone.
-            </p>
+        <section id="ladder" class="framework-block" style="position: relative;">
+          <span class="timeline-node" aria-hidden="true">01</span>
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <span class="icon-badge icon-badge--brass" style="margin-top: 0.15rem;">
+              <Icon name="landmark" size={18} />
+            </span>
+            <div style="display: grid; gap: 0.35rem;">
+              <p class="eyebrow">Stage 01 · Financing Mechanics</p>
+              <h2>The 4-Stage Mortgage Ladder (Simulation vs. Approval FINE)</h2>
+              <p>
+                Portuguese banks issue <strong>two</strong> FINEs: a non-binding <em>FINE de simulação</em> and a binding{' '}
+                <em>FINE de aprovação</em> delivered with the draft contract (<em>minuta</em>). Never commit a CPCV deposit on
+                Stage 1 alone.
+              </p>
+            </div>
           </div>
 
           <div class="table-wrap">
@@ -107,6 +216,7 @@ import StatusBadge from '../../components/StatusBadge.astro';
                   <th>Stage</th>
                   <th>What Is Checked</th>
                   <th>Binding?</th>
+                  <th>Safe for CPCV?</th>
                 </tr>
               </thead>
               <tbody>
@@ -114,21 +224,25 @@ import StatusBadge from '../../components/StatusBadge.astro';
                   <td><strong>1. Simulation (<em>FINE de Simulação</em>)</strong></td>
                   <td>Your rough numbers</td>
                   <td><StatusBadge label="No" tone="neutral" /></td>
+                  <td><StatusBadge label="No" tone="risk" /></td>
                 </tr>
                 <tr>
                   <td><strong>2. Underwritten Pre-Approval</strong></td>
                   <td>Verified income, tax filings, CRC debt limits (45% stressed DSTI)</td>
                   <td><StatusBadge label="Person Only" tone="warn" /></td>
+                  <td><StatusBadge label="With Exit Clause" tone="warn" /></td>
                 </tr>
                 <tr>
                   <td><strong>3. Collateral Appraisal</strong></td>
                   <td>CMVM-registered appraiser (<em>PAI</em>) + title &amp; urban licensing</td>
                   <td><StatusBadge label="Sets Loan Cap" tone="warn" /></td>
+                  <td><StatusBadge label="Covers Valuation" tone="warn" /></td>
                 </tr>
                 <tr>
                   <td><strong>4. Approval FINE (<em>FINE de Aprovação</em>)</strong></td>
                   <td>Full contract terms + draft <em>minuta</em></td>
                   <td><StatusBadge label="Yes · ≥30d + 7d Wait" tone="ok" /></td>
+                  <td><StatusBadge label="Yes · Deed Ready" tone="ok" /></td>
                 </tr>
               </tbody>
             </table>
@@ -151,15 +265,21 @@ import StatusBadge from '../../components/StatusBadge.astro';
         </section>
 
         <!-- 02: APOSTILLES & TRANSLATIONS -->
-        <section id="paperwork" class="framework-block">
-          <div style="display: grid; gap: 0.35rem;">
-            <p class="eyebrow">Stage 02 · Cross-Border Legalization</p>
-            <h2>Hague Apostilles &amp; Certified Translations</h2>
-            <p>
-              Portugal has no individual "sworn translator" guild—certified translations (<em>tradução certificada</em>)
-              are legally certified in Portugal by a Portuguese lawyer (<em>Advogado</em>), licensed conveyancing practitioner
-              (<em>Solicitador</em>), or notary.
-            </p>
+        <section id="paperwork" class="framework-block" style="position: relative;">
+          <span class="timeline-node" aria-hidden="true">02</span>
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <span class="icon-badge icon-badge--info" style="margin-top: 0.15rem;">
+              <Icon name="file-check" size={18} />
+            </span>
+            <div style="display: grid; gap: 0.35rem;">
+              <p class="eyebrow">Stage 02 · Cross-Border Legalization</p>
+              <h2>Hague Apostilles &amp; Certified Translations</h2>
+              <p>
+                Portugal has no individual "sworn translator" guild—certified translations (<em>tradução certificada</em>)
+                are legally certified in Portugal by a Portuguese lawyer (<em>Advogado</em>), licensed conveyancing practitioner
+                (<em>Solicitador</em>), or notary.
+              </p>
+            </div>
           </div>
 
           <div class="grid grid--2">
@@ -186,10 +306,16 @@ import StatusBadge from '../../components/StatusBadge.astro';
         </section>
 
         <!-- 03: EU VS PORTUGAL -->
-        <section id="eu-vs-pt" class="framework-block">
-          <div style="display: grid; gap: 0.35rem;">
-            <p class="eyebrow">Stage 03 · Jurisdictional Split</p>
-            <h2>What EU Law Governs vs. What Portugal Decides</h2>
+        <section id="eu-vs-pt" class="framework-block" style="position: relative;">
+          <span class="timeline-node" aria-hidden="true">03</span>
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <span class="icon-badge icon-badge--brass" style="margin-top: 0.15rem;">
+              <Icon name="globe" size={18} />
+            </span>
+            <div style="display: grid; gap: 0.35rem;">
+              <p class="eyebrow">Stage 03 · Jurisdictional Split</p>
+              <h2>What EU Law Governs vs. What Portugal Decides</h2>
+            </div>
           </div>
 
           <div class="table-wrap">
@@ -228,14 +354,54 @@ import StatusBadge from '../../components/StatusBadge.astro';
         </section>
 
         <!-- 04: CLOSING & LIFECYCLE -->
-        <section id="lifecycle" class="framework-block">
-          <div style="display: grid; gap: 0.35rem;">
-            <p class="eyebrow">Stage 04 · Deed &amp; Long-Term Ownership</p>
-            <h2>Pragmatic Closing Safeguards &amp; Lifecycle Reality</h2>
-            <p>
-              Blanket 100% escrow rarely closes in tight Portuguese markets, and deeds since Oct 2026 only disclose—never
-              verify—urban legality. Protect your deposit pragmatically and budget beyond closing day.
-            </p>
+        <section id="lifecycle" class="framework-block" style="position: relative;">
+          <span class="timeline-node" aria-hidden="true">04</span>
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <span class="icon-badge icon-badge--warn" style="margin-top: 0.15rem;">
+              <Icon name="shield" size={18} />
+            </span>
+            <div style="display: grid; gap: 0.35rem;">
+              <p class="eyebrow">Stage 04 · Deed &amp; Long-Term Ownership</p>
+              <h2>Deposit Protection Reality &amp; Ownership Lifecycle</h2>
+              <p>
+                Blanket 100% escrow rarely closes in tight Portuguese markets, and deeds since Oct 2026 only disclose—never
+                verify—urban legality. Compare your realistic deposit structures below.
+              </p>
+            </div>
+          </div>
+
+          <!-- Deposit Structure Comparison Table -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Deposit Mechanism</th>
+                  <th>Seller Acceptance</th>
+                  <th>Buyer Protection</th>
+                  <th>When Viable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Direct to Seller (Standard PT)</strong></td>
+                  <td><StatusBadge label="High" tone="ok" /></td>
+                  <td><StatusBadge label="Court Enforcement" tone="warn" /></td>
+                  <td>Only after clean title/Simplex audit &amp; lawyer exit clauses (<code>Art. 410.º n.º 3 CC</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Lawyer <em>Conta-Cliente</em> (Staged)</strong></td>
+                  <td><StatusBadge label="Moderate" tone="warn" /></td>
+                  <td><StatusBadge label="Bar-Regulated Hold" tone="ok" /></td>
+                  <td>Best pragmatic bridge for conditional periods (e.g., pending financing/licensing clearance).</td>
+                </tr>
+                <tr>
+                  <td><strong>US / UK Insured Escrow</strong></td>
+                  <td><StatusBadge label="Rare in PT" tone="risk" /></td>
+                  <td><StatusBadge label="High" tone="ok" /></td>
+                  <td>Mostly high-value international-to-international deals; sellers often reject in competitive bids.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
           <div class="grid grid--2">
@@ -245,7 +411,6 @@ import StatusBadge from '../../components/StatusBadge.astro';
                 <li>Verify title &amp; municipal licensing independently before signing.</li>
                 <li>Use <strong>in-person signature recognition</strong> (<code>Art. 410.º n.º 3 CC</code>).</li>
                 <li>Include lawyer-drafted financing, valuation &amp; licensing exit clauses.</li>
-                <li>Use staged release via a lawyer's bar-regulated <em>conta-cliente</em> where appropriate.</li>
               </ul>
               <div class="card__footer">
                 <a href="/briefings/05-post-simplex-licensing-and-escrow-reality/">Briefing 05 (Post-Simplex &amp; Escrow) &rarr;</a>
@@ -256,9 +421,8 @@ import StatusBadge from '../../components/StatusBadge.astro';
               <h3 class="card__title">After Closing (Lifecycle)</h3>
               <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; font-size: 0.89rem; color: var(--ink-secondary);">
                 <li><strong>AIMI:</strong> €600k personal allowance (€1.2M joint); companies pay 0.4% from €0.</li>
-                <li><strong><em>Mais-Valias</em>:</strong> 50% gain taxed progressively; keep <strong>12-year NIF invoices</strong> for works.</li>
-                <li><strong>Foreign Accounts:</strong> PT tax residents report all foreign IBANs from €0 (Anexo J).</li>
-                <li><strong>Wills:</strong> Elect nationality law if relocating permanently.</li>
+                <li><strong><em>Mais-Valias</em>:</strong> 50% gain taxed progressively; keep <strong>12-year NIF invoices</strong>.</li>
+                <li><strong>Foreign Accounts &amp; Wills:</strong> Report foreign IBANs from €0 (Anexo J); elect nationality law.</li>
               </ul>
               <div class="card__footer">
                 <a href="/briefings/06-lifecycle-mais-valias-aimi-rental-succession/">Briefing 06 (Lifecycle Tax &amp; Succession) &rarr;</a>
@@ -268,13 +432,19 @@ import StatusBadge from '../../components/StatusBadge.astro';
         </section>
 
         <!-- 05: GOVERNANCE -->
-        <section id="governance" class="framework-block">
-          <div style="display: grid; gap: 0.35rem;">
-            <p class="eyebrow">Stage 05 · Alignment</p>
-            <h2>Incentives &amp; Portugal's Four Statutory Fences</h2>
-            <p>
-              Know who pays each participant—and which legal acts require separate licensed professionals.
-            </p>
+        <section id="governance" class="framework-block" style="position: relative;">
+          <span class="timeline-node" aria-hidden="true">05</span>
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <span class="icon-badge icon-badge--ok" style="margin-top: 0.15rem;">
+              <Icon name="scale" size={18} />
+            </span>
+            <div style="display: grid; gap: 0.35rem;">
+              <p class="eyebrow">Stage 05 · Alignment</p>
+              <h2>Incentives &amp; Portugal's Four Statutory Fences</h2>
+              <p>
+                Know who pays each participant—and which legal acts require separate licensed professionals.
+              </p>
+            </div>
           </div>
 
           <div class="table-wrap">

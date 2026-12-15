@@ -224,12 +224,35 @@ import { siteConfig } from '../../config/site';
               <span id="out-year-status" class="badge badge--ok">2026 · In Force</span>
             </div>
 
-            <div class="stacked-bar" role="img" aria-label="Upfront cash allocation bar">
-              <div id="seg-equity" class="stacked-bar__seg" style="width: 76%; background: #1D3557;" title="Equity"></div>
-              <div id="seg-shortfall" class="stacked-bar__seg" style="width: 0%; background: #9B2C2C;" title="Appraisal Shortfall"></div>
-              <div id="seg-imt" class="stacked-bar__seg" style="width: 19%; background: #8A5A12;" title="IMT Tax"></div>
-              <div id="seg-stamp" class="stacked-bar__seg" style="width: 3%; background: #4A6583;" title="Stamp Duties"></div>
-              <div id="seg-fees" class="stacked-bar__seg" style="width: 2%; background: #94A3B8;" title="Closing Fees"></div>
+            <div class="stack-bar" role="img" aria-label="Upfront cash allocation bar">
+              <div id="seg-equity" class="stack-bar__seg stack-bar__seg--down" style="width: 76%;" title="Base Equity"></div>
+              <div id="seg-shortfall" class="stack-bar__seg stack-bar__seg--gap" style="width: 0%;" title="Appraisal Shortfall"></div>
+              <div id="seg-imt" class="stack-bar__seg stack-bar__seg--imt" style="width: 19%;" title="IMT Transfer Tax"></div>
+              <div id="seg-stamp" class="stack-bar__seg stack-bar__seg--stamp" style="width: 3%;" title="Stamp Duties"></div>
+              <div id="seg-fees" class="stack-bar__seg stack-bar__seg--closing" style="width: 2%;" title="Closing Fees"></div>
+            </div>
+
+            <div class="stack-legend tabular" aria-label="Cash breakdown percentages">
+              <span class="stack-legend__item">
+                <span class="stack-legend__dot stack-bar__seg--down"></span>
+                Equity <strong id="leg-equity">76%</strong>
+              </span>
+              <span id="leg-shortfall-wrap" class="stack-legend__item" style="display: none;">
+                <span class="stack-legend__dot stack-bar__seg--gap"></span>
+                Appraisal Gap <strong id="leg-shortfall">0%</strong>
+              </span>
+              <span class="stack-legend__item">
+                <span class="stack-legend__dot stack-bar__seg--imt"></span>
+                IMT <strong id="leg-imt">19%</strong>
+              </span>
+              <span class="stack-legend__item">
+                <span class="stack-legend__dot stack-bar__seg--stamp"></span>
+                Stamps <strong id="leg-stamp">3%</strong>
+              </span>
+              <span class="stack-legend__item">
+                <span class="stack-legend__dot stack-bar__seg--closing"></span>
+                Fees <strong id="leg-fees">2%</strong>
+              </span>
             </div>
 
             <div class="kv-list" style="margin-top: 0.35rem;">
@@ -265,6 +288,34 @@ import { siteConfig } from '../../config/site';
               </div>
             </div>
 
+            <!-- Visual IMT Regime Comparison -->
+            <div style="padding-top: 0.65rem; border-top: 1px solid var(--border); display: grid; gap: 0.5rem;">
+              <span class="eyebrow">IMT Regime Comparison (Same Price)</span>
+              <div class="compare-bar-wrap tabular">
+                <div class="compare-bar-row">
+                  <span>Your Profile</span>
+                  <div class="compare-bar-track">
+                    <div id="cmp-selected-bar" class="compare-bar-fill" style="width: 100%; background: var(--brass);"></div>
+                  </div>
+                  <strong id="cmp-selected-val" style="text-align: right;">€30,000</strong>
+                </div>
+                <div class="compare-bar-row">
+                  <span style="color: var(--ink-muted);">7.5% Flat Ref.</span>
+                  <div class="compare-bar-track">
+                    <div id="cmp-flat-bar" class="compare-bar-fill" style="width: 100%; background: var(--status-warn-fg); opacity: 0.55;"></div>
+                  </div>
+                  <span id="cmp-flat-val" style="text-align: right; color: var(--ink-muted);">€30,000</span>
+                </div>
+                <div class="compare-bar-row">
+                  <span style="color: var(--ink-muted);">Resident HPP</span>
+                  <div class="compare-bar-track">
+                    <div id="cmp-hpp-bar" class="compare-bar-fill" style="width: 61%; background: var(--status-ok-fg); opacity: 0.7;"></div>
+                  </div>
+                  <span id="cmp-hpp-val" style="text-align: right; color: var(--ink-muted);">€18,225</span>
+                </div>
+              </div>
+            </div>
+
             <aside id="callout-refund" class="callout" style="margin-top: 0.35rem;">
               <span class="callout__title">2-Year Relocation Refund Window (DL 97/2026)</span>
               <p id="out-refund-text" style="font-size: 0.84rem;"></p>
@@ -274,17 +325,33 @@ import { siteConfig } from '../../config/site';
           <!-- Debt Service Card (hidden automatically when Cash Purchase) -->
           <article id="card-dsti-detail" class="card">
             <div class="card__meta">
-              <h3 class="card__title">BdP Rec. 1/2026 Stress Test &amp; Age Cap</h3>
+              <h3 class="card__title">BdP Rec. 1/2026 Stress Gauge &amp; Age Cap</h3>
               <span id="out-term-badge" class="badge badge--neutral">30y Term</span>
             </div>
 
-            <div class="meter" aria-label="Stressed DSTI percentage relative to 45% ceiling">
-              <div id="out-dsti-meter" class="meter__fill meter__fill--ok" style="width: 51%;"></div>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: 0.77rem; color: var(--ink-muted);">
-              <span>0%</span>
-              <span><strong>45.0% BdP Ceiling</strong></span>
-              <span>70%+</span>
+            <div class="dsti-gauge" aria-label="Calibrated BdP 45% DSTI stress gauge">
+              <div class="dsti-gauge__track">
+                <div id="out-dsti-bar" class="dsti-gauge__bar" style="width: 59%;"></div>
+                <div class="dsti-gauge__cap" title="45% BdP Hard Ceiling"></div>
+                <div id="marker-dsti-base" class="dsti-gauge__marker dsti-gauge__marker--actual" style="left: 51%;" title="Actual Base DSTI"></div>
+                <div id="marker-dsti-stress" class="dsti-gauge__marker dsti-gauge__marker--stressed" style="left: 59%;" title="Stressed DSTI"></div>
+              </div>
+              <div class="dsti-gauge__scale">
+                <span>0%</span>
+                <span>35% Comfort</span>
+                <span style="color: var(--status-risk-fg); font-weight: 600;">45% BdP Cap</span>
+                <span>60%+</span>
+              </div>
+              <div class="stack-legend" style="font-size: 0.74rem;">
+                <span class="stack-legend__item">
+                  <span class="stack-legend__dot" style="background: var(--accent); border-radius: 50%;"></span>
+                  Actual DSTI
+                </span>
+                <span class="stack-legend__item">
+                  <span id="dot-dsti-stress" class="stack-legend__dot" style="background: var(--status-ok-fg); border-radius: 50%;"></span>
+                  Stressed (+Shock)
+                </span>
+              </div>
             </div>
 
             <div class="kv-list" style="margin-top: 0.3rem;">
@@ -401,6 +468,30 @@ import { siteConfig } from '../../config/site';
         </form>
 
         <div style="display: grid; gap: 1.25rem;" aria-live="polite">
+          <!-- 4-Gate Traffic-Light Readiness Scoreboard -->
+          <div id="gate-board" class="gate-board" aria-label="4-Gate readiness traffic-light scoreboard">
+            <div id="gate-tile-1" class="gate-tile" data-state="risk">
+              <span class="gate-tile__num">Gate 01</span>
+              <span class="gate-tile__name">Financing</span>
+              <span id="gate-status-1" class="gate-tile__status">Blocker</span>
+            </div>
+            <div id="gate-tile-2" class="gate-tile" data-state="warn">
+              <span class="gate-tile__num">Gate 02</span>
+              <span class="gate-tile__name">NIF &amp; Bank</span>
+              <span id="gate-status-2" class="gate-tile__status">Watch</span>
+            </div>
+            <div id="gate-tile-3" class="gate-tile" data-state="warn">
+              <span class="gate-tile__num">Gate 03</span>
+              <span class="gate-tile__name">Paperwork</span>
+              <span id="gate-status-3" class="gate-tile__status">Watch</span>
+            </div>
+            <div id="gate-tile-4" class="gate-tile" data-state="risk">
+              <span class="gate-tile__num">Gate 04</span>
+              <span class="gate-tile__name">Title &amp; CPCV</span>
+              <span id="gate-status-4" class="gate-tile__status">Blocker</span>
+            </div>
+          </div>
+
           <div class="grid grid--2">
             <article class="card">
               <span class="eyebrow">Verdict</span>
@@ -551,22 +642,33 @@ import { siteConfig } from '../../config/site';
       const dstiEl = document.getElementById('out-dsti-stressed') as HTMLElement;
       const dstiBadge = document.getElementById('out-dsti-badge') as HTMLElement;
       const dstiBufferEl = document.getElementById('out-dsti-buffer') as HTMLElement;
-      const meterEl = document.getElementById('out-dsti-meter') as HTMLElement;
+      const dstiBar = document.getElementById('out-dsti-bar') as HTMLElement;
+      const markerBase = document.getElementById('marker-dsti-base') as HTMLElement;
+      const markerStress = document.getElementById('marker-dsti-stress') as HTMLElement;
+      const dotStress = document.getElementById('dot-dsti-stress') as HTMLElement;
 
       if (!isCash) {
         dstiEl.textContent = `${res.stressedDstiPct.toFixed(1)}%`;
-        const fillPct = Math.min(100, (res.stressedDstiPct / 70) * 100);
-        meterEl.style.width = `${fillPct.toFixed(1)}%`;
+        const basePos = Math.min(98, Math.max(2, (res.baseDstiPct / 60) * 100));
+        const stressPos = Math.min(98, Math.max(2, (res.stressedDstiPct / 60) * 100));
+        dstiBar.style.width = `${stressPos.toFixed(1)}%`;
+        markerBase.style.left = `${basePos.toFixed(1)}%`;
+        markerStress.style.left = `${stressPos.toFixed(1)}%`;
+
         if (res.dstiPass) {
-          dstiBadge.className = 'badge badge--ok';
-          dstiBadge.textContent = 'Passes 45% Cap';
+          const isWatch = res.stressedDstiPct > 35;
+          const color = isWatch ? 'var(--status-warn-fg)' : 'var(--status-ok-fg)';
+          dstiBadge.className = isWatch ? 'badge badge--warn' : 'badge badge--ok';
+          dstiBadge.textContent = isWatch ? 'Passes (Watch Zone)' : 'Passes 45% Cap';
           dstiBufferEl.textContent = `+${res.dstiBufferPct.toFixed(1)}% headroom vs 45%`;
-          meterEl.className = 'meter__fill meter__fill--ok';
+          markerStress.style.backgroundColor = color;
+          dotStress.style.backgroundColor = color;
         } else {
           dstiBadge.className = 'badge badge--risk';
           dstiBadge.textContent = 'Exceeds 45% Cap';
           dstiBufferEl.textContent = `${Math.abs(res.dstiBufferPct).toFixed(1)}% over 45% cap`;
-          meterEl.className = 'meter__fill meter__fill--risk';
+          markerStress.style.backgroundColor = 'var(--status-risk-fg)';
+          dotStress.style.backgroundColor = 'var(--status-risk-fg)';
         }
       }
 
@@ -576,11 +678,37 @@ import { siteConfig } from '../../config/site';
 
       const tot = Math.max(1, res.totalCashToClose);
       const stamps = res.purchaseStampDuty + res.loanStampDuty;
-      (document.getElementById('seg-equity') as HTMLElement).style.width = `${(res.baseEquityContribution / tot) * 100}%`;
-      (document.getElementById('seg-shortfall') as HTMLElement).style.width = `${(res.appraisalShortfallCash / tot) * 100}%`;
-      (document.getElementById('seg-imt') as HTMLElement).style.width = `${(res.imt.imtAmount / tot) * 100}%`;
-      (document.getElementById('seg-stamp') as HTMLElement).style.width = `${(stamps / tot) * 100}%`;
-      (document.getElementById('seg-fees') as HTMLElement).style.width = `${(res.closingFeesEstimate / tot) * 100}%`;
+      const eqPct = (res.baseEquityContribution / tot) * 100;
+      const gapPct = (res.appraisalShortfallCash / tot) * 100;
+      const imtPct = (res.imt.imtAmount / tot) * 100;
+      const stampPct = (stamps / tot) * 100;
+      const feePct = (res.closingFeesEstimate / tot) * 100;
+
+      (document.getElementById('seg-equity') as HTMLElement).style.width = `${eqPct}%`;
+      (document.getElementById('seg-shortfall') as HTMLElement).style.width = `${gapPct}%`;
+      (document.getElementById('seg-imt') as HTMLElement).style.width = `${imtPct}%`;
+      (document.getElementById('seg-stamp') as HTMLElement).style.width = `${stampPct}%`;
+      (document.getElementById('seg-fees') as HTMLElement).style.width = `${feePct}%`;
+
+      (document.getElementById('leg-equity') as HTMLElement).textContent = `${Math.round(eqPct)}%`;
+      (document.getElementById('leg-shortfall-wrap') as HTMLElement).style.display =
+        res.appraisalShortfallCash > 0 ? 'inline-flex' : 'none';
+      (document.getElementById('leg-shortfall') as HTMLElement).textContent = `${Math.round(gapPct)}%`;
+      (document.getElementById('leg-imt') as HTMLElement).textContent = `${Math.round(imtPct)}%`;
+      (document.getElementById('leg-stamp') as HTMLElement).textContent = `${Math.round(stampPct)}%`;
+      (document.getElementById('leg-fees') as HTMLElement).textContent = `${Math.round(feePct)}%`;
+
+      // IMT Regime Comparison Visual Bars
+      const taxBase = Math.max(inp.purchasePrice, inp.vpt ?? 0);
+      const flatRefImt = taxBase * 0.075;
+      const hppRefImt = res.comparableResidentHppImt;
+      const maxImt = Math.max(1, res.imt.imtAmount, flatRefImt, hppRefImt);
+      (document.getElementById('cmp-selected-bar') as HTMLElement).style.width = `${(res.imt.imtAmount / maxImt) * 100}%`;
+      (document.getElementById('cmp-selected-val') as HTMLElement).textContent = eurRound.format(res.imt.imtAmount);
+      (document.getElementById('cmp-flat-bar') as HTMLElement).style.width = `${(flatRefImt / maxImt) * 100}%`;
+      (document.getElementById('cmp-flat-val') as HTMLElement).textContent = eurRound.format(flatRefImt);
+      (document.getElementById('cmp-hpp-bar') as HTMLElement).style.width = `${(hppRefImt / maxImt) * 100}%`;
+      (document.getElementById('cmp-hpp-val') as HTMLElement).textContent = eurRound.format(hppRefImt);
 
       (document.getElementById('out-base-equity') as HTMLElement).textContent = eur.format(res.baseEquityContribution);
       const rowShortfall = document.getElementById('row-shortfall') as HTMLElement;
@@ -652,13 +780,62 @@ import { siteConfig } from '../../config/site';
       };
     }
 
+    function setGateTile(idx: number, state: 'ok' | 'warn' | 'risk') {
+      const tile = document.getElementById(`gate-tile-${idx}`) as HTMLElement;
+      const status = document.getElementById(`gate-status-${idx}`) as HTMLElement;
+      tile.setAttribute('data-state', state);
+      status.textContent = state === 'ok' ? 'Clear' : state === 'warn' ? 'Watch' : 'Blocker';
+    }
+
     function renderReadiness() {
       const inp = getReadinessInput();
       const bankLabel = document.getElementById('rd-bank-label') as HTMLElement;
-      bankLabel.textContent =
-        inp.financingStage === 'cash-buyer'
-          ? '3. Portuguese Settlement Account Status'
-          : '3. Portuguese Lending Bank Account Status';
+      const isCashReady = inp.financingStage === 'cash-buyer';
+      bankLabel.textContent = isCashReady
+        ? '3. Portuguese Settlement Account Status'
+        : '3. Portuguese Lending Bank Account Status';
+      const nonLenderOpt = (document.getElementById('rd-bank') as HTMLSelectElement).querySelector(
+        'option[value="non-lender-pt-bank"]',
+      );
+      if (nonLenderOpt) {
+        nonLenderOpt.textContent = isCashReady
+          ? 'Have PT account, AML / large-wire limits not yet confirmed'
+          : 'Have PT account, not yet aligned with mortgage lender';
+      }
+
+      // Update 4-Gate Traffic-Light Scoreboard
+      const g1: 'ok' | 'warn' | 'risk' =
+        inp.financingStage === 'binding-fine' || inp.financingStage === 'cash-buyer'
+          ? 'ok'
+          : inp.financingStage === 'underwritten-pre-approval'
+            ? 'warn'
+            : 'risk';
+      const g2: 'ok' | 'warn' | 'risk' =
+        inp.nifStatus === 'nif-and-portal' && inp.bankStatus === 'pt-lender-active'
+          ? 'ok'
+          : inp.nifStatus === 'none' || inp.bankStatus === 'none' || inp.bankStatus === 'revolut-wise-only'
+            ? 'risk'
+            : 'warn';
+      const g3: 'ok' | 'warn' | 'risk' =
+        inp.paperworkStatus === 'apostilled-translated'
+          ? 'ok'
+          : inp.paperworkStatus === 'not-started'
+            ? 'risk'
+            : 'warn';
+      const g4: 'ok' | 'warn' | 'risk' =
+        inp.urbanLicensingCheck === 'verified-aligned' &&
+        (inp.cpcvStatus === 'searching' || inp.cpcvStatus === 'draft-with-financing-clause')
+          ? 'ok'
+          : inp.cpcvStatus === 'draft-no-financing-clause' ||
+              inp.cpcvStatus === 'already-signed' ||
+              inp.urbanLicensingCheck === 'unverified'
+            ? 'risk'
+            : 'warn';
+
+      setGateTile(1, g1);
+      setGateTile(2, g2);
+      setGateTile(3, g3);
+      setGateTile(4, g4);
 
       const res = evaluateReadiness(inp);
 
