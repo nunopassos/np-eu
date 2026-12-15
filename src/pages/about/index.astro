@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { siteConfig } from '../../config/site';
+---
+
+<BaseLayout
+  title="About & Accountability — Nuno Passos"
+  description="Direct cross-border preparation for Portugal and the EU built on operational clarity, zero third-party lead resale, zero hidden kickbacks, and strict statutory boundaries."
+  canonicalPath="/about/"
+>
+  <section class="page-header">
+    <div class="container page-header__inner">
+      <p class="eyebrow">Positioning · Accountability · Alignment</p>
+      <h1>Built for Cross-Border Decisions That Cannot Afford Guesswork</h1>
+      <p class="lead">
+        {siteConfig.brand.domain} centers on a simple premise: international buyers and relocators do not need more
+        marketing adjectives about sunny Portugal. They need unconflicted sequencing across Day-Zero banking,
+        cross-border credit mechanics, property diligence, and European tax realities.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display: grid; gap: 2.5rem;">
+      <RegulatoryNotice />
+
+      <div class="grid grid--2">
+        <article class="card">
+          <span class="eyebrow">Geographic Scope</span>
+          <h2 style="font-size: 1.45rem;">Portugal Primary Hub · EU Legal Context</h2>
+          <p style="font-size: 0.93rem;">
+            Operational focus centers on real estate, residential financing mechanics, and relocation sequencing in{' '}
+            <strong>Portugal</strong>, situated within the wider European Union banking, SEPA payments, AML, and
+            succession framework—serving non-residents and mobile professionals arriving from Europe, North America,
+            the United Kingdom, and the Portuguese diaspora.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">Why This Architecture</span>
+          <h2 style="font-size: 1.45rem;">Bridging AI-Era Speed With Regulated Ground Truth</h2>
+          <p style="font-size: 0.93rem;">
+            Large language models can summarize generic articles, yet routinely hallucinate repealed 50% DSTI ratios,
+            pre-May 2026 progressive IMT brackets, or remote bank onboarding shortcuts that fail at a Lisbon branch desk.
+            We maintain timestamped primary citations, browser-local deterministic calculators, and human-accountable
+            planning.
+          </p>
+        </article>
+      </div>
+
+      <section aria-labelledby="principles-heading" style="display: grid; gap: 1.15rem;">
+        <h2 id="principles-heading">Operating Principles &amp; Non-Negotiable Fences</h2>
+        <div class="grid grid--3">
+          <article class="card card--subtle">
+            <StatusBadge label="Direct Accountability" tone="ok" />
+            <h3 class="card__title">Never Resold to Lead Farms</h3>
+            <p style="font-size: 0.9rem;">
+              Inquiry outlines shared via {siteConfig.brand.domain} stay private and are never packaged, auctioned, or
+              redistributed to third-party call centers or broker pools.
+            </p>
+          </article>
+
+          <article class="card card--subtle">
+            <StatusBadge label="Unconflicted Economics" tone="ok" />
+            <h3 class="card__title">Zero Legal or Inspection Kickbacks</h3>
+            <p style="font-size: 0.9rem;">
+              Independent Portuguese lawyers (<em>Advogados</em>), certified accountants (<em>OCC</em>), and technical
+              surveyors act solely under direct buyer engagement—never on undisclosed referral fees.
+            </p>
+          </article>
+
+          <article class="card card--subtle">
+            <StatusBadge label="Statutory Boundaries" tone="warn" />
+            <h3 class="card__title">Respecting Professional Fences</h3>
+            <p style="font-size: 0.9rem;">
+              Active registrations in progress. Legal drafting belongs strictly to Advogados/Solicitadores (Lei 10/2024),
+              real estate mediation to IMPIC AMI entities, and regulated credit intermediation to registered BdP entities.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <div class="btn-row">
+        <a href="/framework/" class="btn btn--primary">Inspect Full Execution Framework</a>
+        <a href="/contact/" class="btn btn--secondary">Start Orientation Inquiry</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

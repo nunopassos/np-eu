@@ -1,0 +1,40 @@
+---
+import { siteConfig } from '../config/site';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const isPreReg = siteConfig.mode === 'pre-registration';
+---
+
+<aside class={`callout ${isPreReg ? 'callout--warn' : 'callout--ok'}`} aria-label="Regulatory compliance status">
+  <div class="card__meta">
+    <span class="callout__title">
+      {isPreReg ? 'Pre-Registration Compliance Notice' : 'Regulated Intermediary Disclosure (Art. 53.º DL 81-C/2017)'}
+    </span>
+    <StatusBadge
+      label={isPreReg ? 'Registrations In Progress' : `Active · ${siteConfig.regulatory.creditCategory ?? 'Verified'}`}
+      tone={isPreReg ? 'warn' : 'ok'}
+    />
+  </div>
+  {
+    isPreReg ? (
+      <p style="font-size: 0.86rem; line-height: 1.55;">
+        {compact
+          ? 'Registrations in progress: general educational frameworks and deterministic simulations only—not personalized credit intermediation, individualized financial advice, AMI brokerage, or legal representation.'
+          : 'Registrations with Portuguese regulatory bodies are currently in progress. Accordingly, nunopassos.eu publishes general educational frameworks, statutory timelines, and browser-local calculations only. It does not offer personalized credit recommendations or credit intermediation (DL 81-C/2017), licensed real estate brokerage (Lei 15/2013), or legal acts reserved to Advogados and Solicitadores (Lei 10/2024).'}
+        {' '}
+        <a href="/legal/">Read full compliance charter &rarr;</a>
+      </p>
+    ) : (
+      <p style="font-size: 0.86rem; line-height: 1.55;">
+        Banco de Portugal Reg. No. {siteConfig.regulatory.bdpRegistrationNumber} ({siteConfig.regulatory.creditCategory})
+        {siteConfig.regulatory.amiLicense ? ` · IMPIC AMI ${siteConfig.regulatory.amiLicense}` : ''}.{' '}
+        <a href="/legal/">Inspect complete statutory disclosures &amp; complaints links &rarr;</a>
+      </p>
+    )
+  }
+</aside>

@@ -1,0 +1,84 @@
+---
+import { siteConfig } from '../config/site';
+import BrandMark from './BrandMark.astro';
+import StatusBadge from './StatusBadge.astro';
+
+const currentYear = new Date(siteConfig.dataSnapshotDate).getUTCFullYear();
+const isPreReg = siteConfig.mode === 'pre-registration';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div style="display: grid; gap: 0.75rem; align-content: start;">
+        <a href="/" class="brand-link" style="width: fit-content;">
+          <BrandMark size={30} />
+          <span class="brand-link__text">
+            <span class="brand-link__name">{siteConfig.brand.name}</span>
+            <span class="brand-link__domain">{siteConfig.brand.domain}</span>
+          </span>
+        </a>
+        <p style="font-size: 0.88rem; max-width: 42ch;">
+          Cross-border execution framework, regulatory intelligence, and deterministic planning tools
+          for non-residents and international relocators in Portugal (primary hub) and the European Union.
+        </p>
+        <p class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">
+          Data snapshot: {siteConfig.dataSnapshotDate} · Zero tracking cookies
+        </p>
+      </div>
+
+      <div style="display: grid; gap: 0.75rem; align-content: start;">
+        <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-family: var(--font-mono);">
+          Navigation &amp; Endpoints
+        </h3>
+        <ul class="footer-links">
+          {
+            siteConfig.navLinks.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+          <li><a href="/legal/">Regulatory &amp; Privacy Charter</a></li>
+          <li><a href="/llms.txt">llms.txt (Machine Index)</a></li>
+          <li><a href="/pulse.json">pulse.json (Data Feed)</a></li>
+          <li><a href="/rss.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+
+      <div style="display: grid; gap: 0.75rem; align-content: start;">
+        <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-family: var(--font-mono);">
+          Regulatory Disclosure
+        </h3>
+        <div>
+          <StatusBadge
+            label={isPreReg ? 'Pre-Registration Mode' : `Registered · ${siteConfig.regulatory.creditCategory ?? 'Active'}`}
+            tone={isPreReg ? 'warn' : 'ok'}
+          />
+        </div>
+        {
+          isPreReg ? (
+            <p style="font-size: 0.83rem; line-height: 1.55;">
+              Licensing and registrations with Portuguese supervisory authorities (Banco de Portugal / IMPIC)
+              are currently in progress. Until registration is finalized and published here, this site provides
+              general educational intelligence and planning tools only—no personalized credit intermediation,
+              credit advisory (DL 81-C/2017), licensed real estate brokerage (Lei 15/2013), or legal acts (Lei 10/2024).
+            </p>
+          ) : (
+            <p style="font-size: 0.83rem; line-height: 1.55;">
+              Registered under Decreto-Lei n.º 81-C/2017 ({siteConfig.regulatory.creditCategory}, reg.{' '}
+              {siteConfig.regulatory.bdpRegistrationNumber})
+              {siteConfig.regulatory.amiLicense ? ` and IMPIC AMI ${siteConfig.regulatory.amiLicense}` : ''}.{' '}
+              <a href="/legal/">View mandatory statutory disclosures (Art. 53.º) &rarr;</a>
+            </p>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {currentYear} {siteConfig.brand.name} ({siteConfig.brand.domain}). Built for informational orientation, not individual legal, tax, or regulated credit advice.</span>
+      <span><a href="/legal/">Legal, AML &amp; RGPD Notice</a></span>
+    </div>
+  </div>
+</footer>

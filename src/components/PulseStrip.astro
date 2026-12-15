@@ -1,0 +1,29 @@
+---
+import pulseData from '../data/pulse.json';
+import StatusBadge from './StatusBadge.astro';
+
+const highlights = pulseData.items.filter((item) => item.highlightHome);
+---
+
+<section class="pulse-strip" aria-label="Live Portugal cross-border market pulse">
+  <div class="pulse-strip__top">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+      <span class="eyebrow">Portugal Cross-Border Pulse</span>
+      <StatusBadge label={`Verified Snapshot · ${pulseData.snapshotDate}`} tone="ok" />
+    </div>
+    <a href="/pulse/" style="font-size: 0.84rem; font-weight: 500; text-decoration: none;">
+      Inspect all {pulseData.items.length} indicators &amp; OE 2027 status &rarr;
+    </a>
+  </div>
+  <div class="pulse-strip__cells">
+    {
+      highlights.map((item) => (
+        <article class="pulse-cell">
+          <div class="pulse-cell__label">{item.label}</div>
+          <div class="pulse-cell__value tabular">{item.value}</div>
+          <div class="pulse-cell__cite">{item.citation}</div>
+        </article>
+      ))
+    }
+  </div>
+</section>

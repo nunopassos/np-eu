@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { siteConfig } from '../../config/site';
+
+const isPreReg = siteConfig.mode === 'pre-registration';
+const { regulatory, brand } = siteConfig;
+---
+
+<BaseLayout
+  title="Legal, Regulatory, AML & Privacy Charter — nunopassos.eu"
+  description="Statutory disclosures (Pre-Registration vs. Registered DL 81-C/2017 Art. 53.º), IMPIC AMI & Lei 10/2024 boundaries, RGPD & Lei 58/2019 privacy notice, 7-year AML retention, and EU AI Act charter."
+  canonicalPath="/legal/"
+>
+  <section class="page-header">
+    <div class="container page-header__inner">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+        <span class="eyebrow">Regulatory Governance · Privacy · AI Transparency</span>
+        <StatusBadge
+          label={isPreReg ? 'Mode: Pre-Registration' : `Mode: Registered (${regulatory.creditCategory})`}
+          tone={isPreReg ? 'warn' : 'ok'}
+        />
+      </div>
+      <h1>Regulatory Disclosure, Data Privacy &amp; AI Handling Charter</h1>
+      <p class="lead">
+        Complete statutory transparency governing {brand.domain}, separating active informational publications from
+        regulated Portuguese credit intermediation, licensed real estate mediation, and reserved legal acts.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display: grid; gap: 2.5rem; max-width: 78ch;">
+      <!-- 1. REGULATORY STATUS -->
+      <section aria-labelledby="reg-heading" style="display: grid; gap: 1rem;">
+        <h2 id="reg-heading">1. Statutory Regulatory Status</h2>
+        {
+          isPreReg ? (
+            <div class="callout callout--warn">
+              <span class="callout__title">Pre-Registration Notice (Registrations Currently in Progress)</span>
+              <p style="font-size: 0.92rem;">
+                Professional registrations with Portuguese supervisory authorities (Banco de Portugal for credit
+                intermediation under <strong>Decreto-Lei n.º 81-C/2017</strong> and/or IMPIC for real estate mediation
+                under <strong>Lei n.º 15/2013</strong>) are currently <strong>in progress</strong>.
+              </p>
+              <p style="font-size: 0.92rem;">
+                Until formal authorization numbers are issued and published on this page:
+              </p>
+              <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.89rem;">
+                <li>This website publishes general educational information, statutory summaries, and browser-local deterministic simulations only.</li>
+                <li>It does <strong>not</strong> perform credit intermediation, personalized credit advisory (<em>serviços de consultoria relativamente a contratos de crédito</em>), bank loan submissions, or bank fee/commission collection under Decreto-Lei n.º 81-C/2017.</li>
+                <li>It does <strong>not</strong> act as a licensed real estate agency (<em>mediação imobiliária</em>, Art. 15.º Lei n.º 15/2013).</li>
+                <li>It strictly prohibits holding or handling client credit or closing funds (reaffirmed by Banco de Portugal supervision notices).</li>
+              </ul>
+            </div>
+          ) : (
+            <div class="card">
+              <span class="callout__title">Active Statutory Disclosures (Art. 53.º DL 81-C/2017)</span>
+              <div class="kv-list">
+                <div class="kv-row">
+                  <span>Credit Intermediary Category</span>
+                  <span class="kv-row__val">{regulatory.creditCategory}</span>
+                </div>
+                <div class="kv-row">
+                  <span>Banco de Portugal Reg. No.</span>
+                  <span class="kv-row__val">{regulatory.bdpRegistrationNumber}</span>
+                </div>
+                <div class="kv-row">
+                  <span>Verify Registration Publicly</span>
+                  <span class="kv-row__val">
+                    <a href={regulatory.bdpVerificationUrl} target="_blank" rel="noopener noreferrer">
+                      Banco de Portugal Registry &rarr;
+                    </a>
+                  </span>
+                </div>
+                {regulatory.creditCategory === 'ICV' && regulatory.lenderPanel.length > 0 && (
+                  <div class="kv-row">
+                    <span>Contracted Lender Panel</span>
+                    <span class="kv-row__val">{regulatory.lenderPanel.join(' · ')}</span>
+                  </div>
+                )}
+                {regulatory.creditCategory === 'ICNV' && regulatory.feeScheduleNote && (
+                  <div class="kv-row">
+                    <span>Client Fee Schedule</span>
+                    <span class="kv-row__val">{regulatory.feeScheduleNote}</span>
+                  </div>
+                )}
+                {regulatory.professionalIndemnityInsurer && (
+                  <div class="kv-row">
+                    <span>Professional Indemnity Insurance</span>
+                    <span class="kv-row__val">
+                      {regulatory.professionalIndemnityInsurer} ({regulatory.professionalIndemnityPolicy})
+                    </span>
+                  </div>
+                )}
+                {regulatory.amiLicense && (
+                  <div class="kv-row">
+                    <span>IMPIC Real Estate License (AMI)</span>
+                    <span class="kv-row__val">
+                      AMI {regulatory.amiLicense} (
+                      <a href={regulatory.impicVerificationUrl} target="_blank" rel="noopener noreferrer">
+                        Verify IMPIC
+                      </a>
+                      )
+                    </span>
+                  </div>
+                )}
+                {regulatory.ralEntity && (
+                  <div class="kv-row">
+                    <span>Consumer ADR / RAL Entity (Lei 144/2015)</span>
+                    <span class="kv-row__val">
+                      {regulatory.ralEntity}
+                    </span>
+                  </div>
+                )}
+                <div class="kv-row">
+                  <span>Electronic Complaints Book</span>
+                  <span class="kv-row__val">
+                    <a href={regulatory.livroReclamacoesUrl} target="_blank" rel="noopener noreferrer">
+                      Livro de Reclamações Eletrónico &rarr;
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          )
+        }
+      </section>
+
+      <!-- 2. RESERVED ACTS -->
+      <section aria-labelledby="acts-heading" style="display: grid; gap: 0.75rem;">
+        <h2 id="acts-heading">2. Non-Advice &amp; Legal Practice Boundaries (Lei n.º 10/2024)</h2>
+        <p style="font-size: 0.93rem;">
+          Under <strong>Lei n.º 10/2024</strong> (which defines reserved legal acts / <em>atos próprios</em> in Portugal),
+          individual legal consultation, drafting or amending CPCVs and Powers of Attorney, fiscal representation mandates,
+          and conveyancing opinions belong exclusively to enrolled Portuguese lawyers (<em>Advogados</em>) and solicitors
+          (<em>Solicitadores</em>). Certified accounting and formal IRS/IRC filings belong to <em>Contabilistas Certificados</em>
+          (OCC), and regulated insurance advice belongs to ASF-registered entities. Content on {brand.domain} never
+          substitutes for tailored professional legal or tax advice.
+        </p>
+      </section>
+
+      <!-- 3. DATA PRIVACY, GDPR & AML -->
+      <section aria-labelledby="privacy-heading" style="display: grid; gap: 0.85rem;">
+        <h2 id="privacy-heading">3. Data Privacy, RGPD (Lei n.º 58/2019) &amp; AML Retention Collision</h2>
+        <div class="card card--subtle" style="gap: 0.75rem;">
+          <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.55rem; font-size: 0.91rem; color: var(--ink-secondary);">
+            <li>
+              <strong>Zero Cookies &amp; Browser-Local Planner:</strong> {brand.domain} uses zero advertising, behavioral
+              profiling, or third-party analytics cookies. All scenarios computed inside <code>/planner/</code> run
+              exclusively inside your local browser memory and are never transmitted to any server unless you explicitly
+              copy or submit a non-sensitive summary through <code>/contact/</code>.
+            </li>
+            <li>
+              <strong>GDPR &amp; Portuguese Implementation (<code>Reg. (EU) 2016/679</code> + <code>Lei n.º 58/2019</code>):</strong>{' '}
+              Supervisory authority in Portugal is the <strong>CNPD</strong> (<em>Comissão Nacional de Proteção de Dados</em>).
+              Voluntary orientation inquiries are processed strictly to respond to your request, with zero resale or sharing
+              to lead aggregators. You retain full rights of access, rectification, portability, and deletion where
+              statutory retention duties do not override them.
+            </li>
+            <li>
+              <strong>Statutory 7-Year AML Retention Override (<code>Lei n.º 83/2017 Art. 51.º</code>):</strong> When future
+              regulated intermediation or real estate KYC relationships formally commence, Portuguese anti-money-laundering law
+              mandates preserving identification and source-of-funds records for <strong>7 years</strong> after relationship end
+              or transaction execution—legally overriding GDPR Right-to-Erasure requests during that statutory period.
+            </li>
+            <li>
+              <strong>GDPR Art. 9 Health-Data Firewall:</strong> Medical questionnaires and health data required for Portuguese
+              mortgage life insurance (<em>seguro de vida</em>) qualify as Special Category Data under Art. 9. Such files
+              should pass exclusively through authorized insurers' encrypted medical portals rather than generic email or
+              intermediary inboxes.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. AI GOVERNANCE & EU AI ACT -->
+      <section aria-labelledby="ai-heading" style="display: grid; gap: 0.85rem;">
+        <h2 id="ai-heading">4. AI Handling Charter &amp; EU AI Act Readiness (Reg. (EU) 2024/1689)</h2>
+        <p style="font-size: 0.93rem;">
+          Under the <strong>EU AI Act</strong> (as adjusted by the mid-2026 Digital Omnibus), transparency duties under
+          Article 50 took effect on <strong>2 August 2026</strong>, and Annex III High-Risk classification for systems
+          evaluating natural-person creditworthiness enters application on <strong>2 December 2027</strong>.
+        </p>
+        <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.45rem; font-size: 0.91rem; color: var(--ink-secondary);">
+          <li>All quantitative estimators on {brand.domain} use deterministic, auditable TypeScript statutory formulas—not opaque probabilistic models.</li>
+          <li>Client passports, unredacted tax returns, and banking PDFs are never uploaded to public consumer AI tools for third-party model training.</li>
+          <li>Structured public pages and endpoints (<code>/llms.txt</code> and <code>/pulse.json</code>) publish verified statutory citations to prevent AI-search hallucination about Portuguese rules.</li>
+        </ul>
+      </section>
+
+      <!-- 5. PUBLIC HOSTING NOTE -->
+      <section aria-labelledby="hosting-heading" style="display: grid; gap: 0.55rem;">
+        <h2 id="hosting-heading">5. Static Architecture &amp; Public Hosting</h2>
+        <p style="font-size: 0.9rem;">
+          {brand.domain} is served statically over HTTPS via GitHub Pages. No client personal data, user databases, API
+          credentials, or private inquiries are stored inside the website repository or static build artifacts.
+          Note to business operator: confirm final commercial disclosures and privacy notices with qualified Portuguese
+          legal counsel prior to activating regulated engagement contracts.
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

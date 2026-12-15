@@ -1,0 +1,7 @@
+# robots.txt for https://nunopassos.eu
+# LLM index: https://nunopassos.eu/llms.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://nunopassos.eu/sitemap-index.xml

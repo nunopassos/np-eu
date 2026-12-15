@@ -1,0 +1,75 @@
+---
+title: "Beyond Entry Price: Mais-Valias, AIMI, Rental Tax & Succession Rules Foreign Owners Miss"
+summary: "Why lifetime ownership cost matters as much as entry IMT: 50% capital gains aggregation, the 12-year invoice rule, AIMI corporate traps, OE 2027 rental tax shifts, and EU Succession Reg. 650/2012 forced heirship."
+publishedDate: "2026-12-15"
+updatedDate: "2026-12-15"
+category: "Ownership Lifecycle"
+order: 6
+readingTime: "8 min read"
+statusBadge: "In Force + OE 2027 Pending"
+keyTakeaways:
+  - "Non-residents no longer pay a separate 28% flat capital gains tax on Portuguese real estate—only 50% of net gain (mais-valias) is taxable, aggregated with worldwide income at progressive Portuguese IRS rates (12.2%–48%)."
+  - "You can deduct documented renovation/improvement works only from the last 12 years—and ONLY with formal Portuguese NIF faturas (no informal cash receipts)."
+  - "Companies (SPVs) get zero €600,000 AIMI allowance (paying 0.4% from €0), zero 50% mais-valias exclusion, and risk immediate non-resident flat-rate complications—often wiping out supposed 'corporate shielding' on a single residential home."
+  - "Under EU Succession Regulation (EU) 650/2012, relocating habitual residence to Portugal applies Portuguese forced heirship (legítima) to your worldwide estate unless a valid will explicitly elects your nationality law."
+sources:
+  - label: "Capital Gains (Mais-Valias) & Renovation Deductions"
+    citation: "Código do IRS Artigos 10.º, 43.º & 51.º · DL 97/2026 Moderate-Rent Reinvestment & OE 2027 Second-Home Proposal"
+  - label: "AIMI Wealth Surcharge & Rental Category F Rates"
+    citation: "Código do IMI Art. 135.º-A+ · CIRS Art. 72.º · OE 2027 (Final Text 11 Dec 2026, pending promulgation)"
+  - label: "Foreign Bank Account Reporting & Cash Caps"
+    citation: "Lei Geral Tributária (LGT) Artigo 63.º-A(8) (€0 threshold) & Artigo 63.º-E"
+  - label: "EU Cross-Border Succession Regulation"
+    citation: "Regulation (EU) 650/2012 (Brussels IV) & CIS Verba 1.2 (0% Stamp Duty for Close Family)"
+faqs:
+  - q: "If I buy a home in a Portuguese or foreign company, do I save tax compared to buying personally?"
+    a: "Rarely for a single personal residence or plain long-term rental. Companies lose the €600k AIMI exemption (paying 0.4% annually from €0 on VPT—or 7.5% IMI / 10% IMT if blacklisted offshore), lose personal 50% mais-valias inclusion and HPP reinvestment relief, trigger corporate accounting fees, and miss individual 2-year relocation IMT refunds."
+  - q: "Do US retirees or remote workers still get the old 10% / 20% NHR flat tax regime?"
+    a: "No. The original NHR regime is completely closed. Its successor, IFICI (NHR 2.0), is tightly restricted to qualifying R&D, certified startups, higher education, and approved Portuguese productive entities—standard passive pensions and ordinary foreign remote-employee salaries generally do not qualify."
+  - q: "Can I deduct €100,000 of kitchen and roof renovations when I sell my Portuguese home?"
+    a: "Only if the works constitute value-enhancing improvements (obras de valorização) or energy upgrades performed within the 12 years prior to sale AND backed by compliant Portuguese invoices bearing the owner's NIF (and payment trail). Foreign receipts, DIY materials without contractor invoicing, or undated cash quotes are routinely disallowed by AT."
+---
+
+Most international buyers obsess over mortgage rate spreads by 0.15% while leaving **five- or six-figure lifecycle tax, structuring, and inheritance exposures** completely unexamined. Portugal is extraordinarily transparent once you map the full ownership horizon—from purchase deed to rental yield, renovation, sale, and estate transfer.
+
+---
+
+## 1. *Mais-Valias* (Capital Gains): The Exit Math Most Non-Residents Get Wrong
+
+Under **Articles 10, 43, and 51 of the *Código do IRS***, non-residents selling Portuguese real estate are now aligned with residents on the inclusion base:
+
+- **50% Inclusion + Worldwide Aggregation:** Rather than a standalone 28% flat tax on 100% of gains, only **50% of the net capital gain** is taxed—at progressive Portuguese IRS rates (**12.2% to 48%**, plus solidarity surcharges at very high income), with your **foreign worldwide income** used to determine the marginal tax bracket applied to that Portuguese gain.
+- **What You Can (and Cannot) Deduct:** Acquisition IMT, acquisition Stamp Duty, notary/registry fees, licensed AMI brokerage commissions (`fatura`), and energy certificates are deductible alongside capital improvements (*encargos com a valorização*) **incurred strictly within the 12 years prior to sale**. Every contractor invoice must cite the property address and the owner's Portuguese **NIF**.
+- **0% Primary Residence (*HPP*) Reinvestment Rollover:** If you lived in the home as your registered HPP (generally ≥ 12 months prior under strict anti-abuse rules) and reinvest the net proceeds (*Sale Price minus Redeemed Mortgage Principal*) into a new HPP in **Portugal or the EU/EEA** within **24 months before or 36 months after** sale, the gain is exempt—note **reinvesting into the US, UK, or Switzerland does NOT qualify**.
+- **2026 & 2027 Reinvestment Windows:** `Decreto-Lei n.º 97/2026` added a **2026–2029** exemption path when reinvesting proceeds into moderate-rent housing (`Art. 10.º n.º 7 CIRS`). Additionally, the **OE 2027** decree (final text published 11 Dec 2026, awaiting Presidential promulgation) proposes temporary **2027–2029 relief on second-home sales**—0% up to €300,000 gain and 25% inclusion from €300k–€500k where the buyer uses the property for 5-year HPP or qualifying RSAA supply.
+
+---
+
+## 2. Annual Ownership Costs & Structuring Traps (AIMI, Rentals, SPVs)
+
+### Buying Through an LLC or Portuguese Company? Think Twice
+Many international buyers arrive asking to put a €450,000 home inside a company "like back home." In Portugal, corporate residential ownership normally destroys after-tax returns:
+- **AIMI (*Adicional ao IMI*):** Natural persons enjoy a **€600,000 VPT exemption** (€1,200,000 for married/civil-partner couples filing jointly by election), paying progressive rates (`0.7%` / `1.0%` / `1.5%`) only above the allowance. **Companies receive €0 exemption**, paying **0.4% every year from the first euro of VPT** on residential holdings (entities domiciled in blacklisted tax jurisdictions face punitive **7.5% IMI / AIMI** and **10% IMT**).
+- **Loss of Personal Exclusions:** Companies pay corporate tax (IRC) on **100% of gains**, lose the HPP rollover exemption, incur mandatory certified accountant (**OCC**) compliance costs, and cannot claim the 2-year relocation refund under `DL 97/2026`.
+
+### Rental Income (`Categoria F`) & OE 2027 Shifts
+- **Standard Autonomous Rate:** Long-term residential rental net income is taxed at **25%** (dropping dynamically to **15% / 10% / 5%** for qualifying 5–10y, 10–20y, and 20+ year lease contracts). Short-term lodging (*Alojamento Local* — Cat. B simplified regime) operates under separate municipal licensing restrictions and taxable coefficients.
+- **Watch OE 2027 on the 10% Moderate-Rent Rate:** `DL 97/2026` temporarily introduced a headline **10% rate** on moderate rents (≤ €2,300/month), **but Parliament's OE 2027 vote moved to revoke that 10% concession from 2027** (awaiting promulgation). Never underwrite a rental acquisition relying on an un-promulgated or sunsetting tax rate.
+
+---
+
+## 3. Relocation Reality Check: IFICI, Foreign Bank Reporting & Succession
+
+Three legal frameworks catch new residents by surprise during year one in Portugal:
+
+1. **IFICI (*NHR 2.0*) vs. Closed NHR:** The legacy NHR regime (10% foreign pensions / broad 20% passive & remote perks) is **permanently closed**. **IFICI** covers narrow categories—scientific R&D, certified startups, qualifying higher education, and designated export/productive entities (apply by **15 January** of the year following tax-residency start). Ordinary foreign remote employees and pension retirees generally sit under **standard progressive Portuguese IRS**. (*Programa Regressar* remains available for returning Portuguese/qualifying returnees.)
+2. **€0 Threshold Foreign Account Reporting (`LGT Art. 63.º-A n.º 8`):** Once you become a Portuguese tax resident, your annual Modelo 3 IRS return (*Anexo J*) must list the **IBAN and BIC of every foreign bank and fintech account** (Revolut, Wise, US checking/savings, UK ISA cash accounts) starting from **€0 balance**—there is no $10,000 FBAR-style floor. Also note cash-payment caps under `LGT Art. 63.º-E` (€3,000 for PT tax residents / €10,000 for non-resident consumers; aligned further by the EU `AMLR` from 10 July 2027).
+3. **Forced Heirship & EU Succession (`Reg. (EU) 650/2012`):** Under Brussels IV (`Regulation (EU) 650/2012`), if you die while **habitually resident in Portugal**, **Portuguese succession law** applies by default to your *entire estate* (including forced heirship *legítima* shares for spouse and children—limiting free testamentary disposition to 1/3 or 1/2).
+   - **How to keep your home-country estate flexibility:** EU citizens *and* third-country nationals (US, UK, Canadian) can insert an explicit **Choice of Nationality Law (*professio iuris*, Art. 22.º)** into a will electing the law of their passport state—preserving US/UK trust or spousal freedom even while living in Portugal.
+   - Separately, Portuguese **Stamp Duty (*Imposto do Selo*, Verba 1.2)** on inheritance/gifts of Portuguese assets is **0%** for spouse/unmarried partner (*unido de facto*), children/descendants, and parents/ascendants (**10%** otherwise).
+
+---
+
+## Pre-Registration Compliance Note
+
+Tax residency elections, *Mais-Valias* filings, and estate planning sit outside credit and real estate intermediation boundaries—work closely with a Portuguese **Certified Accountant (*OCC*)** for tax filings and an **enrolled *Advogado*** (`Lei n.º 10/2024`) for wills and *professio iuris* clauses before signing closing deeds.

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404)"
+  description="The requested page on nunopassos.eu could not be found."
+  canonicalPath="/404.html"
+>
+  <section class="section">
+    <div class="container" style="display: grid; gap: 1.25rem; max-width: 60ch;">
+      <p class="eyebrow">HTTP 404 · Route Not Found</p>
+      <h1>This page has moved or does not exist.</h1>
+      <p class="lead">
+        Navigate directly to verified Portugal statutory metrics, the execution framework, the interactive liquidity
+        planner, or the briefings archive below.
+      </p>
+      <div class="btn-row">
+        <a href="/" class="btn btn--primary">Return Home</a>
+        <a href="/pulse/" class="btn btn--secondary">Portugal Pulse</a>
+        <a href="/planner/" class="btn btn--secondary">Interactive Planner</a>
+        <a href="/briefings/" class="btn btn--secondary">Briefings Archive</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

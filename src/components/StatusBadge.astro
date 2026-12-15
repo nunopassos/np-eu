@@ -1,0 +1,18 @@
+---
+interface Props {
+  label: string;
+  tone?: 'ok' | 'warn' | 'risk' | 'neutral';
+}
+
+const { label, tone } = Astro.props;
+
+const resolvedTone =
+  tone ??
+  (label.includes('In Force') || label.includes('Ready') || label.includes('Registered')
+    ? 'ok'
+    : label.includes('Pending') || label.includes('Upcoming') || label.includes('Pre-Registration')
+      ? 'warn'
+      : 'neutral');
+---
+
+<span class={`badge badge--${resolvedTone}`}>{label}</span>

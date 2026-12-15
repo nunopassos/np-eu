@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import pulseData from '../../data/pulse.json';
+
+const grouped = pulseData.groups.map((group) => ({
+  ...group,
+  items: pulseData.items.filter((item) => item.group === group.id),
+}));
+---
+
+<BaseLayout
+  title="Portugal Cross-Border Pulse — Live Statutory & Market Metrics"
+  description="Verified December 2026 ECB/Euribor benchmarks, Banco de Portugal 45% DSTI rules, DL 97/2026 7.5% non-resident IMT, OE 2027 status, Day-Zero onboarding timelines, and EU regulations."
+  canonicalPath="/pulse/"
+>
+  <section class="page-header">
+    <div class="container page-header__inner">
+      <p class="eyebrow">Live Reference Snapshot · {pulseData.snapshotDate} · {pulseData.jurisdiction}</p>
+      <h1>Portugal Cross-Border Pulse</h1>
+      <p class="lead">
+        At-a-glance regulatory, tax, financing, and operational metrics governing non-resident acquisitions and
+        relocations in Portugal. Every figure explicitly separates active law from Parliamentary measures awaiting
+        Presidential promulgation.
+      </p>
+      <div class="btn-row" style="margin-top: 0.4rem;">
+        <a href="/planner/" class="btn btn--primary btn--sm">Model Numbers in Planner</a>
+        <a href="/pulse.json" class="btn btn--secondary btn--sm">Download JSON Feed (/pulse.json)</a>
+        <a href="/llms.txt" class="btn btn--secondary btn--sm">Machine Index (/llms.txt)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display: grid; gap: 3rem;">
+      <RegulatoryNotice compact={true} />
+
+      {
+        grouped.map((section) => (
+          <section aria-labelledby={`heading-${section.id}`} style="display: grid; gap: 1.1rem;">
+            <div style="display: grid; gap: 0.35rem; max-width: 68ch;">
+              <h2 id={`heading-${section.id}`}>{section.title}</h2>
+              <p style="font-size: 0.94rem;">{section.description}</p>
+            </div>
+
+            <div class="grid grid--2">
+              {section.items.map((item) => (
+                <article class="card">
+                  <div class="card__meta">
+                    <span class="badge badge--neutral">{item.category}</span>
+                    <StatusBadge label={item.status} />
+                  </div>
+                  <h3 class="card__title">{item.label}</h3>
+                  <div class="card__value tabular">{item.value}</div>
+                  <p style="font-size: 0.9rem;">{item.detail}</p>
+                  <div class="card__footer" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem;">
+                    <span>
+                      <strong>{item.authority}:</strong> {item.citation}
+                    </span>
+                    <span class="mono">Verified {item.verifiedDate}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+
+      <aside class="callout" aria-label="Status taxonomy explanation">
+        <span class="callout__title">How Statutory Status Badges Are Maintained</span>
+        <p style="font-size: 0.88rem;">
+          <strong>In Force</strong> denotes active EU Regulations or Portuguese statutes published in <em>Diário da República</em>.{' '}
+          <strong>Approved · Pending Promulgation</strong> marks enacted OE 2027 rules (final text published in{' '}
+          <em>Diário da Assembleia da República</em> on 11 Dec 2026) pending Presidential promulgation before 1 January 2027 effect.{' '}
+          <strong>Market Range</strong> summarizes observed Portuguese underwriting practice vs. statutory caps.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

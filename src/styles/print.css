@@ -1,0 +1,57 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .site-footer,
+  .no-print,
+  .nav-toggle,
+  .mobile-drawer,
+  .tabs,
+  .btn-row {
+    display: none !important;
+  }
+
+  .print-only-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1D3557;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .page-header {
+    border-bottom: none;
+    padding-block: 0 0.75rem;
+  }
+
+  .section {
+    padding-block: 0.75rem;
+  }
+
+  .workbench-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+
+  .card,
+  .callout,
+  .table-wrap {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: none;
+  }
+}

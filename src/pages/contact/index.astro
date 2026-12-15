@@ -1,0 +1,316 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { siteConfig } from '../../config/site';
+
+const { contact } = siteConfig;
+---
+
+<BaseLayout
+  title="Contact & Orientation Inquiry — Nuno Passos"
+  description="Hybrid cross-border contact desk for Portugal relocation, financing mechanics, and real estate orientation. Zero document uploads, zero lead resale, and RGPD transparency."
+  canonicalPath="/contact/"
+>
+  <section class="page-header">
+    <div class="container page-header__inner">
+      <p class="eyebrow">Hybrid Inquiry Desk · Response: {contact.responseWindow}</p>
+      <h1>Contact &amp; Orientation Brief</h1>
+      <p class="lead">
+        Share a structured summary of your residency corridor, financing or cash timeline, and target horizon.
+        All submissions stay private—never forwarded to third-party lead pools or affiliate networks.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display: grid; gap: 1.75rem;">
+      <RegulatoryNotice />
+
+      <aside class="callout callout--risk" aria-label="Document security warning">
+        <span class="callout__title">Do Not Send Passports, Tax Returns, Bank Statements, or Health Records Here</span>
+        <p style="font-size: 0.87rem;">
+          This page transmits initial non-sensitive orientation details only. Never attach passports, NIF certificates,
+          income filings, or life-insurance medical notes (GDPR Art. 9 special-category data) into public web forms or
+          unencrypted emails.
+        </p>
+      </aside>
+
+      <div id="inquiry" class="workbench-grid">
+        <form id="contact-form" class="card" style="gap: 1rem;">
+          <div class="card__meta">
+            <h2 style="font-size: 1.35rem;">Structured Situation Brief</h2>
+            <StatusBadge label="Direct Channel" tone="ok" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="ct-name">Full Name</label>
+              <input id="ct-name" name="name" type="text" required autocomplete="name" placeholder="Jane Doe" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ct-email">Reply Email</label>
+              <input id="ct-email" name="email" type="email" required autocomplete="email" placeholder="name@example.com" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="ct-residency">Current Tax Residency / Corridor</label>
+              <select id="ct-residency" name="residency">
+                <option value="Non-EU (US / UK / Canada / Other)">Non-EU (US / UK / Canada / Other)</option>
+                <option value="EU / EEA Resident (Non-PT)">EU / EEA Resident (Non-PT)</option>
+                <option value="Returning Diaspora">Returning Portuguese Diaspora</option>
+                <option value="Already Tax-Resident in Portugal">Already Tax-Resident in Portugal</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ct-objective">Primary Focus</label>
+              <select id="ct-objective" name="objective">
+                <option value="Relocation + Financed Property">Relocation + Financed Property</option>
+                <option value="Non-Resident Financed Acquisition">Non-Resident Financed Acquisition</option>
+                <option value="Cash Acquisition & Diligence Sequence">Cash Acquisition &amp; Diligence Sequence</option>
+                <option value="Day-Zero Banking / NIF Sequencing">Day-Zero Banking / NIF Sequencing</option>
+                <option value="General Orientation">General Orientation</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="ct-horizon">Target Timeline</label>
+              <select id="ct-horizon" name="horizon">
+                <option value="0–3 Months (Urgent / Near CPCV)">0–3 Months (Urgent / Near CPCV)</option>
+                <option value="3–6 Months (Active Preparation)">3–6 Months (Active Preparation)</option>
+                <option value="6–12 Months (Early Sequencing)">6–12 Months (Early Sequencing)</option>
+                <option value="12+ Months (Exploratory)">12+ Months (Exploratory)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ct-nif-bank">Day-Zero Readiness</label>
+              <select id="ct-nif-bank" name="dayZero">
+                <option value="Neither NIF nor PT Bank yet">Neither NIF nor PT Bank yet</option>
+                <option value="Have NIF, need PT Bank strategy">Have NIF, need PT Bank strategy</option>
+                <option value="Have both NIF & active PT Bank">Have both NIF &amp; active PT Bank</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ct-notes">Key Questions &amp; Context (Optional)</label>
+            <textarea
+              id="ct-notes"
+              name="notes"
+              rows="6"
+              placeholder="Outline target city/region, employment/income structure, or specific friction points (no passport numbers or sensitive IDs)."
+            ></textarea>
+            <span id="ct-carried-hint" class="field-hint" style="display: none; color: var(--status-ok-fg);">
+              Scenario summary carried over from your Planner session—review or edit freely below.
+            </span>
+          </div>
+
+          <div style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.84rem; color: var(--ink-secondary);">
+            <input id="ct-consent" type="checkbox" required style="margin-top: 0.2rem; width: auto;" />
+            <label for="ct-consent">
+              I understand {siteConfig.brand.domain} operates in{' '}
+              <strong>{siteConfig.mode === 'pre-registration' ? 'pre-registration mode' : 'regulated disclosure mode'}</strong>,
+              is not providing legal advice (Lei n.º 10/2024), and I have excluded sensitive KYC or health documents.{' '}
+              (<a href="/legal/">RGPD &amp; Privacy Notice</a>)
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-submit-brief" type="submit" class="btn btn--primary">
+              {contact.formEndpoint ? 'Submit Inquiry Brief' : 'Compose Email Brief (mailto)'}
+            </button>
+            <button id="btn-copy-brief" type="button" class="btn btn--secondary btn--sm">
+              Copy Structured Brief
+            </button>
+          </div>
+
+          <div id="ct-feedback" class="callout" style="display: none;" role="status"></div>
+        </form>
+
+        <aside style="display: grid; gap: 1.25rem;">
+          <article class="card">
+            <span class="eyebrow">Direct Channels</span>
+            <h2 style="font-size: 1.35rem;">Direct Human Contact</h2>
+            <p style="font-size: 0.9rem;">
+              Prefer reaching out directly or scheduling directly once you have run your numbers?
+            </p>
+            <div class="kv-list" style="margin-top: 0.25rem;">
+              <div class="kv-row">
+                <span>Email</span>
+                <span class="kv-row__val">
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                </span>
+              </div>
+              <div class="kv-row">
+                <span>Response Cadence</span>
+                <span class="kv-row__val">{contact.responseWindow}</span>
+              </div>
+              <div class="kv-row">
+                <span>Base</span>
+                <span class="kv-row__val">{contact.jurisdictionBase}</span>
+              </div>
+              {
+                contact.bookingUrl && (
+                  <div class="kv-row">
+                    <span>Scheduling Link</span>
+                    <span class="kv-row__val">
+                      <a href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">
+                        Book Orientation Call &rarr;
+                      </a>
+                    </span>
+                  </div>
+                )
+              }
+              {
+                contact.whatsappUrl && (
+                  <div class="kv-row">
+                    <span>WhatsApp Desk</span>
+                    <span class="kv-row__val">
+                      <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        Message via WhatsApp &rarr;
+                      </a>
+                    </span>
+                  </div>
+                )
+              }
+              {
+                contact.linkedinUrl && (
+                  <div class="kv-row">
+                    <span>LinkedIn</span>
+                    <span class="kv-row__val">
+                      <a href={contact.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                        Nuno Passos Profile &rarr;
+                      </a>
+                    </span>
+                  </div>
+                )
+              }
+            </div>
+            {
+              (!contact.bookingUrl || !contact.whatsappUrl || !contact.linkedinUrl) && (
+                <p class="field-hint" style="margin-top: 0.35rem;">
+                  Direct booking, WhatsApp, and LinkedIn links appear automatically when enabled in site configuration;
+                  direct email and the structured brief composer above are active now.
+                </p>
+              )
+            }
+          </article>
+
+          <article class="card card--subtle">
+            <span class="eyebrow">Before Reaching Out</span>
+            <h3 class="card__title">Helpful Preparation</h3>
+            <p style="font-size: 0.88rem;">
+              Running the <a href="/planner/">Cash-to-Close &amp; Readiness Planner</a> takes two minutes and clarifies
+              your 7.5% IMT reserve, appraisal-gap sensitivity, and Day-Zero sequence—clicking{' '}
+              <em>Carry Scenario to Contact Inquiry</em> pre-fills the non-sensitive summary directly into this form.
+            </p>
+          </article>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ targetEmail: contact.email, formEndpoint: contact.formEndpoint }}>
+    (function () {
+      const notesEl = document.getElementById('ct-notes');
+      const hintEl = document.getElementById('ct-carried-hint');
+      const formEl = document.getElementById('contact-form');
+      const copyBtn = document.getElementById('btn-copy-brief');
+      const feedbackEl = document.getElementById('ct-feedback');
+
+      try {
+        const carried = sessionStorage.getItem('np_planner_brief');
+        if (carried && notesEl && !notesEl.value.trim()) {
+          notesEl.value = carried;
+          if (hintEl) hintEl.style.display = 'block';
+        }
+      } catch {
+        // Ignore restricted storage
+      }
+
+      function buildMessage() {
+        const name = document.getElementById('ct-name').value.trim();
+        const email = document.getElementById('ct-email').value.trim();
+        const residency = document.getElementById('ct-residency').value;
+        const objective = document.getElementById('ct-objective').value;
+        const horizon = document.getElementById('ct-horizon').value;
+        const dayZero = document.getElementById('ct-nif-bank').value;
+        const notes = notesEl ? notesEl.value.trim() : '';
+
+        return [
+          `CROSS-BORDER ORIENTATION BRIEF — nunopassos.eu`,
+          `Name: ${name || '(not provided)'}`,
+          `Reply Email: ${email || '(not provided)'}`,
+          `Tax Residency Corridor: ${residency}`,
+          `Primary Focus: ${objective}`,
+          `Target Timeline: ${horizon}`,
+          `Day-Zero NIF / Banking Status: ${dayZero}`,
+          ``,
+          `Notes / Planner Scenario:`,
+          notes || '(none)',
+        ].join('\n');
+      }
+
+      function showStatus(msg, isOk) {
+        if (!feedbackEl) return;
+        feedbackEl.className = `callout ${isOk ? 'callout--ok' : 'callout--warn'}`;
+        feedbackEl.style.display = 'grid';
+        feedbackEl.textContent = msg;
+      }
+
+      copyBtn?.addEventListener('click', async () => {
+        const text = buildMessage();
+        try {
+          await navigator.clipboard.writeText(text);
+          showStatus('Structured brief copied to clipboard—paste cleanly into your email client.', true);
+        } catch {
+          showStatus('Copy failed in this browser context; you can select and copy directly or use Compose Email Brief.', false);
+        }
+      });
+
+      formEl?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payloadText = buildMessage();
+
+        if (formEndpoint) {
+          try {
+            const resp = await fetch(formEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                name: document.getElementById('ct-name').value.trim(),
+                email: document.getElementById('ct-email').value.trim(),
+                residency: document.getElementById('ct-residency').value,
+                objective: document.getElementById('ct-objective').value,
+                horizon: document.getElementById('ct-horizon').value,
+                dayZero: document.getElementById('ct-nif-bank').value,
+                message: payloadText,
+              }),
+            });
+            if (resp.ok) {
+              showStatus('Inquiry submitted cleanly. Thank you—a direct reply will follow within 1–2 business days.', true);
+              try { sessionStorage.removeItem('np_planner_brief'); } catch {}
+              return;
+            }
+          } catch {
+            // Fall through to mailto fallback below
+          }
+        }
+
+        const subject = encodeURIComponent(
+          `[nunopassos.eu Brief] ${document.getElementById('ct-objective').value}`,
+        );
+        const body = encodeURIComponent(payloadText);
+        window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+        showStatus(
+          `Opened your email client addressed to ${targetEmail} with your structured brief. You can also click "Copy Structured Brief" to paste manually.`,
+          true,
+        );
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,696 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { siteConfig } from '../../config/site';
+---
+
+<BaseLayout
+  title="Cash-to-Close, 2026/2027 IMT & Pre-CPCV Readiness Planner"
+  description="100% browser-local deterministic simulator for Portugal non-resident 7.5% flat IMT (DL 97/2026), OE 2027 brackets, bank valuation gaps, Banco de Portugal 45% DSTI stress checks, and pre-CPCV readiness."
+  canonicalPath="/planner/"
+>
+  <section class="page-header">
+    <div class="container page-header__inner">
+      <div class="print-only-header">
+        <strong>{siteConfig.brand.name} ({siteConfig.brand.domain})</strong>
+        <span class="mono" style="font-size: 0.85rem;">Executive Scenario Brief · Snapshot {siteConfig.dataSnapshotDate}</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+        <span class="eyebrow">Deterministic Workbench · Runs 100% Locally in Browser</span>
+        <StatusBadge label="Zero Data Uploaded" tone="ok" />
+      </div>
+      <h1>Cash-to-Close &amp; Pre-CPCV Readiness Planner</h1>
+      <p class="lead">
+        Model exact Portuguese liquidity under <strong>Decreto-Lei n.º 97/2026</strong> (7.5% non-resident IMT),{' '}
+        <strong>OE 2027</strong> (+2.3% approved brackets), appraisal-gap cash injections, and{' '}
+        <strong>Banco de Portugal Recommendation n.º 1/2026</strong> (45% stressed DSTI)—then stress-test your
+        Day-Zero banking and Apostille readiness before signing a CPCV.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display: grid; gap: 1.75rem;">
+      <div class="no-print">
+        <RegulatoryNotice compact={true} />
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+        <div class="tabs" role="tablist" aria-label="Planner views">
+          <button
+            id="tab-btn-cash"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-cash"
+          >
+            1. Cash-to-Close &amp; 45% DSTI
+          </button>
+          <button
+            id="tab-btn-readiness"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-readiness"
+          >
+            2. Pre-CPCV &amp; Banking Readiness
+          </button>
+        </div>
+
+        <div class="btn-row no-print">
+          <button id="btn-print-brief" type="button" class="btn btn--secondary btn--sm">
+            Print / Save PDF Brief
+          </button>
+          <button id="btn-carry-contact" type="button" class="btn btn--primary btn--sm">
+            Carry Scenario to Contact Inquiry &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: CASH & DSTI SIMULATOR -->
+      <div id="panel-cash" role="tabpanel" aria-labelledby="tab-btn-cash" class="workbench-grid">
+        <form id="cash-form" class="card" style="gap: 1rem;">
+          <div class="card__meta">
+            <h2 style="font-size: 1.35rem;">Acquisition &amp; Credit Assumptions</h2>
+            <span class="eyebrow">Inputs</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="inp-year">Tax Schedule Year</label>
+              <select id="inp-year" name="taxYear">
+                <option value="2026" selected>2026 · In Force (DL 97/2026 + OE 2026)</option>
+                <option value="2027">2027 · OE 2027 (+2.3% Pending Promulgation)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-region">Property Location</label>
+              <select id="inp-region" name="region">
+                <option value="mainland" selected>Mainland Portugal (Continente)</option>
+                <option value="islands">Azores &amp; Madeira (+25% Resident Brackets)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-profile">Buyer Tax Residency &amp; Property Purpose</label>
+            <select id="inp-profile" name="profile">
+              <option value="non-resident" selected>Non-PT Tax Resident — 7.5% Flat IMT (DL 97/2026)</option>
+              <option value="resident-hpp">PT Tax Resident — Primary Home (HPP)</option>
+              <option value="resident-jovem">PT Tax Resident ≤35 — IMT Jovem (1st Home HPP)</option>
+              <option value="resident-secondary">PT Tax Resident — Secondary Home / Rental</option>
+            </select>
+            <span class="field-hint">DL 97/2026 hinges on Portuguese tax residency, not citizenship.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="inp-price">Purchase Price (€)</label>
+              <input id="inp-price" name="purchasePrice" type="number" min="25000" max="10000000" step="5000" value="400000" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-vpt">Caderneta VPT (€, optional)</label>
+              <input id="inp-vpt" name="vpt" type="number" min="0" max="10000000" step="1000" value="0" />
+              <span class="field-hint">IMT &amp; 0.8% Stamp apply to max(Price, VPT).</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="inp-ltv">Requested LTV (%)</label>
+              <input id="inp-ltv" name="requestedLtvPct" type="number" min="0" max="100" step="5" value="70" />
+              <span class="field-hint">Set 0% for cash purchase; non-residents typically 60%–75%.</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-valuation-pct">Bank Appraisal vs. Price (%)</label>
+              <input id="inp-valuation-pct" name="bankValuationPct" type="number" min="50" max="120" step="1" value="100" />
+              <span class="field-hint">Try 90% to stress-test an appraisal shortfall.</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="inp-rate-type">Rate Structure (BdP Stress Shock)</label>
+              <select id="inp-rate-type" name="rateStructure">
+                <option value="variable" selected>Variable Rate (+1.50 pp shock)</option>
+                <option value="mixed-5">Mixed ≤ 5y Fixed (+1.50 pp shock)</option>
+                <option value="mixed-10">Mixed 5–10y Fixed (+0.50 pp shock)</option>
+                <option value="fixed">Full Fixed Term (+0.00 pp shock)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-rate">Initial Interest Rate / TAN (%)</label>
+              <input id="inp-rate" name="interestRatePct" type="number" min="0" max="15" step="0.05" value="4.15" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="inp-age">Oldest Borrower Age</label>
+              <input id="inp-age" name="borrowerAge" type="number" min="18" max="74" step="1" value="38" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-term">Requested Loan Term (Years)</label>
+              <input id="inp-term" name="requestedTermYears" type="number" min="5" max="40" step="1" value="30" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="inp-income">Household Net Monthly Income (€)</label>
+              <input id="inp-income" name="monthlyNetIncome" type="number" min="0" max="200000" step="100" value="6500" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-debt">Existing Monthly Debt Obligations (€)</label>
+              <input id="inp-debt" name="existingMonthlyDebt" type="number" min="0" max="100000" step="50" value="350" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="inp-haircut">Foreign Income / FX Haircut (%)</label>
+              <input id="inp-haircut" name="foreignIncomeHaircutPct" type="number" min="0" max="50" step="5" value="15" />
+              <span class="field-hint">Portuguese banks often discount non-EUR / variable income 15%–30%.</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inp-fees">Est. Deed, Registry &amp; Bank Fees (€)</label>
+              <input id="inp-fees" name="closingFeesEstimate" type="number" min="0" max="50000" step="250" value="3000" />
+            </div>
+          </div>
+        </form>
+
+        <div style="display: grid; gap: 1.25rem;" aria-live="polite">
+          <!-- Headline Metrics -->
+          <div class="grid grid--3">
+            <article class="card">
+              <span class="eyebrow">Total Cash-to-Close</span>
+              <div id="out-total-cash" class="card__value tabular">€157,712</div>
+              <span id="out-cash-pct-price" class="field-hint tabular">39.4% of price</span>
+            </article>
+            <article class="card">
+              <span class="eyebrow">Effective Max Loan</span>
+              <div id="out-max-loan" class="card__value tabular">€280,000</div>
+              <span id="out-effective-ltv" class="field-hint tabular">70.0% of price</span>
+            </article>
+            <article class="card">
+              <span class="eyebrow">BdP Stressed DSTI</span>
+              <div id="out-dsti-stressed" class="card__value tabular">35.6%</div>
+              <div style="display: grid; gap: 0.28rem;">
+                <span id="out-dsti-badge" class="badge badge--ok">Passes 45% Cap</span>
+                <span id="out-dsti-buffer" class="field-hint tabular">+9.4% buffer below ceiling</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Cash Composition Visual Bar -->
+          <article class="card">
+            <div class="card__meta">
+              <h3 class="card__title">Upfront Liquidity Breakdown</h3>
+              <span id="out-year-status" class="badge badge--ok">2026 In Force</span>
+            </div>
+
+            <div class="stacked-bar" role="img" aria-label="Upfront cash allocation bar">
+              <div id="seg-equity" class="stacked-bar__seg" style="width: 70%; background: #1D3557;" title="Equity"></div>
+              <div id="seg-shortfall" class="stacked-bar__seg" style="width: 0%; background: #9B2C2C;" title="Appraisal Shortfall"></div>
+              <div id="seg-imt" class="stacked-bar__seg" style="width: 20%; background: #8A5A12;" title="IMT Tax"></div>
+              <div id="seg-stamp" class="stacked-bar__seg" style="width: 6%; background: #4A6583;" title="Stamp Duties"></div>
+              <div id="seg-fees" class="stacked-bar__seg" style="width: 4%; background: #94A3B8;" title="Closing Fees"></div>
+            </div>
+
+            <div class="kv-list" style="margin-top: 0.4rem;">
+              <div class="kv-row">
+                <span>Base Equity Down Payment</span>
+                <span id="out-base-equity" class="kv-row__val tabular">€120,000.00</span>
+              </div>
+              <div id="row-shortfall" class="kv-row" style="display: none;">
+                <span style="color: var(--status-risk-fg); font-weight: 500;">Appraisal Shortfall Extra Cash</span>
+                <span id="out-shortfall" class="kv-row__val tabular" style="color: var(--status-risk-fg);">€0.00</span>
+              </div>
+              <div class="kv-row">
+                <span>
+                  IMT Transfer Tax <small id="out-imt-bracket" class="mono" style="color: var(--ink-muted);"></small>
+                </span>
+                <span id="out-imt" class="kv-row__val tabular">€30,000.00</span>
+              </div>
+              <div class="kv-row">
+                <span>Purchase Stamp Duty (0.8% <span id="out-jovem-stamp-note"></span>)</span>
+                <span id="out-purchase-stamp" class="kv-row__val tabular">€3,200.00</span>
+              </div>
+              <div class="kv-row">
+                <span>Mortgage Stamp Duty (0.6% ≥5y)</span>
+                <span id="out-loan-stamp" class="kv-row__val tabular">€1,680.00</span>
+              </div>
+              <div class="kv-row">
+                <span>Est. Deed, Registry &amp; Bank Admin</span>
+                <span id="out-fees" class="kv-row__val tabular">€3,000.00</span>
+              </div>
+              <div class="kv-row" style="padding-top: 0.45rem; border-top: 1px solid var(--border-strong); border-bottom: none;">
+                <strong>Total Required Cash-to-Close</strong>
+                <strong id="out-total-cash-line" class="kv-row__val tabular">€157,880.00</strong>
+              </div>
+            </div>
+
+            <aside id="callout-refund" class="callout" style="margin-top: 0.5rem;">
+              <span class="callout__title">2-Year Relocation Refund Window (DL 97/2026)</span>
+              <p id="out-refund-text" style="font-size: 0.85rem;"></p>
+            </aside>
+          </article>
+
+          <!-- Debt Service & Age Cap Stress Card -->
+          <article class="card">
+            <div class="card__meta">
+              <h3 class="card__title">BdP Rec. 1/2026 Stress Test &amp; Age Cap</h3>
+              <span id="out-term-badge" class="badge badge--neutral">30y Term</span>
+            </div>
+
+            <div class="meter" aria-label="Stressed DSTI percentage relative to 45% ceiling">
+              <div id="out-dsti-meter" class="meter__fill meter__fill--ok" style="width: 60%;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-muted);">
+              <span>0% DSTI</span>
+              <span><strong>45.0% BdP Ceiling</strong> (Aug 2026)</span>
+              <span>70%+</span>
+            </div>
+
+            <div class="kv-list" style="margin-top: 0.35rem;">
+              <div class="kv-row">
+                <span>Effective Term (BdP Age Cap Applied)</span>
+                <span id="out-effective-term" class="kv-row__val tabular">30 yrs (cap 35y · ends age 68)</span>
+              </div>
+              <div class="kv-row">
+                <span>Haircut-Adjusted Net Income</span>
+                <span id="out-adj-income" class="kv-row__val tabular">€5,525.00 / mo</span>
+              </div>
+              <div class="kv-row">
+                <span>Base Monthly Mortgage Payment</span>
+                <span id="out-base-pmt" class="kv-row__val tabular">€1,361.06</span>
+              </div>
+              <div class="kv-row">
+                <span>Stressed Payment (<span id="out-stress-rate">5.65%</span>)</span>
+                <span id="out-stress-pmt" class="kv-row__val tabular">€1,616.25</span>
+              </div>
+              <div class="kv-row">
+                <span>Base vs. Stressed DSTI (Incl. Existing Debt)</span>
+                <span id="out-dsti-pair" class="kv-row__val tabular">31.0% → 35.6%</span>
+              </div>
+            </div>
+
+            <p id="out-age-warning" class="field-hint" style="color: var(--status-warn-fg); display: none;"></p>
+          </article>
+        </div>
+      </div>
+
+      <!-- TAB 2: READINESS DIAGNOSTIC -->
+      <div
+        id="panel-readiness"
+        role="tabpanel"
+        aria-labelledby="tab-btn-readiness"
+        class="workbench-grid"
+        style="display: none;"
+      >
+        <form id="readiness-form" class="card" style="gap: 1rem;">
+          <div class="card__meta">
+            <h2 style="font-size: 1.35rem;">4-Gate Critical Path Diagnostic</h2>
+            <span class="eyebrow">Current Status</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rd-nif">Gate 1A · Portuguese NIF &amp; Portal Access</label>
+            <select id="rd-nif">
+              <option value="none">No Portuguese NIF for all buyers/spouses yet</option>
+              <option value="nif-only" selected>Have NIF, but Portal senha / notifications unconfirmed</option>
+              <option value="nif-and-portal">All buyers have NIF + active Portal das Finanças access</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rd-bank">Gate 1B · Portuguese Banking Sequencing</label>
+            <select id="rd-bank">
+              <option value="none">No Portuguese bank account or branch visit booked</option>
+              <option value="revolut-wise-only">Only Revolut / Wise / non-PT IBAN</option>
+              <option value="non-lender-pt-bank" selected>Have PT bank account, but not yet aligned with mortgage lender</option>
+              <option value="lender-branch-planned">Branch visit scheduled at shortlisted mortgage lender</option>
+              <option value="pt-lender-active">Active account open at chosen lender (AML cleared)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rd-corridor">Gate 2A · Origin Documentation Corridor</label>
+            <select id="rd-corridor">
+              <option value="uk-us-other" selected>US / UK / Canada / Brazil / Non-EU (Hague Apostille)</option>
+              <option value="eu-eea">EU / EEA Public Documents (Reg. 2016/1191)</option>
+              <option value="self-employed-or-mixed">Self-Employed / Business Owner / Multi-Currency</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rd-paperwork">Gate 2B · Apostilles &amp; Certified Translations</label>
+            <select id="rd-paperwork">
+              <option value="not-started">Origin tax returns / civil records not gathered yet</option>
+              <option value="origin-gathered" selected>Origin files gathered; Apostille / PT translation pending</option>
+              <option value="apostilled-translated">Origin Apostilles &amp; PT lawyer/notary certifications complete</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rd-financing">Gate 3A · Mortgage Underwriting Stage</label>
+            <select id="rd-financing">
+              <option value="online-sim-only" selected>Online mortgage simulator / unverified quote only</option>
+              <option value="no-bank-contact">No Portuguese bank review initiated yet</option>
+              <option value="underwritten-pre-approval">Written underwritten pre-approval obtained</option>
+              <option value="binding-fine">Formal Binding FINE issued (or in 7-day reflection)</option>
+              <option value="cash-buyer">100% Cash purchase (no mortgage)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rd-licensing">Gate 3B · Post-Simplex Urban Licensing Audit</label>
+            <select id="rd-licensing">
+              <option value="unverified" selected>Haven't checked Caderneta / Registo / Título alignment</option>
+              <option value="pending-review">Lawyer reviewing title &amp; urban documentation</option>
+              <option value="verified-aligned">Independently verified and aligned by Portuguese lawyer</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rd-cpcv">Gate 4 · CPCV &amp; Deposit Position</label>
+            <select id="rd-cpcv">
+              <option value="searching" selected>Still searching / comparing neighborhoods</option>
+              <option value="draft-with-financing-clause">Negotiating CPCV WITH lawyer-drafted resolutive clause</option>
+              <option value="draft-no-financing-clause">Seller pushing standard CPCV WITHOUT financing/valuation clause</option>
+              <option value="already-signed">CPCV already signed (deed countdown running)</option>
+            </select>
+          </div>
+        </form>
+
+        <div style="display: grid; gap: 1.25rem;" aria-live="polite">
+          <div class="grid grid--2">
+            <article class="card">
+              <span class="eyebrow">Sequencing Verdict</span>
+              <div id="rd-verdict" class="card__value" style="font-size: 1.25rem;">High Deposit &amp; Timeline Exposure</div>
+              <div>
+                <span id="rd-verdict-badge" class="badge badge--risk">High Exposure</span>
+              </div>
+            </article>
+            <article class="card">
+              <span class="eyebrow">Realistic Lead Time to Deed</span>
+              <div id="rd-weeks" class="card__value tabular">12–21 weeks</div>
+              <span id="rd-score" class="field-hint tabular">Readiness Index: 34%</span>
+            </article>
+          </div>
+
+          <article class="card">
+            <h3 class="card__title">Prioritized Critical-Path Blockers &amp; Actions</h3>
+            <div id="rd-blockers" style="display: grid; gap: 0.85rem; margin-top: 0.25rem;"></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { calculateScenario, evaluateReadiness, type ReadinessInput, type ScenarioInput } from '../../lib/plannerEngine';
+    import { YEAR_METADATA } from '../../data/taxRules';
+
+    const eur = new Intl.NumberFormat('en-IE', {
+      style: 'currency',
+      currency: 'EUR',
+      maximumFractionDigits: 2,
+    });
+    const eurRound = new Intl.NumberFormat('en-IE', {
+      style: 'currency',
+      currency: 'EUR',
+      maximumFractionDigits: 0,
+    });
+
+    // Tab switching
+    const tabCash = document.getElementById('tab-btn-cash') as HTMLButtonElement;
+    const tabReady = document.getElementById('tab-btn-readiness') as HTMLButtonElement;
+    const panelCash = document.getElementById('panel-cash') as HTMLElement;
+    const panelReady = document.getElementById('panel-readiness') as HTMLElement;
+
+    let activeTab: 'cash' | 'readiness' = 'cash';
+
+    function switchTab(target: 'cash' | 'readiness', updateHash = true) {
+      activeTab = target;
+      const isCash = target === 'cash';
+      tabCash.setAttribute('aria-selected', String(isCash));
+      tabReady.setAttribute('aria-selected', String(!isCash));
+      panelCash.style.display = isCash ? 'grid' : 'none';
+      panelReady.style.display = !isCash ? 'grid' : 'none';
+      if (updateHash) {
+        history.replaceState(null, '', `#${target}`);
+      }
+    }
+
+    tabCash.addEventListener('click', () => switchTab('cash'));
+    tabReady.addEventListener('click', () => switchTab('readiness'));
+
+    if (window.location.hash === '#readiness') {
+      switchTab('readiness', false);
+    }
+
+    // Read Tab 1 Inputs
+    const g = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement;
+
+    function getCashInput(): ScenarioInput {
+      return {
+        taxYear: g('inp-year').value as ScenarioInput['taxYear'],
+        region: g('inp-region').value as ScenarioInput['region'],
+        profile: g('inp-profile').value as ScenarioInput['profile'],
+        purchasePrice: Number((g('inp-price') as HTMLInputElement).value) || 0,
+        vpt: Number((g('inp-vpt') as HTMLInputElement).value) || 0,
+        requestedLtvPct: Number((g('inp-ltv') as HTMLInputElement).value) || 0,
+        bankValuationPct: Number((g('inp-valuation-pct') as HTMLInputElement).value) || 100,
+        rateStructure: g('inp-rate-type').value as ScenarioInput['rateStructure'],
+        interestRatePct: Number((g('inp-rate') as HTMLInputElement).value) || 0,
+        borrowerAge: Number((g('inp-age') as HTMLInputElement).value) || 38,
+        requestedTermYears: Number((g('inp-term') as HTMLInputElement).value) || 30,
+        monthlyNetIncome: Number((g('inp-income') as HTMLInputElement).value) || 0,
+        existingMonthlyDebt: Number((g('inp-debt') as HTMLInputElement).value) || 0,
+        foreignIncomeHaircutPct: Number((g('inp-haircut') as HTMLInputElement).value) || 0,
+        closingFeesEstimate: Number((g('inp-fees') as HTMLInputElement).value) || 0,
+      };
+    }
+
+    let latestCashSummary = '';
+    let latestReadySummary = '';
+
+    function renderCash() {
+      const inp = getCashInput();
+      const res = calculateScenario(inp);
+      const yearMeta = YEAR_METADATA[inp.taxYear];
+
+      (document.getElementById('out-total-cash') as HTMLElement).textContent = eurRound.format(res.totalCashToClose);
+      const pctOfPrice = inp.purchasePrice > 0 ? (res.totalCashToClose / inp.purchasePrice) * 100 : 0;
+      (document.getElementById('out-cash-pct-price') as HTMLElement).textContent = `${pctOfPrice.toFixed(1)}% of price`;
+      (document.getElementById('out-max-loan') as HTMLElement).textContent = eurRound.format(res.effectiveMaxLoan);
+      (document.getElementById('out-effective-ltv') as HTMLElement).textContent =
+        `${res.effectiveLtvOnPricePct.toFixed(1)}% of price (val: ${eurRound.format(res.bankValuationEur)})`;
+
+      const dstiEl = document.getElementById('out-dsti-stressed') as HTMLElement;
+      const dstiBadge = document.getElementById('out-dsti-badge') as HTMLElement;
+      const dstiBufferEl = document.getElementById('out-dsti-buffer') as HTMLElement;
+      const meterEl = document.getElementById('out-dsti-meter') as HTMLElement;
+
+      if (res.effectiveMaxLoan === 0) {
+        dstiEl.textContent = '0.0%';
+        dstiBadge.className = 'badge badge--ok';
+        dstiBadge.textContent = 'Cash Only';
+        dstiBufferEl.textContent = 'No mortgage debt service';
+        meterEl.style.width = '0%';
+        meterEl.className = 'meter__fill meter__fill--ok';
+      } else {
+        dstiEl.textContent = `${res.stressedDstiPct.toFixed(1)}%`;
+        const fillPct = Math.min(100, (res.stressedDstiPct / 70) * 100);
+        meterEl.style.width = `${fillPct.toFixed(1)}%`;
+        if (res.dstiPass) {
+          dstiBadge.className = 'badge badge--ok';
+          dstiBadge.textContent = 'Passes 45% Cap';
+          dstiBufferEl.textContent = `+${res.dstiBufferPct.toFixed(1)}% headroom vs 45%`;
+          meterEl.className = 'meter__fill meter__fill--ok';
+        } else {
+          dstiBadge.className = 'badge badge--risk';
+          dstiBadge.textContent = 'Exceeds 45% Cap';
+          dstiBufferEl.textContent = `${Math.abs(res.dstiBufferPct).toFixed(1)}% over 45% cap`;
+          meterEl.className = 'meter__fill meter__fill--risk';
+        }
+      }
+
+      const yearStatusEl = document.getElementById('out-year-status') as HTMLElement;
+      yearStatusEl.textContent = `${inp.taxYear} · ${yearMeta.statusLabel}`;
+      yearStatusEl.className = `badge ${inp.taxYear === '2026' ? 'badge--ok' : 'badge--warn'}`;
+
+      // Stacked bar percentages
+      const tot = Math.max(1, res.totalCashToClose);
+      const stamps = res.purchaseStampDuty + res.loanStampDuty;
+      (document.getElementById('seg-equity') as HTMLElement).style.width = `${(res.baseEquityContribution / tot) * 100}%`;
+      (document.getElementById('seg-shortfall') as HTMLElement).style.width = `${(res.appraisalShortfallCash / tot) * 100}%`;
+      (document.getElementById('seg-imt') as HTMLElement).style.width = `${(res.imt.imtAmount / tot) * 100}%`;
+      (document.getElementById('seg-stamp') as HTMLElement).style.width = `${(stamps / tot) * 100}%`;
+      (document.getElementById('seg-fees') as HTMLElement).style.width = `${(res.closingFeesEstimate / tot) * 100}%`;
+
+      (document.getElementById('out-base-equity') as HTMLElement).textContent = eur.format(res.baseEquityContribution);
+      const rowShortfall = document.getElementById('row-shortfall') as HTMLElement;
+      rowShortfall.style.display = res.appraisalShortfallCash > 0 ? 'flex' : 'none';
+      (document.getElementById('out-shortfall') as HTMLElement).textContent = eur.format(res.appraisalShortfallCash);
+
+      (document.getElementById('out-imt-bracket') as HTMLElement).textContent = `[${res.imt.appliedBracketLabel}]`;
+      (document.getElementById('out-imt') as HTMLElement).textContent = eur.format(res.imt.imtAmount);
+      (document.getElementById('out-jovem-stamp-note') as HTMLElement).textContent =
+        res.jovemStampDutyCredit > 0 ? `- ${eur.format(res.jovemStampDutyCredit)} Jovem credit` : 'flat';
+      (document.getElementById('out-purchase-stamp') as HTMLElement).textContent = eur.format(res.purchaseStampDuty);
+      (document.getElementById('out-loan-stamp') as HTMLElement).textContent = eur.format(res.loanStampDuty);
+      (document.getElementById('out-fees') as HTMLElement).textContent = eur.format(res.closingFeesEstimate);
+      (document.getElementById('out-total-cash-line') as HTMLElement).textContent = eur.format(res.totalCashToClose);
+
+      const refundCallout = document.getElementById('callout-refund') as HTMLElement;
+      const refundText = document.getElementById('out-refund-text') as HTMLElement;
+      if (inp.profile === 'non-resident' && res.potentialTwoYearImtRefund > 0) {
+        refundCallout.style.display = 'grid';
+        refundText.textContent =
+          `Compared to a Resident HPP purchase (${eur.format(res.comparableResidentHppImt)}), DL 97/2026 requires ${eur.format(res.potentialTwoYearImtRefund)} extra upfront cash. ` +
+          `An individual buyer relocating Portuguese tax residency within 2 years (or leasing ≤ €2,300/mo for 36 months within 5 years) may claim cancellation within 6 months of meeting the condition (Art. 17.º n.º 12 CIMT).`;
+      } else {
+        refundCallout.style.display = 'none';
+      }
+
+      (document.getElementById('out-term-badge') as HTMLElement).textContent =
+        res.effectiveMaxLoan === 0
+          ? 'No Credit'
+          : res.termCappedByAge
+            ? `Capped at ${res.effectiveTermYears}y (Age Limit)`
+            : `${res.effectiveTermYears}y Term`;
+
+      (document.getElementById('out-effective-term') as HTMLElement).textContent =
+        res.effectiveMaxLoan === 0
+          ? 'Cash Purchase'
+          : `${res.effectiveTermYears} yrs (cap ${res.maxTermAllowedByAge}y · matures age ${res.finalAgeAtMaturity})`;
+      (document.getElementById('out-adj-income') as HTMLElement).textContent = `${eur.format(res.adjustedMonthlyNetIncome)} / mo`;
+      (document.getElementById('out-base-pmt') as HTMLElement).textContent = eur.format(res.baseMonthlyPayment);
+      (document.getElementById('out-stress-rate') as HTMLElement).textContent = `${res.stressedInterestRatePct.toFixed(2)}%`;
+      (document.getElementById('out-stress-pmt') as HTMLElement).textContent = eur.format(res.stressedMonthlyPayment);
+      (document.getElementById('out-dsti-pair') as HTMLElement).textContent =
+        res.effectiveMaxLoan === 0
+          ? '0.0% → 0.0%'
+          : `${res.baseDstiPct.toFixed(1)}% → ${res.stressedDstiPct.toFixed(1)}%`;
+
+      const ageWarn = document.getElementById('out-age-warning') as HTMLElement;
+      if (res.termCappedByAge || res.exceeds75AtMaturity) {
+        ageWarn.style.display = 'block';
+        ageWarn.textContent = res.exceeds75AtMaturity
+          ? 'Note: Maturing beyond age 75 exceeds most Portuguese retail lenders’ age-at-maturity policies.'
+          : `Requested term (${inp.requestedTermYears}y) was automatically reduced to ${res.effectiveTermYears}y under BdP age-maturity limits / 75-year ceiling.`;
+      } else {
+        ageWarn.style.display = 'none';
+      }
+
+      latestCashSummary =
+        `[Planner · Cash-to-Close Scenario (${inp.taxYear} ${inp.region}, ${inp.profile})]\n` +
+        `• Price: ${eurRound.format(inp.purchasePrice)} | Bank Val: ${eurRound.format(res.bankValuationEur)} (${inp.bankValuationPct}%)\n` +
+        `• Max Effective Loan: ${eurRound.format(res.effectiveMaxLoan)} (${res.effectiveLtvOnPricePct.toFixed(1)}% LTV) | Appraisal Shortfall: ${eurRound.format(res.appraisalShortfallCash)}\n` +
+        `• IMT: ${eur.format(res.imt.imtAmount)} | Stamp Duties: ${eur.format(res.purchaseStampDuty + res.loanStampDuty)} | Total Cash-to-Close: ${eurRound.format(res.totalCashToClose)}\n` +
+        `• Effective Term: ${res.effectiveTermYears}y | Base Pmt: ${eur.format(res.baseMonthlyPayment)} | BdP Stressed DSTI: ${res.stressedDstiPct.toFixed(1)}% (45% limit: ${res.dstiPass ? 'PASS' : 'EXCEEDS'})`;
+    }
+
+    function getReadinessInput(): ReadinessInput {
+      return {
+        nifStatus: g('rd-nif').value as ReadinessInput['nifStatus'],
+        bankStatus: g('rd-bank').value as ReadinessInput['bankStatus'],
+        originCorridor: g('rd-corridor').value as ReadinessInput['originCorridor'],
+        paperworkStatus: g('rd-paperwork').value as ReadinessInput['paperworkStatus'],
+        financingStage: g('rd-financing').value as ReadinessInput['financingStage'],
+        urbanLicensingCheck: g('rd-licensing').value as ReadinessInput['urbanLicensingCheck'],
+        cpcvStatus: g('rd-cpcv').value as ReadinessInput['cpcvStatus'],
+      };
+    }
+
+    function renderReadiness() {
+      const inp = getReadinessInput();
+      const res = evaluateReadiness(inp);
+
+      (document.getElementById('rd-verdict') as HTMLElement).textContent = res.verdict;
+      const badge = document.getElementById('rd-verdict-badge') as HTMLElement;
+      badge.className = `badge badge--${res.verdictLevel}`;
+      badge.textContent =
+        res.verdictLevel === 'ok'
+          ? 'Aligned Sequence'
+          : res.verdictLevel === 'warn'
+            ? 'Action Needed'
+            : 'High Exposure';
+
+      (document.getElementById('rd-weeks') as HTMLElement).textContent = `${res.minWeeksToDeed}–${res.maxWeeksToDeed} weeks`;
+      (document.getElementById('rd-score') as HTMLElement).textContent = `Readiness Index: ${res.readyScorePct}%`;
+
+      const container = document.getElementById('rd-blockers') as HTMLElement;
+      container.replaceChildren(
+        ...res.blockers.map((b) => {
+          const item = document.createElement('aside');
+          item.className = `callout callout--${b.severity}`;
+
+          const head = document.createElement('div');
+          head.className = 'card__meta';
+          const title = document.createElement('span');
+          title.className = 'callout__title';
+          title.textContent = b.gate;
+          const tag = document.createElement('span');
+          tag.className = `badge badge--${b.severity}`;
+          tag.textContent = b.severity === 'risk' ? 'Blocker' : b.severity === 'warn' ? 'Sequence Gap' : 'On Track';
+          head.append(title, tag);
+
+          const issueP = document.createElement('p');
+          issueP.style.fontSize = '0.88rem';
+          const issueStrong = document.createElement('strong');
+          issueStrong.textContent = 'Finding: ';
+          issueP.append(issueStrong, document.createTextNode(b.issue));
+
+          const actP = document.createElement('p');
+          actP.style.fontSize = '0.86rem';
+          const actStrong = document.createElement('strong');
+          actStrong.textContent = 'Recommended step: ';
+          actP.append(actStrong, document.createTextNode(b.action));
+
+          item.append(head, issueP, actP);
+          return item;
+        }),
+      );
+
+      latestReadySummary =
+        `[Planner · Readiness Diagnostic]\n` +
+        `• Verdict: ${res.verdict} (${res.readyScorePct}% index) | Est. Lead Time: ${res.minWeeksToDeed}–${res.maxWeeksToDeed} weeks\n` +
+        `• Key Blockers:\n` +
+        res.blockers.map((b) => `  - ${b.gate}: ${b.issue}`).join('\n');
+    }
+
+    document.getElementById('cash-form')?.addEventListener('submit', (e) => e.preventDefault());
+    document.getElementById('readiness-form')?.addEventListener('submit', (e) => e.preventDefault());
+    document.getElementById('cash-form')?.addEventListener('input', renderCash);
+    document.getElementById('cash-form')?.addEventListener('change', renderCash);
+    document.getElementById('readiness-form')?.addEventListener('change', renderReadiness);
+
+    document.getElementById('btn-print-brief')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('btn-carry-contact')?.addEventListener('click', () => {
+      renderCash();
+      renderReadiness();
+      const combined =
+        activeTab === 'readiness'
+          ? `${latestReadySummary}\n\n${latestCashSummary}`
+          : `${latestCashSummary}\n\n${latestReadySummary}`;
+      try {
+        sessionStorage.setItem('np_planner_brief', combined);
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+      window.location.href = '/contact/#inquiry';
+    });
+
+    renderCash();
+    renderReadiness();
+  </script>
+</BaseLayout>

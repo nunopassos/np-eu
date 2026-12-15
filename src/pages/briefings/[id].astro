@@ -1,0 +1,218 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { siteConfig } from '../../config/site';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('briefings')).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return entries.map((entry, idx) => ({
+    params: { id: entry.id },
+    props: {
+      entry,
+      prevEntry: idx > 0 ? entries[idx - 1] : null,
+      nextEntry: idx < entries.length - 1 ? entries[idx + 1] : null,
+    },
+  }));
+}
+
+const { entry, prevEntry, nextEntry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const tocHeadings = headings.filter((h) => h.depth === 2);
+const canonicalPath = `/briefings/${entry.id}/`;
+const canonicalUrl = new URL(canonicalPath, siteConfig.brand.siteUrl).toString();
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.summary,
+  datePublished: entry.data.publishedDate.toISOString().slice(0, 10),
+  dateModified: entry.data.updatedDate.toISOString().slice(0, 10),
+  inLanguage: 'en',
+  mainEntityOfPage: canonicalUrl,
+  author: {
+    '@type': 'Person',
+    name: siteConfig.brand.name,
+    url: siteConfig.brand.siteUrl,
+  },
+  publisher: {
+    '@type': 'Person',
+    name: siteConfig.brand.name,
+    url: siteConfig.brand.siteUrl,
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: entry.data.faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.brand.siteUrl },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Briefings',
+      item: `${siteConfig.brand.siteUrl}/briefings/`,
+    },
+    { '@type': 'ListItem', position: 3, name: entry.data.title, item: canonicalUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  schemaData={[articleSchema, faqSchema, breadcrumbSchema]}
+>
+  <section class="page-header">
+    <div class="container page-header__inner">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+        <a href="/briefings/" style="font-size: 0.84rem; text-decoration: none;">&larr; All Briefings</a>
+        <span class="eyebrow">Briefing 0{entry.data.order} · {entry.data.category}</span>
+        <StatusBadge label={entry.data.statusBadge} />
+      </div>
+      <h1 style="font-size: clamp(1.9rem, 3.2vw, 2.7rem);">{entry.data.title}</h1>
+      <p class="lead">{entry.data.summary}</p>
+      <p class="mono" style="font-size: 0.78rem; color: var(--ink-muted);">
+        Updated {entry.data.updatedDate.toISOString().slice(0, 10)} · {entry.data.readingTime} · Primary Hub: Portugal
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <article class="prose">
+        <aside class="card card--subtle" aria-label="Key Takeaways">
+          <span class="eyebrow">Executive Summary · Key Takeaways</span>
+          <ul style="margin-top: 0.25rem; font-size: 0.92rem;">
+            {entry.data.keyTakeaways.map((point) => <li>{point}</li>)}
+          </ul>
+        </aside>
+
+        <Content />
+
+        <section aria-labelledby="sources-heading" style="margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: grid; gap: 0.85rem;">
+          <h2 id="sources-heading" style="margin-top: 0; padding-top: 0; border-top: none;">Primary Statutory &amp; Regulatory Sources</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Legal / Regulatory Citation</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  entry.data.sources.map((src) => (
+                    <tr>
+                      <td><strong>{src.label}</strong></td>
+                      <td class="mono" style="font-size: 0.82rem;">{src.citation}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="faq-heading" style="margin-top: 1.5rem; display: grid; gap: 0.85rem;">
+          <h2 id="faq-heading" style="margin-top: 0; padding-top: 0; border-top: none;">Frequently Asked Questions</h2>
+          <div style="display: grid; gap: 0.85rem;">
+            {
+              entry.data.faqs.map((faq) => (
+                <article class="card">
+                  <h3 style="font-size: 1rem;">{faq.q}</h3>
+                  <p style="font-size: 0.92rem;">{faq.a}</p>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <nav
+          aria-label="Briefing sequence navigation"
+          style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;"
+        >
+          {
+            prevEntry ? (
+              <a href={`/briefings/${prevEntry.id}/`} style="max-width: 46ch; text-decoration: none;">
+                <span class="eyebrow" style="display: block;">&larr; Previous Briefing</span>
+                <span style="font-weight: 500; font-size: 0.92rem;">{prevEntry.data.title}</span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            nextEntry ? (
+              <a href={`/briefings/${nextEntry.id}/`} style="max-width: 46ch; text-decoration: none; text-align: right; margin-left: auto;">
+                <span class="eyebrow" style="display: block;">Next Briefing &rarr;</span>
+                <span style="font-weight: 500; font-size: 0.92rem;">{nextEntry.data.title}</span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+        </nav>
+      </article>
+
+      <aside style="position: sticky; top: 5.5rem; display: grid; gap: 1.15rem;">
+        {
+          tocHeadings.length > 0 && (
+            <nav class="card card--subtle" aria-label="In this briefing">
+              <span class="eyebrow">Contents</span>
+              <ul style="list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.45rem; font-size: 0.85rem;">
+                {tocHeadings.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`} style="text-decoration: none; color: var(--ink-secondary);">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href="#sources-heading" style="text-decoration: none; color: var(--ink-secondary);">
+                    Primary Sources
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq-heading" style="text-decoration: none; color: var(--ink-secondary);">
+                    FAQ
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          )
+        }
+
+        <div class="card">
+          <span class="eyebrow">Run Your Scenario</span>
+          <p style="font-size: 0.87rem;">
+            Model 2026/2027 IMT, appraisal-gap equity, 45% DSTI limits, or check CPCV &amp; banking readiness locally.
+          </p>
+          <a href="/planner/" class="btn btn--primary btn--sm">Open Interactive Planner</a>
+        </div>
+
+        <RegulatoryNotice compact={true} />
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

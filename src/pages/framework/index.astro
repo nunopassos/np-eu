@@ -1,0 +1,409 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+---
+
+<BaseLayout
+  title="Cross-Border Execution Framework — Portugal & EU Context"
+  description="Unified operational map for international clients entering Portugal: Day-Zero NIF & banking sequence, 4-stage mortgage ladder, Hague Apostilles, EU vs PT law matrix, escrow & post-Simplex safeguards, and incentive governance."
+  canonicalPath="/framework/"
+>
+  <section class="page-header">
+    <div class="container page-header__inner">
+      <p class="eyebrow">Operational Architecture · Portugal Hub · EU Legal Context</p>
+      <h1>Cross-Border Execution Framework</h1>
+      <p class="lead">
+        Cross-border risk does not come from one isolated form—it accumulates when banking sequence, origin-country
+        legalizations, Portuguese credit underwriting, and post-<em>Simplex</em> closing habits are handled out of order.
+        Use this sequence to establish clear sequence and professional boundaries before committing capital.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container framework-layout">
+      <nav class="framework-nav" aria-label="Framework section index">
+        <span class="framework-nav__heading">Framework Sections</span>
+        <a href="#stage-zero">01 · Day-Zero NIF &amp; Banking</a>
+        <a href="#ladder">02 · 4-Stage Approval Ladder</a>
+        <a href="#paperwork">03 · Apostilles &amp; Translations</a>
+        <a href="#eu-vs-pt">04 · EU Law vs. PT Context</a>
+        <a href="#corridors">05 · Four Origin Corridors</a>
+        <a href="#lifecycle">06 · Closing &amp; Lifecycle Map</a>
+        <a href="#governance">07 · Incentives &amp; Four Fences</a>
+      </nav>
+
+      <div class="framework-sections">
+        <RegulatoryNotice />
+
+        <!-- SECTION 1: STAGE 0 DAY-ZERO -->
+        <section id="stage-zero" class="framework-block">
+          <div style="display: grid; gap: 0.4rem;">
+            <p class="eyebrow">Section 01 · Stage 0 Foundation</p>
+            <h2>Day-Zero Infrastructure: NIF Sequence &amp; Why Banking Usually Means a Branch Visit</h2>
+            <p>
+              In late 2026, Portuguese retail banking for non-residents is governed strictly by anti-money-laundering KYC
+              under <strong>Lei n.º 83/2017</strong> and <strong>Aviso do Banco de Portugal n.º 1/2022</strong>. Remote
+              video onboarding channels largely target Portuguese nationals (<em>Cartão de Cidadão</em> /{' '}
+              <em>Chave Móvel Digital</em>) or Portuguese residence card holders. Non-face-to-face non-resident files
+              trigger enhanced due diligence (<em>diligência reforçada</em>), while banks are prohibited from issuing check
+              books (<em>cheque bancário / visado</em> facilities) without original-ID verification.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Client Banking Path</th>
+                  <th>Optimal Opening Moment</th>
+                  <th>Critical Sequence &amp; Pitfall Avoided</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Path A · Visa-First</strong><br /><span style="color: var(--ink-muted); font-size: 0.84rem;">D7 / D8 / D2 applicants</span></td>
+                  <td><strong>Early</strong> (pre-consulate filing)</td>
+                  <td>Consulates require a funded PT account upfront (D7 2026: €11,040 anchor at €920/mo; 2027 planned €11,640 at €970/mo). Pair a scouting branch appointment or bank-accepted lawyer POA.</td>
+                </tr>
+                <tr>
+                  <td><strong>Path B · Mortgage Buyer</strong><br /><span style="color: var(--ink-muted); font-size: 0.84rem;">Buying with Portuguese credit</span></td>
+                  <td><strong>After lender shortlist</strong> (at chosen lender)</td>
+                  <td>Avoid paying €500–€1,200 early at Bank A only to discover Bank B offers better terms—Bank B will mandate opening its own account anyway (double KYC, double fees).</td>
+                </tr>
+                <tr>
+                  <td><strong>Path C · Cash Buyer</strong><br /><span style="color: var(--ink-muted); font-size: 0.84rem;">100% equity closing</span></td>
+                  <td><strong>Pre-CPCV / DUC</strong> (allow 1–4 wks post-visit)</td>
+                  <td>Revolut <code>PT50</code> requires Portuguese tax residency; non-residents cannot issue a domestic <em>cheque bancário</em> or reliably handle last-week DUC settlement through e-money accounts.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid--2">
+            <article class="card card--subtle">
+              <h3 class="card__title">In-Person Branch Playbook</h3>
+              <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.9rem; color: var(--ink-secondary);">
+                <li><strong>Pre-vetted appointments only:</strong> Avoid random branch walk-ins with foreign KYC dossiers.</li>
+                <li><strong>1–4 weeks post-visit clearance:</strong> Branch attendance checks your passport; central AML teams verify Source of Funds before activating unrestricted transfers.</li>
+                <li><strong>Verify before flying home:</strong> Confirm app login, international SMS OTP delivery, and card/PIN custody; pre-notify the branch ahead of large closing wires.</li>
+                <li><strong>Fee expectation:</strong> Traditional non-resident accounts run ~€5–€15+/mo; the capped €5.37/yr Basic Account applies only to EU legal residents without another PT account.</li>
+              </ul>
+            </article>
+
+            <article class="card card--subtle">
+              <h3 class="card__title">NIF Safeguards (DL 44/2022 &amp; Portal Access)</h3>
+              <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.9rem; color: var(--ink-secondary);">
+                <li><strong>Dormant NIFs need no fiscal rep:</strong> Required only for non-EU residents once owning PT property/tax links—and even then waivable by activating AT Electronic Notifications.</li>
+                <li><strong>The physical <em>senha</em> mail trap:</strong> First Portal passwords post physically to the address on the NIF. Use in-person <code>senha na hora</code> (5-day temp) or ensure your lawyer retrieves portal access &amp; sets email/SMS contacts.</li>
+                <li><strong>Keep foreign <em>morada fiscal</em> accurate:</strong> Never register a friend's local address on a non-resident NIF; updating it upon actual move triggers the 6-month <code>DL 97/2026</code> IMT refund clock.</li>
+                <li><strong>Every stakeholder needs one:</strong> Co-buyers, spouses on marital property, and guarantors.</li>
+              </ul>
+            </article>
+          </div>
+          <p style="font-size: 0.88rem;">
+            Deep dive: <a href="/briefings/01-day-zero-nif-and-portuguese-bank-account/">Briefing 01 — Day-Zero NIF &amp; Branch Banking &rarr;</a>
+          </p>
+        </section>
+
+        <!-- SECTION 2: 4-STAGE APPROVAL LADDER -->
+        <section id="ladder" class="framework-block">
+          <div style="display: grid; gap: 0.4rem;">
+            <p class="eyebrow">Section 02 · Credit &amp; CPCV Alignment</p>
+            <h2>The 4-Stage Mortgage Approval Ladder</h2>
+            <p>
+              Under Portuguese banking practice and <strong>Decreto-Lei n.º 74-A/2017</strong>, online rate simulations
+              and pre-approvals carry zero collateral commitment. Moreover, Portugal does <strong>not</strong> run a US
+              FICO hard-inquiry penalty score—Banco de Portugal's <em>CRC</em> monitors existing obligations and potential
+              credit limits, allowing clean parallel pre-underwriting comparison without damaging credit standing.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Scope Underwritten</th>
+                  <th>Legal Weight</th>
+                  <th>Key Trap If Treated as Final</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Simulation</strong></td>
+                  <td>Illustrative math on user estimates</td>
+                  <td>None</td>
+                  <td>Assumes local tax brackets, full valuation, and ignores FX income haircuts.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Pre-Approval</strong></td>
+                  <td>Borrower income, tax filings, bank statements &amp; debt limits (45% DSTI)</td>
+                  <td>Conditional person appetite</td>
+                  <td>Says nothing about the building, RICS/CMVM appraisal, or urban licensing.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Appraisal &amp; Collateral</strong></td>
+                  <td>External valuation + Caderneta + Registo Predial + <em>título urbanístico</em></td>
+                  <td>Sets loan ceiling on <code>min(Price, Valuation)</code></td>
+                  <td>A 90% valuation on a 70% LTV loan forces an immediate cash equity top-up.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Binding FINE (ESIS)</strong></td>
+                  <td>Complete rate, TAEG, insurance &amp; deed conditions</td>
+                  <td><strong>Binds bank ≥ 30 days</strong>; triggers mandatory <strong>7-day reflection period</strong></td>
+                  <td>Law prohibits borrower/guarantor acceptance during the 7-day cooling-off window (Art. 13.º).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="callout callout--warn">
+            <span class="callout__title">Five Things Pre-Approval Never Guarantees</span>
+            <p style="font-size: 0.88rem;">
+              (1) Property valuation matching the seller's asking price · (2) Clean municipal urban licensing post-<em>Simplex</em> ·
+              (3) Elimination of late FX/non-EUR income haircuts at credit committee · (4) Undisclosed unused credit lines on CRC ·
+              (5) Mortgage life insurance medical underwriting (2–6 extra weeks if escalated).
+            </p>
+          </aside>
+        </section>
+
+        <!-- SECTION 3: APOSTILLES & CERTIFIED TRANSLATIONS -->
+        <section id="paperwork" class="framework-block">
+          <div style="display: grid; gap: 0.4rem;">
+            <p class="eyebrow">Section 03 · Cross-Border Legalization</p>
+            <h2>Dual-Jurisdiction Paperwork, Hague Apostilles &amp; Certified Translations</h2>
+            <p>
+              Portugal does not maintain an individual state guild of sworn translators. Under{' '}
+              <strong>Decreto-Lei n.º 76-A/2006 (Art. 38.º)</strong> and the{' '}
+              <strong>Código do Notariado (Art. 44.º n.º 3)</strong>, formal <em>tradução certificada</em> is certified
+              in Portugal by an enrolled Portuguese lawyer (<em>Advogado</em>), solicitor (<em>Solicitador</em>), or notary.
+            </p>
+          </div>
+
+          <div class="callout">
+            <span class="callout__title">Mandatory Direction &amp; Sequence Rule</span>
+            <p style="font-size: 0.88rem;">
+              <strong>Origin Country Hague Apostille MUST happen first</strong> on the underlying foreign certificate
+              (or bilingual lawyer-drafted Power of Attorney) <em>before</em> translation and legal certification in Portugal.
+              Portuguese authorities (PGR, transitioning to notaries in 2027) can only apostille <em>Portuguese</em> documents going abroad.
+            </p>
+          </div>
+
+          <div class="grid grid--2">
+            <article class="card">
+              <div class="card__meta">
+                <span class="eyebrow">EU Member States</span>
+                <StatusBadge label="Reg. (EU) 2016/1191" tone="ok" />
+              </div>
+              <h3 class="card__title">Intra-EU Public Document Simplification</h3>
+              <p style="font-size: 0.89rem;">
+                Apostilles are waived on core civil registry and clean criminal record certificates between EU Member States,
+                with Multilingual Standard Forms minimizing translation. Private bank/employment records still follow each bank's
+                language rules. Note France transitioned domestic apostille issuance to 15 Regional Notarial Centres in 2025.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card__meta">
+                <span class="eyebrow">US · UK · Canada · Brazil · Non-EU</span>
+                <StatusBadge label="Full Hague Convention" tone="warn" />
+              </div>
+              <h3 class="card__title">Third-Country Apostille &amp; Expiry Sync</h3>
+              <p style="font-size: 0.89rem;">
+                Post-Brexit UK, US (state vital docs vs. slow federal US Dept. of State for FBI checks), Canada, and Brazil
+                require full Hague Apostilles. Gather long-horizon civil certs early, while keeping rolling 30–90 day
+                payslips and 3–6 month bank statements fresh at valuation submission.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 4: EU LAW VS PORTUGAL CONTEXT -->
+        <section id="eu-vs-pt" class="framework-block">
+          <div style="display: grid; gap: 0.4rem;">
+            <p class="eyebrow">Section 04 · Jurisdictional Matrix</p>
+            <h2>EU Law vs. Portugal National Context</h2>
+            <p>
+              Non-residents frequently assume European directives create identical mechanics from Berlin to Lisbon.
+              Directly applicable EU Regulations override national hurdles in payments and inheritance elections, whereas
+              directives leave critical closing, property-tax, and onboarding mechanics to Portuguese domestic law.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Governing EU Rule</th>
+                  <th>Portuguese Reality &amp; Execution Nuance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SEPA Wires &amp; Fraud</strong></td>
+                  <td>Instant Payments <code>Reg. (EU) 2024/886</code> (free Verification of Payee)</td>
+                  <td>Active alongside Banco de Portugal's <strong>SPIN</strong> payee confirmation (<code>Instrução 11/2025</code>)—essential before wiring any 10% CPCV deposit.</td>
+                </tr>
+                <tr>
+                  <td><strong>Property Transfer Tax</strong></td>
+                  <td>No EU-wide real estate stamp/IMT harmonization</td>
+                  <td><strong>DL 97/2026</strong> imposes flat 7.5% IMT on non-PT tax residents—hitting EU citizens just like non-EU buyers unless tax residency shifts within 2 yrs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Succession &amp; Wills</strong></td>
+                  <td>Brussels IV <code>Reg. (EU) 650/2012</code></td>
+                  <td>Moving habitual residence to Portugal triggers Portuguese forced heirship (<em>legítima</em>) unless your will expressly elects nationality law (Art. 22.º).</td>
+                </tr>
+                <tr>
+                  <td><strong>Credit &amp; DSTI Limits</strong></td>
+                  <td>Mortgage Credit Directive <code>2014/17/EU</code></td>
+                  <td>Transposed via <code>DL 74-A/2017</code> + strict national macroprudential caps (<code>BdP Rec. 1/2026</code>: 45% stressed DSTI, age term limits).</td>
+                </tr>
+                <tr>
+                  <td><strong>AML &amp; Cash Limits</strong></td>
+                  <td><code>AMLR Reg. (EU) 2024/1624</code> (applies 10 Jul 2027, €10k cap)</td>
+                  <td>Portugal already caps cash lower (<code>LGT Art. 63.º-E</code>: €3,000 resident / €10,000 non-resident individual) under strict 7-yr retention (<code>Lei 83/2017</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>AI &amp; Privacy</strong></td>
+                  <td><code>GDPR</code> + <code>EU AI Act 2024/1689</code> (Art. 50 live; Annex III Dec 2027)</td>
+                  <td>Enforced in PT via <code>Lei 58/2019</code> (CNPD); life-insurance medical data triggers GDPR Art. 9 special-category protection.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 5: FOUR ORIGIN CORRIDORS -->
+        <section id="corridors" class="framework-block">
+          <div style="display: grid; gap: 0.4rem;">
+            <p class="eyebrow">Section 05 · Origin Profiles</p>
+            <h2>Four Primary Non-Resident &amp; Relocation Corridors</h2>
+          </div>
+
+          <div class="grid grid--2">
+            <article class="card">
+              <h3 class="card__title">1. United States</h3>
+              <p style="font-size: 0.89rem;">
+                USD FX income haircuts, FATCA W-9 bank compliance blocking most remote apps, state vs. federal Dept. of State
+                Apostilles on FBI/vital records, foreign bank reporting at €0 under PT <code>LGT 63.º-A(8)</code> once resident,
+                and mandatory nationality-law will election to preserve US estate structure.
+              </p>
+            </article>
+            <article class="card">
+              <h3 class="card__title">2. United Kingdom &amp; Non-EU</h3>
+              <p style="font-size: 0.89rem;">
+                Post-Brexit third-country status removes EU Reg. 2016/1191 waivers (FCDO Apostille required); D7/D8 visas or
+                fiscal representation/electronic notifications required once buying PT property; non-resident 7.5% flat IMT applies.
+              </p>
+            </article>
+            <article class="card">
+              <h3 class="card__title">3. EU &amp; EEA Residents</h3>
+              <p style="font-size: 0.89rem;">
+                CRUE free-movement registration (<code>Lei 37/2006</code>) replaces consulate visas and fiscal rep is waived,
+                <strong>but</strong> non-PT tax residents still pay the 7.5% flat IMT under <code>DL 97/2026</code> unless relocating
+                within 2 years or renting long-term under statutory ceilings.
+              </p>
+            </article>
+            <article class="card">
+              <h3 class="card__title">4. Returning Diaspora &amp; Complex Income</h3>
+              <p style="font-size: 0.89rem;">
+                Self-employed/dividend/holding company directors require multi-year balance sheets, CPA letters, and clean Source
+                of Funds documentation; Portuguese emigrants living abroad face the exact same 7.5% IMT rule if foreign tax-resident
+                at deed unless claiming relocation refund or <em>Programa Regressar</em> eligibility.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 6: PRAGMATIC CLOSING & LIFECYCLE -->
+        <section id="lifecycle" class="framework-block">
+          <div style="display: grid; gap: 0.4rem;">
+            <p class="eyebrow">Section 06 · Closing Mechanics &amp; Exit Horizon</p>
+            <h2>Pragmatic Safeguards (Post-Simplex &amp; Escrow Reality) + Ownership Lifecycle</h2>
+            <p>
+              Because sellers in competitive markets reject blanket 100% escrow demands under Civil Code <em>sinal</em> norms
+              (Art. 442.º) and deeds since Oct 2026 (<strong>DL 108/2026</strong>) only disclose—rather than verify—urban
+              legality, international buyers protect capital through four realistic layers plus full-horizon tax awareness:
+            </p>
+          </div>
+
+          <div class="grid grid--2">
+            <article class="card">
+              <h3 class="card__title">Four Viable Closing Safeguards</h3>
+              <ol style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.45rem; font-size: 0.89rem; color: var(--ink-secondary);">
+                <li><strong>Front-Loaded De-Risking:</strong> Pre-underwrite borrower credit + run legal/technical inspection prior to CPCV signature.</li>
+                <li><strong>Two-Stage <em>Conta-Cliente</em> Deposit:</strong> Place deposit in buyer lawyer's regulated client account pending verified liens/title release rather than indefinite freeze.</li>
+                <li><strong>Specific Resolutive CPCV Clauses:</strong> Tie full <em>sinal</em> refund to explicit financing, valuation, and urban-title dates drafted by an independent <em>Advogado</em>.</li>
+                <li><strong>Zero Unregulated Reservations:</strong> Avoid non-refundable agency reservation forms lacking verified legal refund triggers; reserve full neutral escrow for complex/distressed/€1M+ assets.</li>
+              </ol>
+            </article>
+
+            <article class="card">
+              <h3 class="card__title">Ownership Lifecycle Map</h3>
+              <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.89rem; color: var(--ink-secondary);">
+                <li><strong>AIMI Wealth Surcharge:</strong> €600k VPT personal exemption (€1.2M couples); <strong>0.4% from €0 on companies</strong>.</li>
+                <li><strong>Rental Category F:</strong> 25% standard (15/10/5% multi-year); OE 2027 moves to revoke the temporary 10% moderate-rent concession.</li>
+                <li><strong><em>Mais-Valias</em> Exit:</strong> 50% gain inclusion aggregated with worldwide income; keep <strong>12-year NIF <em>faturas</em></strong> for renovation deductions; HPP rollover applies PT/EU/EEA only.</li>
+                <li><strong>Legacy Regimes:</strong> Old NHR closed; IFICI narrow (apply by 15 Jan following move year).</li>
+              </ul>
+            </article>
+          </div>
+          <p style="font-size: 0.88rem;">
+            Read full analyses: <a href="/briefings/05-post-simplex-licensing-and-escrow-reality/">Briefing 05 (Post-Simplex &amp; Escrow)</a> ·{' '}
+            <a href="/briefings/06-lifecycle-mais-valias-aimi-rental-succession/">Briefing 06 (Mais-Valias &amp; Lifecycle)</a>
+          </p>
+        </section>
+
+        <!-- SECTION 7: INCENTIVES & FOUR-FENCE GOVERNANCE -->
+        <section id="governance" class="framework-block">
+          <div style="display: grid; gap: 0.4rem;">
+            <p class="eyebrow">Section 07 · Fiduciary &amp; Statutory Boundaries</p>
+            <h2>Incentive Audit &amp; Four-Fence Governance Charter</h2>
+            <p>
+              Understanding who pays each actor in a Portuguese real estate transaction eliminates hidden conflicts of interest
+              faster than any marketing slogan.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Regulatory Fence</th>
+                  <th>Statutory Basis</th>
+                  <th>Practical Structural Tension &amp; Our Position</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Credit Intermediation<br />(ICV vs. ICNV vs. ICTA)</strong></td>
+                  <td><code>Decreto-Lei n.º 81-C/2017</code> (BdP Supervision)</td>
+                  <td><strong>ICV (Tied):</strong> Paid solely by contracted banks (€0 consumer fee), legally barred from calling themselves "independent," and exposed to completion/panel/cross-sell incentives. <strong>ICNV (Non-Tied):</strong> Paid solely by client—the only legally independent class—but faces narrower Portuguese bank portal coverage. Transparency comes from disclosing category, full panel, and incentives explicitly before engagement.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Real Estate Brokerage<br />(AMI &amp; <em>Partilha</em>)</strong></td>
+                  <td><code>Lei n.º 15/2013</code> (IMPIC) &amp; AML <code>Lei 83/2017</code></td>
+                  <td>Typical seller fees run ~5% + 23% VAT (6.15%). So-called "free" buyer representation reliant on 50/50 <em>partilha</em> splits creates hidden bias against private (<em>particular</em>) or non-splitting listings and aligns commission size with higher prices.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Legal Acts<br />(Reserved Practice)</strong></td>
+                  <td><code>Lei n.º 10/2024</code> (revoked Lei 49/2004)</td>
+                  <td>Drafting/amending CPCVs, Powers of Attorney, tax representation, and title opinions are legally reserved to enrolled <em>Advogados</em> and <em>Solicitadores</em>. We never draft legal deeds or take referral kickbacks from legal counsel.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Ancillary Services &amp; Data</strong></td>
+                  <td>ASF Insurance · OCC Tax · RGPD / CNPD</td>
+                  <td>Certified tax filings require OCC; insurance mediation requires ASF. All inspections, legal mandates, and valuations remain direct client engagements with <strong>zero undisclosed kickbacks</strong> and zero lead-broker resale.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
