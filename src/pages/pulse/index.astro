@@ -48,12 +48,12 @@ function getTone(status: string): DotTone {
       <!-- Quiet Architectural Underline Filter Tabs -->
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem;">
         <div class="chapter-tabs" role="group" aria-label="Filter indicators by category" style="margin-bottom: 0; flex: 1 1 auto;">
-          <button type="button" class="chapter-tab" data-filter="all" aria-selected="true">
+          <button type="button" class="chapter-tab" data-filter="all" aria-pressed="true">
             All <span class="mono" style="font-size: 0.72rem; opacity: 0.7;">({pulseData.items.length})</span>
           </button>
           {
             grouped.map((g) => (
-              <button type="button" class="chapter-tab" data-filter={g.id} aria-selected="false">
+              <button type="button" class="chapter-tab" data-filter={g.id} aria-pressed="false">
                 {g.title.split('&')[0].trim()}
                 <span class="mono" style="font-size: 0.72rem; opacity: 0.7;">({g.items.length})</span>
               </button>
@@ -151,7 +151,7 @@ function getTone(status: string): DotTone {
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           const target = tab.getAttribute('data-filter');
-          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
           groups.forEach((g) => {
             const show = target === 'all' || g.getAttribute('data-group') === target;
             g.style.display = show ? 'grid' : 'none';

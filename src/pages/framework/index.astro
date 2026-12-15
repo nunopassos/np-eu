@@ -716,6 +716,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         tabs.forEach((t) => {
           const active = t.getAttribute('data-chapter') === chapter;
           t.setAttribute('aria-selected', String(active));
+          t.tabIndex = active ? 0 : -1;
         });
         panels.forEach((p) => {
           p.hidden = p.id !== `fpanel-${chapter}`;
@@ -726,10 +727,26 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         }
       }
 
-      tabs.forEach((t) => {
+      const tabArr = Array.from(tabs);
+      tabArr.forEach((t, idx) => {
+        t.tabIndex = idx === 0 ? 0 : -1;
         t.addEventListener('click', () => {
           const ch = t.getAttribute('data-chapter');
           if (ch) activate(ch);
+        });
+        t.addEventListener('keydown', (e) => {
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabArr.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabArr.length) % tabArr.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabArr.length - 1;
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            const nextTab = tabArr[nextIdx];
+            const ch = nextTab.getAttribute('data-chapter');
+            if (ch) activate(ch);
+            nextTab.focus();
+          }
         });
       });
 

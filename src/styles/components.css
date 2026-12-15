@@ -2103,9 +2103,34 @@ textarea:focus {
   color: var(--ink-primary);
 }
 
-.chapter-tab[aria-selected='true'] {
+.chapter-tab[aria-selected='true'],
+.chapter-tab[aria-pressed='true'] {
   color: var(--ink-primary);
   border-bottom-color: var(--accent);
+}
+
+/* Visual Prioritization Tiers (Obsidian Primary KPI & Subtle Pine Output Surface) */
+.kpi-primary {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #f6f5f1;
+}
+
+.kpi-primary .eyebrow {
+  color: var(--brass-bright);
+}
+
+.kpi-primary .card__value {
+  color: #f6f5f1;
+}
+
+.kpi-primary .field-hint {
+  color: #b8c0bc;
+}
+
+.surface--priority {
+  background-color: #f2f6f5;
+  border-color: var(--brass-border);
 }
 
 .chapter-tab__num {

@@ -1,56 +1,55 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
 import { siteConfig } from '../../config/site';
 
 const { contact } = siteConfig;
+const isPreReg = siteConfig.mode === 'pre-registration';
 ---
 
 <BaseLayout
-  title="Contact & Orientation Inquiry — Nuno Passos"
-  description="Hybrid cross-border contact desk for Portugal relocation, financing mechanics, and real estate orientation. Zero document uploads, zero lead resale, and RGPD transparency."
+  title="Contact — Nuno Passos"
+  description="Direct inquiry for Portugal relocation, mortgage preparation, and property sequencing. Private, zero document uploads, zero lead resale."
   canonicalPath="/contact/"
 >
   <section class="page-header">
     <div class="container page-header__inner">
-      <p class="eyebrow">Hybrid Inquiry Desk · Response: {contact.responseWindow}</p>
-      <h1>Contact &amp; Orientation Brief</h1>
+      <p class="eyebrow" style="color: var(--accent);">Direct Inquiry · Reply: {contact.responseWindow}</p>
+      <h1>Share Your Situation</h1>
       <p class="lead">
-        Share a structured summary of your residency corridor, financing or cash timeline, and target horizon.
-        All submissions stay private—never forwarded to third-party lead pools or affiliate networks.
+        Tell us where you are moving from, whether you are buying with a mortgage or cash, and your target timeline.
+        Everything you share stays private—never passed to lead pools or third-party brokers.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container" style="display: grid; gap: 1.75rem;">
-      <RegulatoryNotice />
-
-      <aside class="callout callout--risk" aria-label="Document security warning">
-        <span class="callout__title">Do Not Send Passports, Tax Returns, Bank Statements, or Health Records Here</span>
-        <p style="font-size: 0.87rem;">
-          This page transmits initial non-sensitive orientation details only. Never attach passports, NIF certificates,
-          income filings, or life-insurance medical notes (GDPR Art. 9 special-category data) into public web forms or
-          unencrypted emails.
+      <aside class="callout callout--warn" aria-label="Scope and privacy note">
+        <span class="callout__title">Before you write: Scope &amp; document privacy</span>
+        <p style="font-size: 0.88rem;">
+          {isPreReg
+            ? 'Regulatory registrations with Portuguese authorities are currently in progress, so replies cover general preparation and sequencing only—not personalized credit, brokerage, insurance, or legal advice.'
+            : 'Initial messages are for orientation only and do not constitute formal credit, brokerage, or legal advice.'}{' '}
+          <strong>Please do not include passports, tax returns, bank statements, or health records</strong> in this form
+          or unencrypted email.
         </p>
       </aside>
 
       <div id="inquiry" class="workbench-grid">
         <form id="contact-form" class="card" style="gap: 1rem;">
           <div class="card__meta">
-            <h2 style="font-size: 1.35rem;">Structured Situation Brief</h2>
-            <StatusBadge label="Direct Channel" tone="ok" />
+            <h2 style="font-size: 1.32rem;">Situation Summary</h2>
+            <span class="status-dot status-dot--ok">Private &amp; Direct</span>
           </div>
 
           <div class="field-row">
             <div class="field-group">
-              <label class="field-label" for="ct-name">Full Name</label>
-              <input id="ct-name" name="name" type="text" required autocomplete="name" placeholder="Jane Doe" />
+              <label class="field-label" for="ct-name">Your Name</label>
+              <input id="ct-name" name="name" type="text" required autocomplete="name" placeholder="Full name" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="ct-email">Reply Email</label>
-              <input id="ct-email" name="email" type="email" required autocomplete="email" placeholder="name@example.com" />
+              <label class="field-label" for="ct-email">Email Address</label>
+              <input id="ct-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
             </div>
           </div>
 

@@ -201,7 +201,7 @@ import { siteConfig } from '../../config/site';
         <div style="display: grid; gap: 1.25rem;" aria-live="polite">
           <!-- Headline Metrics -->
           <div id="kpi-grid" class="grid grid--3">
-            <article class="card">
+            <article class="card kpi-primary">
               <span class="eyebrow">Total Cash-to-Close</span>
               <div id="out-total-cash" class="card__value tabular">€157,880</div>
               <span id="out-cash-pct-price" class="field-hint tabular">39.5% of price</span>
@@ -497,7 +497,7 @@ import { siteConfig } from '../../config/site';
           </div>
 
           <div class="grid grid--2">
-            <article class="card">
+            <article class="card surface--priority">
               <span class="eyebrow">Verdict</span>
               <div id="rd-verdict" class="card__value" style="font-size: 1.22rem;">High Deposit &amp; Timeline Exposure</div>
               <div>
@@ -547,6 +547,8 @@ import { siteConfig } from '../../config/site';
       const isCash = target === 'cash';
       tabCash.setAttribute('aria-selected', String(isCash));
       tabReady.setAttribute('aria-selected', String(!isCash));
+      tabCash.tabIndex = isCash ? 0 : -1;
+      tabReady.tabIndex = !isCash ? 0 : -1;
       panelCash.style.display = isCash ? 'grid' : 'none';
       panelReady.style.display = !isCash ? 'grid' : 'none';
       if (updateHash) {
@@ -556,6 +558,16 @@ import { siteConfig } from '../../config/site';
 
     tabCash.addEventListener('click', () => switchTab('cash'));
     tabReady.addEventListener('click', () => switchTab('readiness'));
+    [tabCash, tabReady].forEach((tab) => {
+      tab.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          const next = tab === tabCash ? 'readiness' : 'cash';
+          switchTab(next);
+          (next === 'cash' ? tabCash : tabReady).focus();
+        }
+      });
+    });
 
     const g = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement;
 
