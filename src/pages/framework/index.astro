@@ -14,8 +14,9 @@ import Icon from '../../components/Icon.astro';
       <p class="eyebrow" style="color: var(--brass-strong);">Operational Blueprint · Portugal Hub · EU Context</p>
       <h1>Cross-Border Execution Framework</h1>
       <p class="lead">
-        Two parallel jurisdictions—Origin and Portugal—must converge cleanly before the CPCV Risk Gate. Scan the
-        swimlane diagram below, then inspect each gate in order.
+        Two parallel jurisdictions—Origin and Portugal—must converge cleanly before you sign a binding deposit contract
+        (<em>CPCV</em>). Scan the swimlane diagram below, then inspect each gate or jump to the{' '}
+        <a href="#glossary">Portugal-to-International Translation Key</a>.
       </p>
     </div>
   </section>
@@ -31,7 +32,7 @@ import Icon from '../../components/Icon.astro';
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
             <StatusBadge label="Origin Track" tone="neutral" />
-            <StatusBadge label="CPCV Risk Gate" tone="warn" />
+            <StatusBadge label="Deposit Risk Gate (CPCV)" tone="warn" />
             <StatusBadge label="Binding Closing" tone="ok" />
           </div>
         </div>
@@ -42,7 +43,7 @@ import Icon from '../../components/Icon.astro';
             width="920"
             height="226"
             role="img"
-            aria-label="Dual-track cross-border timeline showing Origin Country and Portugal tasks converging at the CPCV Risk Gate and Closing Deed"
+            aria-label="Dual-track cross-border timeline showing Origin Country and Portugal tasks converging at the Deposit Risk Gate (CPCV) and Closing Deed"
             style="width: 100%; min-width: 720px; height: auto;"
           >
             <!-- Swimlane Backgrounds -->
@@ -54,12 +55,12 @@ import Icon from '../../components/Icon.astro';
             <text x="16" y="50" font-family="Inter, sans-serif" font-size="11" fill="#3A4656">Docs, Apostilles &amp; FX</text>
 
             <text x="16" y="138" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#7B592F" letter-spacing="0.06em">PORTUGAL / EU</text>
-            <text x="16" y="154" font-family="Inter, sans-serif" font-size="11" fill="#3A4656">NIF, Bank, Credit &amp; Deed</text>
+            <text x="16" y="154" font-family="Inter, sans-serif" font-size="11" fill="#3A4656">Tax ID, Bank, Loan &amp; Deed</text>
 
-            <!-- CPCV RISK GATE VERTICAL LINE -->
+            <!-- DEPOSIT RISK GATE VERTICAL LINE -->
             <line x1="518" y1="4" x2="518" y2="220" stroke="#8E5912" stroke-width="2" stroke-dasharray="5 4" />
-            <rect x="462" y="0" width="112" height="20" rx="4" fill="#FDF5E6" stroke="#E8CFA2" />
-            <text x="518" y="13.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8E5912">CPCV RISK GATE</text>
+            <rect x="448" y="0" width="140" height="20" rx="4" fill="#FDF5E6" stroke="#E8CFA2" />
+            <text x="518" y="13.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#8E5912">DEPOSIT GATE (CPCV)</text>
 
             <!-- Origin Track Nodes -->
             <rect x="166" y="28" width="144" height="50" rx="5" fill="#FFFFFF" stroke="#C9C4B8" />
@@ -87,28 +88,28 @@ import Icon from '../../components/Icon.astro';
 
             <!-- Portugal Track Nodes -->
             <rect x="166" y="134" width="144" height="54" rx="5" fill="#F7F1E7" stroke="#DFCDAE" />
-            <text x="178" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121E2E">00 · NIF &amp; PT Bank</text>
-            <text x="178" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#7B592F">Branch visit + VoP IBAN</text>
+            <text x="178" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121E2E">00 · Tax ID &amp; Bank</text>
+            <text x="178" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#7B592F">NIF · Branch + Payee check</text>
 
             <line x1="310" y1="161" x2="338" y2="161" stroke="#9A7342" stroke-width="1.6" />
             <polygon points="338,157 346,161 338,165" fill="#9A7342" />
 
             <rect x="346" y="134" width="150" height="54" rx="5" fill="#FDF5E6" stroke="#E8CFA2" />
             <text x="358" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#8E5912">Pre-Approval &amp; Title</text>
-            <text x="358" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8E5912">45% DSTI + Simplex check</text>
+            <text x="358" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8E5912">45% Cap + Permit Audit</text>
 
             <line x1="496" y1="161" x2="532" y2="161" stroke="#8E5912" stroke-width="1.8" />
             <polygon points="532,157 540,161 532,165" fill="#8E5912" />
 
             <rect x="540" y="134" width="166" height="54" rx="5" fill="#FFFFFF" stroke="#13294B" stroke-width="1.4" />
-            <text x="552" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121E2E">PAI Appraisal &amp; FINE</text>
-            <text x="552" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#3A4656">Approval FINE + 7d wait</text>
+            <text x="552" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121E2E">Appraisal &amp; Loan Offer</text>
+            <text x="552" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#3A4656">Binding Offer + 7d wait</text>
 
             <line x1="706" y1="161" x2="734" y2="161" stroke="#1C5A3F" stroke-width="1.8" />
             <polygon points="734,157 742,161 734,165" fill="#1C5A3F" />
 
             <rect x="742" y="134" width="162" height="54" rx="5" fill="#ECF6F1" stroke="#C0E0D0" stroke-width="1.5" />
-            <text x="754" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1C5A3F">Deed &amp; IMT DUC</text>
+            <text x="754" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1C5A3F">Closing Deed &amp; Tax</text>
             <text x="754" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1C5A3F">Ownership + Registry</text>
           </svg>
         </div>
@@ -120,7 +121,7 @@ import Icon from '../../components/Icon.astro';
     <div class="container framework-layout">
       <nav class="framework-nav" aria-label="Framework section index">
         <span class="framework-nav__heading">Roadmap</span>
-        <a href="#stage-zero">00 · NIF &amp; Branch Banking</a>
+        <a href="#stage-zero">00 · Tax ID (NIF) &amp; Banking</a>
         <a href="#ladder">01 · Mortgage Approval Ladder</a>
         <a href="#paperwork">02 · Apostilles &amp; Translations</a>
         <a href="#eu-vs-pt">03 · EU Law vs. PT Reality</a>
@@ -128,6 +129,7 @@ import Icon from '../../components/Icon.astro';
         <a href="#insurance">05 · Insurance (Health, Property &amp; Life)</a>
         <a href="#governance">06 · Incentives &amp; Boundaries</a>
         <a href="#lender-matrix">07 · Lender Matrix &amp; EU Peers</a>
+        <a href="#glossary">08 · PT Terms Translation Key</a>
       </nav>
 
       <div class="timeline-rail">
@@ -639,6 +641,108 @@ import Icon from '../../components/Icon.astro';
             <p class="field-hint">
               Benchmarks are general structural ranges for orientation only—always verify regional rates and individual lender underwriting locally.
             </p>
+          </div>
+        </section>
+
+        <!-- 08: PORTUGAL-TO-INTERNATIONAL TRANSLATION KEY -->
+        <section id="glossary" class="framework-block" style="position: relative;">
+          <span class="timeline-node" aria-hidden="true">08</span>
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <span class="icon-badge icon-badge--info" style="margin-top: 0.15rem;">
+              <Icon name="book" size={18} />
+            </span>
+            <div style="display: grid; gap: 0.35rem;">
+              <p class="eyebrow">Stage 08 · Plain-English Reference</p>
+              <h2>Portugal-to-International Translation Key</h2>
+              <p>
+                Portuguese banks, agents, and notaries use specific legal terms that often look like English concepts
+                but work differently in practice. Use this key whenever you review local paperwork.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Portuguese Paperwork Term</th>
+                  <th>Plain-English Meaning</th>
+                  <th>How It Differs From US / UK / International Norms</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>NIF</strong><br /><small class="mono" style="color: var(--ink-muted);">Número de Identificação Fiscal</small></td>
+                  <td>Portuguese Tax ID Number</td>
+                  <td>Required before almost everything (banking, leases, utilities, buying). Holding a NIF alone does <strong>not</strong> make you a Portuguese tax resident.</td>
+                </tr>
+                <tr>
+                  <td><strong>CPCV</strong><br /><small class="mono" style="color: var(--ink-muted);">Contrato-Promessa de Compra e Venda</small></td>
+                  <td>Binding Deposit / Promissory Contract</td>
+                  <td>Unlike a US inspection-contingency offer or UK "subject to contract", signing commits a non-refundable 10%–30% deposit (<em>sinal</em>) unless explicit exit clauses are drafted.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sinal</strong></td>
+                  <td>Binding Deposit</td>
+                  <td>Paid directly to the seller at CPCV (not a neutral escrow company). If buyer defaults, seller keeps it; if seller defaults, buyer is legally owed <strong>double</strong> the deposit.</td>
+                </tr>
+                <tr>
+                  <td><strong>FINE</strong><br /><small class="mono" style="color: var(--ink-muted);">Simulação vs. Aprovação</small></td>
+                  <td>EU Standardized Mortgage Sheet (ESIS)</td>
+                  <td>Issued twice: <em>FINE de simulação</em> is a non-binding estimate; only <em>FINE de aprovação</em> + draft contract binds the bank (≥30d) and starts the 7-day cooling-off period.</td>
+                </tr>
+                <tr>
+                  <td><strong>IMT &amp; DUC</strong></td>
+                  <td>Property Transfer Tax &amp; Tax Payment Slip</td>
+                  <td>Paid upfront <strong>before</strong> signing the closing deed via a Portuguese tax slip (<em>DUC</em>)—never rolled into the mortgage.</td>
+                </tr>
+                <tr>
+                  <td><strong>VPT</strong><br /><small class="mono" style="color: var(--ink-muted);">Valor Patrimonial Tributário</small></td>
+                  <td>Official Tax-Assessed Value</td>
+                  <td>Shown on the property's tax record (<em>Caderneta Predial</em>). Annual property tax (IMI) uses VPT; transfer tax uses the <strong>higher</strong> of price or VPT.</td>
+                </tr>
+                <tr>
+                  <td><strong>Simplex</strong><br /><small class="mono" style="color: var(--ink-muted);">DL 10/2024 Reform</small></td>
+                  <td>2024 Municipal Licensing Reform</td>
+                  <td>Notaries no longer verify habitability licenses at closing deeds—meaning your lawyer must independently verify municipal legality <strong>before</strong> you sign a deposit contract.</td>
+                </tr>
+                <tr>
+                  <td><strong>Escritura / DPA</strong></td>
+                  <td>Final Closing Deed</td>
+                  <td>The formal transfer of title signed before a notary, lawyer, or <em>Casa Pronta</em> registry desk. Ownership transfers at signing, followed by land registry filing.</td>
+                </tr>
+                <tr>
+                  <td><strong>Conta-Cliente</strong></td>
+                  <td>Lawyer's Bar-Regulated Trust Account</td>
+                  <td>Closest Portuguese equivalent to holding funds conditionally—regulated by the Portuguese Bar Association (OA), but distinct from US/UK third-party insured escrow companies.</td>
+                </tr>
+                <tr>
+                  <td><strong>Advogado vs. Solicitador</strong></td>
+                  <td>Bar Lawyer vs. Licensed Conveyancing Practitioner</td>
+                  <td>Do not confuse <em>Solicitador</em> (OSAE) with a UK/IE "solicitor". Both handle conveyancing under <code>Lei 10/2024</code>, while full litigation/complex tax defense belongs to an <em>Advogado</em> (OA).</td>
+                </tr>
+                <tr>
+                  <td><strong>CRC</strong><br /><small class="mono" style="color: var(--ink-muted);">Central de Responsabilidades de Crédito</small></td>
+                  <td>Bank of Portugal Credit Registry</td>
+                  <td>Tracks active loans and unused credit-card limits—there is <strong>no</strong> US-style hard-inquiry score penalty for comparing Portuguese banks in parallel.</td>
+                </tr>
+                <tr>
+                  <td><strong>AIMI &amp; Mais-Valias</strong></td>
+                  <td>Wealth Property Surcharge &amp; Capital Gains Tax</td>
+                  <td>AIMI applies above €600k VPT per individual (€0 allowance for companies); 50% of net property capital gains are taxed at progressive rates (keep 12-year NIF invoices for works).</td>
+                </tr>
+                <tr>
+                  <td><strong>ICV vs. ICNV</strong></td>
+                  <td>Tied vs. Independent Credit Intermediary</td>
+                  <td>An <strong>ICV</strong> is paid solely by contracted banks (and legally cannot call itself "independent"); an <strong>ICNV</strong> is paid solely by clients.</td>
+                </tr>
+                <tr>
+                  <td><strong>SNS &amp; Número de Utente</strong></td>
+                  <td>Public Health Service &amp; Patient ID</td>
+                  <td>Available once you hold residency (or via EU/UK <strong>Form S1</strong> for state pensioners). Distinct from private visa health insurance required at consulate filing.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
       </div>

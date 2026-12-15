@@ -21,8 +21,9 @@ import { siteConfig } from '../../config/site';
       </div>
       <h1>Cash-to-Close &amp; Readiness Planner</h1>
       <p class="lead">
-        Estimate your real upfront liquidity, 2026/2027 IMT, and 45% debt-service capacity—or run a 60-second
-        pre-CPCV sequence check before committing a deposit.
+        Estimate your real upfront liquidity, 2026/2027 property transfer tax (IMT), and 45% debt-service capacity—or
+        run a 60-second readiness check before paying a binding deposit.{' '}
+        <a href="/framework/#glossary" style="font-size: 0.92rem;">Need a quick key to Portuguese terms? &rarr;</a>
       </p>
     </div>
   </section>
@@ -39,7 +40,7 @@ import { siteConfig } from '../../config/site';
             aria-selected="true"
             aria-controls="panel-cash"
           >
-            1. Cash-to-Close &amp; DSTI
+            1. Cash-to-Close &amp; Debt Cap
           </button>
           <button
             id="tab-btn-readiness"
@@ -49,7 +50,7 @@ import { siteConfig } from '../../config/site';
             aria-selected="false"
             aria-controls="panel-readiness"
           >
-            2. Pre-CPCV Readiness Check
+            2. Pre-Deposit Readiness Check
           </button>
         </div>
 
@@ -90,11 +91,11 @@ import { siteConfig } from '../../config/site';
           <div class="field-group">
             <label class="field-label" for="inp-profile">Buyer Tax Residency &amp; Property Purpose</label>
             <select id="inp-profile" name="profile">
-              <option value="non-resident" selected>Never PT Tax-Resident — 7.5% Flat IMT (DL 97/2026)</option>
-              <option value="non-resident-exempt">Former PT Resident or Mixed Comunhão Spouse — Progressive IMT (Circ. 40131/2026)</option>
-              <option value="resident-hpp">PT Tax Resident — Primary Home (HPP)</option>
-              <option value="resident-jovem">PT Tax Resident ≤35 — IMT Jovem (1st Home HPP)</option>
-              <option value="resident-secondary">PT Tax Resident — Secondary / Rental</option>
+              <option value="non-resident" selected>Never PT Tax-Resident — 7.5% Flat Transfer Tax (IMT)</option>
+              <option value="non-resident-exempt">Former PT Resident or Married Joint-Property Couple — Progressive IMT (Circ. 40131/2026)</option>
+              <option value="resident-hpp">PT Tax Resident — Primary Residence (HPP)</option>
+              <option value="resident-jovem">PT Tax Resident ≤35 — Youth 1st-Home Exemption (IMT Jovem)</option>
+              <option value="resident-secondary">PT Tax Resident — Secondary / Rental Property</option>
             </select>
           </div>
 
@@ -104,7 +105,7 @@ import { siteConfig } from '../../config/site';
               <input id="inp-price" name="purchasePrice" type="number" min="25000" max="10000000" step="5000" value="400000" />
             </div>
             <div class="field-group">
-              <label class="field-label" for="inp-ltv">Requested LTV (%)</label>
+              <label class="field-label" for="inp-ltv">Requested Loan-to-Value / LTV (%)</label>
               <input id="inp-ltv" name="requestedLtvPct" type="number" min="0" max="100" step="5" value="70" />
               <span class="field-hint">0% = Cash purchase · Non-residents typically 60%–75%.</span>
             </div>
@@ -129,7 +130,7 @@ import { siteConfig } from '../../config/site';
                   <label class="field-label" for="inp-year">Tax Year Schedule</label>
                   <select id="inp-year" name="taxYear">
                     <option value="2026" selected>2026 · In Force</option>
-                    <option value="2027">2027 · OE 2027 (+2.3% Pending)</option>
+                    <option value="2027">2027 · State Budget Proposal (+2.3% Pending)</option>
                   </select>
                 </div>
                 <div class="field-group">
@@ -143,9 +144,9 @@ import { siteConfig } from '../../config/site';
 
               <div class="field-row">
                 <div class="field-group">
-                  <label class="field-label" for="inp-vpt">Caderneta VPT (€, optional)</label>
+                  <label class="field-label" for="inp-vpt">Official Tax Value / VPT (€, optional)</label>
                   <input id="inp-vpt" name="vpt" type="number" min="0" max="10000000" step="1000" value="0" />
-                  <span class="field-hint">Tax applies to max(Price, VPT).</span>
+                  <span class="field-hint">Transfer tax applies to max(Price, Official Tax Value).</span>
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="inp-fees">Est. Deed, Registry &amp; Bank Fees (€)</label>
@@ -156,9 +157,9 @@ import { siteConfig } from '../../config/site';
               <div id="mortgage-adv-fields" style="display: grid; gap: 0.85rem;">
                 <div class="field-row">
                   <div class="field-group">
-                    <label class="field-label" for="inp-valuation-pct">CMVM Appraisal vs. Price (%)</label>
+                    <label class="field-label" for="inp-valuation-pct">Bank Appraisal vs. Price (%)</label>
                     <input id="inp-valuation-pct" name="bankValuationPct" type="number" min="50" max="120" step="1" value="100" />
-                    <span class="field-hint">Try 90% to model an appraisal gap.</span>
+                    <span class="field-hint">Try 90% to model a low bank valuation.</span>
                   </div>
                   <div class="field-group">
                     <label class="field-label" for="inp-term">Requested Loan Term (Years)</label>
@@ -168,7 +169,7 @@ import { siteConfig } from '../../config/site';
 
                 <div class="field-row">
                   <div class="field-group">
-                    <label class="field-label" for="inp-rate-type">Rate Structure (BdP Shock)</label>
+                    <label class="field-label" for="inp-rate-type">Rate Structure (Central Bank Stress Shock)</label>
                     <select id="inp-rate-type" name="rateStructure">
                       <option value="variable" selected>Variable (+1.50 pp shock)</option>
                       <option value="mixed-5">Mixed ≤5y Fixed (+1.50 pp shock)</option>
@@ -177,7 +178,7 @@ import { siteConfig } from '../../config/site';
                     </select>
                   </div>
                   <div class="field-group">
-                    <label class="field-label" for="inp-rate">Initial Interest Rate / TAN (%)</label>
+                    <label class="field-label" for="inp-rate">Initial Annual Rate / TAN (%)</label>
                     <input id="inp-rate" name="interestRatePct" type="number" min="0" max="15" step="0.05" value="4.15" />
                   </div>
                 </div>
@@ -395,27 +396,27 @@ import { siteConfig } from '../../config/site';
       >
         <form id="readiness-form" class="card" style="gap: 0.95rem;">
           <div class="card__meta">
-            <h2 style="font-size: 1.3rem;">Pre-CPCV Sequence Check</h2>
+            <h2 style="font-size: 1.3rem;">Pre-Deposit Sequence Check</h2>
             <span class="eyebrow">4 Gates</span>
           </div>
 
           <div class="field-group">
             <label class="field-label" for="rd-financing">1. Purchase Financing Stage</label>
             <select id="rd-financing">
-              <option value="online-sim-only" selected>Online simulator / FINE de simulação only</option>
+              <option value="online-sim-only" selected>Online simulator / non-binding estimate (Simulation FINE) only</option>
               <option value="no-bank-contact">No Portuguese bank contact yet</option>
               <option value="underwritten-pre-approval">Written underwritten pre-approval</option>
-              <option value="binding-fine">Approval FINE (FINE de aprovação + minuta) issued</option>
+              <option value="binding-fine">Binding loan offer (Approval FINE + draft contract) issued</option>
               <option value="cash-buyer">100% Cash purchase (no mortgage)</option>
             </select>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="rd-nif">2. Portuguese NIF &amp; Portal Access</label>
+            <label class="field-label" for="rd-nif">2. Portuguese Tax ID (NIF) &amp; Tax Portal Access</label>
             <select id="rd-nif">
-              <option value="none">No Portuguese NIF for all buyers/spouses yet</option>
-              <option value="nif-only" selected>Have NIF, but Portal senha / notifications unconfirmed</option>
-              <option value="nif-and-portal">All buyers have NIF + active Portal das Finanças access</option>
+              <option value="none">No Portuguese tax ID (NIF) for all buyers/spouses yet</option>
+              <option value="nif-only" selected>Have tax ID (NIF), but online tax portal password unconfirmed</option>
+              <option value="nif-and-portal">All buyers have tax ID (NIF) + active online tax portal access</option>
             </select>
           </div>
 
@@ -451,7 +452,7 @@ import { siteConfig } from '../../config/site';
 
           <div class="field-row">
             <div class="field-group">
-              <label class="field-label" for="rd-licensing">6. Urban Licensing Audit</label>
+              <label class="field-label" for="rd-licensing">6. Municipal Building &amp; Permit Audit</label>
               <select id="rd-licensing">
                 <option value="unverified" selected>Not yet verified</option>
                 <option value="pending-review">Lawyer reviewing</option>
@@ -459,11 +460,11 @@ import { siteConfig } from '../../config/site';
               </select>
             </div>
             <div class="field-group">
-              <label class="field-label" for="rd-cpcv">7. CPCV &amp; Deposit Position</label>
+              <label class="field-label" for="rd-cpcv">7. Deposit Contract (CPCV) Status</label>
               <select id="rd-cpcv">
                 <option value="searching" selected>Still searching</option>
-                <option value="draft-with-financing-clause">Draft WITH exit clause</option>
-                <option value="draft-no-financing-clause">Draft WITHOUT exit clause</option>
+                <option value="draft-with-financing-clause">Draft WITH financing exit clause</option>
+                <option value="draft-no-financing-clause">Draft WITHOUT financing exit clause</option>
                 <option value="already-signed">Already signed</option>
               </select>
             </div>
@@ -480,7 +481,7 @@ import { siteConfig } from '../../config/site';
             </div>
             <div id="gate-tile-2" class="gate-tile" data-state="warn">
               <span class="gate-tile__num">Gate 02</span>
-              <span class="gate-tile__name">NIF &amp; Bank</span>
+              <span class="gate-tile__name">Tax ID &amp; Bank</span>
               <span id="gate-status-2" class="gate-tile__status">Watch</span>
             </div>
             <div id="gate-tile-3" class="gate-tile" data-state="warn">
@@ -490,7 +491,7 @@ import { siteConfig } from '../../config/site';
             </div>
             <div id="gate-tile-4" class="gate-tile" data-state="risk">
               <span class="gate-tile__num">Gate 04</span>
-              <span class="gate-tile__name">Title &amp; CPCV</span>
+              <span class="gate-tile__name">Title &amp; Deposit</span>
               <span id="gate-status-4" class="gate-tile__status">Blocker</span>
             </div>
           </div>
@@ -732,8 +733,8 @@ import { siteConfig } from '../../config/site';
       if (inp.profile === 'non-resident' && res.potentialTwoYearImtRefund > 0) {
         refundCallout.style.display = 'grid';
         refundText.textContent =
-          `Compared to Resident HPP (${eur.format(res.comparableResidentHppImt)}), DL 97/2026 requires ${eur.format(res.potentialTwoYearImtRefund)} extra upfront cash. ` +
-          `Individuals relocating tax residency within 2 years—or leasing ≤ €2,300/mo starting within 6 months for 36 months over 5 years—may file a reclamação graciosa within 6 months of the qualifying event (Art. 17.º n.º 12 CIMT).`;
+          `Compared to a Resident Primary Residence (${eur.format(res.comparableResidentHppImt)}), DL 97/2026 requires ${eur.format(res.potentialTwoYearImtRefund)} extra upfront cash. ` +
+          `Individuals relocating tax residency within 2 years—or leasing ≤ €2,300/mo starting within 6 months for 36 months over 5 years—may file a formal tax refund claim (reclamação graciosa) within 6 months of the qualifying event (Art. 17.º n.º 12 CIMT).`;
       } else {
         refundCallout.style.display = 'none';
       }

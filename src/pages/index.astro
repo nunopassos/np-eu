@@ -23,7 +23,7 @@ const entryPaths: Array<{
     tag: 'Path 01 · Relocation & Visa',
     title: 'Moving to Portugal (D7 / D8 / EU)',
     summary:
-      'Sequence your NIF, in-person bank branch visit, and apostilled paperwork before consulate or viewing flights.',
+      'Sequence your Portuguese tax number (NIF), in-person bank branch visit, health cover, and apostilled paperwork before flights.',
     action: 'Start at Stage 0 Framework',
     href: '/framework/#stage-zero',
     icon: 'compass',
@@ -33,17 +33,17 @@ const entryPaths: Array<{
     tag: 'Path 02 · Financed Purchase',
     title: 'Buying Property With a Portuguese Mortgage',
     summary:
-      'Model real 2026/2027 IMT, 45% stress-tested DSTI, and bank appraisal shortfalls before committing a CPCV deposit.',
-    action: 'Open Cash & DSTI Simulator',
+      'Model real 2026/2027 property transfer tax (IMT), 45% stress-tested debt limits, and bank appraisal shortfalls before paying a deposit.',
+    action: 'Open Cash & Mortgage Simulator',
     href: '/planner/?preset=non-resident#cash',
     icon: 'landmark',
     tone: 'brass',
   },
   {
-    tag: 'Path 03 · Cash or Near CPCV',
-    title: 'Buying Cash or Reviewing a Draft CPCV',
+    tag: 'Path 03 · Cash or Draft Contract',
+    title: 'Buying Cash or Reviewing a Draft Deposit Contract (CPCV)',
     summary:
-      'Audit post-Simplex urban licensing, signature formalities, and realistic deposit protection before wiring capital.',
+      'Audit municipal building permits, notarized signature rules, and realistic deposit protection before wiring capital.',
     action: 'Run 4-Gate Readiness Check',
     href: '/planner/?preset=cash#readiness',
     icon: 'shield',
@@ -63,8 +63,8 @@ const sequenceSteps: Array<{
   {
     num: 'STAGE 00',
     time: 'Weeks 1–2',
-    title: 'NIF & Branch Banking',
-    note: 'Obtain your NIF cleanly and time your in-person PT bank visit so you never duplicate KYC.',
+    title: 'Tax ID (NIF) & Banking',
+    note: 'Obtain your tax number cleanly and time your in-person Portuguese bank visit so you never duplicate compliance.',
     href: '/framework/#stage-zero',
     icon: 'compass',
   },
@@ -77,10 +77,10 @@ const sequenceSteps: Array<{
     icon: 'file-check',
   },
   {
-    num: 'CPCV RISK GATE',
+    num: 'DEPOSIT RISK GATE',
     time: 'Weeks 6–9',
     title: 'Pre-Approval & Diligence',
-    note: 'Verify title, post-Simplex licensing, and financing conditions before signing a binding deposit.',
+    note: 'Verify legal title, municipal licensing, and financing exit clauses before signing a binding deposit contract (CPCV).',
     href: '/framework/#ladder',
     icon: 'alert',
     isGate: true,
@@ -88,8 +88,8 @@ const sequenceSteps: Array<{
   {
     num: 'STAGE 03',
     time: 'Closing',
-    title: 'Approval FINE & Deed',
-    note: 'Clear CMVM PAI appraisal, 7-day statutory reflection, IMT DUCs, and lifecycle tax planning.',
+    title: 'Binding Loan Offer & Deed',
+    note: 'Clear independent bank appraisal, 7-day statutory cooling-off period, transfer-tax payment slips, and closing deed.',
     href: '/framework/#lifecycle',
     icon: 'scale',
   },
@@ -122,7 +122,7 @@ const personSchema = {
         </h1>
         <p class="lead">
           International transactions rarely stall on headline rates. They stall on wrong-order banking, expired
-          apostilles, post-<em>Simplex</em> licensing gaps, and outdated tax assumptions.
+          apostilles, unverified municipal building permits, and outdated transfer-tax assumptions.
         </p>
         <div class="btn-row">
           <a href="/planner/" class="btn btn--primary">
@@ -146,7 +146,7 @@ const personSchema = {
             <span class="icon-badge icon-badge--info"><Icon name="compass" size={17} /></span>
             <div>
               <div class="hero-track__label">Day-Zero Onboarding</div>
-              <div class="hero-track__meta">NIF · In-person PT branch · VoP IBAN</div>
+              <div class="hero-track__meta">Tax ID (NIF) · In-person bank visit · Payee check</div>
             </div>
             <span class="hero-track__metric">Stage 0</span>
           </a>
@@ -155,7 +155,7 @@ const personSchema = {
             <span class="icon-badge icon-badge--brass"><Icon name="landmark" size={17} /></span>
             <div>
               <div class="hero-track__label">Credit &amp; Tax Feasibility</div>
-              <div class="hero-track__meta">BdP 45% DSTI · DL 97/2026 IMT · Circ. 40131</div>
+              <div class="hero-track__meta">45% Debt Cap · Transfer Tax (IMT) &amp; Exemptions</div>
             </div>
             <span class="hero-track__metric">7.5% / Ex.</span>
           </a>
@@ -163,8 +163,8 @@ const personSchema = {
           <a href="/planner/#readiness" class="hero-track">
             <span class="icon-badge icon-badge--warn"><Icon name="shield" size={17} /></span>
             <div>
-              <div class="hero-track__label">CPCV &amp; Legal Gate</div>
-              <div class="hero-track__meta">Post-Simplex title · Approval FINE · 7d wait</div>
+              <div class="hero-track__label">Deposit Contract (CPCV) Gate</div>
+              <div class="hero-track__meta">Permit audit · Binding loan offer · 7-day wait</div>
             </div>
             <span class="hero-track__metric">4 Gates</span>
           </a>
@@ -174,7 +174,7 @@ const personSchema = {
             <Icon name="lock" size={13} />
             100% browser-local tools
           </span>
-          <a href="/pulse/" style="text-decoration: none; font-weight: 500;">21 live rules &rarr;</a>
+          <a href="/framework/#glossary" style="text-decoration: none; font-weight: 500;">PT Terms Key &rarr;</a>
         </div>
       </aside>
     </div>
@@ -278,9 +278,9 @@ const personSchema = {
             <div class="field-group">
               <label class="field-label" for="rf-tax">2. Portuguese Tax Residency History</label>
               <select id="rf-tax">
-                <option value="non-resident" selected>Never PT tax-resident (DL 97/2026 · 7.5% flat IMT)</option>
-                <option value="non-resident-exempt">Former PT resident or mixed comunhão spouse (Circ. 40131/2026)</option>
-                <option value="resident-hpp">Already PT tax-resident (Primary home HPP)</option>
+                <option value="non-resident" selected>Never PT tax-resident (7.5% flat transfer tax)</option>
+                <option value="non-resident-exempt">Former PT tax resident or married joint-property couple (exempt from 7.5%)</option>
+                <option value="resident-hpp">Already PT tax-resident (buying primary residence)</option>
               </select>
             </div>
 
@@ -296,7 +296,7 @@ const personSchema = {
             <div class="field-group">
               <label class="field-label" for="rf-timeline">4. Target Timeline</label>
               <select id="rf-timeline">
-                <option value="urgent" selected>Viewing / signing CPCV within 60 days</option>
+                <option value="urgent" selected>Viewing / signing deposit contract (CPCV) within 60 days</option>
                 <option value="planned">3–9 months out (planning ahead)</option>
               </select>
             </div>
@@ -314,8 +314,8 @@ const personSchema = {
               <a id="rf-planner-cta" href="/planner/?profile=non-resident&ltv=70&corridor=uk-us-other#cash" class="btn btn--primary btn--sm">
                 Open Pre-Filled Planner &rarr;
               </a>
-              <a href="/framework/" class="btn btn--secondary btn--sm">
-                Inspect Full Swimlane
+              <a href="/framework/#glossary" class="btn btn--secondary btn--sm">
+                PT Terms Translation Key
               </a>
             </div>
           </div>
@@ -346,82 +346,82 @@ const personSchema = {
         // Step 1: NIF & Bank timing
         if (mode === 'visa') {
           steps.push({
-            t: 'Obtain NIF & open a funded PT bank account early',
+            t: 'Obtain your Portuguese tax ID (NIF) & open a funded bank account early',
             n: 'Consulates require a funded traditional PT bank account upfront (Revolut PT50 requires PT tax residency).',
           });
         } else if (mode === 'mortgage') {
           steps.push({
-            t: 'Get NIF now, but delay branch account until lender shortlist',
-            n: 'Your mortgage lender requires its own account—opening prematurely forces double in-person KYC.',
+            t: 'Get your tax ID (NIF) now, but wait to open a bank account until you shortlist lenders',
+            n: 'Your mortgage lender mandates its own account—opening prematurely forces duplicate in-person branch visits.',
           });
         } else {
           steps.push({
-            t: 'Get NIF + Portal senha & open PT settlement account',
-            n: 'Required before CPCV for clean IMT DUC payment and domestic cheque bancário at deed.',
+            t: 'Get your tax ID (NIF), tax portal password & Portuguese settlement account',
+            n: 'Required before signing a deposit contract for property transfer-tax payment slips and a Portuguese bank draft at closing.',
           });
         }
 
         // Step 2: Paperwork / Apostille
         if (origin === 'non-eu') {
           steps.push({
-            t: 'Start origin Hague Apostilles immediately (3–8 wk lead)',
-            n: 'Apostille civil/corporate docs in the issuing country first, then certify translations in Portugal.',
+            t: 'Start origin Hague Apostilles immediately (3–8 week lead time)',
+            n: 'Legalize civil/corporate documents in the issuing country first, then certify Portuguese translations inside Portugal.',
           });
         } else {
           steps.push({
-            t: 'Use EU Reg. 2016/1191 multilingual forms where applicable',
-            n: 'Civil records waive apostilles across EU/EEA; align 60–90 day bank statement freshness windows.',
+            t: 'Use EU multilingual civil forms where applicable (Reg. 2016/1191)',
+            n: 'EU civil records waive apostilles; align your 60–90 day bank statement freshness windows before underwriting.',
           });
         }
 
         // Step 3: Tax & Cash Strategy
         if (tax === 'non-resident-exempt') {
           steps.push({
-            t: 'Document Circular 40131/2026 progressive IMT exemption',
-            n: 'Gather prior PT tax residency proof or comunhão de bens marriage certificate to avoid 7.5% flat IMT.',
+            t: 'Document your progressive transfer-tax exemption (Circular 40131/2026)',
+            n: 'Gather prior PT tax-residency proof or joint-property marriage certificate to avoid the 7.5% flat non-resident rate.',
           });
         } else if (tax === 'non-resident') {
           steps.push({
-            t: 'Budget 7.5% flat IMT upfront (plus 2-year refund clock)',
-            n: 'Under DL 97/2026, budget 7.5% IMT upfront; if relocating within 2 years, claim refund via reclamação graciosa.',
+            t: 'Budget 7.5% flat transfer tax (IMT) upfront + track 2-year refund clock',
+            n: 'If you become a PT tax resident within 2 years (or lease under moderate-rent caps), claim the difference via a formal tax refund filing.',
           });
         } else {
           steps.push({
-            t: 'Model progressive HPP IMT & 45% BdP stress-tested DSTI',
-            n: 'Verify marginal HPP brackets (and IMT Jovem if ≤35) plus age-capped loan maturity.',
+            t: 'Model progressive primary-home transfer tax & 45% stress-tested debt limit',
+            n: 'Verify marginal brackets (plus Youth Exemption if ≤35) and Bank of Portugal age-capped loan maturity.',
           });
         }
 
-        // Step 4: Financing / Diligence / Insurance before CPCV
+        // Step 4: Financing / Diligence / Insurance before Deposit Contract
         if (mode === 'mortgage') {
           steps.push({
-            t: 'Clear Pre-Approval, Post-Simplex audit & life-insurance underwriting',
-            n: 'Never sign on a Stage 1 FINE de simulação; compare external ASF life/multi-risk policies early (DL 74-A/2017 Art. 11.º).',
+            t: 'Clear underwritten Pre-Approval, permit audit & mortgage life-insurance check',
+            n: 'Never sign a binding deposit contract (CPCV) on an online estimate; compare external life/home policies early (DL 74-A/2017 Art. 11.º).',
           });
         } else if (mode === 'cash') {
           steps.push({
-            t: 'Audit Post-Simplex licensing & arrange reconstruction-value Multi-Risk',
-            n: 'Verify title independently, use Art. 410.º n.º 3 CC signature recognition, and check condo fire/seismic cover (Art. 1429.º CC).',
+            t: 'Audit municipal building permits & arrange reconstruction-value home insurance',
+            n: 'Notaries no longer verify habitability licenses at closing; use notarized signatures (Art. 410.º n.º 3 CC) and check fire/seismic cover.',
           });
         } else {
           steps.push({
-            t: 'Secure €30k Schengen health cover, registered lease & SNS / S1 plan',
-            n: 'Consulates require private health/repatriation cover upfront; plan SNS (Número de Utente) or Form S1 after residency.',
+            t: 'Secure €30k Schengen health cover, registered lease & public health (SNS / S1) plan',
+            n: 'Consulates require private health/repatriation cover upfront; register for Portugal’s public SNS (or Form S1 for EU/UK pensioners) after residency.',
           });
         }
 
         // Step 5: Closing / Timeline
         if (timeline === 'urgent') {
           steps.push({
-            t: 'Hold deposit until 4-Gate Readiness Check passes',
-            n: 'With <60 days, use staged lawyer conta-cliente release where accepted and allow ≥7 days post-Approval FINE.',
+            t: 'Hold your deposit until the 4-Gate Readiness Check passes',
+            n: 'With <60 days, consider staged lawyer trust-account (conta-cliente) release and budget ≥7 days after your binding loan offer.',
           });
           badgeEl.className = 'badge badge--warn';
-          badgeEl.textContent = 'Tight Timeline · Guard CPCV';
+          badgeEl.textContent = 'Tight Timeline · Guard Deposit';
         } else {
           steps.push({
-            t: 'Sequence CMVM PAI appraisal, Approval FINE & 7-day wait',
-            n: '3–9 months gives clean headroom for parallel bank comparison (no CRC score penalty), ASF insurance quotes & lifecycle tax setup.',
+            t: 'Sequence independent bank appraisal, binding loan offer & 7-day cooling-off',
+            n: '3–9 months gives clean headroom for comparing banks in parallel (no US-style credit score penalty), insurance quotes & tax setup.',
           });
           badgeEl.className = 'badge badge--ok';
           badgeEl.textContent = 'Optimal Sequencing Window';
