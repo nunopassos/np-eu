@@ -2,74 +2,64 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PulseStrip from '../components/PulseStrip.astro';
-import RegulatoryNotice from '../components/RegulatoryNotice.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import { siteConfig } from '../config/site';
 
-const allBriefings = (await getCollection('briefings')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const featuredBriefings = allBriefings.slice(0, 3);
+const featuredBriefings = (await getCollection('briefings'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
 
-const failureModes = [
+const entryPaths = [
   {
-    code: '01 · DEPOSIT EXPOSURE',
-    title: 'Signing a CPCV Before Underwritten Approval & Valuation',
-    detail:
-      'Online mortgage calculators carry zero lender commitment. Signing a CPCV with a 10%–20% sinal before confirming collateral valuation, post-Simplex urban alignment, and the mandatory 7-day FINE reflection puts earnest money at forfeiture risk under Art. 442.º CC.',
-    ref: 'DL 74-A/2017 Art. 13.º · Art. 442.º CC',
+    tag: 'Path 01 · Relocation & Visa',
+    title: 'Moving to Portugal (D7 / D8 / EU)',
+    summary:
+      'Sequence your NIF, in-person bank branch visit, and apostilled paperwork before consulate or viewing flights.',
+    action: 'Start at Stage 0 Framework',
+    href: '/framework/#stage-zero',
   },
   {
-    code: '02 · DAY-ZERO SEQUENCE',
-    title: 'Opening the Wrong Bank Account—or Assuming Instant Onboarding',
-    detail:
-      'Under Lei 83/2017 and Aviso BdP 1/2022, non-resident accounts usually require in-person branch passport verification plus 1–4 weeks of central AML clearance. Opening at a random bank early frequently triggers double KYC when your final mortgage lender mandates its own account.',
-    ref: 'Aviso BdP 1/2022 · DL 44/2022',
+    tag: 'Path 02 · Financed Purchase',
+    title: 'Buying Property With a Portuguese Mortgage',
+    summary:
+      'Check real 2026/2027 IMT, 45% stress-tested DSTI, and bank appraisal shortfalls before signing a CPCV deposit.',
+    action: 'Run Mortgage Cash Simulator',
+    href: '/planner/?preset=non-resident#cash',
   },
   {
-    code: '03 · 2026 LIQUIDITY SHOCK',
-    title: 'Outdated Tax & Credit Capacity Models',
-    detail:
-      'Since May 2026, non-tax-residents face a 7.5% flat IMT from euro one (DL 97/2026), and since Aug 2026, Banco de Portugal lowered maximum stress-tested DSTI from 50% to 45% (Rec. 1/2026) while Euribor climbed ~100 bps.',
-    ref: 'DL 97/2026 · BdP Rec. 1/2026',
-  },
-  {
-    code: '04 · CROSS-BORDER FRICTION',
-    title: 'Out-of-Order Apostilles & Unverified Post-Simplex Titles',
-    detail:
-      'Portuguese deeds no longer enforce pre-closing licensing checks (DL 108/2026 is disclosure only), while origin-country Hague Apostilles must precede Portuguese lawyer/notary certified translation before time-sensitive income docs expire.',
-    ref: 'DL 108/2026 · DL 76-A/2006 Art. 38.º',
+    tag: 'Path 03 · Cash or Near CPCV',
+    title: 'Buying Cash or Reviewing a Draft CPCV',
+    summary:
+      'Audit post-Simplex urban licensing, signature formalities, and realistic deposit protection before wiring capital.',
+    action: 'Run 4-Gate Readiness Check',
+    href: '/planner/?preset=cash#readiness',
   },
 ];
 
-const sequenceStages = [
+const sequenceSteps = [
   {
-    stage: 'Stage 0',
-    title: 'Day-Zero Tax & Banking Rails',
-    summary:
-      'NIF issuance without morada-fiscal traps, electronic notifications, and choosing between Visa-First, Mortgage-Lender-Aligned, or Cash-Closing bank sequencing.',
-    anchor: '/framework/#stage-zero',
+    num: '00',
+    title: 'NIF & Branch Banking',
+    note: 'Get your NIF cleanly and open your bank account at the right point—never twice.',
+    href: '/framework/#stage-zero',
   },
   {
-    stage: 'Stage 1',
-    title: 'Dossier, Apostilles & Feasibility',
-    summary:
-      'Synchronizing origin tax/income files, 45% stressed DSTI + FX haircuts, EU Reg. 2016/1191 vs. Hague Apostilles, and Portuguese certified translation windows.',
-    anchor: '/framework/#paperwork',
+    num: '01',
+    title: 'Paperwork & Feasibility',
+    note: 'Align foreign apostilles, certified translations, and real 45% debt-service limits.',
+    href: '/framework/#paperwork',
   },
   {
-    stage: 'Stage 2',
-    title: 'Underwritten Pre-Approval & Diligence',
-    summary:
-      'Structuring parallel lender pre-underwriting ahead of CPCV, commissioning independent Registo/Caderneta/urban-title review, and scoping pragmatic deposit safeguards.',
-    anchor: '/framework/#ladder',
+    num: '02',
+    title: 'Pre-Approval & Diligence',
+    note: 'Verify legal title and urban licensing before committing a non-refundable CPCV deposit.',
+    href: '/framework/#ladder',
   },
   {
-    stage: 'Stage 3',
-    title: 'Valuation, FINE & Deed Settlement',
-    summary:
-      'Managing RICS/CMVM appraisal-gap buffer, 7-day statutory FINE cooling-off, SEPA VoP / SPIN / cheque bancário payment rails, DUC IMT settlement, and post-closing lifecycle duties.',
-    anchor: '/framework/#lifecycle',
+    num: '03',
+    title: 'Approval FINE & Deed',
+    note: 'Clear CMVM appraisal, 7-day statutory reflection, tax DUCs, and lifecycle planning.',
+    href: '/framework/#lifecycle',
   },
 ];
 
@@ -79,143 +69,81 @@ const personSchema = {
   name: siteConfig.brand.name,
   url: siteConfig.brand.siteUrl,
   description: siteConfig.brand.tagline,
-  knowsAbout: [
-    'Cross-Border Mortgage Mechanics in Portugal',
-    'Portugal Non-Resident Property Acquisition',
-    'EU vs Portuguese Cross-Border Compliance',
-  ],
 };
 ---
 
 <BaseLayout
   title={`${siteConfig.brand.name} (${siteConfig.brand.domain}) — Cross-Border Portugal & EU Advisory`}
-  description="Independent cross-border preparation, mortgage underwriting mechanics, Day-Zero NIF & banking sequences, and verified tax planning for international clients entering Portugal and the EU."
+  description="Clear cross-border sequencing, live Portugal statutory metrics, and browser-local cash & readiness planning for international buyers and relocators."
   canonicalPath="/"
   schemaData={personSchema}
 >
+  <!-- HERO -->
   <section class="hero">
-    <div class="container hero__grid">
-      <div class="hero__stack">
-        <p class="eyebrow">Portugal Primary Hub · European Union Context · Verified 15 Dec 2026</p>
-        <h1>
-          Cross-border financing, property &amp; relocation in Portugal—sequenced before capital is at risk.
-        </h1>
-        <p class="lead">
-          International buyers rarely lose money on exchange rates alone. They lose deposits and months of momentum
-          to wrong-order banking, expired foreign apostilles, post-<em>Simplex</em> licensing blind spots, and 2026
-          statutory shifts in IMT taxation and Banco de Portugal credit limits.
-        </p>
-        <div class="btn-row">
-          <a href="/planner/" class="btn btn--primary">Open Cash &amp; Readiness Planner</a>
-          <a href="/framework/" class="btn btn--secondary">Explore Execution Framework</a>
-        </div>
-        <p style="font-size: 0.84rem; color: var(--ink-muted);">
-          100% browser-local deterministic modeling · Zero tracking cookies · Direct human accountability via{' '}
-          <a href="/about/">About &amp; Alignment</a>.
-        </p>
+    <div class="container" style="display: grid; gap: 1.5rem; max-width: 78ch;">
+      <p class="eyebrow">Portugal Hub · EU Cross-Border Context · Verified 15 Dec 2026</p>
+      <h1>
+        Move to Portugal or buy property with clarity—before capital is at risk.
+      </h1>
+      <p class="lead">
+        International deals rarely stall on interest rates alone. They stall on wrong-order banking, expired apostilles,
+        post-<em>Simplex</em> licensing gaps, and outdated tax assumptions. Start with your exact situation below.
+      </p>
+      <div class="btn-row">
+        <a href="/planner/" class="btn btn--primary">Open Interactive Planner</a>
+        <a href="/contact/" class="btn btn--secondary">Request Orientation Brief</a>
       </div>
-
-      <aside class="card" aria-label="Operational Mandate & Scope">
-        <div class="card__meta">
-          <span class="eyebrow">Operational Desk Overview</span>
-          <StatusBadge
-            label={siteConfig.mode === 'pre-registration' ? 'Pre-Registration Mode' : 'Registered Active'}
-            tone={siteConfig.mode === 'pre-registration' ? 'warn' : 'ok'}
-          />
-        </div>
-        <div class="kv-list" style="margin-top: 0.25rem;">
-          <div class="kv-row">
-            <span>Primary Market Focus</span>
-            <span class="kv-row__val">Portugal (National)</span>
-          </div>
-          <div class="kv-row">
-            <span>Regulatory Context</span>
-            <span class="kv-row__val">EU Single Market &amp; PT Law</span>
-          </div>
-          <div class="kv-row">
-            <span>Core Audience</span>
-            <span class="kv-row__val">Non-Residents &amp; Expats</span>
-          </div>
-          <div class="kv-row">
-            <span>Data Lead Policy</span>
-            <span class="kv-row__val">Never Sold or Resyndicated</span>
-          </div>
-          <div class="kv-row">
-            <span>Legal &amp; Inspection Fees</span>
-            <span class="kv-row__val">Zero Kickbacks / Zero Referral Splits</span>
-          </div>
-        </div>
-        <p style="font-size: 0.84rem; margin-top: 0.35rem;">
-          Planning an upcoming move or acquisition? Share a non-sensitive timeline outline for direct orientation.
-        </p>
-        <div class="btn-row" style="margin-top: 0.25rem;">
-          <a href="/contact/" class="btn btn--secondary btn--sm">Request Orientation Discussion</a>
-          <a href="/legal/" style="font-size: 0.82rem;">Regulatory Charter &rarr;</a>
-        </div>
-      </aside>
     </div>
   </section>
 
+  <!-- 3-PATH SITUATION SELECTOR -->
+  <section class="section--tight" aria-label="Choose your starting path">
+    <div class="container">
+      <div class="grid grid--3">
+        {
+          entryPaths.map((p) => (
+            <a href={p.href} class="path-card">
+              <span class="eyebrow">{p.tag}</span>
+              <h2 style="font-size: 1.32rem; line-height: 1.24;">{p.title}</h2>
+              <p style="font-size: 0.91rem;">{p.summary}</p>
+              <span class="path-card__action">{p.action} &rarr;</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE 4-METRIC PULSE STRIP -->
   <section class="section--tight">
     <div class="container">
       <PulseStrip />
     </div>
   </section>
 
+  <!-- STREAMLINED 4-STEP SEQUENCE -->
   <section class="section section--surface">
     <div class="container">
       <div class="section-head">
         <div class="section-head__main">
-          <p class="eyebrow">Diagnostic Reality</p>
-          <h2>Four real failure modes behind cross-border delays and lost deposits</h2>
-          <p>
-            Generic relocation articles repeat pre-2026 heuristics. In practice, international transactions stall at
-            predictable regulatory seams between origin-country rules and Portuguese execution.
-          </p>
+          <p class="eyebrow">The Sequence</p>
+          <h2>Four gates from first step to closing deed</h2>
+          <p>A concise visual map of what happens in what order—and where international timelines usually break.</p>
         </div>
-        <a href="/briefings/" class="btn btn--secondary btn--sm">Read All 6 Briefings</a>
-      </div>
-
-      <div class="grid grid--2">
-        {
-          failureModes.map((item) => (
-            <article class="card">
-              <div class="card__meta">
-                <span class="eyebrow">{item.code}</span>
-                <span class="badge badge--neutral">{item.ref}</span>
-              </div>
-              <h3 class="card__title">{item.title}</h3>
-              <p style="font-size: 0.92rem;">{item.detail}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-head__main">
-          <p class="eyebrow">Sequenced Execution</p>
-          <h2>From Day-Zero tax ID to binding FINE and deed settlement</h2>
-          <p>
-            Every cross-border mistake becomes cheaper when caught upstream—before opening the wrong bank account,
-            paying for unusable foreign translations, or signing an unconditional CPCV.
-          </p>
-        </div>
-        <a href="/framework/" class="btn btn--primary btn--sm">Full Execution Framework</a>
+        <a href="/framework/" class="btn btn--secondary btn--sm">Full Execution Blueprint &rarr;</a>
       </div>
 
       <div class="grid grid--4">
         {
-          sequenceStages.map((s) => (
+          sequenceSteps.map((step) => (
             <article class="card">
-              <span class="eyebrow">{s.stage}</span>
-              <h3 class="card__title">{s.title}</h3>
-              <p style="font-size: 0.89rem;">{s.summary}</p>
+              <span class="mono" style="font-size: 0.82rem; color: var(--accent); font-weight: 600;">
+                STAGE {step.num}
+              </span>
+              <h3 class="card__title">{step.title}</h3>
+              <p style="font-size: 0.89rem;">{step.note}</p>
               <div class="card__footer">
-                <a href={s.anchor}>Inspect {s.stage} details &rarr;</a>
+                <a href={step.href}>Details &rarr;</a>
               </div>
             </article>
           ))
@@ -224,68 +152,15 @@ const personSchema = {
     </div>
   </section>
 
-  <section class="section section--subtle">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-head__main">
-          <p class="eyebrow">Deterministic Client-Side Tools</p>
-          <h2>Run the real 2026 / 2027 math without sharing personal data</h2>
-          <p>
-            Everything inside the Planner computes deterministically inside your own browser session—incorporating
-            Decreto-Lei n.º 97/2026 flat non-resident IMT, approved OE 2027 brackets, bank valuation haircuts, and
-            Banco de Portugal's 45% stress-tested DSTI cap.
-          </p>
-        </div>
-        <a href="/planner/" class="btn btn--primary">Launch Interactive Planner</a>
-      </div>
-
-      <div class="grid grid--2">
-        <article class="card">
-          <div class="card__meta">
-            <span class="eyebrow">Tool 01 · Liquidity &amp; Debt Service</span>
-            <StatusBadge label="2026 In Force + 2027 OE Mode" tone="ok" />
-          </div>
-          <h3 class="card__title">Cash-to-Close, 2026/2027 IMT &amp; Appraisal-Gap Simulator</h3>
-          <p style="font-size: 0.92rem;">
-            Compare non-resident 7.5% flat IMT (plus 2-year relocation refund difference) against Resident HPP,
-            Secondary, and IMT Jovem across Mainland and Islands—while stress-testing appraisal shortfalls and the
-            August 2026 45% DSTI ceiling.
-          </p>
-          <div class="card__footer">
-            <a href="/planner/#cash">Open Cash &amp; DSTI Simulator &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card__meta">
-            <span class="eyebrow">Tool 02 · Critical-Path Audit</span>
-            <StatusBadge label="4-Gate Diagnostic" tone="neutral" />
-          </div>
-          <h3 class="card__title">Pre-CPCV, Banking &amp; Apostille Readiness Check</h3>
-          <p style="font-size: 0.92rem;">
-            Evaluate Day-Zero NIF &amp; branch onboarding readiness, EU vs. non-EU Apostille/translation queues,
-            underwriting stage, and CPCV resolutive protection—generating a printable scenario brief before making offers.
-          </p>
-          <div class="card__footer">
-            <a href="/planner/#readiness">Run 4-Gate Readiness Check &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
+  <!-- CURATED BRIEFINGS -->
   <section class="section">
     <div class="container">
       <div class="section-head">
         <div class="section-head__main">
-          <p class="eyebrow">Ground-Truth Intelligence</p>
-          <h2>Selected launch briefings</h2>
-          <p>
-            Statutory citations, practical sequencing rules, and incentive audits written for human decision-makers and
-            structured cleanly for machine citation.
-          </p>
+          <p class="eyebrow">Deep-Dive Briefings</p>
+          <h2>Ground-truth reading when you need full statutory detail</h2>
         </div>
-        <a href="/briefings/" class="btn btn--secondary btn--sm">View Full Archive ({allBriefings.length})</a>
+        <a href="/briefings/" class="btn btn--secondary btn--sm">All 6 Briefings &rarr;</a>
       </div>
 
       <div class="grid grid--3">
@@ -304,7 +179,7 @@ const personSchema = {
               <p style="font-size: 0.89rem;">{entry.data.summary}</p>
               <div class="card__footer" style="display: flex; justify-content: space-between; align-items: center;">
                 <span>{entry.data.readingTime}</span>
-                <a href={`/briefings/${entry.id}/`}>Read briefing &rarr;</a>
+                <a href={`/briefings/${entry.id}/`}>Read &rarr;</a>
               </div>
             </article>
           ))
@@ -313,22 +188,23 @@ const personSchema = {
     </div>
   </section>
 
-  <section class="section section--surface">
-    <div class="container" style="display: grid; gap: 1.75rem;">
-      <div class="section-head" style="margin-bottom: 0;">
-        <div class="section-head__main">
-          <p class="eyebrow">Four-Fence Governance Charter</p>
-          <h2>Structural clarity on how representation, commissions &amp; privacy actually work</h2>
-          <p>
-            In Portugal, credit intermediation (ICV vs. ICNV under DL 81-C/2017), real estate mediation (AMI / partilha),
-            and legal representation (Lei 10/2024) follow completely separate fiduciary and licensing rules. Knowing whose
-            incentive pays whom prevents silent bias before a contract is ever signed.
-          </p>
-        </div>
-        <a href="/framework/#governance" class="btn btn--secondary btn--sm">Read Incentive &amp; Governance Audit</a>
+  <!-- CALM ACCOUNTABILITY BAND -->
+  <section class="section--tight section--subtle">
+    <div
+      class="container"
+      style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;"
+    >
+      <div style="display: grid; gap: 0.4rem; max-width: 62ch;">
+        <p class="eyebrow">Alignment &amp; Privacy</p>
+        <h2 style="font-size: 1.5rem;">Direct accountability, zero lead resale, browser-local tools.</h2>
+        <p style="font-size: 0.92rem;">
+          Zero cookies, zero undisclosed legal or inspection kickbacks, and transparent Portuguese regulatory boundaries.
+        </p>
       </div>
-
-      <RegulatoryNotice />
+      <div class="btn-row">
+        <a href="/about/" class="btn btn--secondary btn--sm">About &amp; Standards</a>
+        <a href="/legal/" class="btn btn--secondary btn--sm">Regulatory Charter</a>
+      </div>
     </div>
   </section>
 </BaseLayout>

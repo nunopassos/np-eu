@@ -127,13 +127,16 @@ export function calculateIMT(params: {
   const imtAmount = roundCents(Math.max(0, raw));
   const effectiveRatePct = roundCents((imtAmount / base) * 100);
 
+  const exemptSuffix =
+    params.profile === 'non-resident-exempt' ? ' · Circ. 40131/2026 Exempt' : '';
+
   return {
     taxableBase: base,
     imtAmount,
     effectiveRatePct,
     appliedBracketLabel: matched.isFlat
-      ? `${(matched.rate * 100).toFixed(1).replace('.0', '')}% Flat`
-      : `${(matched.rate * 100).toFixed(0)}% Marginal (-€${matched.deduction.toFixed(2)})`,
+      ? `${(matched.rate * 100).toFixed(1).replace('.0', '')}% Flat${exemptSuffix}`
+      : `${(matched.rate * 100).toFixed(0)}% Marginal (-€${matched.deduction.toFixed(2)})${exemptSuffix}`,
     isFlatRate: Boolean(matched.isFlat),
     nonResidentFlatApplies: false,
   };

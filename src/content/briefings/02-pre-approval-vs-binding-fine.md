@@ -40,12 +40,12 @@ Under **Article 442 of the Portuguese Civil Code**, failing to close a CPCV with
 
 | Stage | What Is Actually Evaluated | Legal Force | What Is Still Unproven |
 | :--- | :--- | :--- | :--- |
-| **1. Simulation (*Simulação*)** | Basic user inputs: price, LTV, term, gross/net estimate | **Zero** — illustrative only | Income durability, foreign-income haircuts, CRC potential liabilities, AML, property |
+| **1. Simulation (*FINE de Simulação*)** | Basic user inputs: price, LTV, term, gross/net estimate (`DL 74-A/2017 Art. 13.º n.º 1`) | **Zero** — non-binding illustration | Income durability, foreign-income haircuts, CRC potential liabilities, AML, property |
 | **2. Underwritten Pre-Approval** | Verified borrower tax returns, payslips, bank statements, domestic credit bureau + CRC | Conditional risk appetite on **the person** | Property valuation, municipal urban title, legal encumbrances, life insurance medical clearance |
-| **3. Property Valuation & Technical Underwriting** | RICS / CMVM-registered external appraiser inspection + *Caderneta Predial* + *Registo Predial* + *título urbanístico* | Establishes collateral ceiling | Final credit-committee sign-off, source-of-funds sign-off, formal FINE generation |
-| **4. Binding *FINE* (ESIS)** | Complete transaction, insurance & rate terms (`DL 74-A/2017 Art. 13.º`) | **Binds lender ≥ 30 days**; triggers **7-day statutory reflection period** | Final deed logistics, prior DUC tax payments, remaining 7-day cooling-off expiration |
+| **3. Property Valuation & Technical Underwriting** | CMVM-registered ***Perito Avaliador de Imóveis* (PAI)** (`Lei n.º 153/2015`) + *Caderneta Predial* + *Registo Predial* + *título urbanístico* | Establishes collateral ceiling | Final credit-committee sign-off, source-of-funds sign-off, formal approval FINE |
+| **4. Approval *FINE* (*FINE de Aprovação* + *Minuta*)** | Complete transaction, insurance & rate terms delivered with draft contract (`DL 74-A/2017 Art. 13.º n.º 2–4`) | **Binds lender ≥ 30 days**; triggers **7-day statutory reflection period** | Final deed logistics, prior DUC tax payments, remaining 7-day cooling-off expiration |
 
-A common trap in competitive markets is confusing **Stage 1 or Stage 2** with **Stage 4**. In reality, a bank pre-approval letter explicitly excludes the building itself.
+A common trap in competitive markets is confusing a **Stage 1 *FINE de simulação*** or **Stage 2 pre-approval** with a **Stage 4 *FINE de aprovação***. In reality, only the Approval FINE accompanied by the draft credit agreement (*minuta do contrato*) binds the bank.
 
 ---
 

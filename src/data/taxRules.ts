@@ -2,6 +2,7 @@ export type TaxYear = '2026' | '2027';
 export type Region = 'mainland' | 'islands';
 export type BuyerProfile =
   | 'non-resident'
+  | 'non-resident-exempt'
   | 'resident-hpp'
   | 'resident-jovem'
   | 'resident-secondary';

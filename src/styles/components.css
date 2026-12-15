@@ -353,7 +353,7 @@
 
 .pulse-strip__cells {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .pulse-cell {
@@ -768,3 +768,192 @@ textarea:focus {
 .print-only-header {
   display: none;
 }
+
+/* V2 Calm Progressive Disclosure & Guided Flows */
+.path-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.path-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -16px rgba(29, 53, 87, 0.2);
+  color: inherit;
+}
+
+.path-card__action {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Clean native <details> progressive disclosure */
+.disclosure {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.disclosure--inline {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.78rem 1rem;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  user-select: none;
+}
+
+.disclosure--inline > summary {
+  padding: 0.35rem 0;
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+
+.disclosure--inline > summary:hover {
+  color: var(--accent);
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure > summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--ink-muted);
+}
+
+.disclosure[open] > summary::after {
+  content: '−';
+}
+
+.disclosure__body {
+  padding: 0.9rem 1rem 1.05rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.disclosure--inline .disclosure__body {
+  padding: 0.55rem 0 0.2rem 0.85rem;
+  border-top: none;
+  border-left: 2px solid var(--border-strong);
+  background: transparent;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+/* Scannable Pulse Reference Rows */
+.pulse-list {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.pulse-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) minmax(0, 1.45fr);
+  gap: 0.75rem 1.5rem;
+  padding: 1.05rem 1.35rem;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.pulse-row:last-child {
+  border-bottom: none;
+}
+
+.pulse-row__metric {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.pulse-row__label {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+}
+
+.pulse-row__val {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.pulse-row__note {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 860px) {
+  .pulse-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 1rem 1.1rem;
+  }
+}
+
+/* Planner Preset Bar */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.preset-btn {
+  appearance: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-wash);
+}
+

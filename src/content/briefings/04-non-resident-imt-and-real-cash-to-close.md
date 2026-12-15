@@ -1,83 +1,86 @@
 ---
 title: "Portugal's 7.5% Non-Resident IMT (DL 97/2026) & 2027 Budget: Real Cash-to-Close"
-summary: "How Decreto-Lei n.º 97/2026 eliminated progressive brackets for non-tax-residents—even EU citizens and emigrants—the strict 6-month refund claim trap, and what OE 2027 changes for 2027 closings."
+summary: "Who actually pays the 7.5% flat non-resident IMT after Ofício-Circulado n.º 40131/2026 (exempting former PT tax residents and mixed community-property spouses), the 6-month reclamação graciosa refund window, and OE 2027 changes."
 publishedDate: "2026-12-15"
 updatedDate: "2026-12-15"
 category: "Tax & Cash-to-Close"
 order: 4
-readingTime: "8 min read"
+readingTime: "7 min read"
 statusBadge: "In Force + OE 2027 Pending"
 keyTakeaways:
-  - "Since 25 May 2026 (Decreto-Lei n.º 97/2026), residential buyers who are NOT tax-resident in Portugal pay a flat 7.5% IMT from the very first euro—this hinges on tax residency, not citizenship, hitting EU nationals and Portuguese emigrants alike."
-  - "On a €400,000 Mainland purchase, a non-resident pays €30,000 in IMT vs. €18,236.65 for a resident HPP (or €5,556.88 under IMT Jovem), adding €11,763 to €24,443 in upfront cash."
-  - "Refund (anulação) is possible if an individual becomes Portuguese tax resident within 2 years OR places the property on long-term moderate rent (≤ €2,300/mo in 2026) for 36 months within 5 years—but Art. 17.º n.º 12 CIMT imposes a hard 6-month deadline from the qualifying event to claim."
-  - "Orçamento do Estado para 2027 (final Parliamentary wording published 11 Dec 2026, awaiting Presidential promulgation) lifts 2027 resident IMT thresholds by 2.3% (Mainland HPP exempt to €108,792; IMT Jovem to €338,141) and reinstates the 0% variable-rate early-repayment waiver, while keeping the 7.5% non-resident flat rate."
+  - "Since 25 May 2026 (Decreto-Lei n.º 97/2026), residential buyers who are NOT tax-resident in Portugal—and have never previously been Portuguese tax-resident—pay a flat 7.5% IMT from the first euro."
+  - "Crucial clarification (Ofício-Circulado n.º 40131/2026, 4 Sep 2026): Anyone who was EVER previously tax-resident in Portugal (exempting most Portuguese emigrants and returning expats) pays standard progressive IMT rates. Likewise, married couples under comunhão de bens pay standard progressive rates if EITHER spouse is or was Portuguese tax-resident."
+  - "Refunds (anulação via reclamação graciosa) are available if an individual becomes Portuguese tax-resident within 2 years OR starts a qualifying moderate-rent lease (≤ €2,300/mo in 2026) within 6 months of purchase for at least 36 months over 5 years—subject to a strict 6-month filing deadline (Art. 17.º n.º 12 CIMT)."
+  - "OE 2027 (final Parliamentary text published 11 Dec 2026, awaiting Presidential promulgation) raises 2027 resident IMT thresholds by 2.3% (Mainland HPP exempt to €108,792; IMT Jovem to €338,141) and restores 0% variable-rate early-repayment fees for 2027 while retaining the 7.5% non-resident rule."
 sources:
-  - label: "Non-Resident 7.5% Flat IMT & Cancellation Rules"
-    citation: "Decreto-Lei n.º 97/2026 (in force 25 May 2026) & Código do IMT Art. 17.º n.º 6(a) & n.º 12"
+  - label: "Non-Resident 7.5% Flat IMT & Statutory Exceptions"
+    citation: "Decreto-Lei n.º 97/2026 (20 May, in force 25 May 2026) & CIMT Art. 17.º n.º 6(a) & n.º 10–12"
+  - label: "AT Interpretative Circular on Former Residents & Spouses"
+    citation: "Ofício-Circulado n.º 40131/2026 (4 Sep 2026) & CPPT Art. 70.º n.º 4 (Reclamação Graciosa)"
   - label: "AT 2026 Practical IMT Tables & Stamp Duty Credit"
-    citation: "Ofício Circulado n.º 40129/2026, CIS Verba 1.1 & Art. 7.º-A (DL 48-A/2024)"
+    citation: "Ofício-Circulado n.º 40129/2026, CIS Verba 1.1 & Art. 7.º-A (DL 48-A/2024)"
   - label: "2027 State Budget Bill (Property Taxes & Early Repayment)"
     citation: "Decreto do OE 2027, Art. 65.º (Diário da Assembleia da República, 11 Dec 2026 — pending promulgation)"
-  - label: "Controlled-Cost Housing 2026 Exemption"
-    citation: "EBF Art. 45.º-B (aditado pelo DL 97/2026 — municipal classification dependent)"
 faqs:
-  - q: "Does an EU citizen or Portuguese emigrant avoid the 7.5% IMT flat rate?"
-    a: "No. Decreto-Lei n.º 97/2026 looks strictly at Portuguese tax residency—not nationality or EU citizenship. Any individual or entity without Portuguese tax residency buying an urban dwelling pays 7.5% flat IMT unless qualifying for a subsequent cancellation trigger."
-  - q: "If a mixed couple buys together—one Portuguese tax resident and one non-resident—how is IMT calculated?"
-    a: "Under Article 17(6)(a) of the CIMT, the non-resident partner pays 7.5% on their half, and the resident partner's share is NOT calculated as if buying a standalone half-price home. Instead, the resident's quota pays the progressive effective rate applicable to the FULL property price applied to their ownership share."
-  - q: "When must I claim the 2-year relocation IMT refund?"
-    a: "Only individuals (not companies) qualify for the 2-year tax-residency path, and under Article 17(12) of the CIMT, the cancellation/refund request must be filed within 6 months of becoming Portuguese tax resident (or meeting the 36-month moderate-rent threshold) or the excess IMT is forfeited."
+  - q: "Do Portuguese emigrants or former expats living abroad have to pay the 7.5% flat IMT?"
+    a: "Usually no. Under CIMT Art. 17.º n.º 10(a) as clarified by Ofício-Circulado n.º 40131/2026 (4 Sep 2026), anyone who was previously considered tax-resident in Portugal under Art. 16.º CIRS at any point before the purchase is exempt from the 7.5% flat rate and pays normal progressive IMT rates instead. A non-resident EU citizen who has never been Portuguese tax-resident, however, DOES pay 7.5%."
+  - q: "How does IMT work for a mixed-residency couple buying together?"
+    a: "It depends on marital property regime (Ofício-Circulado n.º 40131/2026). Married couples under community property (comunhão de bens) are treated as one acquisition: if either spouse is or ever was Portuguese tax-resident, the entire purchase uses progressive IMT rates. Unmarried co-buyers (compropriedade) and spouses in separation of assets (separação de bens) are assessed individually—the never-resident partner pays 7.5% on their quota, while the resident partner's quota uses the effective rate of the full property value (Art. 17.º n.º 6(a) CIMT)."
+  - q: "When and how do I claim the 2-year relocation or moderate-rent IMT refund?"
+    a: "You pay 7.5% upfront at closing. Once you establish Portuguese tax residency within 2 years—or enter a qualifying moderate-rent residential lease within 6 months of purchase (maintained for ≥36 months in the first 5 years)—you must formally file a reclamação graciosa (Art. 17.º n.º 12 CIMT & Art. 70.º n.º 4 CPPT) within 6 months of the qualifying event to recover the difference."
 ---
 
-Until May 2026, non-resident foreign buyers purchasing real estate in Portugal simply paid the **Secondary Residence** (*habitação secundária*) progressive IMT brackets. Almost every English-language closing guide, AI assistant, and outdated spreadsheet on the internet still runs that math.
+Until May 2026, non-resident foreign buyers purchasing real estate in Portugal simply paid the **Secondary Residence** (*habitação secundária*) progressive IMT brackets. Most English-language calculators still run that outdated math.
 
-Since **25 May 2026**, **`Decreto-Lei n.º 97/2026`** changed cash-to-close economics overnight—introducing a **7.5% flat IMT rate** for non-tax-residents while simultaneous **OE 2027** legislation reshapes resident thresholds, early repayment charges, and stamp duty nuances heading into 2027.
+Since **25 May 2026**, **`Decreto-Lei n.º 97/2026`**—and the Tax Authority's critical **4 September 2026** clarification (**`Ofício-Circulado n.º 40131/2026`**)—redefined upfront cash-to-close for international buyers.
 
 ---
 
-## 1. The 7.5% Non-Resident Flat IMT (`Decreto-Lei n.º 97/2026`)
+## 1. Who Actually Pays the 7.5% Flat IMT (`DL 97/2026` + `Ofício-Circulado 40131/2026`)
 
-Under `Decreto-Lei n.º 97/2026`, any buyer acquiring an urban residential property (*prédio urbano ou fração autónoma destinada a habitação*) who is **not tax-resident in Portugal** faces a **flat 7.5% IMT** over the higher of the purchase price or *Valor Patrimonial Tributário* (VPT)—with zero tax-free bracket and no *IMT Jovem* deduction.
+Under **`CIMT Art. 17.º n.º 10`**, any buyer acquiring an urban dwelling (*prédio urbano ou fração autónoma destinada exclusivamente a habitação*) who is **not tax-resident in Portugal** at closing pays a **flat 7.5% IMT** on the higher of the purchase price or *Valor Patrimonial Tributário* (VPT)—with zero exempt tier and no *IMT Jovem* deduction.
 
-### Three Myths That Cost Buyers Five Figures
-1. **"I hold an EU passport, so EU non-discrimination protects me."** False in practice here: `DL 97/2026` differentiates by **Portuguese tax residency**, not nationality. A German citizen living in Munich—and even a Portuguese national tax-resident in Zurich—falls under the 7.5% flat rate unless they relocate tax residency or place the dwelling on qualifying moderate-rent supply.
-2. **"It only affects ultra-luxury homes."** In fact, it hurts the middle of the market *most*. Above **€1,150,853** (2026) or **€1,177,323** (OE 2027), Portuguese residents already pay 7.5% flat IMT. The real penalty lands between **€200,000 and €750,000**, where the spread reaches **~€10,200 to €13,500+** in additional upfront cash before moving a euro into equity.
-3. **"Adding Stamp Duty and mortgage closing taxes is just 1% extra."** Combined with **0.8% purchase Stamp Duty** and **0.6% mortgage Stamp Duty** (terms ≥ 5 years), total upfront tax on a financed €400,000 Mainland purchase hits **€34,880** (`€30,000 IMT + €3,200 purchase stamp + €1,680 loan stamp at 70% LTV`).
+However, **`Ofício-Circulado n.º 40131/2026`** drew three decisive boundaries that can save buyers €10,000+ at the notary table:
+
+1. **Former Portuguese Tax Residents Are Exempt (`Art. 17.º n.º 10(a)`):** If you were **ever previously tax-resident in Portugal** under `Art. 16.º CIRS`—covering most Portuguese emigrants and returning former expats—you do **not** pay 7.5%. You pay the standard progressive tables.
+2. **Married Couples in *Comunhão de Bens*:** Treated as a single acquisition. If **either spouse** is (or ever was) Portuguese tax-resident, the **entire purchase** pays standard progressive IMT.
+3. **Unmarried Co-Buyers (*Compropriedade*) & *Separação de Bens*:** Evaluated person by person. The never-resident partner pays **7.5%** on their share; the resident partner's share pays the progressive rate corresponding to the **full property value** (`Art. 17.º n.º 6(a) CIMT`).
+4. **Nationality Does Not Exempt You:** An EU citizen (or dual national) who has **never** been Portuguese tax-resident still pays 7.5%.
 
 ### Real Cash Comparison: €400,000 Mainland Home (With 70% Loan, 2026 In Force)
 
 | Buyer Profile | IMT Tax | Purchase Stamp (0.8%) | Loan Stamp (0.6% of €280k) | Total Upfront Taxes |
 | :--- | :---: | :---: | :---: | :---: |
-| **Non-Resident (`DL 97/2026` 7.5% Flat)** | **€30,000.00** | **€3,200.00** | **€1,680.00** | **€34,880.00** |
-| Resident · Secondary / Rental (2026) | €19,300.11 | €3,200.00 | €1,680.00 | €24,180.11 |
+| **Never PT Tax-Resident (`DL 97/2026` 7.5%)** | **€30,000.00** | **€3,200.00** | **€1,680.00** | **€34,880.00** |
+| Former PT Resident / Mixed *Comunhão* (Secondary Table) | €19,300.11 | €3,200.00 | €1,680.00 | €24,180.11 |
 | Resident · Primary HPP (2026) | €18,236.65 | €3,200.00 | €1,680.00 | €23,116.65 |
 | Resident · *IMT Jovem* ≤ 35 (1st Home, 2026) | **€5,556.88** | **€555.69** *(after €2,644.31 credit)* | €1,680.00 | **€7,792.57** |
 
+*(Above €1,150,853 in 2026 or €1,177,323 in OE 2027, residents also pay 7.5% flat IMT—so the cash impact hits €200,000–€750,000 purchases hardest.)*
+
 ---
 
-## 2. Refund (*Anulação*) Pathways & Two Statutory Traps
+## 2. Refund (*Anulação*) Pathways & the 6-Month Filing Trap
 
-For buyers actively planning to relocate or lease long-term in Portugal, `Decreto-Lei n.º 97/2026` built in a clawback cancellation (*anulação*) mechanism allowing a recalculation back to resident rates—**if you respect strict legal limits**:
+Even when 7.5% applies upfront at closing, two statutory cancellation paths allow recovering the excess IMT over progressive brackets:
 
-1. **The 2-Year Relocation Path (Individuals Only):** If a natural person becomes a **Portuguese tax resident within 2 years** of the acquisition, the difference between the 7.5% flat rate and applicable progressive brackets can be reclaimed (companies cannot use this path).
-2. **The Moderate-Rent Supply Path:** If the property is placed under residential leasing at or below statutory moderate-rent ceilings (**≤ €2,300/month** in 2026) for **at least 36 months** (consecutive or non-consecutive) within **5 years** of acquisition.
-3. **Trap 1 — The Hard 6-Month Claim Window (`Art. 17.º n.º 12 CIMT`):** Becoming tax resident does *not* generate an automatic refund. You must formally file for IMT cancellation/adjustment within **6 months** of fulfilling the condition (changing *morada fiscal* to Portugal / completing the 36-month threshold), or the right expires.
-4. **Trap 2 — Mixed-Residency Couples (`Art. 17.º n.º 6(a) CIMT`):** Where one spouse/partner is Portuguese tax-resident and the other is non-resident, buyers often assume each splits 50% cleanly into lower brackets. Instead, Portuguese law taxes the resident's 50% share at the effective rate determined by the **full property value**, while applying **7.5% flat** directly to the non-resident's 50% share.
+- **2-Year Relocation Path (Individuals & Married Couples):** Establish Portuguese tax residency within **2 years** of the purchase deed (companies do not qualify).
+- **Moderate-Rent Supply Path:** Place the property on a long-term residential lease **within 6 months of acquisition** (not *Alojamento Local*) at or below statutory moderate-rent ceilings (**≤ €2,300/mo** in 2026) for at least **36 months** (consecutive or non-consecutive) within the first **5 years**.
+- **Strict 6-Month Procedural Clock (`Art. 17.º n.º 12 CIMT` & `Art. 70.º n.º 4 CPPT`):** Refunds are never automatic. You must file a formal ***reclamação graciosa*** with the *Autoridade Tributária* within **6 months** of the qualifying event (establishing residency or executing the qualifying lease).
 
 ---
 
 ## 3. OE 2027 Outlook (Approved by Parliament; Pending Promulgation)
 
-The **2027 State Budget (*Orçamento do Estado para 2027*)** was approved in final Parliamentary vote on **24 November 2026**, with its finalized legislative decree wording published in the *Diário da Assembleia da República* on **11 December 2026** and transmitted to President António José Seguro for promulgation prior to publication in *Diário da República*. Assuming promulgation as enacted, deeds signed on or after **1 January 2027** reflect:
+The **2027 State Budget (*Orçamento do Estado para 2027*)** passed final Parliamentary vote on **24 November 2026**, with final decree wording published in *Diário da Assembleia da República* on **11 December 2026** awaiting Presidential promulgation. Once published in *Diário da República*, deeds from **1 January 2027** apply:
 
-- **+2.3% Uplift on Resident IMT Brackets (`Art. 65.º`):** Mainland HPP 0% exemption rises from **€106,346 → €108,792** (example: €300k HPP IMT drops slightly from **€10,542.04 → €10,301.50**; €250k drops to **€6,801.50**). Islands (Açores/Madeira) retain the statutory **25% higher bracket thresholds** (`HPP 0% to €135,990`).
-- **IMT Jovem Threshold Rise:** 100% exempt ceiling climbs from **€330,539 → €338,141** (Mainland) and **€413,174 → €422,676** (Islands), lifting the `Art. 7.º-A CIS` purchase Stamp Duty credit cap to **€2,705.13** (Mainland) and **€3,381.41** (Islands).
-- **Non-Resident 7.5% Flat Rate Remains Unchanged:** `DL 97/2026` stays in force in 2027—meaning non-residents must still budget full 7.5% upfront cash plus the 2-year refund timeline if relocating.
-- **0% Variable-Rate Early Repayment Fee Waiver Returns for 2027:** After the 2022–2025 variable-rate waiver expired (re-exposing borrowers to 0.5% caps in 2026), OE 2027 reinstates the **0% variable-rate early-repayment suspension** across 2027—useful if taking a variable bridge loan while awaiting relocation or later refinancing, while fixed/mixed-fixed periods retain the `2.0%` statutory cap under `DL 74-A/2017 Art. 23.º`.
+- **+2.3% Uplift on Resident IMT Brackets (`Art. 65.º`):** Mainland HPP 0% threshold rises from **€106,346 → €108,792** (Islands retain +25% higher brackets: **€135,990**).
+- **IMT Jovem Threshold Rise:** 100% exempt ceiling moves to **€338,141** (Mainland) / **€422,676** (Islands), raising the `Art. 7.º-A CIS` purchase Stamp Duty credit cap to **€2,705.13** / **€3,381.41**.
+- **7.5% Non-Resident Flat Rate Remains Unchanged:** `DL 97/2026` and `Ofício-Circulado 40131/2026` stay in force.
+- **0% Variable-Rate Early Repayment Returns for 2027:** Reinstates the suspension of the 0.5% variable-rate early-repayment commission across 2027 (fixed/mixed-fixed periods stay capped at 2.0% under `DL 74-A/2017 Art. 23.º`).
 
 ---
 
 ## Pre-Registration Compliance Note
 
-Exact IMT and Stamp Duty liabilities are ultimately assessed by the *Autoridade Tributária* via *Modelo 1 IMT* prior to deed execution. The [Cash-to-Close & IMT Simulator](/planner/) separates **2026 In Force** from **2027 OE Approved** schedules transparently so buyers can model real upfront liquidity including potential appraisal-gap equity injections.
+Exact IMT assessments are issued by *Autoridade Tributária* via *Modelo 1 IMT* before deed signature. Use the [Interactive Planner](/planner/) to model 2026 vs. 2027 schedules, including both the 7.5% never-resident profile and the `Ofício-Circulado 40131/2026` exempt profile.

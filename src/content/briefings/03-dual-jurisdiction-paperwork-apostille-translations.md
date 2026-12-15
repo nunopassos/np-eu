@@ -41,7 +41,7 @@ Mastering the mechanics of **legalization and certified translation** turns an u
 In jurisdictions like Spain (*traductor jurado*), Germany (*vereidigter Übersetzer*), or Brazil (*tradutor juramentado*), certified translation is licensed to individual translators via state appointment. **Portugal uses a completely different model:**
 
 - There is no national register of "sworn translators."
-- Under **Article 38 of Decreto-Lei n.º 76-A/2006** and **Article 44(3) of the *Código do Notariado***, a legally valid **`tradução certificada`** requires **legal certification** by a Portuguese **lawyer (*Advogado*)**, **solicitor (*Solicitador*)**, **notary (*Notário*)**, or Portuguese consulate/chamber of commerce—confirming the translator's declaration or certifying fidelity of the translation into Portuguese.
+- Under **Article 38 of Decreto-Lei n.º 76-A/2006** and **Article 44(3) of the *Código do Notariado***, a legally valid **`tradução certificada`** requires **legal certification** by a Portuguese **lawyer (*Advogado*)**, **licensed conveyancing legal practitioner (*Solicitador*, registered with OSAE)**, **notary (*Notário*)**, or Portuguese consulate/chamber of commerce—confirming the translator's declaration or certifying fidelity of the translation into Portuguese.
 - Foreign translations notarized abroad are routinely rejected at Portuguese deeds, banks, or AIMA appointments unless re-certified inside the Portuguese legal chain.
 
 ---

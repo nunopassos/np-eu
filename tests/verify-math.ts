@@ -81,6 +81,17 @@ assertClose(
   '2026 Islands HPP €500k',
 );
 
+assertClose(
+  calculateIMT({
+    taxYear: '2026',
+    region: 'mainland',
+    profile: 'non-resident-exempt',
+    taxableBase: 400000,
+  }).imtAmount,
+  19300.11,
+  '2026 Mainland Former PT Resident / Mixed Comunhão €400k (Ofício-Circulado 40131/2026)',
+);
+
 // 2. IMT Jovem Stamp Duty Credit Verification (Art. 7.º-A CIS)
 const jovem400k2026 = calculatePurchaseStampDuty({
   taxYear: '2026',

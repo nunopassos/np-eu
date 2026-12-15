@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 
 const briefings = (await getCollection('briefings')).sort(
@@ -13,24 +12,22 @@ const categories = ['All', ...new Set(briefings.map((b) => b.data.category))];
 
 <BaseLayout
   title="Ground-Truth Briefings — Cross-Border Portugal Intelligence"
-  description="Six chronological, source-cited briefings covering Day-Zero NIF & banking, pre-approval vs. FINE, Hague Apostilles & translations, DL 97/2026 7.5% IMT, post-Simplex & escrow reality, and mais-valias lifecycle."
+  description="Six chronological, source-cited briefings covering Day-Zero NIF & banking, pre-approval vs. Approval FINE, Hague Apostilles, DL 97/2026 & Circular 40131/2026 IMT, post-Simplex & escrow reality, and mais-valias lifecycle."
   canonicalPath="/briefings/"
 >
   <section class="page-header">
     <div class="container page-header__inner">
-      <p class="eyebrow">Chronological Intelligence Library · Updated Frequently as Law Shifts</p>
+      <p class="eyebrow">Chronological Intelligence Library</p>
       <h1>Ground-Truth Briefings</h1>
       <p class="lead">
-        Structured, statute-referenced notes designed to eliminate expensive timing errors before you sign deposits, book
-        flights, or commit cross-border capital. Available in <a href="/rss.xml">RSS</a> and{' '}
-        <a href="/llms.txt">llms.txt</a> feeds.
+        Deep-dive, statute-referenced notes for when you want the full legal and operational mechanics behind a step.
+        Also published via <a href="/rss.xml">RSS</a> and <a href="/llms.txt">llms.txt</a>.
       </p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container" style="display: grid; gap: 2rem;">
-      <RegulatoryNotice compact={true} />
+    <div class="container" style="display: grid; gap: 1.75rem;">
 
       <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;" role="group" aria-label="Filter briefings by topic">
         {

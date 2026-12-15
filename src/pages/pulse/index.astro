@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import pulseData from '../../data/pulse.json';
 
@@ -12,53 +11,59 @@ const grouped = pulseData.groups.map((group) => ({
 
 <BaseLayout
   title="Portugal Cross-Border Pulse — Live Statutory & Market Metrics"
-  description="Verified December 2026 ECB/Euribor benchmarks, Banco de Portugal 45% DSTI rules, DL 97/2026 7.5% non-resident IMT, OE 2027 status, Day-Zero onboarding timelines, and EU regulations."
+  description="Scannable December 2026 Portugal benchmarks: ECB/Euribor rates, 45% DSTI rules, DL 97/2026 & Circular 40131/2026 IMT exemptions, OE 2027 status, and EU regulations."
   canonicalPath="/pulse/"
 >
   <section class="page-header">
     <div class="container page-header__inner">
-      <p class="eyebrow">Live Reference Snapshot · {pulseData.snapshotDate} · {pulseData.jurisdiction}</p>
+      <p class="eyebrow">Snapshot {pulseData.snapshotDate} · Portugal &amp; EU</p>
       <h1>Portugal Cross-Border Pulse</h1>
       <p class="lead">
-        At-a-glance regulatory, tax, financing, and operational metrics governing non-resident acquisitions and
-        relocations in Portugal. Every figure explicitly separates active law from Parliamentary measures awaiting
-        Presidential promulgation.
+        Current rates, credit caps, tax thresholds, and onboarding timelines in one scannable reference. Expand any row
+        to inspect the exact statutory citation.
       </p>
-      <div class="btn-row" style="margin-top: 0.4rem;">
-        <a href="/planner/" class="btn btn--primary btn--sm">Model Numbers in Planner</a>
-        <a href="/pulse.json" class="btn btn--secondary btn--sm">Download JSON Feed (/pulse.json)</a>
-        <a href="/llms.txt" class="btn btn--secondary btn--sm">Machine Index (/llms.txt)</a>
+      <div class="btn-row" style="margin-top: 0.35rem;">
+        <a href="/planner/" class="btn btn--primary btn--sm">Run Numbers in Planner</a>
+        <a href="/pulse.json" class="btn btn--secondary btn--sm">JSON Feed</a>
+        <a href="/llms.txt" class="btn btn--secondary btn--sm">llms.txt</a>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container" style="display: grid; gap: 3rem;">
-      <RegulatoryNotice compact={true} />
-
+    <div class="container" style="display: grid; gap: 2.75rem;">
       {
         grouped.map((section) => (
-          <section aria-labelledby={`heading-${section.id}`} style="display: grid; gap: 1.1rem;">
-            <div style="display: grid; gap: 0.35rem; max-width: 68ch;">
-              <h2 id={`heading-${section.id}`}>{section.title}</h2>
-              <p style="font-size: 0.94rem;">{section.description}</p>
+          <section aria-labelledby={`heading-${section.id}`} style="display: grid; gap: 0.9rem;">
+            <div style="display: grid; gap: 0.25rem; max-width: 64ch;">
+              <h2 id={`heading-${section.id}`} style="font-size: 1.55rem;">{section.title}</h2>
+              <p style="font-size: 0.91rem;">{section.description}</p>
             </div>
 
-            <div class="grid grid--2">
+            <div class="pulse-list">
               {section.items.map((item) => (
-                <article class="card">
-                  <div class="card__meta">
-                    <span class="badge badge--neutral">{item.category}</span>
-                    <StatusBadge label={item.status} />
+                <article class="pulse-row">
+                  <div class="pulse-row__metric">
+                    <span class="pulse-row__label">{item.label}</span>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                      <StatusBadge label={item.status} />
+                      <span class="badge badge--neutral">{item.category}</span>
+                    </div>
                   </div>
-                  <h3 class="card__title">{item.label}</h3>
-                  <div class="card__value tabular">{item.value}</div>
-                  <p style="font-size: 0.9rem;">{item.detail}</p>
-                  <div class="card__footer" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem;">
-                    <span>
-                      <strong>{item.authority}:</strong> {item.citation}
-                    </span>
-                    <span class="mono">Verified {item.verifiedDate}</span>
+
+                  <div class="pulse-row__val tabular">{item.value}</div>
+
+                  <div class="pulse-row__note">
+                    <p style="font-size: 0.89rem; color: var(--ink-primary);">{item.takeaway}</p>
+                    <details class="disclosure disclosure--inline">
+                      <summary>Legal basis &amp; details</summary>
+                      <div class="disclosure__body">
+                        <p>{item.detail}</p>
+                        <p class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">
+                          {item.authority} · {item.citation} · Verified {item.verifiedDate}
+                        </p>
+                      </div>
+                    </details>
                   </div>
                 </article>
               ))}
@@ -66,16 +71,6 @@ const grouped = pulseData.groups.map((group) => ({
           </section>
         ))
       }
-
-      <aside class="callout" aria-label="Status taxonomy explanation">
-        <span class="callout__title">How Statutory Status Badges Are Maintained</span>
-        <p style="font-size: 0.88rem;">
-          <strong>In Force</strong> denotes active EU Regulations or Portuguese statutes published in <em>Diário da República</em>.{' '}
-          <strong>Approved · Pending Promulgation</strong> marks enacted OE 2027 rules (final text published in{' '}
-          <em>Diário da Assembleia da República</em> on 11 Dec 2026) pending Presidential promulgation before 1 January 2027 effect.{' '}
-          <strong>Market Range</strong> summarizes observed Portuguese underwriting practice vs. statutory caps.
-        </p>
-      </aside>
     </div>
   </section>
 </BaseLayout>
