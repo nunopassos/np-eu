@@ -1,26 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
-import Icon, { type IconName } from '../../components/Icon.astro';
 import pulseData from '../../data/pulse.json';
-
-const groupIcons: Record<string, IconName> = {
-  'rates-macro': 'activity',
-  'mortgage-macroprudential': 'landmark',
-  'taxes-licensing': 'scale',
-  'day-zero-mobility': 'compass',
-  'eu-horizon': 'globe',
-};
 
 const grouped = pulseData.groups.map((group) => ({
   ...group,
-  icon: groupIcons[group.id] ?? 'activity',
   items: pulseData.items.filter((item) => item.group === group.id),
 }));
 
-type BadgeTone = 'ok' | 'warn' | 'risk' | 'info' | 'brass' | 'neutral';
+type DotTone = 'ok' | 'warn' | 'risk' | 'neutral';
 
-function getTone(status: string): BadgeTone {
+function getTone(status: string): DotTone {
   if (status.includes('Pending') || status.includes('Proposed') || status.includes('Upcoming') || status.includes('Deferred')) {
     return 'warn';
   }
@@ -33,113 +22,89 @@ function getTone(status: string): BadgeTone {
 
 <BaseLayout
   title="Portugal Cross-Border Pulse — Live Statutory & Market Metrics"
-  description="Scannable December 2026 Portugal benchmarks: ECB/Euribor rates, 45% DSTI rules, DL 97/2026 & Circular 40131/2026 IMT exemptions, OE 2027 status, and EU regulations."
+  description="Scannable December 2026 Portugal benchmarks: ECB/Euribor rates, 45% debt limits, DL 97/2026 & Circular 40131/2026 transfer-tax exemptions, 2027 budget status, and EU regulations."
   canonicalPath="/pulse/"
 >
   <section class="page-header">
     <div class="container page-header__inner">
-      <p class="eyebrow" style="color: var(--brass-strong);">
+      <p class="eyebrow" style="color: var(--accent);">
         Snapshot {pulseData.snapshotDate} · Portugal &amp; EU
       </p>
       <h1>Portugal Cross-Border Pulse</h1>
       <p class="lead">
-        Current rates, credit caps, tax thresholds, and onboarding rules color-coded by legal status. Filter by domain
-        or expand any row for statutory citations.
+        Current rates, credit caps, transfer-tax thresholds, and onboarding rules in one quiet reference. Expand any
+        row to inspect the exact statutory citation.
       </p>
       <div class="btn-row" style="margin-top: 0.35rem;">
-        <a href="/planner/" class="btn btn--primary btn--sm">
-          <Icon name="calculator" size={15} />
-          Run Numbers in Planner
-        </a>
-        <a href="#changelog" class="btn btn--secondary btn--sm">Changelog</a>
+        <a href="/planner/" class="btn btn--primary btn--sm">Run Numbers in Planner</a>
+        <a href="#changelog" class="btn btn--secondary btn--sm">Statutory Changelog</a>
         <a href="/pulse.json" class="btn btn--secondary btn--sm">JSON Feed</a>
-        <a href="/llms.txt" class="btn btn--secondary btn--sm">llms.txt</a>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container" style="display: grid; gap: 2rem;">
-      <!-- Interactive Category Filter Bar & Status Legend -->
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
-        <div class="filter-bar" role="group" aria-label="Filter indicators by category">
-          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">
-            All Indicators
-            <span class="filter-pill__count">{pulseData.items.length}</span>
+    <div class="container" style="display: grid; gap: 2.25rem;">
+      <!-- Quiet Architectural Underline Filter Tabs -->
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem;">
+        <div class="chapter-tabs" role="group" aria-label="Filter indicators by category" style="margin-bottom: 0; flex: 1 1 auto;">
+          <button type="button" class="chapter-tab" data-filter="all" aria-selected="true">
+            All <span class="mono" style="font-size: 0.72rem; opacity: 0.7;">({pulseData.items.length})</span>
           </button>
           {
             grouped.map((g) => (
-              <button type="button" class="filter-pill" data-filter={g.id} aria-pressed="false">
-                <Icon name={g.icon} size={14} />
+              <button type="button" class="chapter-tab" data-filter={g.id} aria-selected="false">
                 {g.title.split('&')[0].trim()}
-                <span class="filter-pill__count">{g.items.length}</span>
+                <span class="mono" style="font-size: 0.72rem; opacity: 0.7;">({g.items.length})</span>
               </button>
             ))
           }
         </div>
 
-        <div class="stack-legend" style="font-size: 0.75rem;" aria-label="Status color key">
-          <span class="stack-legend__item">
-            <span class="stack-legend__dot" style="background: var(--status-ok-fg);"></span>
-            Enacted / Active
-          </span>
-          <span class="stack-legend__item">
-            <span class="stack-legend__dot" style="background: var(--status-warn-fg);"></span>
-            Proposed / Upcoming
-          </span>
-          <span class="stack-legend__item">
-            <span class="stack-legend__dot" style="background: var(--border-strong);"></span>
-            Market Benchmark
-          </span>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;" aria-label="Status key">
+          <span class="status-dot status-dot--ok">Active</span>
+          <span class="status-dot status-dot--warn">Pending / Upcoming</span>
         </div>
       </div>
 
-      <div id="pulse-sections" style="display: grid; gap: 2.5rem;">
+      <div id="pulse-sections" style="display: grid; gap: 3.25rem;">
         {
           grouped.map((section) => (
             <section
               class="pulse-group"
               data-group={section.id}
               aria-labelledby={`heading-${section.id}`}
-              style="display: grid; gap: 0.9rem;"
+              style="display: grid; gap: 1rem;"
             >
-              <div style="display: flex; align-items: flex-start; gap: 0.85rem; max-width: 66ch;">
-                <span class="icon-badge icon-badge--brass" style="margin-top: 0.1rem;">
-                  <Icon name={section.icon} size={17} />
-                </span>
-                <div style="display: grid; gap: 0.25rem;">
-                  <h2 id={`heading-${section.id}`} style="font-size: 1.5rem;">{section.title}</h2>
-                  <p style="font-size: 0.9rem;">{section.description}</p>
-                </div>
+              <div style="display: grid; gap: 0.25rem; max-width: 64ch;">
+                <h2 id={`heading-${section.id}`} style="font-size: 1.5rem;">{section.title}</h2>
+                <p style="font-size: 0.91rem;">{section.description}</p>
               </div>
 
               <div class="pulse-list">
                 {section.items.map((item) => {
                   const tone = getTone(item.status);
                   return (
-                    <article class="pulse-row" data-tone={tone}>
+                    <article class="pulse-row">
                       <div class="pulse-row__metric">
                         <span class="pulse-row__label">{item.label}</span>
-                        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
-                          <StatusBadge label={item.status} tone={tone} />
-                          <span class="badge badge--neutral">{item.category}</span>
-                        </div>
+                        <span class={`status-dot status-dot--${tone}`}>{item.status}</span>
                       </div>
 
-                    <div class="pulse-row__val tabular">{item.value}</div>
+                      <div class="pulse-row__val tabular">{item.value}</div>
 
-                    <div class="pulse-row__note">
-                      <p style="font-size: 0.89rem; color: var(--ink-primary);">{item.takeaway}</p>
-                      <details class="disclosure disclosure--inline">
-                        <summary>Legal basis &amp; details</summary>
-                        <div class="disclosure__body">
-                          <p>{item.detail}</p>
-                          <p class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">
-                            {item.authority} · {item.citation} · Verified {item.verifiedDate}
-                          </p>
-                        </div>
-                      </details>
-                    </div>
+                      <div class="pulse-row__note">
+                        <p style="font-size: 0.9rem; color: var(--ink-primary);">{item.takeaway}</p>
+                        <details class="disclosure disclosure--inline">
+                          <summary>Legal basis &amp; details</summary>
+                          <div class="disclosure__body">
+                            <p>{item.detail}</p>
+                            <p class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">
+                              {item.authority} · {item.citation} · Verified {item.verifiedDate}
+                            </p>
+                          </div>
+                        </details>
+                      </div>
                     </article>
                   );
                 })}
@@ -150,33 +115,25 @@ function getTone(status: string): BadgeTone {
       </div>
 
       <!-- DATED REGULATORY CHANGELOG -->
-      <section id="changelog" aria-labelledby="heading-changelog" style="display: grid; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-        <div style="display: flex; align-items: flex-start; gap: 0.85rem; max-width: 66ch;">
-          <span class="icon-badge icon-badge--info" style="margin-top: 0.1rem;">
-            <Icon name="clock" size={17} />
-          </span>
-          <div style="display: grid; gap: 0.25rem;">
-            <p class="eyebrow">Regulatory Timeline</p>
-            <h2 id="heading-changelog" style="font-size: 1.5rem;">Statutory Changelog &amp; Upcoming Effective Dates</h2>
-            <p style="font-size: 0.9rem;">
-              Key enacted and scheduled regulatory milestones affecting cross-border Portugal &amp; EU transactions.
-            </p>
-          </div>
+      <section id="changelog" aria-labelledby="heading-changelog" style="display: grid; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--border-strong);">
+        <div style="display: grid; gap: 0.25rem; max-width: 64ch;">
+          <p class="eyebrow" style="color: var(--accent);">Regulatory Timeline</p>
+          <h2 id="heading-changelog" style="font-size: 1.5rem;">Statutory Changelog &amp; Upcoming Effective Dates</h2>
         </div>
 
-        <div class="changelog-list">
+        <div class="changelog-list" style="box-shadow: none; border-radius: 0; border-left: none; border-right: none; background: transparent;">
           {
             pulseData.changelog.map((entry) => {
               const tone = getTone(entry.status);
               return (
-                <article class="changelog-item">
+                <article class="changelog-item" style="padding-inline: 0;">
                   <span class="changelog-item__date tabular">{entry.date}</span>
                   <div>
-                    <StatusBadge label={entry.status} tone={tone} />
+                    <span class={`status-dot status-dot--${tone}`}>{entry.status}</span>
                   </div>
                   <div style="display: grid; gap: 0.25rem;">
                     <strong style="font-size: 0.93rem; color: var(--ink-primary);">{entry.title}</strong>
-                    <p style="font-size: 0.87rem;">{entry.summary}</p>
+                    <p style="font-size: 0.88rem;">{entry.summary}</p>
                   </div>
                 </article>
               );
@@ -189,12 +146,12 @@ function getTone(status: string): BadgeTone {
 
   <script is:inline>
     (function () {
-      const pills = document.querySelectorAll('.filter-pill');
+      const tabs = document.querySelectorAll('[data-filter]');
       const groups = document.querySelectorAll('.pulse-group');
-      pills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          const target = pill.getAttribute('data-filter');
-          pills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-filter');
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
           groups.forEach((g) => {
             const show = target === 'all' || g.getAttribute('data-group') === target;
             g.style.display = show ? 'grid' : 'none';

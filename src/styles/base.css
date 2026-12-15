@@ -128,11 +128,11 @@ a:hover {
 }
 
 .section {
-  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  padding-block: clamp(3.75rem, 6.5vw, 5.75rem);
 }
 
 .section--tight {
-  padding-block: clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
 }
 
 .section--surface {

@@ -1934,6 +1934,275 @@ textarea:focus {
   color: #b8c2ce;
 }
 
+/* ==========================================================================
+   V6 Quiet Minimalist Grammar — Zero Noise, High Breathing Room
+   ========================================================================== */
+
+/* Unboxed 4-Metric Hairline Strip */
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.metric-strip__item {
+  padding: 1.25rem 1.4rem 1.25rem 0;
+  border-right: 1px solid var(--border);
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+
+.metric-strip__item:not(:first-child) {
+  padding-left: 1.4rem;
+}
+
+.metric-strip__item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.metric-strip__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.metric-strip__val {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-strip__sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 900px) {
+  .metric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metric-strip__item,
+  .metric-strip__item:not(:first-child),
+  .metric-strip__item:last-child {
+    padding: 1rem 1rem 1rem 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .metric-strip__item:nth-child(even) {
+    padding-left: 1rem;
+    border-left: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 520px) {
+  .metric-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metric-strip__item:nth-child(even) {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+/* Quiet Editorial Reading List (Zero Cards, Zero Badges) */
+.editorial-rows {
+  border-top: 1px solid var(--border-strong);
+}
+
+.editorial-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 0.75rem 1.75rem;
+  align-items: baseline;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color var(--transition-fast);
+}
+
+.editorial-row:hover .editorial-row__title {
+  color: var(--accent);
+}
+
+.editorial-row__num {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-row__title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.25;
+  transition: color var(--transition-fast);
+}
+
+.editorial-row__summary {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  margin-top: 0.35rem;
+  max-width: 62ch;
+}
+
+.editorial-row__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .editorial-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+    padding: 1.25rem 0;
+  }
+}
+
+/* Architectural Chapter Tabs (Framework) */
+.chapter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 2.5rem;
+}
+
+.chapter-tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.85rem 0.1rem;
+  margin-bottom: -1px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.chapter-tab:hover {
+  color: var(--ink-primary);
+}
+
+.chapter-tab[aria-selected='true'] {
+  color: var(--ink-primary);
+  border-bottom-color: var(--accent);
+}
+
+.chapter-tab__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.chapter-panel {
+  display: grid;
+  gap: 3.25rem;
+}
+
+.chapter-panel[hidden] {
+  display: none;
+}
+
+/* Quiet 6px Semantic Status Dot (Replaces Heavy Multi-Pill Noise) */
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.status-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.status-dot--ok::before { background: var(--status-ok-fg); }
+.status-dot--warn::before { background: var(--status-warn-fg); }
+.status-dot--risk::before { background: var(--status-risk-fg); }
+
+/* De-noise Pulse & Route Finder borders */
+.pulse-list {
+  box-shadow: none;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  background: transparent;
+}
+
+.pulse-row,
+.pulse-row[data-tone='ok'],
+.pulse-row[data-tone='warn'],
+.pulse-row[data-tone='risk'],
+.pulse-row[data-tone='neutral'] {
+  border-left: none;
+  padding-inline: 0;
+}
+
+.route-finder {
+  border-top: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+
+/* Monograph 30-Second Summary Strip for Briefings */
+.briefing-tldr {
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.briefing-tldr__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.briefing-tldr__item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-primary);
+}
+
+.briefing-tldr__num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  padding-top: 0.15rem;
+}
+
+
 
 
 

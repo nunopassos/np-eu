@@ -1,99 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PulseStrip from '../components/PulseStrip.astro';
-import StatusBadge from '../components/StatusBadge.astro';
-import Icon, { type IconName } from '../components/Icon.astro';
+import pulseData from '../data/pulse.json';
 import { siteConfig } from '../config/site';
 
 const featuredBriefings = (await getCollection('briefings'))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
 
-const entryPaths: Array<{
-  tag: string;
-  title: string;
-  summary: string;
-  action: string;
-  href: string;
-  icon: IconName;
-  tone: 'info' | 'brass' | 'warn';
-}> = [
-  {
-    tag: 'Path 01 · Relocation & Visa',
-    title: 'Moving to Portugal (D7 / D8 / EU)',
-    summary:
-      'Sequence your Portuguese tax number (NIF), in-person bank branch visit, health cover, and apostilled paperwork before flights.',
-    action: 'Start at Stage 0 Framework',
-    href: '/framework/#stage-zero',
-    icon: 'compass',
-    tone: 'info',
-  },
-  {
-    tag: 'Path 02 · Financed Purchase',
-    title: 'Buying Property With a Portuguese Mortgage',
-    summary:
-      'Model real 2026/2027 property transfer tax (IMT), 45% stress-tested debt limits, and bank appraisal shortfalls before paying a deposit.',
-    action: 'Open Cash & Mortgage Simulator',
-    href: '/planner/?preset=non-resident#cash',
-    icon: 'landmark',
-    tone: 'brass',
-  },
-  {
-    tag: 'Path 03 · Cash or Draft Contract',
-    title: 'Buying Cash or Reviewing a Draft Deposit Contract (CPCV)',
-    summary:
-      'Audit municipal building permits, notarized signature rules, and realistic deposit protection before wiring capital.',
-    action: 'Run 4-Gate Readiness Check',
-    href: '/planner/?preset=cash#readiness',
-    icon: 'shield',
-    tone: 'warn',
-  },
-];
-
-const sequenceSteps: Array<{
-  num: string;
-  time: string;
-  title: string;
-  note: string;
-  href: string;
-  icon: IconName;
-  isGate?: boolean;
-}> = [
-  {
-    num: 'STAGE 00',
-    time: 'Weeks 1–2',
-    title: 'Tax ID (NIF) & Banking',
-    note: 'Obtain your tax number cleanly and time your in-person Portuguese bank visit so you never duplicate compliance.',
-    href: '/framework/#stage-zero',
-    icon: 'compass',
-  },
-  {
-    num: 'STAGE 01',
-    time: 'Weeks 2–5',
-    title: 'Paperwork & Feasibility',
-    note: 'Align origin apostilles, certified translations, and real 45% stress-tested debt-service limits.',
-    href: '/framework/#paperwork',
-    icon: 'file-check',
-  },
-  {
-    num: 'DEPOSIT RISK GATE',
-    time: 'Weeks 6–9',
-    title: 'Pre-Approval & Diligence',
-    note: 'Verify legal title, municipal licensing, and financing exit clauses before signing a binding deposit contract (CPCV).',
-    href: '/framework/#ladder',
-    icon: 'alert',
-    isGate: true,
-  },
-  {
-    num: 'STAGE 03',
-    time: 'Closing',
-    title: 'Binding Loan Offer & Deed',
-    note: 'Clear independent bank appraisal, 7-day statutory cooling-off period, transfer-tax payment slips, and closing deed.',
-    href: '/framework/#lifecycle',
-    icon: 'scale',
-  },
-];
+const keyMetrics = pulseData.items.filter((item) => item.highlightHome);
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -110,158 +25,54 @@ const personSchema = {
   canonicalPath="/"
   schemaData={personSchema}
 >
-  <!-- SPLIT ARCHITECTURAL HERO -->
-  <section class="hero">
-    <div class="container hero__grid">
-      <div class="hero__stack">
-        <p class="eyebrow" style="color: var(--brass-strong);">
-          Portugal Hub · EU Cross-Border Context · Verified 15 Dec 2026
+  <!-- CHAPTER 1: OPEN, SPACIOUS HERO + UNBOXED 4-METRIC HAIRLINE STRIP -->
+  <section class="hero" style="padding-block: clamp(4rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);">
+    <div class="container">
+      <div style="display: grid; gap: 1.5rem; max-width: 64ch;">
+        <p class="eyebrow" style="color: var(--accent);">
+          Portugal Hub · EU Cross-Border Context · Verified {pulseData.snapshotDate}
         </p>
-        <h1>
+        <h1 style="font-size: clamp(2.35rem, 4.4vw, 3.5rem); line-height: 1.12;">
           Move to Portugal or buy property with clarity—<em>before</em> capital is at risk.
         </h1>
-        <p class="lead">
+        <p class="lead" style="max-width: 58ch; line-height: 1.7;">
           International transactions rarely stall on headline rates. They stall on wrong-order banking, expired
           apostilles, unverified municipal building permits, and outdated transfer-tax assumptions.
         </p>
-        <div class="btn-row">
-          <a href="/planner/" class="btn btn--primary">
-            <Icon name="calculator" size={16} />
-            Open Interactive Planner
-          </a>
-          <a href="/contact/" class="btn btn--secondary">
-            Request Orientation Brief
-          </a>
+        <div class="btn-row" style="padding-top: 0.35rem;">
+          <a href="/planner/" class="btn btn--primary">Open Interactive Planner</a>
+          <a href="/framework/" class="btn btn--secondary">Explore Execution Framework</a>
         </div>
       </div>
 
-      <!-- Visual Cross-Border Execution Overview Panel -->
-      <aside class="hero-panel" aria-label="Cross-border execution overview">
-        <div class="hero-panel__head">
-          <span class="hero-panel__title">Execution Architecture</span>
-          <span class="hero-panel__sub">Origin &harr; PT / EU</span>
-        </div>
-        <div class="hero-panel__body">
-          <a href="/framework/#stage-zero" class="hero-track">
-            <span class="icon-badge icon-badge--info"><Icon name="compass" size={17} /></span>
-            <div>
-              <div class="hero-track__label">Day-Zero Onboarding</div>
-              <div class="hero-track__meta">Tax ID (NIF) · In-person bank visit · Payee check</div>
-            </div>
-            <span class="hero-track__metric">Stage 0</span>
-          </a>
-
-          <a href="/planner/#cash" class="hero-track">
-            <span class="icon-badge icon-badge--brass"><Icon name="landmark" size={17} /></span>
-            <div>
-              <div class="hero-track__label">Credit &amp; Tax Feasibility</div>
-              <div class="hero-track__meta">45% Debt Cap · Transfer Tax (IMT) &amp; Exemptions</div>
-            </div>
-            <span class="hero-track__metric">7.5% / Ex.</span>
-          </a>
-
-          <a href="/planner/#readiness" class="hero-track">
-            <span class="icon-badge icon-badge--warn"><Icon name="shield" size={17} /></span>
-            <div>
-              <div class="hero-track__label">Deposit Contract (CPCV) Gate</div>
-              <div class="hero-track__meta">Permit audit · Binding loan offer · 7-day wait</div>
-            </div>
-            <span class="hero-track__metric">4 Gates</span>
-          </a>
-        </div>
-        <div class="hero-panel__foot">
-          <span style="display: inline-flex; align-items: center; gap: 0.35rem;">
-            <Icon name="lock" size={13} />
-            100% browser-local tools
-          </span>
-          <a href="/framework/#glossary" style="text-decoration: none; font-weight: 500;">PT Terms Key &rarr;</a>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- 3-PATH SITUATION SELECTOR -->
-  <section class="section--tight" aria-label="Choose your starting path">
-    <div class="container">
-      <div class="grid grid--3">
+      <!-- Unboxed 4-Metric Hairline Strip -->
+      <div class="metric-strip" aria-label="Key Portugal statutory benchmarks">
         {
-          entryPaths.map((p) => (
-            <a href={p.href} class={`path-card path-card--${p.tone}`}>
-              <div class="path-card__head">
-                <span class="eyebrow">{p.tag}</span>
-                <span class={`icon-badge icon-badge--${p.tone}`}>
-                  <Icon name={p.icon} size={18} />
-                </span>
-              </div>
-              <h2 style="font-size: 1.28rem; line-height: 1.24;">{p.title}</h2>
-              <p style="font-size: 0.9rem;">{p.summary}</p>
-              <span class="path-card__action" style="display: inline-flex; align-items: center; gap: 0.35rem;">
-                {p.action}
-                <Icon name="arrow-right" size={15} />
-              </span>
-            </a>
+          keyMetrics.map((m) => (
+            <div class="metric-strip__item">
+              <span class="metric-strip__label">{m.label}</span>
+              <span class="metric-strip__val">{m.value}</span>
+              <span class="metric-strip__sub">{m.citation}</span>
+            </div>
           ))
         }
       </div>
-    </div>
-  </section>
-
-  <!-- LIVE 4-METRIC PULSE STRIP -->
-  <section class="section--tight">
-    <div class="container">
-      <PulseStrip />
-    </div>
-  </section>
-
-  <!-- CONNECTED 4-STAGE EXECUTION FLOW RAIL -->
-  <section class="section section--surface">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-head__main">
-          <p class="eyebrow" style="color: var(--brass-strong);">§ 01 · The Sequence</p>
-          <h2>Four measured <em>steps</em> from first move to closing deed</h2>
-          <p>Order matters more than speed—especially at the Deposit Risk Gate (CPCV) where capital becomes binding.</p>
-        </div>
-        <a href="/framework/" class="btn btn--secondary btn--sm">
-          <Icon name="layers" size={15} />
-          Full Swimlane Blueprint &rarr;
+      <div style="display: flex; justify-content: flex-end; padding-top: 0.75rem;">
+        <a href="/pulse/" style="font-size: 0.83rem; font-weight: 500; text-decoration: none;">
+          Inspect all {pulseData.items.length} live rules &amp; 2027 budget status &rarr;
         </a>
       </div>
-
-      <div class="flow-rail">
-        {
-          sequenceSteps.map((step, idx) => (
-            <article class={`flow-step ${step.isGate ? 'flow-step--gate' : ''}`}>
-              <div class="flow-step__top">
-                <span class="folio-num">0{idx}</span>
-                <span class="flow-step__time">{step.time}</span>
-              </div>
-              <span class="flow-step__num" style="margin-top: -0.15rem;">
-                <Icon name={step.icon} size={14} />
-                {step.num}
-              </span>
-              <h3 class="card__title">{step.title}</h3>
-              <p style="font-size: 0.88rem;">{step.note}</p>
-              <div class="card__footer">
-                <a href={step.href} style="text-decoration: none; font-weight: 500;">
-                  Inspect gate &rarr;
-                </a>
-              </div>
-            </article>
-          ))
-        }
-      </div>
     </div>
   </section>
 
-  <!-- 45-SECOND INTERACTIVE ROUTE FINDER -->
-  <section id="route-finder" class="section" aria-labelledby="route-finder-heading">
+  <!-- CHAPTER 2: ONE GUIDED ENTRY POINT — 45-SECOND ROUTE FINDER -->
+  <section id="route-finder" class="section section--surface" aria-labelledby="route-finder-heading">
     <div class="container">
       <div class="section-head">
         <div class="section-head__main">
-          <p class="eyebrow" style="color: var(--brass-strong);">45-Second Triage · 100% Browser-Local</p>
-          <h2 id="route-finder-heading">Generate your tailored 5-step execution route</h2>
-          <p>Select your four parameters below to see your exact sequencing order and pre-configure the Planner.</p>
+          <p class="eyebrow" style="color: var(--accent);">Start Here · 100% Browser-Local</p>
+          <h2 id="route-finder-heading">Generate your tailored 5-step sequence</h2>
+          <p>Select your four parameters to see your exact execution order and pre-configure the Planner.</p>
         </div>
       </div>
 
@@ -305,22 +116,73 @@ const personSchema = {
 
           <div class="route-finder__output" aria-live="polite">
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
-              <h3 style="font-size: 1.05rem;">Your Recommended 5-Step Sequence</h3>
-              <span id="rf-badge" class="badge badge--warn">Tight Timeline</span>
+              <h3 style="font-size: 1.02rem;">Your Recommended Sequence</h3>
+              <span id="rf-badge" class="status-dot status-dot--warn">Tight Timeline · Guard Deposit</span>
             </div>
 
             <ol id="rf-steps" class="route-step-list"></ol>
 
-            <div class="btn-row" style="padding-top: 0.35rem;">
+            <div class="btn-row" style="padding-top: 0.4rem;">
               <a id="rf-planner-cta" href="/planner/?profile=non-resident&ltv=70&corridor=uk-us-other#cash" class="btn btn--primary btn--sm">
                 Open Pre-Filled Planner &rarr;
               </a>
               <a href="/framework/#glossary" class="btn btn--secondary btn--sm">
-                PT Terms Translation Key
+                PT Terms Key
               </a>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: CURATED READING (QUIET EDITORIAL HAIRLINE ROWS) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__main">
+          <p class="eyebrow" style="color: var(--accent);">Ground-Truth Briefings</p>
+          <h2>Concise statutory reading when you need full <em>detail</em></h2>
+        </div>
+        <a href="/briefings/" class="btn btn--secondary btn--sm">All 7 Briefings &rarr;</a>
+      </div>
+
+      <div class="editorial-rows">
+        {
+          featuredBriefings.map((entry) => (
+            <a href={`/briefings/${entry.id}/`} class="editorial-row">
+              <span class="editorial-row__num">0{entry.data.order}</span>
+              <div>
+                <div class="editorial-row__title">{entry.data.title}</div>
+                <p class="editorial-row__summary">{entry.data.summary}</p>
+              </div>
+              <span class="editorial-row__meta">{entry.data.readingTime} &rarr;</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4: QUIET OBSIDIAN ALIGNMENT BAND -->
+  <section class="section section--ink">
+    <div
+      class="container"
+      style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem;"
+    >
+      <div style="display: grid; gap: 0.55rem; max-width: 60ch;">
+        <p class="eyebrow">Alignment &amp; Privacy</p>
+        <h2 style="font-size: clamp(1.55rem, 2.4vw, 2rem);">
+          Direct accountability, zero lead resale, <em>browser-local</em> tools.
+        </h2>
+        <p style="font-size: 0.94rem;">
+          Zero tracking cookies, zero undisclosed legal or inspection kickbacks, and transparent Portuguese regulatory
+          boundaries across credit, real estate, legal, and insurance acts.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a href="/about/" class="btn btn--ink-primary btn--sm">About &amp; Standards</a>
+        <a href="/legal/" class="btn btn--ink-secondary btn--sm">Regulatory Charter</a>
       </div>
     </div>
   </section>
@@ -344,7 +206,6 @@ const personSchema = {
 
         const steps = [];
 
-        // Step 1: NIF & Bank timing
         if (mode === 'visa') {
           steps.push({
             t: 'Obtain your Portuguese tax ID (NIF) & open a funded bank account early',
@@ -362,7 +223,6 @@ const personSchema = {
           });
         }
 
-        // Step 2: Paperwork / Apostille
         if (origin === 'non-eu') {
           steps.push({
             t: 'Start origin Hague Apostilles immediately (3–8 week lead time)',
@@ -375,7 +235,6 @@ const personSchema = {
           });
         }
 
-        // Step 3: Tax & Cash Strategy
         if (tax === 'non-resident-exempt') {
           steps.push({
             t: 'Document your progressive transfer-tax exemption (Circular 40131/2026)',
@@ -393,7 +252,6 @@ const personSchema = {
           });
         }
 
-        // Step 4: Financing / Diligence / Insurance before Deposit Contract
         if (mode === 'mortgage') {
           steps.push({
             t: 'Clear underwritten Pre-Approval, permit audit & mortgage life-insurance check',
@@ -411,20 +269,19 @@ const personSchema = {
           });
         }
 
-        // Step 5: Closing / Timeline
         if (timeline === 'urgent') {
           steps.push({
             t: 'Hold your deposit until the 4-Gate Readiness Check passes',
             n: 'With <60 days, consider staged lawyer trust-account (conta-cliente) release and budget ≥7 days after your binding loan offer.',
           });
-          badgeEl.className = 'badge badge--warn';
+          badgeEl.className = 'status-dot status-dot--warn';
           badgeEl.textContent = 'Tight Timeline · Guard Deposit';
         } else {
           steps.push({
             t: 'Sequence independent bank appraisal, binding loan offer & 7-day cooling-off',
             n: '3–9 months gives clean headroom for comparing banks in parallel (no US-style credit score penalty), insurance quotes & tax setup.',
           });
-          badgeEl.className = 'badge badge--ok';
+          badgeEl.className = 'status-dot status-dot--ok';
           badgeEl.textContent = 'Optimal Sequencing Window';
         }
 
@@ -448,7 +305,6 @@ const personSchema = {
           }),
         );
 
-        // Build pre-filled Planner URL
         const ltv = mode === 'cash' || mode === 'visa' ? '0' : '70';
         const fin = mode === 'cash' ? 'cash-buyer' : 'online-sim-only';
         const corridor = origin === 'eu' ? 'eu-eea' : 'uk-us-other';
@@ -463,70 +319,4 @@ const personSchema = {
       renderRoute();
     })();
   </script>
-
-  <!-- CURATED BRIEFINGS (OPEN ARCHITECTURAL HAIRLINE GRID) -->
-  <section class="section section--surface">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-head__main">
-          <p class="eyebrow" style="color: var(--brass-strong);">§ 02 · Deep-Dive Briefings</p>
-          <h2>Ground-truth reading when you need full <em>statutory</em> detail</h2>
-        </div>
-        <a href="/briefings/" class="btn btn--secondary btn--sm">
-          <Icon name="book" size={15} />
-          All 7 Briefings &rarr;
-        </a>
-      </div>
-
-      <div class="editorial-grid">
-        {
-          featuredBriefings.map((entry) => (
-            <article class="editorial-col">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
-                <span class="folio-num">0{entry.data.order}</span>
-                <StatusBadge label={entry.data.statusBadge} />
-              </div>
-              <span class="eyebrow">{entry.data.category}</span>
-              <h3 class="card__title" style="font-size: 1.12rem;">
-                <a href={`/briefings/${entry.id}/`} style="text-decoration: none; color: inherit;">
-                  {entry.data.title}
-                </a>
-              </h3>
-              <p style="font-size: 0.89rem;">{entry.data.summary}</p>
-              <div style="margin-top: auto; padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--ink-muted);">
-                <span style="display: inline-flex; align-items: center; gap: 0.35rem;">
-                  <Icon name="clock" size={13} />
-                  {entry.data.readingTime}
-                </span>
-                <a href={`/briefings/${entry.id}/`} style="text-decoration: none; font-weight: 500;">Read briefing &rarr;</a>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- DEEP EUROPEAN INK ACCOUNTABILITY ANCHOR BAND -->
-  <section class="section section--ink">
-    <div
-      class="container"
-      style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem;"
-    >
-      <div style="display: grid; gap: 0.55rem; max-width: 62ch;">
-        <p class="eyebrow">§ 03 · Alignment &amp; Privacy</p>
-        <h2 style="font-size: clamp(1.55rem, 2.4vw, 2rem);">
-          Direct accountability, zero lead resale, <em>browser-local</em> tools.
-        </h2>
-        <p style="font-size: 0.94rem;">
-          Zero tracking cookies, zero undisclosed legal or inspection kickbacks, and transparent Portuguese regulatory
-          boundaries across credit, real estate, legal, and insurance acts.
-        </p>
-      </div>
-      <div class="btn-row">
-        <a href="/about/" class="btn btn--ink-primary btn--sm">About &amp; Standards</a>
-        <a href="/legal/" class="btn btn--ink-secondary btn--sm">Regulatory Charter</a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

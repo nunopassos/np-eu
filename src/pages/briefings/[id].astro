@@ -101,11 +101,18 @@ const breadcrumbSchema = {
   <section class="section">
     <div class="container article-layout">
       <article class="prose">
-        <aside class="card card--subtle" aria-label="Key Takeaways">
-          <span class="eyebrow">Executive Summary · Key Takeaways</span>
-          <ul style="margin-top: 0.25rem; font-size: 0.92rem;">
-            {entry.data.keyTakeaways.map((point) => <li>{point}</li>)}
-          </ul>
+        <aside class="briefing-tldr" aria-label="In 30 Seconds Summary">
+          <span class="eyebrow" style="color: var(--accent);">In 30 Seconds · Key Takeaways</span>
+          <ol class="briefing-tldr__list">
+            {
+              entry.data.keyTakeaways.map((point, idx) => (
+                <li class="briefing-tldr__item">
+                  <span class="briefing-tldr__num">0{idx + 1}</span>
+                  <span>{point}</span>
+                </li>
+              ))
+            }
+          </ol>
         </aside>
 
         <Content />

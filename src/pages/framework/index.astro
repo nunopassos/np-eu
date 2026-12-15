@@ -1,22 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
-import Icon from '../../components/Icon.astro';
 ---
 
 <BaseLayout
   title="Cross-Border Execution Framework — Portugal & EU Context"
-  description="Visual dual-track execution blueprint for moving to Portugal or buying property: NIF & banking sequence, mortgage approval stages, apostilles, EU vs PT rules, and deposit protection."
+  description="Structured 4-chapter execution blueprint for moving to Portugal or buying property: Day-Zero banking & apostilles, mortgage & insurance rules, closing & ownership, and EU context & translation key."
   canonicalPath="/framework/"
 >
   <section class="page-header">
     <div class="container page-header__inner">
-      <p class="eyebrow" style="color: var(--brass-strong);">Operational Blueprint · Portugal Hub · EU Context</p>
+      <p class="eyebrow" style="color: var(--accent);">Operational Blueprint · Portugal Hub · EU Context</p>
       <h1>Cross-Border Execution Framework</h1>
       <p class="lead">
         Two parallel jurisdictions—Origin and Portugal—must converge cleanly before you sign a binding deposit contract
-        (<em>CPCV</em>). Scan the swimlane diagram below, then inspect each gate or jump to the{' '}
-        <a href="#glossary">Portugal-to-International Translation Key</a>.
+        (<em>CPCV</em>). Scan the critical path below, then step through the four chapters at your own pace.
       </p>
     </div>
   </section>
@@ -24,16 +21,13 @@ import Icon from '../../components/Icon.astro';
   <!-- DUAL-TRACK CRITICAL-PATH SWIMLANE DIAGRAM -->
   <section class="section--tight">
     <div class="container">
-      <figure class="diagram-frame" style="margin: 0;">
+      <figure class="diagram-frame" style="margin: 0; box-shadow: none;">
         <div class="diagram-frame__head">
-          <div style="display: flex; align-items: center; gap: 0.6rem;">
-            <Icon name="layers" size={16} />
-            <strong style="font-size: 0.9rem;">Cross-Border Critical-Path Swimlane (Origin &harr; Portugal)</strong>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-            <StatusBadge label="Origin Track" tone="neutral" />
-            <StatusBadge label="Deposit Risk Gate (CPCV)" tone="warn" />
-            <StatusBadge label="Binding Closing" tone="ok" />
+          <strong style="font-size: 0.88rem;">Cross-Border Critical-Path Swimlane (Origin &harr; Portugal)</strong>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <span class="status-dot">Origin Track</span>
+            <span class="status-dot status-dot--warn">Deposit Gate (CPCV)</span>
+            <span class="status-dot status-dot--ok">Closing Deed</span>
           </div>
         </div>
         <div class="diagram-frame__scroll">
@@ -46,23 +40,19 @@ import Icon from '../../components/Icon.astro';
             aria-label="Dual-track cross-border timeline showing Origin Country and Portugal tasks converging at the Deposit Risk Gate (CPCV) and Closing Deed"
             style="width: 100%; min-width: 720px; height: auto;"
           >
-            <!-- Swimlane Backgrounds -->
             <rect x="0" y="10" width="920" height="86" rx="4" fill="#F6F5F1" stroke="#DFDFD7" />
             <rect x="0" y="114" width="920" height="94" rx="4" fill="#FFFFFF" stroke="#DFDFD7" />
 
-            <!-- Lane Labels -->
             <text x="16" y="34" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#656B70" letter-spacing="0.06em">ORIGIN COUNTRY</text>
             <text x="16" y="50" font-family="Inter, sans-serif" font-size="11" fill="#3E4347">Docs, Apostilles &amp; FX</text>
 
             <text x="16" y="138" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#1F4E46" letter-spacing="0.06em">PORTUGAL / EU</text>
             <text x="16" y="154" font-family="Inter, sans-serif" font-size="11" fill="#3E4347">Tax ID, Bank, Loan &amp; Deed</text>
 
-            <!-- DEPOSIT RISK GATE VERTICAL LINE -->
             <line x1="518" y1="4" x2="518" y2="220" stroke="#9A5B13" stroke-width="2" stroke-dasharray="5 4" />
             <rect x="448" y="0" width="140" height="20" rx="3" fill="#FDF6E9" stroke="#E9CFA0" />
             <text x="518" y="13.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#9A5B13">DEPOSIT GATE (CPCV)</text>
 
-            <!-- Origin Track Nodes -->
             <rect x="166" y="28" width="144" height="50" rx="4" fill="#FFFFFF" stroke="#C4C5BC" />
             <text x="178" y="48" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#16181A">Income &amp; Tax Filings</text>
             <text x="178" y="65" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#656B70">60–90d freshness clock</text>
@@ -74,11 +64,9 @@ import Icon from '../../components/Icon.astro';
             <text x="358" y="48" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#234E70">Hague Apostilles</text>
             <text x="358" y="65" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#3E4347">Origin first · 3–8 wks</text>
 
-            <!-- Convergence Arrow from Origin to Portugal before CPCV -->
             <path d="M421 78 V100 H494 V126" fill="none" stroke="#9A5B13" stroke-width="1.5" stroke-dasharray="3 3" />
             <polygon points="490,124 494,132 498,124" fill="#9A5B13" />
 
-            <!-- Origin Source-of-Funds after CPCV -->
             <rect x="540" y="28" width="166" height="50" rx="4" fill="#FFFFFF" stroke="#C4C5BC" />
             <text x="552" y="48" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#16181A">FX &amp; Source of Funds</text>
             <text x="552" y="65" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#656B70">Pre-notify PT branch AML</text>
@@ -86,7 +74,6 @@ import Icon from '../../components/Icon.astro';
             <path d="M706 53 H825 V126" fill="none" stroke="#1E6346" stroke-width="1.5" stroke-dasharray="3 3" />
             <polygon points="821,124 825,132 829,124" fill="#1E6346" />
 
-            <!-- Portugal Track Nodes -->
             <rect x="166" y="134" width="144" height="54" rx="4" fill="#EAF2F0" stroke="#BED6D1" />
             <text x="178" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#16181A">00 · Tax ID &amp; Bank</text>
             <text x="178" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#153832">NIF · Branch + Payee check</text>
@@ -117,37 +104,34 @@ import Icon from '../../components/Icon.astro';
     </div>
   </section>
 
-  <section class="section">
-    <div class="container framework-layout">
-      <nav class="framework-nav" aria-label="Framework section index">
-        <span class="framework-nav__heading">Roadmap</span>
-        <a href="#stage-zero">00 · Tax ID (NIF) &amp; Banking</a>
-        <a href="#ladder">01 · Mortgage Approval Ladder</a>
-        <a href="#paperwork">02 · Apostilles &amp; Translations</a>
-        <a href="#eu-vs-pt">03 · EU Law vs. PT Reality</a>
-        <a href="#lifecycle">04 · Closing &amp; Ownership</a>
-        <a href="#insurance">05 · Insurance (Health, Property &amp; Life)</a>
-        <a href="#governance">06 · Incentives &amp; Boundaries</a>
-        <a href="#lender-matrix">07 · Lender Matrix &amp; EU Peers</a>
-        <a href="#glossary">08 · PT Terms Translation Key</a>
-      </nav>
+  <!-- 4 FOCUSED CHAPTER TABS -->
+  <section class="section" style="padding-top: 1.5rem;">
+    <div class="container">
+      <div class="chapter-tabs" role="tablist" aria-label="Framework chapters">
+        <button id="ftab-1" type="button" role="tab" class="chapter-tab" data-chapter="1" aria-selected="true" aria-controls="fpanel-1">
+          <span class="chapter-tab__num">01</span> Day-Zero &amp; Paperwork
+        </button>
+        <button id="ftab-2" type="button" role="tab" class="chapter-tab" data-chapter="2" aria-selected="false" aria-controls="fpanel-2">
+          <span class="chapter-tab__num">02</span> Financing &amp; Insurance
+        </button>
+        <button id="ftab-3" type="button" role="tab" class="chapter-tab" data-chapter="3" aria-selected="false" aria-controls="fpanel-3">
+          <span class="chapter-tab__num">03</span> Closing &amp; Ownership
+        </button>
+        <button id="ftab-4" type="button" role="tab" class="chapter-tab" data-chapter="4" aria-selected="false" aria-controls="fpanel-4">
+          <span class="chapter-tab__num">04</span> EU Context &amp; Terms Key
+        </button>
+      </div>
 
-      <div class="timeline-rail">
-        <!-- 00: DAY-ZERO -->
-        <section id="stage-zero" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">00</span>
-          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
-            <span class="icon-badge icon-badge--info" style="margin-top: 0.15rem;">
-              <Icon name="compass" size={18} />
-            </span>
-            <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 00 · Foundation</p>
-              <h2>NIF &amp; Portuguese Bank Account Sequence</h2>
-              <p>
-                Non-resident accounts normally require an <strong>in-person branch visit</strong> (plus 1–4 weeks of central
-                AML review). Sequence your bank opening by your actual goal so you do not pay twice.
-              </p>
-            </div>
+      <!-- CHAPTER 01: DAY-ZERO & PAPERWORK -->
+      <div id="fpanel-1" role="tabpanel" aria-labelledby="ftab-1" class="chapter-panel">
+        <section id="stage-zero" class="framework-block">
+          <div style="display: grid; gap: 0.4rem; max-width: 64ch;">
+            <p class="eyebrow">01.1 · Foundation</p>
+            <h2>Tax ID (NIF) &amp; Portuguese Bank Account Sequence</h2>
+            <p>
+              Non-resident accounts normally require an <strong>in-person branch visit</strong> (plus 1–4 weeks of central
+              AML review). Sequence your bank opening by your actual goal so you do not duplicate compliance.
+            </p>
           </div>
 
           <div class="table-wrap">
@@ -162,18 +146,18 @@ import Icon from '../../components/Icon.astro';
               <tbody>
                 <tr>
                   <td><strong>Visa-First (D7 / D8 / D2)</strong></td>
-                  <td><StatusBadge label="Early (Before Consulate)" tone="info" /></td>
+                  <td><span class="status-dot status-dot--ok">Early (Before Consulate)</span></td>
                   <td>Consulates require a funded PT bank account upfront; Revolut <code>PT50</code> requires PT tax residency.</td>
                 </tr>
                 <tr>
                   <td><strong>Mortgage Buyer</strong></td>
-                  <td><StatusBadge label="After Shortlisting Lenders" tone="warn" /></td>
+                  <td><span class="status-dot status-dot--warn">After Shortlisting Lenders</span></td>
                   <td>Your mortgage lender mandates its own account anyway—open directly there to avoid double KYC.</td>
                 </tr>
                 <tr>
                   <td><strong>Cash Buyer</strong></td>
-                  <td><StatusBadge label="Before CPCV & Tax DUC" tone="ok" /></td>
-                  <td>Needed for clean IMT settlement and domestic <em>cheque bancário</em> at deed.</td>
+                  <td><span class="status-dot status-dot--ok">Before Deposit &amp; Tax Slip</span></td>
+                  <td>Needed for clean transfer-tax payment and domestic Portuguese bank draft (<em>cheque bancário</em>) at deed.</td>
                 </tr>
               </tbody>
             </table>
@@ -182,35 +166,71 @@ import Icon from '../../components/Icon.astro';
           <details class="disclosure">
             <summary>NIF &amp; Branch Visit Checklist (Fiscal Rep, Portal Password &amp; 2FA)</summary>
             <div class="disclosure__body">
-              <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; font-size: 0.89rem; color: var(--ink-secondary);">
+              <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.9rem; color: var(--ink-secondary);">
                 <li><strong>Dormant NIFs need no fiscal rep</strong> (<code>DL 44/2022</code>). Non-EU property owners must appoint one OR enable Portal Electronic Notifications.</li>
-                <li><strong>Avoid the physical <em>senha</em> mail trap:</strong> Request <code>senha na hora</code> in person or ensure your lawyer confirms email/SMS contacts on Portal das Finanças.</li>
+                <li><strong>Avoid the physical password mail trap:</strong> Request <code>senha na hora</code> in person or ensure your lawyer confirms email/SMS contacts on Portal das Finanças.</li>
                 <li><strong>Keep your true foreign address on a non-resident NIF:</strong> Never borrow a local friend's address.</li>
-                <li><strong>Before flying home after branch onboarding:</strong> Test mobile banking login and international SMS OTP delivery, and pre-notify the branch ahead of large wires.</li>
+                <li><strong>Before flying home:</strong> Test mobile banking login and international SMS OTP delivery, and pre-notify the branch ahead of large wires.</li>
               </ul>
               <a href="/briefings/01-day-zero-nif-and-portuguese-bank-account/" style="font-size: 0.86rem;">
-                Read full Briefing 01 (Day-Zero NIF &amp; Branch Banking) &rarr;
+                Read full Briefing 01 (Day-Zero Tax ID &amp; Branch Banking) &rarr;
               </a>
             </div>
           </details>
         </section>
 
-        <!-- 01: MORTGAGE LADDER -->
-        <section id="ladder" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">01</span>
-          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
-            <span class="icon-badge icon-badge--brass" style="margin-top: 0.15rem;">
-              <Icon name="landmark" size={18} />
-            </span>
-            <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 01 · Financing Mechanics</p>
-              <h2>The 4-Stage Mortgage Ladder (Simulation vs. Approval FINE)</h2>
-              <p>
-                Portuguese banks issue <strong>two</strong> FINEs: a non-binding <em>FINE de simulação</em> and a binding{' '}
-                <em>FINE de aprovação</em> delivered with the draft contract (<em>minuta</em>). Never commit a CPCV deposit on
-                Stage 1 alone.
+        <section id="paperwork" class="framework-block">
+          <div style="display: grid; gap: 0.4rem; max-width: 64ch;">
+            <p class="eyebrow">01.2 · Cross-Border Legalization</p>
+            <h2>Hague Apostilles &amp; Certified Translations</h2>
+            <p>
+              Portugal has no individual "sworn translator" guild—certified translations (<em>tradução certificada</em>)
+              are legally certified in Portugal by a Portuguese lawyer (<em>Advogado</em>), licensed conveyancing
+              practitioner (<em>Solicitador</em>), or notary.
+            </p>
+          </div>
+
+          <div class="editorial-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <article class="editorial-col">
+              <span class="eyebrow">Rule 01 · Direction</span>
+              <h3 class="card__title">Origin Apostille Always Comes First</h3>
+              <p style="font-size: 0.9rem;">
+                Obtain the Hague Apostille in the <strong>issuing country first</strong>, then translate and certify inside
+                Portugal. Portuguese authorities can only apostille Portuguese documents going abroad.
               </p>
-            </div>
+            </article>
+            <article class="editorial-col">
+              <span class="eyebrow">Rule 02 · EU vs. Non-EU</span>
+              <h3 class="card__title">Origin Dictates Your Timeline</h3>
+              <p style="font-size: 0.9rem;">
+                EU civil records waive apostilles under <code>Reg. (EU) 2016/1191</code>. US, post-Brexit UK, Canadian, and
+                Brazilian records require full Hague Apostilles—budget 3–8 weeks alongside 60–90 day bank statement validity.
+              </p>
+            </article>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+            <a href="/briefings/03-dual-jurisdiction-paperwork-apostille-translations/" style="font-size: 0.87rem;">
+              Read Briefing 03 (Apostilles &amp; Certified Translations) &rarr;
+            </a>
+            <button type="button" class="btn btn--secondary btn--sm" data-next-chapter="2">
+              Next: 02 · Financing &amp; Insurance &rarr;
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- CHAPTER 02: FINANCING & INSURANCE -->
+      <div id="fpanel-2" role="tabpanel" aria-labelledby="ftab-2" class="chapter-panel" hidden>
+        <section id="ladder" class="framework-block">
+          <div style="display: grid; gap: 0.4rem; max-width: 64ch;">
+            <p class="eyebrow">02.1 · Financing Mechanics</p>
+            <h2>The 4-Stage Mortgage Ladder (Estimate vs. Binding Offer)</h2>
+            <p>
+              Portuguese banks issue <strong>two</strong> standardized mortgage sheets (<em>FINE</em>): a non-binding
+              estimate (<em>FINE de simulação</em>) and a binding loan offer (<em>FINE de aprovação</em>) delivered with
+              the draft contract (<em>minuta</em>). Never commit a binding deposit on Stage 1 alone.
+            </p>
           </div>
 
           <div class="table-wrap">
@@ -220,237 +240,62 @@ import Icon from '../../components/Icon.astro';
                   <th>Stage</th>
                   <th>What Is Checked</th>
                   <th>Binding?</th>
-                  <th>Safe for CPCV?</th>
+                  <th>Safe for Deposit (CPCV)?</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. Simulation (<em>FINE de Simulação</em>)</strong></td>
+                  <td><strong>1. Estimate (<em>FINE de Simulação</em>)</strong></td>
                   <td>Your rough numbers</td>
-                  <td><StatusBadge label="No" tone="neutral" /></td>
-                  <td><StatusBadge label="No" tone="risk" /></td>
+                  <td><span class="status-dot">No</span></td>
+                  <td><span class="status-dot status-dot--risk">No</span></td>
                 </tr>
                 <tr>
                   <td><strong>2. Underwritten Pre-Approval</strong></td>
-                  <td>Verified income, tax filings, CRC debt limits (45% stressed DSTI)</td>
-                  <td><StatusBadge label="Person Only" tone="warn" /></td>
-                  <td><StatusBadge label="With Exit Clause" tone="warn" /></td>
+                  <td>Verified income, tax filings, Credit Registry (CRC), 45% stress-tested debt cap</td>
+                  <td><span class="status-dot status-dot--warn">Person Only</span></td>
+                  <td><span class="status-dot status-dot--warn">Only With Exit Clause</span></td>
                 </tr>
                 <tr>
                   <td><strong>3. Collateral Appraisal</strong></td>
-                  <td>CMVM-registered appraiser (<em>PAI</em>) + title &amp; urban licensing</td>
-                  <td><StatusBadge label="Sets Loan Cap" tone="warn" /></td>
-                  <td><StatusBadge label="Covers Valuation" tone="warn" /></td>
+                  <td>CMVM-registered independent appraiser (<em>PAI</em>) + title &amp; permit check</td>
+                  <td><span class="status-dot status-dot--warn">Sets Loan Cap</span></td>
+                  <td><span class="status-dot status-dot--warn">Covers Valuation</span></td>
                 </tr>
                 <tr>
-                  <td><strong>4. Approval FINE (<em>FINE de Aprovação</em>)</strong></td>
-                  <td>Full contract terms + draft <em>minuta</em></td>
-                  <td><StatusBadge label="Yes · ≥30d + 7d Wait" tone="ok" /></td>
-                  <td><StatusBadge label="Yes · Deed Ready" tone="ok" /></td>
+                  <td><strong>4. Binding Loan Offer (<em>FINE de Aprovação</em>)</strong></td>
+                  <td>Full contract terms + draft contract (<em>minuta</em>)</td>
+                  <td><span class="status-dot status-dot--ok">Yes · ≥30d + 7d Wait</span></td>
+                  <td><span class="status-dot status-dot--ok">Yes · Deed Ready</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <details class="disclosure">
-            <summary>Five Things Pre-Approval Never Guarantees + CRC Myth</summary>
+            <summary>Five Things Pre-Approval Never Guarantees + Credit-Score Myth</summary>
             <div class="disclosure__body">
-              <p style="font-size: 0.89rem;">
-                Pre-approval never guarantees: (1) bank appraisal matching purchase price, (2) clean post-<em>Simplex</em>{' '}
-                urban licensing, (3) zero foreign-income FX haircuts, (4) unused credit lines on Banco de Portugal's{' '}
-                <em>CRC</em>, or (5) fast life-insurance medical underwriting. Note Portugal has <strong>no US-style hard-inquiry
-                score penalty</strong> for comparing lenders in parallel.
+              <p style="font-size: 0.9rem;">
+                Pre-approval never guarantees: (1) bank appraisal matching purchase price, (2) clean municipal building
+                permits, (3) zero foreign-income FX haircuts, (4) unused credit lines on Banco de Portugal's Credit
+                Registry (<em>CRC</em>), or (5) fast life-insurance medical underwriting. Note Portugal has <strong>no
+                US-style hard-inquiry score penalty</strong> for comparing lenders in parallel.
               </p>
               <a href="/briefings/02-pre-approval-vs-binding-fine/" style="font-size: 0.86rem;">
-                Read full Briefing 02 (Pre-Approval vs. Approval FINE) &rarr;
+                Read Briefing 02 (Pre-Approval vs. Binding Loan Offer) &rarr;
               </a>
             </div>
           </details>
         </section>
 
-        <!-- 02: APOSTILLES & TRANSLATIONS -->
-        <section id="paperwork" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">02</span>
-          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
-            <span class="icon-badge icon-badge--info" style="margin-top: 0.15rem;">
-              <Icon name="file-check" size={18} />
-            </span>
-            <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 02 · Cross-Border Legalization</p>
-              <h2>Hague Apostilles &amp; Certified Translations</h2>
-              <p>
-                Portugal has no individual "sworn translator" guild—certified translations (<em>tradução certificada</em>)
-                are legally certified in Portugal by a Portuguese lawyer (<em>Advogado</em>), licensed conveyancing practitioner
-                (<em>Solicitador</em>), or notary.
-              </p>
-            </div>
-          </div>
-
-          <div class="grid grid--2">
-            <article class="card">
-              <span class="eyebrow">Rule 01 · Direction</span>
-              <h3 class="card__title">Origin Apostille Always Comes First</h3>
-              <p style="font-size: 0.89rem;">
-                Obtain the Hague Apostille in the <strong>issuing country first</strong>, then translate and certify inside
-                Portugal. Portuguese authorities can only apostille Portuguese documents going abroad.
-              </p>
-            </article>
-            <article class="card">
-              <span class="eyebrow">Rule 02 · EU vs. Non-EU</span>
-              <h3 class="card__title">Origin Dictates Your Timeline</h3>
-              <p style="font-size: 0.89rem;">
-                EU civil records waive apostilles under <code>Reg. (EU) 2016/1191</code>. US, post-Brexit UK, Canadian, and
-                Brazilian records require full Hague Apostilles—budget 3–8 weeks alongside 60–90 day bank statement validity.
-              </p>
-            </article>
-          </div>
-          <p style="font-size: 0.87rem;">
-            <a href="/briefings/03-dual-jurisdiction-paperwork-apostille-translations/">Read full Briefing 03 (Apostilles &amp; Certified Translations) &rarr;</a>
-          </p>
-        </section>
-
-        <!-- 03: EU VS PORTUGAL -->
-        <section id="eu-vs-pt" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">03</span>
-          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
-            <span class="icon-badge icon-badge--brass" style="margin-top: 0.15rem;">
-              <Icon name="globe" size={18} />
-            </span>
-            <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 03 · Jurisdictional Split</p>
-              <h2>What EU Law Governs vs. What Portugal Decides</h2>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Area</th>
-                  <th>EU-Wide Rule</th>
-                  <th>Portugal National Reality</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>SEPA Payments</strong></td>
-                  <td>Free IBAN-to-name Verification of Payee (<code>Reg. 2024/886</code>)</td>
-                  <td>Active alongside Banco de Portugal's <strong>SPIN</strong> phone/NIF proxy lookup (<code>Instr. 11/2025</code>).</td>
-                </tr>
-                <tr>
-                  <td><strong>Transfer Tax (IMT)</strong></td>
-                  <td>No EU harmonization</td>
-                  <td>7.5% flat for never-PT tax residents (<code>DL 97/2026</code>); former PT residents &amp; mixed <em>comunhão</em> spouses exempt (<code>Circ. 40131/2026</code>).</td>
-                </tr>
-                <tr>
-                  <td><strong>Succession</strong></td>
-                  <td>Brussels IV (<code>Reg. 650/2012</code>)</td>
-                  <td>PT forced heirship applies on habitual residence unless your will expressly elects nationality law.</td>
-                </tr>
-                <tr>
-                  <td><strong>Cash &amp; AML</strong></td>
-                  <td>EU Single Rulebook <code>AMLR</code> (10 Jul 2027, €10k cap)</td>
-                  <td>Portugal already caps resident cash at €3,000 (€10k non-resident) with 7-year AML retention.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- 04: CLOSING & LIFECYCLE -->
-        <section id="lifecycle" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">04</span>
-          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
-            <span class="icon-badge icon-badge--warn" style="margin-top: 0.15rem;">
-              <Icon name="shield" size={18} />
-            </span>
-            <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 04 · Deed &amp; Long-Term Ownership</p>
-              <h2>Deposit Protection Reality &amp; Ownership Lifecycle</h2>
-              <p>
-                Blanket 100% escrow rarely closes in tight Portuguese markets, and deeds since Oct 2026 only disclose—never
-                verify—urban legality. Compare your realistic deposit structures below.
-              </p>
-            </div>
-          </div>
-
-          <!-- Deposit Structure Comparison Table -->
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Deposit Mechanism</th>
-                  <th>Seller Acceptance</th>
-                  <th>Buyer Protection</th>
-                  <th>When Viable</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Direct to Seller (Standard PT)</strong></td>
-                  <td><StatusBadge label="High" tone="ok" /></td>
-                  <td><StatusBadge label="Court Enforcement" tone="warn" /></td>
-                  <td>Only after clean title/Simplex audit &amp; lawyer exit clauses (<code>Art. 410.º n.º 3 CC</code>).</td>
-                </tr>
-                <tr>
-                  <td><strong>Lawyer <em>Conta-Cliente</em> (Staged)</strong></td>
-                  <td><StatusBadge label="Moderate" tone="warn" /></td>
-                  <td><StatusBadge label="Bar-Regulated Hold" tone="ok" /></td>
-                  <td>Best pragmatic bridge for conditional periods (e.g., pending financing/licensing clearance).</td>
-                </tr>
-                <tr>
-                  <td><strong>US / UK Insured Escrow</strong></td>
-                  <td><StatusBadge label="Rare in PT" tone="risk" /></td>
-                  <td><StatusBadge label="High" tone="ok" /></td>
-                  <td>Mostly high-value international-to-international deals; sellers often reject in competitive bids.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="grid grid--2">
-            <article class="card">
-              <h3 class="card__title">Before Signing a CPCV</h3>
-              <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; font-size: 0.89rem; color: var(--ink-secondary);">
-                <li>Verify title &amp; municipal licensing independently before signing.</li>
-                <li>Use <strong>in-person signature recognition</strong> (<code>Art. 410.º n.º 3 CC</code>).</li>
-                <li>Include lawyer-drafted financing, valuation &amp; licensing exit clauses.</li>
-              </ul>
-              <div class="card__footer">
-                <a href="/briefings/05-post-simplex-licensing-and-escrow-reality/">Briefing 05 (Post-Simplex &amp; Escrow) &rarr;</a>
-              </div>
-            </article>
-
-            <article class="card">
-              <h3 class="card__title">After Closing (Lifecycle)</h3>
-              <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; font-size: 0.89rem; color: var(--ink-secondary);">
-                <li><strong>AIMI:</strong> €600k personal allowance (€1.2M joint); companies pay 0.4% from €0.</li>
-                <li><strong><em>Mais-Valias</em>:</strong> 50% gain taxed progressively; keep <strong>12-year NIF invoices</strong>.</li>
-                <li><strong>Foreign Accounts &amp; Wills:</strong> Report foreign IBANs from €0 (Anexo J); elect nationality law.</li>
-              </ul>
-              <div class="card__footer">
-                <a href="/briefings/06-lifecycle-mais-valias-aimi-rental-succession/">Briefing 06 (Lifecycle Tax &amp; Succession) &rarr;</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- 05: INSURANCE (HEALTH, PROPERTY & MORTGAGE LIFE) -->
-        <section id="insurance" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">05</span>
-          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
-            <span class="icon-badge icon-badge--info" style="margin-top: 0.15rem;">
-              <Icon name="shield" size={18} />
-            </span>
-            <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 05 · Risk Transfer &amp; Coverage (ASF Regulated)</p>
-              <h2>Insurance Context: Mortgage Life, Property Multi-Risk &amp; Health</h2>
-              <p>
-                Three separate insurance tracks intersect during a Portugal move or purchase. Banks cannot legally force
-                tied policies (<code>DL 74-A/2017 Art. 11.º</code>), and placing individual policies requires an{' '}
-                <strong>ASF-registered</strong> intermediary (<code>Lei n.º 7/2019</code>).
-              </p>
-            </div>
+        <section id="insurance" class="framework-block">
+          <div style="display: grid; gap: 0.4rem; max-width: 64ch;">
+            <p class="eyebrow">02.2 · Risk Transfer &amp; Coverage (ASF Regulated)</p>
+            <h2>Insurance Context: Mortgage Life, Property Multi-Risk &amp; Health</h2>
+            <p>
+              Banks cannot legally force tied policies (<code>DL 74-A/2017 Art. 11.º</code>), and placing individual
+              policies requires an <strong>ASF-registered</strong> intermediary (<code>Lei n.º 7/2019</code>).
+            </p>
           </div>
 
           <div class="table-wrap">
@@ -466,19 +311,19 @@ import Icon from '../../components/Icon.astro';
               <tbody>
                 <tr>
                   <td><strong>Mortgage Life (<em>Seguro de Vida</em>)</strong></td>
-                  <td><StatusBadge label="Bank Condition" tone="warn" /></td>
-                  <td>Bank-tied premiums escalate sharply with age; medical underwriting can stall Approval FINE.</td>
+                  <td><span class="status-dot status-dot--warn">Bank Condition</span></td>
+                  <td>Bank-tied premiums escalate sharply with age; medical underwriting can stall your binding loan offer.</td>
                   <td>Compare external ASF policies (<strong>ITP</strong> vs. <strong>IAD</strong>) on total TAEG; <code>Lei 75/2021</code> protects Right to Be Forgotten.</td>
                 </tr>
                 <tr>
                   <td><strong>Property (<em>Incêndio / Multirriscos</em>)</strong></td>
-                  <td><StatusBadge label="Fire Mandatory (Condo)" tone="ok" /></td>
-                  <td>Insuring at market price wastes premium; insuring below reconstruction triggers the proportional payout cut.</td>
-                  <td><code>Art. 1429.º CC</code> mandates condo fire cover; insure at <strong>reconstruction value</strong> + add seismic rider (Lisbon/Algarve/Azores).</td>
+                  <td><span class="status-dot status-dot--ok">Fire Mandatory (Condo)</span></td>
+                  <td>Insuring at market price wastes premium; insuring below reconstruction triggers proportional payout cuts.</td>
+                  <td><code>Art. 1429.º CC</code> mandates condo fire cover; insure at <strong>reconstruction value</strong> + seismic rider (Lisbon/Algarve/Azores).</td>
                 </tr>
                 <tr>
                   <td><strong>Relocation Health (<em>Saúde / SNS</em>)</strong></td>
-                  <td><StatusBadge label="Visa Mandate" tone="info" /></td>
+                  <td><span class="status-dot status-dot--warn">Visa Mandate</span></td>
                   <td>Private PT plans impose 60–365 day waiting periods, pre-existing exclusions, and ~55–65 entry age caps.</td>
                   <td>Use ≥€30k Schengen/repatriation cover for D7/D8; register for <strong>SNS</strong> (<em>Número de Utente</em>) or <strong>Form S1</strong> (EU/UK pensioners).</td>
                 </tr>
@@ -486,79 +331,19 @@ import Icon from '../../components/Icon.astro';
             </table>
           </div>
 
-          <p style="font-size: 0.87rem;">
-            <a href="/briefings/07-insurance-health-property-and-mortgage-life/">
-              Read full Briefing 07 (Health, Property Multi-Risk &amp; Mortgage Life Insurance) &rarr;
-            </a>
-          </p>
+          <a href="/briefings/07-insurance-health-property-and-mortgage-life/" style="font-size: 0.87rem;">
+            Read Briefing 07 (Health, Property Multi-Risk &amp; Mortgage Life Insurance) &rarr;
+          </a>
         </section>
 
-        <!-- 06: GOVERNANCE -->
-        <section id="governance" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">06</span>
-          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
-            <span class="icon-badge icon-badge--ok" style="margin-top: 0.15rem;">
-              <Icon name="scale" size={18} />
-            </span>
-            <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 06 · Alignment</p>
-              <h2>Incentives &amp; Portugal's Four Statutory Fences</h2>
-              <p>
-                Know who pays each participant—and which legal acts require separate licensed professionals.
-              </p>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Role</th>
-                  <th>Regulator / Law</th>
-                  <th>Key Alignment Fact</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Credit Intermediary</strong></td>
-                  <td>Banco de Portugal (<code>DL 81-C/2017</code>)</td>
-                  <td><strong>ICV</strong> is paid solely by contracted banks (cannot claim "independent"); <strong>ICNV</strong> is paid solely by clients.</td>
-                </tr>
-                <tr>
-                  <td><strong>Real Estate Agency</strong></td>
-                  <td>IMPIC · AMI (<code>Lei 15/2013</code>)</td>
-                  <td>Seller commissions (~5% + VAT) split via <em>partilha</em> can bias "free" buyer agents against private listings.</td>
-                </tr>
-                <tr>
-                  <td><strong>Legal Representation</strong></td>
-                  <td>OA / OSAE (<code>Lei 10/2024</code>)</td>
-                  <td>CPCV drafting, POAs, and tax representation belong strictly to <em>Advogados</em> and <em>Solicitadores</em>.</td>
-                </tr>
-                <tr>
-                  <td><strong>Tax &amp; Insurance</strong></td>
-                  <td>OCC / ASF (<code>Lei 7/2019</code>)</td>
-                  <td>Formal tax filings require an OCC accountant; life, property, and health insurance distribution requires ASF registration.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- 07: STRUCTURAL LENDER MATRIX & EU PEERS -->
-        <section id="lender-matrix" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">07</span>
-          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
-            <span class="icon-badge icon-badge--brass" style="margin-top: 0.15rem;">
-              <Icon name="building" size={18} />
-            </span>
-            <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 07 · Market Benchmarks (Informational Only)</p>
-              <h2>Structural Non-Resident Lender Criteria &amp; EU Context</h2>
-              <p>
-                Neutral structural criteria observed across Portuguese retail lenders—not specific bank quotes or credit
-                intermediation offers—followed by a high-level Portugal vs. EU peer orientation.
-              </p>
-            </div>
+        <section id="lender-matrix" class="framework-block">
+          <div style="display: grid; gap: 0.4rem; max-width: 64ch;">
+            <p class="eyebrow">02.3 · Structural Market Benchmarks (Informational Only)</p>
+            <h2>Typical Non-Resident Lender Criteria in Portugal</h2>
+            <p>
+              Neutral structural criteria observed across Portuguese retail lenders—not specific bank quotes or credit
+              intermediation offers.
+            </p>
           </div>
 
           <div class="table-wrap">
@@ -598,8 +383,179 @@ import Icon from '../../components/Icon.astro';
             </table>
           </div>
 
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn--secondary btn--sm" data-next-chapter="3">
+              Next: 03 · Closing &amp; Ownership &rarr;
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- CHAPTER 03: CLOSING & OWNERSHIP -->
+      <div id="fpanel-3" role="tabpanel" aria-labelledby="ftab-3" class="chapter-panel" hidden>
+        <section id="lifecycle" class="framework-block">
+          <div style="display: grid; gap: 0.4rem; max-width: 64ch;">
+            <p class="eyebrow">03.1 · Deed &amp; Long-Term Ownership</p>
+            <h2>Deposit Protection Reality &amp; Ownership Lifecycle</h2>
+            <p>
+              Blanket 100% escrow rarely closes in tight Portuguese markets, and deeds since Oct 2026 only disclose—never
+              verify—urban legality. Compare realistic deposit structures before signing.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Deposit Mechanism</th>
+                  <th>Seller Acceptance</th>
+                  <th>Buyer Protection</th>
+                  <th>When Viable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Direct to Seller (Standard PT)</strong></td>
+                  <td><span class="status-dot status-dot--ok">High</span></td>
+                  <td><span class="status-dot status-dot--warn">Court Enforcement</span></td>
+                  <td>Only after clean title/permit audit &amp; lawyer exit clauses (<code>Art. 410.º n.º 3 CC</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Lawyer Trust Account (<em>Conta-Cliente</em>)</strong></td>
+                  <td><span class="status-dot status-dot--warn">Moderate</span></td>
+                  <td><span class="status-dot status-dot--ok">Bar-Regulated Hold</span></td>
+                  <td>Best pragmatic bridge for conditional periods (pending financing or licensing clearance).</td>
+                </tr>
+                <tr>
+                  <td><strong>US / UK Insured Escrow</strong></td>
+                  <td><span class="status-dot status-dot--risk">Rare in PT</span></td>
+                  <td><span class="status-dot status-dot--ok">High</span></td>
+                  <td>Mostly international-to-international deals; sellers often reject in competitive bids.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="editorial-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <article class="editorial-col">
+              <h3 class="card__title">Before Signing a Deposit Contract (CPCV)</h3>
+              <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; font-size: 0.9rem; color: var(--ink-secondary);">
+                <li>Verify title &amp; municipal licensing independently before signing.</li>
+                <li>Use <strong>in-person signature recognition</strong> (<code>Art. 410.º n.º 3 CC</code>).</li>
+                <li>Include lawyer-drafted financing, valuation &amp; licensing exit clauses.</li>
+              </ul>
+              <a href="/briefings/05-post-simplex-licensing-and-escrow-reality/" style="font-size: 0.85rem; margin-top: auto;">
+                Read Briefing 05 (Licensing &amp; Deposit Reality) &rarr;
+              </a>
+            </article>
+
+            <article class="editorial-col">
+              <h3 class="card__title">After Closing (Lifecycle Costs)</h3>
+              <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; font-size: 0.9rem; color: var(--ink-secondary);">
+                <li><strong>Wealth Surcharge (AIMI):</strong> €600k personal allowance (€1.2M joint); companies pay 0.4% from €0.</li>
+                <li><strong>Capital Gains (<em>Mais-Valias</em>):</strong> 50% gain taxed progressively; keep <strong>12-year NIF invoices</strong>.</li>
+                <li><strong>Foreign Accounts &amp; Wills:</strong> Report foreign IBANs from €0 (Anexo J); elect nationality law.</li>
+              </ul>
+              <a href="/briefings/06-lifecycle-mais-valias-aimi-rental-succession/" style="font-size: 0.85rem; margin-top: auto;">
+                Read Briefing 06 (Lifecycle Tax &amp; Succession) &rarr;
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <section id="governance" class="framework-block">
+          <div style="display: grid; gap: 0.4rem; max-width: 64ch;">
+            <p class="eyebrow">03.2 · Alignment</p>
+            <h2>Incentives &amp; Portugal's Four Statutory Fences</h2>
+            <p>Know who pays each participant—and which legal acts require separate licensed professionals.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Regulator / Law</th>
+                  <th>Key Alignment Fact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Credit Intermediary</strong></td>
+                  <td>Banco de Portugal (<code>DL 81-C/2017</code>)</td>
+                  <td><strong>Tied (ICV)</strong> is paid solely by contracted banks (cannot claim "independent"); <strong>Independent (ICNV)</strong> is paid solely by clients.</td>
+                </tr>
+                <tr>
+                  <td><strong>Real Estate Agency</strong></td>
+                  <td>IMPIC · AMI (<code>Lei 15/2013</code>)</td>
+                  <td>Seller commissions (~5% + VAT) split via <em>partilha</em> can bias "free" buyer agents against private listings.</td>
+                </tr>
+                <tr>
+                  <td><strong>Legal Representation</strong></td>
+                  <td>OA / OSAE (<code>Lei 10/2024</code>)</td>
+                  <td>Deposit contract drafting, POAs, and tax representation belong strictly to <em>Advogados</em> and <em>Solicitadores</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tax &amp; Insurance</strong></td>
+                  <td>OCC / ASF (<code>Lei 7/2019</code>)</td>
+                  <td>Formal tax filings require an OCC accountant; life, property, and health insurance distribution requires ASF registration.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn--secondary btn--sm" data-next-chapter="4">
+              Next: 04 · EU Context &amp; Terms Key &rarr;
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- CHAPTER 04: EU CONTEXT & TRANSLATION KEY -->
+      <div id="fpanel-4" role="tabpanel" aria-labelledby="ftab-4" class="chapter-panel" hidden>
+        <section id="eu-vs-pt" class="framework-block">
+          <div style="display: grid; gap: 0.4rem; max-width: 64ch;">
+            <p class="eyebrow">04.1 · Jurisdictional Split</p>
+            <h2>What EU Law Governs vs. What Portugal Decides</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>EU-Wide Rule</th>
+                  <th>Portugal National Reality</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SEPA Payments</strong></td>
+                  <td>Free IBAN-to-name Verification of Payee (<code>Reg. 2024/886</code>)</td>
+                  <td>Active alongside Banco de Portugal's <strong>SPIN</strong> phone/NIF proxy lookup (<code>Instr. 11/2025</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Transfer Tax (IMT)</strong></td>
+                  <td>No EU harmonization</td>
+                  <td>7.5% flat for never-PT tax residents (<code>DL 97/2026</code>); former PT residents &amp; married joint-property couples exempt (<code>Circ. 40131/2026</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Succession</strong></td>
+                  <td>Brussels IV (<code>Reg. 650/2012</code>)</td>
+                  <td>PT forced heirship applies on habitual residence unless your will expressly elects nationality law.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cash &amp; AML</strong></td>
+                  <td>EU Single Rulebook <code>AMLR</code> (10 Jul 2027, €10k cap)</td>
+                  <td>Portugal already caps resident cash at €3,000 (€10k non-resident) with 7-year AML retention.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           <div id="eu-peers" style="display: grid; gap: 0.65rem; margin-top: 0.5rem;">
-            <h3 style="font-size: 1.15rem;">Portugal vs. Southern EU Peers (High-Level Orientation)</h3>
+            <h3 style="font-size: 1.12rem;">Portugal vs. Southern EU Peers (High-Level Orientation)</h3>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -615,7 +571,7 @@ import Icon from '../../components/Icon.astro';
                     <td><strong>Portugal (Primary Hub)</strong></td>
                     <td class="tabular">60% – 75%</td>
                     <td>7.5% flat (<code>DL 97/2026</code>) or progressive (<code>Circ. 40131/2026</code>) + 0.8% Stamp</td>
-                    <td>7-day post-Approval FINE wait; no mandatory escrow; post-Simplex title audit essential.</td>
+                    <td>7-day post-Approval FINE wait; no mandatory escrow; independent permit audit essential.</td>
                   </tr>
                   <tr>
                     <td><strong>Spain</strong></td>
@@ -638,27 +594,17 @@ import Icon from '../../components/Icon.astro';
                 </tbody>
               </table>
             </div>
-            <p class="field-hint">
-              Benchmarks are general structural ranges for orientation only—always verify regional rates and individual lender underwriting locally.
-            </p>
           </div>
         </section>
 
-        <!-- 08: PORTUGAL-TO-INTERNATIONAL TRANSLATION KEY -->
-        <section id="glossary" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">08</span>
-          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
-            <span class="icon-badge icon-badge--info" style="margin-top: 0.15rem;">
-              <Icon name="book" size={18} />
-            </span>
-            <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 08 · Plain-English Reference</p>
-              <h2>Portugal-to-International Translation Key</h2>
-              <p>
-                Portuguese banks, agents, and notaries use specific legal terms that often look like English concepts
-                but work differently in practice. Use this key whenever you review local paperwork.
-              </p>
-            </div>
+        <section id="glossary" class="framework-block">
+          <div style="display: grid; gap: 0.4rem; max-width: 64ch;">
+            <p class="eyebrow">04.2 · Plain-English Reference</p>
+            <h2>Portugal-to-International Translation Key</h2>
+            <p>
+              Portuguese banks, agents, and notaries use specific legal terms that often look like English concepts but
+              work differently in practice. Use this key whenever you review local paperwork.
+            </p>
           </div>
 
           <div class="table-wrap">
@@ -748,4 +694,64 @@ import Icon from '../../components/Icon.astro';
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      const tabs = document.querySelectorAll('.chapter-tab');
+      const panels = document.querySelectorAll('.chapter-panel');
+      const hashToChapter = {
+        '#stage-zero': '1',
+        '#paperwork': '1',
+        '#ladder': '2',
+        '#insurance': '2',
+        '#lender-matrix': '2',
+        '#lifecycle': '3',
+        '#governance': '3',
+        '#eu-vs-pt': '4',
+        '#eu-peers': '4',
+        '#glossary': '4',
+      };
+
+      function activate(chapter, scrollTarget) {
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-chapter') === chapter;
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== `fpanel-${chapter}`;
+        });
+        if (scrollTarget) {
+          const el = document.querySelector(scrollTarget);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          const ch = t.getAttribute('data-chapter');
+          if (ch) activate(ch);
+        });
+      });
+
+      document.querySelectorAll('[data-next-chapter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ch = btn.getAttribute('data-next-chapter');
+          if (ch) {
+            activate(ch);
+            document.querySelector('.chapter-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      function syncFromHash() {
+        const h = window.location.hash;
+        if (h && hashToChapter[h]) {
+          activate(hashToChapter[h], h);
+        }
+      }
+
+      window.addEventListener('hashchange', syncFromHash);
+      syncFromHash();
+    })();
+  </script>
 </BaseLayout>
