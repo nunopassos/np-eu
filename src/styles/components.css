@@ -2471,6 +2471,194 @@ html[data-theme='dark'] textarea {
   }
 }
 
+/* ==========================================================================
+   V8.3 Compact Live Signal Bar (Bloomberg Pill-Bar Pattern)
+   ========================================================================== */
+
+.signal-bar {
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border);
+}
+
+.signal-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding-block: 0.45rem;
+}
+
+.signal-bar__select-wrap {
+  flex-shrink: 0;
+}
+
+.signal-bar__select {
+  appearance: auto;
+  height: 30px;
+  padding: 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.signal-bar__viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.signal-bar__track {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  padding-block: 1px;
+}
+
+.signal-bar__track::-webkit-scrollbar {
+  display: none;
+}
+
+.signal-bar__track[hidden] {
+  display: none;
+}
+
+.signal-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  height: 30px;
+  padding: 0 0.7rem;
+  border-radius: 6px;
+  background: #14171A;
+  border: 1px solid #24292E;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.signal-pill:hover {
+  background: #23282E;
+  border-color: #384048;
+  color: #FFFFFF;
+}
+
+html[data-theme='dark'] .signal-pill {
+  background: #161A20;
+  border-color: #2A303B;
+}
+
+html[data-theme='dark'] .signal-pill:hover {
+  background: #202630;
+  border-color: #414B5C;
+}
+
+.signal-pill__name {
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.signal-pill__val {
+  font-weight: 500;
+  color: #E2E6EC;
+}
+
+.signal-pill__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+.signal-pill__delta--ok {
+  color: #34D399;
+}
+
+.signal-pill__delta--warn {
+  color: #FBBF24;
+}
+
+.signal-pill__delta--info {
+  color: #60A5FA;
+}
+
+.signal-pill__delta--neutral {
+  color: #9CA3AF;
+}
+
+.signal-pill__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.signal-pill__arrow {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.signal-bar__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.signal-bar__arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.signal-bar__arrow-btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+.signal-bar__arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .signal-bar__controls {
+    display: none;
+  }
+  .signal-bar__inner {
+    gap: 0.45rem;
+  }
+  .signal-bar__select {
+    font-size: 0.72rem;
+    padding: 0 0.4rem;
+  }
+}
+
 
 
 

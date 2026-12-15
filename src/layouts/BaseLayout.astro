@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from '../config/site';
 import Header from '../components/Header.astro';
+import SignalBar from '../components/SignalBar.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -94,6 +95,7 @@ const schemas = Array.isArray(schemaData)
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <Header currentPath={Astro.url.pathname} />
+    <SignalBar />
     <main id="main-content">
       <slot />
     </main>

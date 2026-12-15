@@ -1,0 +1,329 @@
+---
+interface SignalItem {
+  label: string;
+  value: string;
+  trend: string;
+  dir: 'up' | 'down' | 'flat';
+  tone: 'warn' | 'ok' | 'info' | 'neutral';
+  href: string;
+  ariaLabel: string;
+}
+
+const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
+  key: {
+    label: 'Key Signals',
+    items: [
+      {
+        label: 'ECB Rate',
+        value: '2.50%',
+        trend: '+50 bps',
+        dir: 'up',
+        tone: 'warn',
+        href: '/pulse/#heading-rates-macro',
+        ariaLabel: 'ECB Deposit Facility Rate 2.50%, up 50 basis points in 2026',
+      },
+      {
+        label: 'Euribor 6M',
+        value: '3.131%',
+        trend: '+100 bps',
+        dir: 'up',
+        tone: 'warn',
+        href: '/pulse/#heading-rates-macro',
+        ariaLabel: '6-Month Euribor 3.131%, up roughly 100 basis points across 2026',
+      },
+      {
+        label: 'BdP DSTI Cap',
+        value: '45%',
+        trend: '−5 pp',
+        dir: 'down',
+        tone: 'warn',
+        href: '/pulse/#heading-mortgage-macroprudential',
+        ariaLabel: 'Banco de Portugal max stress-tested DSTI 45%, tightened by 5 percentage points',
+      },
+      {
+        label: 'Non-Res IMT',
+        value: '7.5%',
+        trend: 'In Force',
+        dir: 'flat',
+        tone: 'ok',
+        href: '/pulse/#heading-taxes-licensing',
+        ariaLabel: 'Non-Resident Residential IMT 7.5% flat rate, in force under DL 97/2026',
+      },
+      {
+        label: 'OE 2027 IMT',
+        value: '+2.3%',
+        trend: 'Pending',
+        dir: 'up',
+        tone: 'info',
+        href: '/pulse/#heading-taxes-licensing',
+        ariaLabel: '2027 State Budget IMT brackets +2.3% indexation, pending promulgation',
+      },
+      {
+        label: 'Euro HICP',
+        value: '3.7%',
+        trend: 'y/y',
+        dir: 'up',
+        tone: 'warn',
+        href: '/pulse/#heading-rates-macro',
+        ariaLabel: 'Euro-area flash inflation 3.7% year-over-year',
+      },
+      {
+        label: 'Non-Res LTV',
+        value: '60–75%',
+        trend: 'Practice',
+        dir: 'flat',
+        tone: 'neutral',
+        href: '/pulse/#heading-mortgage-macroprudential',
+        ariaLabel: 'Non-resident lending practice 60% to 75% loan-to-value',
+      },
+    ],
+  },
+  rates: {
+    label: 'Rates & Credit',
+    items: [
+      {
+        label: 'ECB Rate',
+        value: '2.50%',
+        trend: '+50 bps',
+        dir: 'up',
+        tone: 'warn',
+        href: '/pulse/#heading-rates-macro',
+        ariaLabel: 'ECB Deposit Facility Rate 2.50%',
+      },
+      {
+        label: 'Euribor 3M',
+        value: '2.843%',
+        trend: '2y high',
+        dir: 'up',
+        tone: 'warn',
+        href: '/pulse/#heading-rates-macro',
+        ariaLabel: '3-Month Euribor 2.843%',
+      },
+      {
+        label: 'Euribor 6M',
+        value: '3.131%',
+        trend: '+100 bps',
+        dir: 'up',
+        tone: 'warn',
+        href: '/pulse/#heading-rates-macro',
+        ariaLabel: '6-Month Euribor 3.131%',
+      },
+      {
+        label: 'Euribor 12M',
+        value: '3.298%',
+        trend: '+100 bps',
+        dir: 'up',
+        tone: 'warn',
+        href: '/pulse/#heading-rates-macro',
+        ariaLabel: '12-Month Euribor 3.298%',
+      },
+      {
+        label: 'BdP DSTI Cap',
+        value: '45%',
+        trend: '−5 pp',
+        dir: 'down',
+        tone: 'warn',
+        href: '/pulse/#heading-mortgage-macroprudential',
+        ariaLabel: 'Banco de Portugal max stress-tested DSTI 45%',
+      },
+      {
+        label: 'Non-Res LTV',
+        value: '60–75%',
+        trend: 'Practice',
+        dir: 'flat',
+        tone: 'neutral',
+        href: '/pulse/#heading-mortgage-macroprudential',
+        ariaLabel: 'Non-resident LTV practice 60% to 75%',
+      },
+      {
+        label: 'Approval FINE',
+        value: '7 days',
+        trend: 'Cooling-off',
+        dir: 'flat',
+        tone: 'ok',
+        href: '/pulse/#heading-mortgage-macroprudential',
+        ariaLabel: 'Statutory 7-day borrower reflection period after Approval FINE',
+      },
+    ],
+  },
+  taxes: {
+    label: 'Taxes & Rules',
+    items: [
+      {
+        label: 'Non-Res IMT',
+        value: '7.5%',
+        trend: 'DL 97/2026',
+        dir: 'flat',
+        tone: 'warn',
+        href: '/pulse/#heading-taxes-licensing',
+        ariaLabel: 'Non-resident flat IMT 7.5% under DL 97/2026',
+      },
+      {
+        label: 'OE 2027 IMT',
+        value: '+2.3%',
+        trend: 'Pending',
+        dir: 'up',
+        tone: 'info',
+        href: '/pulse/#heading-taxes-licensing',
+        ariaLabel: 'OE 2027 IMT bracket indexation +2.3%, pending promulgation',
+      },
+      {
+        label: 'Purchase Stamp',
+        value: '0.8%',
+        trend: 'IS 1.1',
+        dir: 'flat',
+        tone: 'neutral',
+        href: '/pulse/#heading-taxes-licensing',
+        ariaLabel: 'Property purchase Stamp Duty 0.8%',
+      },
+      {
+        label: 'Loan Stamp (>5y)',
+        value: '0.6%',
+        trend: 'IS 17.1',
+        dir: 'flat',
+        tone: 'neutral',
+        href: '/pulse/#heading-taxes-licensing',
+        ariaLabel: 'Mortgage Stamp Duty 0.6% for terms over 5 years',
+      },
+      {
+        label: 'Schengen Health',
+        value: '€30k',
+        trend: 'Min Cover',
+        dir: 'flat',
+        tone: 'ok',
+        href: '/pulse/#heading-day-zero-mobility',
+        ariaLabel: 'Schengen visa minimum health coverage 30,000 euros',
+      },
+      {
+        label: 'Condo Fire Cover',
+        value: 'Mandatory',
+        trend: 'Art. 1429',
+        dir: 'flat',
+        tone: 'ok',
+        href: '/pulse/#heading-taxes-licensing',
+        ariaLabel: 'Mandatory condominium fire insurance under Civil Code Article 1429',
+      },
+    ],
+  },
+};
+---
+
+<aside class="signal-bar no-print" aria-label="Live Portugal and EU statutory benchmarks">
+  <div class="container signal-bar__inner">
+    <div class="signal-bar__select-wrap">
+      <label class="sr-only" for="signal-bar-preset">Select benchmark view</label>
+      <select id="signal-bar-preset" class="signal-bar__select">
+        <option value="key" selected>Key Signals</option>
+        <option value="rates">Rates &amp; Credit</option>
+        <option value="taxes">Taxes &amp; Rules</option>
+      </select>
+    </div>
+
+    <div class="signal-bar__viewport">
+      {
+        Object.entries(PRESETS).map(([key, preset]) => (
+          <div
+            class="signal-bar__track"
+            data-preset={key}
+            hidden={key !== 'key'}
+            role="list"
+          >
+            {preset.items.map((item) => (
+              <a
+                href={item.href}
+                class="signal-pill"
+                role="listitem"
+                aria-label={item.ariaLabel}
+              >
+                <span class="signal-pill__name">{item.label}</span>
+                <span class="signal-pill__val tabular">{item.value}</span>
+                <span class={`signal-pill__delta signal-pill__delta--${item.tone}`}>
+                  {item.dir === 'up' && (
+                    <svg class="signal-pill__arrow" viewBox="0 0 10 8" width="9" height="7" aria-hidden="true">
+                      <polygon points="5,0 10,8 0,8" fill="currentColor" />
+                    </svg>
+                  )}
+                  {item.dir === 'down' && (
+                    <svg class="signal-pill__arrow" viewBox="0 0 10 8" width="9" height="7" aria-hidden="true">
+                      <polygon points="0,0 10,0 5,8" fill="currentColor" />
+                    </svg>
+                  )}
+                  {item.dir === 'flat' && <span class="signal-pill__dot" aria-hidden="true" />}
+                  <span>{item.trend}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="signal-bar__controls" aria-hidden="false">
+      <button
+        id="signal-prev"
+        type="button"
+        class="signal-bar__arrow-btn"
+        aria-label="Scroll benchmarks left"
+      >
+        &#8249;
+      </button>
+      <button
+        id="signal-next"
+        type="button"
+        class="signal-bar__arrow-btn"
+        aria-label="Scroll benchmarks right"
+      >
+        &#8250;
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    const select = document.getElementById('signal-bar-preset');
+    const tracks = Array.from(document.querySelectorAll('.signal-bar__track'));
+    const prevBtn = document.getElementById('signal-prev');
+    const nextBtn = document.getElementById('signal-next');
+    if (!select || tracks.length === 0) return;
+
+    function getActiveTrack() {
+      return tracks.find((t) => !t.hidden) || tracks[0];
+    }
+
+    function syncButtons() {
+      const track = getActiveTrack();
+      if (!track || !prevBtn || !nextBtn) return;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      prevBtn.disabled = track.scrollLeft <= 2;
+      nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+    }
+
+    select.addEventListener('change', () => {
+      const val = select.value;
+      tracks.forEach((t) => {
+        const active = t.getAttribute('data-preset') === val;
+        t.hidden = !active;
+        if (active) t.scrollLeft = 0;
+      });
+      requestAnimationFrame(syncButtons);
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const track = getActiveTrack();
+        if (track) track.scrollBy({ left: -280, behavior: 'smooth' });
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const track = getActiveTrack();
+        if (track) track.scrollBy({ left: 280, behavior: 'smooth' });
+      });
+    }
+
+    tracks.forEach((t) => t.addEventListener('scroll', syncButtons, { passive: true }));
+    window.addEventListener('resize', syncButtons, { passive: true });
+    requestAnimationFrame(syncButtons);
+  })();
+</script>

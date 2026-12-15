@@ -8,8 +8,6 @@ const featuredBriefings = (await getCollection('briefings'))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
 
-const keyMetrics = pulseData.items.filter((item) => item.highlightHome);
-
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -43,24 +41,6 @@ const personSchema = {
           <a href="/planner/" class="btn btn--primary">Open Interactive Planner</a>
           <a href="/framework/" class="btn btn--secondary">Explore Execution Framework</a>
         </div>
-      </div>
-
-      <!-- Unboxed 4-Metric Hairline Strip -->
-      <div class="metric-strip" aria-label="Key Portugal statutory benchmarks">
-        {
-          keyMetrics.map((m) => (
-            <div class="metric-strip__item">
-              <span class="metric-strip__label">{m.label}</span>
-              <span class="metric-strip__val">{m.value}</span>
-              <span class="metric-strip__sub">{m.citation}</span>
-            </div>
-          ))
-        }
-      </div>
-      <div style="display: flex; justify-content: flex-end; padding-top: 0.75rem;">
-        <a href="/pulse/" style="font-size: 0.83rem; font-weight: 500; text-decoration: none;">
-          Inspect all {pulseData.items.length} live rules &amp; 2027 budget status &rarr;
-        </a>
       </div>
     </div>
   </section>
