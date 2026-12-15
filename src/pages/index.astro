@@ -174,7 +174,7 @@ const personSchema = {
             <Icon name="lock" size={13} />
             100% browser-local tools
           </span>
-          <a href="/pulse/" style="text-decoration: none; font-weight: 500;">19 live rules &rarr;</a>
+          <a href="/pulse/" style="text-decoration: none; font-weight: 500;">21 live rules &rarr;</a>
         </div>
       </aside>
     </div>
@@ -392,21 +392,21 @@ const personSchema = {
           });
         }
 
-        // Step 4: Financing / Diligence before CPCV
+        // Step 4: Financing / Diligence / Insurance before CPCV
         if (mode === 'mortgage') {
           steps.push({
-            t: 'Clear underwritten Pre-Approval + Post-Simplex title audit',
-            n: 'Never sign a CPCV on a Stage 1 FINE de simulação; add lawyer-drafted financing & appraisal exit clauses.',
+            t: 'Clear Pre-Approval, Post-Simplex audit & life-insurance underwriting',
+            n: 'Never sign on a Stage 1 FINE de simulação; compare external ASF life/multi-risk policies early (DL 74-A/2017 Art. 11.º).',
           });
         } else if (mode === 'cash') {
           steps.push({
-            t: 'Independent lawyer audit of Post-Simplex urban licensing',
-            n: 'Since Oct 2026 deeds disclose rather than verify licensing; confirm Art. 410.º n.º 3 CC signature recognition.',
+            t: 'Audit Post-Simplex licensing & arrange reconstruction-value Multi-Risk',
+            n: 'Verify title independently, use Art. 410.º n.º 3 CC signature recognition, and check condo fire/seismic cover (Art. 1429.º CC).',
           });
         } else {
           steps.push({
-            t: 'Confirm 12-month registered lease & consulate filing window',
-            n: 'Ensure landlord registers lease on Portal das Finanças and test international SMS 2FA before flying home.',
+            t: 'Secure €30k Schengen health cover, registered lease & SNS / S1 plan',
+            n: 'Consulates require private health/repatriation cover upfront; plan SNS (Número de Utente) or Form S1 after residency.',
           });
         }
 
@@ -421,7 +421,7 @@ const personSchema = {
         } else {
           steps.push({
             t: 'Sequence CMVM PAI appraisal, Approval FINE & 7-day wait',
-            n: '3–9 months gives clean headroom for parallel bank comparison (no CRC score penalty) and lifecycle tax setup.',
+            n: '3–9 months gives clean headroom for parallel bank comparison (no CRC score penalty), ASF insurance quotes & lifecycle tax setup.',
           });
           badgeEl.className = 'badge badge--ok';
           badgeEl.textContent = 'Optimal Sequencing Window';
@@ -473,7 +473,7 @@ const personSchema = {
         </div>
         <a href="/briefings/" class="btn btn--secondary btn--sm">
           <Icon name="book" size={15} />
-          All 6 Briefings &rarr;
+          All 7 Briefings &rarr;
         </a>
       </div>
 

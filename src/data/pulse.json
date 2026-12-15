@@ -295,6 +295,34 @@
       "status": "In Force",
       "verifiedDate": "2026-12-14",
       "highlightHome": false
+    },
+    {
+      "id": "mortgage-tied-insurance",
+      "group": "mortgage-macroprudential",
+      "label": "Mortgage Life & Tied Insurance Rules",
+      "value": "No Mandatory Tying · Compare TAEG",
+      "takeaway": "Banks cannot force tied life/home policies; compare external ASF quotes against spread discounts.",
+      "detail": "Article 11.º of Decreto-Lei n.º 74-A/2017 prohibits mandatory tying (vendas associadas obrigatórias) and permits only conditional spread discounts with transparent TAEG disclosure. Lei n.º 75/2021 guarantees Right to Be Forgotten protection in credit-linked life insurance.",
+      "authority": "Banco de Portugal / ASF",
+      "citation": "DL 74-A/2017 Art. 11.º · Lei n.º 75/2021",
+      "category": "Statute",
+      "status": "In Force",
+      "verifiedDate": "2026-12-15",
+      "highlightHome": false
+    },
+    {
+      "id": "condo-fire-insurance",
+      "group": "taxes-licensing",
+      "label": "Property Fire & Multi-Risk Insurance",
+      "value": "Condo Fire Mandatory · Reconstruction Base",
+      "takeaway": "Fire cover is mandatory for apartments; insure at reconstruction cost, not market price.",
+      "detail": "Article 1429.º of the Portuguese Civil Code mandates fire insurance for horizontal-property units and common areas. Mortgage lenders require Multi-Risk cover at reconstruction value (insuring below triggers proportional claim cuts); seismic risk is usually an optional rider.",
+      "authority": "Código Civil / ASF",
+      "citation": "Artigo 1429.º Código Civil · Lei n.º 7/2019",
+      "category": "Statute",
+      "status": "In Force",
+      "verifiedDate": "2026-12-15",
+      "highlightHome": false
     }
   ],
   "changelog": [

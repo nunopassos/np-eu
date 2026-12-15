@@ -16,6 +16,7 @@ const briefings = defineCollection({
       'Tax & Cash-to-Close',
       'Transaction Safeguards',
       'Ownership Lifecycle',
+      'Insurance & Protection',
     ]),
     order: z.number().int().positive(),
     readingTime: z.string(),

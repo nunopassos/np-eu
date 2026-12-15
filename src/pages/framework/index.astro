@@ -125,8 +125,9 @@ import Icon from '../../components/Icon.astro';
         <a href="#paperwork">02 · Apostilles &amp; Translations</a>
         <a href="#eu-vs-pt">03 · EU Law vs. PT Reality</a>
         <a href="#lifecycle">04 · Closing &amp; Ownership</a>
-        <a href="#governance">05 · Incentives &amp; Boundaries</a>
-        <a href="#lender-matrix">06 · Lender Matrix &amp; EU Peers</a>
+        <a href="#insurance">05 · Insurance (Health, Property &amp; Life)</a>
+        <a href="#governance">06 · Incentives &amp; Boundaries</a>
+        <a href="#lender-matrix">07 · Lender Matrix &amp; EU Peers</a>
       </nav>
 
       <div class="timeline-rail">
@@ -432,15 +433,73 @@ import Icon from '../../components/Icon.astro';
           </div>
         </section>
 
-        <!-- 05: GOVERNANCE -->
-        <section id="governance" class="framework-block" style="position: relative;">
+        <!-- 05: INSURANCE (HEALTH, PROPERTY & MORTGAGE LIFE) -->
+        <section id="insurance" class="framework-block" style="position: relative;">
           <span class="timeline-node" aria-hidden="true">05</span>
+          <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+            <span class="icon-badge icon-badge--info" style="margin-top: 0.15rem;">
+              <Icon name="shield" size={18} />
+            </span>
+            <div style="display: grid; gap: 0.35rem;">
+              <p class="eyebrow">Stage 05 · Risk Transfer &amp; Coverage (ASF Regulated)</p>
+              <h2>Insurance Context: Mortgage Life, Property Multi-Risk &amp; Health</h2>
+              <p>
+                Three separate insurance tracks intersect during a Portugal move or purchase. Banks cannot legally force
+                tied policies (<code>DL 74-A/2017 Art. 11.º</code>), and placing individual policies requires an{' '}
+                <strong>ASF-registered</strong> intermediary (<code>Lei n.º 7/2019</code>).
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Insurance Pillar</th>
+                  <th>Mandatory?</th>
+                  <th>Primary Cross-Border Trap</th>
+                  <th>Key Rule / Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mortgage Life (<em>Seguro de Vida</em>)</strong></td>
+                  <td><StatusBadge label="Bank Condition" tone="warn" /></td>
+                  <td>Bank-tied premiums escalate sharply with age; medical underwriting can stall Approval FINE.</td>
+                  <td>Compare external ASF policies (<strong>ITP</strong> vs. <strong>IAD</strong>) on total TAEG; <code>Lei 75/2021</code> protects Right to Be Forgotten.</td>
+                </tr>
+                <tr>
+                  <td><strong>Property (<em>Incêndio / Multirriscos</em>)</strong></td>
+                  <td><StatusBadge label="Fire Mandatory (Condo)" tone="ok" /></td>
+                  <td>Insuring at market price wastes premium; insuring below reconstruction triggers the proportional payout cut.</td>
+                  <td><code>Art. 1429.º CC</code> mandates condo fire cover; insure at <strong>reconstruction value</strong> + add seismic rider (Lisbon/Algarve/Azores).</td>
+                </tr>
+                <tr>
+                  <td><strong>Relocation Health (<em>Saúde / SNS</em>)</strong></td>
+                  <td><StatusBadge label="Visa Mandate" tone="info" /></td>
+                  <td>Private PT plans impose 60–365 day waiting periods, pre-existing exclusions, and ~55–65 entry age caps.</td>
+                  <td>Use ≥€30k Schengen/repatriation cover for D7/D8; register for <strong>SNS</strong> (<em>Número de Utente</em>) or <strong>Form S1</strong> (EU/UK pensioners).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p style="font-size: 0.87rem;">
+            <a href="/briefings/07-insurance-health-property-and-mortgage-life/">
+              Read full Briefing 07 (Health, Property Multi-Risk &amp; Mortgage Life Insurance) &rarr;
+            </a>
+          </p>
+        </section>
+
+        <!-- 06: GOVERNANCE -->
+        <section id="governance" class="framework-block" style="position: relative;">
+          <span class="timeline-node" aria-hidden="true">06</span>
           <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
             <span class="icon-badge icon-badge--ok" style="margin-top: 0.15rem;">
               <Icon name="scale" size={18} />
             </span>
             <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 05 · Alignment</p>
+              <p class="eyebrow">Stage 06 · Alignment</p>
               <h2>Incentives &amp; Portugal's Four Statutory Fences</h2>
               <p>
                 Know who pays each participant—and which legal acts require separate licensed professionals.
@@ -475,23 +534,23 @@ import Icon from '../../components/Icon.astro';
                 </tr>
                 <tr>
                   <td><strong>Tax &amp; Insurance</strong></td>
-                  <td>OCC / ASF</td>
-                  <td>Formal tax filings require an OCC accountant; life/multi-risk policies require ASF registration.</td>
+                  <td>OCC / ASF (<code>Lei 7/2019</code>)</td>
+                  <td>Formal tax filings require an OCC accountant; life, property, and health insurance distribution requires ASF registration.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- 06: STRUCTURAL LENDER MATRIX & EU PEERS -->
+        <!-- 07: STRUCTURAL LENDER MATRIX & EU PEERS -->
         <section id="lender-matrix" class="framework-block" style="position: relative;">
-          <span class="timeline-node" aria-hidden="true">06</span>
+          <span class="timeline-node" aria-hidden="true">07</span>
           <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
             <span class="icon-badge icon-badge--brass" style="margin-top: 0.15rem;">
               <Icon name="building" size={18} />
             </span>
             <div style="display: grid; gap: 0.35rem;">
-              <p class="eyebrow">Stage 06 · Market Benchmarks (Informational Only)</p>
+              <p class="eyebrow">Stage 07 · Market Benchmarks (Informational Only)</p>
               <h2>Structural Non-Resident Lender Criteria &amp; EU Context</h2>
               <p>
                 Neutral structural criteria observed across Portuguese retail lenders—not specific bank quotes or credit
