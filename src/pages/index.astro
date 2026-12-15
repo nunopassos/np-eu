@@ -118,7 +118,7 @@ const personSchema = {
           Portugal Hub · EU Cross-Border Context · Verified 15 Dec 2026
         </p>
         <h1>
-          Move to Portugal or buy property with clarity—before capital is at risk.
+          Move to Portugal or buy property with clarity—<em>before</em> capital is at risk.
         </h1>
         <p class="lead">
           International transactions rarely stall on headline rates. They stall on wrong-order banking, expired
@@ -218,9 +218,9 @@ const personSchema = {
     <div class="container">
       <div class="section-head">
         <div class="section-head__main">
-          <p class="eyebrow">The Sequence</p>
-          <h2>Four gates from first step to closing deed</h2>
-          <p>Order matters more than speed—especially at the CPCV Risk Gate where deposit capital becomes binding.</p>
+          <p class="eyebrow" style="color: var(--brass-strong);">§ 01 · The Sequence</p>
+          <h2>Four measured <em>steps</em> from first move to closing deed</h2>
+          <p>Order matters more than speed—especially at the Deposit Risk Gate (CPCV) where capital becomes binding.</p>
         </div>
         <a href="/framework/" class="btn btn--secondary btn--sm">
           <Icon name="layers" size={15} />
@@ -230,15 +230,16 @@ const personSchema = {
 
       <div class="flow-rail">
         {
-          sequenceSteps.map((step) => (
+          sequenceSteps.map((step, idx) => (
             <article class={`flow-step ${step.isGate ? 'flow-step--gate' : ''}`}>
               <div class="flow-step__top">
-                <span class="flow-step__num">
-                  <Icon name={step.icon} size={15} />
-                  {step.num}
-                </span>
+                <span class="folio-num">0{idx}</span>
                 <span class="flow-step__time">{step.time}</span>
               </div>
+              <span class="flow-step__num" style="margin-top: -0.15rem;">
+                <Icon name={step.icon} size={14} />
+                {step.num}
+              </span>
               <h3 class="card__title">{step.title}</h3>
               <p style="font-size: 0.88rem;">{step.note}</p>
               <div class="card__footer">
@@ -463,13 +464,13 @@ const personSchema = {
     })();
   </script>
 
-  <!-- CURATED BRIEFINGS -->
+  <!-- CURATED BRIEFINGS (OPEN ARCHITECTURAL HAIRLINE GRID) -->
   <section class="section section--surface">
     <div class="container">
       <div class="section-head">
         <div class="section-head__main">
-          <p class="eyebrow">Deep-Dive Briefings</p>
-          <h2>Ground-truth reading when you need full statutory detail</h2>
+          <p class="eyebrow" style="color: var(--brass-strong);">§ 02 · Deep-Dive Briefings</p>
+          <h2>Ground-truth reading when you need full <em>statutory</em> detail</h2>
         </div>
         <a href="/briefings/" class="btn btn--secondary btn--sm">
           <Icon name="book" size={15} />
@@ -477,26 +478,27 @@ const personSchema = {
         </a>
       </div>
 
-      <div class="grid grid--3">
+      <div class="editorial-grid">
         {
           featuredBriefings.map((entry) => (
-            <article class="card">
-              <div style="display: grid; gap: 0.45rem; justify-items: start;">
-                <span class="eyebrow">0{entry.data.order} · {entry.data.category}</span>
+            <article class="editorial-col">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                <span class="folio-num">0{entry.data.order}</span>
                 <StatusBadge label={entry.data.statusBadge} />
               </div>
-              <h3 class="card__title">
+              <span class="eyebrow">{entry.data.category}</span>
+              <h3 class="card__title" style="font-size: 1.12rem;">
                 <a href={`/briefings/${entry.id}/`} style="text-decoration: none; color: inherit;">
                   {entry.data.title}
                 </a>
               </h3>
               <p style="font-size: 0.89rem;">{entry.data.summary}</p>
-              <div class="card__footer" style="display: flex; justify-content: space-between; align-items: center;">
+              <div style="margin-top: auto; padding-top: 0.75rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--ink-muted);">
                 <span style="display: inline-flex; align-items: center; gap: 0.35rem;">
                   <Icon name="clock" size={13} />
                   {entry.data.readingTime}
                 </span>
-                <a href={`/briefings/${entry.id}/`} style="text-decoration: none; font-weight: 500;">Read &rarr;</a>
+                <a href={`/briefings/${entry.id}/`} style="text-decoration: none; font-weight: 500;">Read briefing &rarr;</a>
               </div>
             </article>
           ))
@@ -505,27 +507,25 @@ const personSchema = {
     </div>
   </section>
 
-  <!-- CALM ACCOUNTABILITY BAND -->
-  <section class="section--tight section--subtle">
+  <!-- DEEP EUROPEAN INK ACCOUNTABILITY ANCHOR BAND -->
+  <section class="section section--ink">
     <div
       class="container"
-      style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;"
+      style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem;"
     >
-      <div style="display: flex; align-items: flex-start; gap: 1rem; max-width: 64ch;">
-        <span class="icon-badge icon-badge--brass" style="margin-top: 0.15rem;">
-          <Icon name="lock" size={18} />
-        </span>
-        <div style="display: grid; gap: 0.35rem;">
-          <p class="eyebrow">Alignment &amp; Privacy</p>
-          <h2 style="font-size: 1.45rem;">Direct accountability, zero lead resale, browser-local tools.</h2>
-          <p style="font-size: 0.91rem;">
-            Zero cookies, zero undisclosed legal or inspection kickbacks, and transparent Portuguese regulatory boundaries.
-          </p>
-        </div>
+      <div style="display: grid; gap: 0.55rem; max-width: 62ch;">
+        <p class="eyebrow">§ 03 · Alignment &amp; Privacy</p>
+        <h2 style="font-size: clamp(1.55rem, 2.4vw, 2rem);">
+          Direct accountability, zero lead resale, <em>browser-local</em> tools.
+        </h2>
+        <p style="font-size: 0.94rem;">
+          Zero tracking cookies, zero undisclosed legal or inspection kickbacks, and transparent Portuguese regulatory
+          boundaries across credit, real estate, legal, and insurance acts.
+        </p>
       </div>
       <div class="btn-row">
-        <a href="/about/" class="btn btn--secondary btn--sm">About &amp; Standards</a>
-        <a href="/legal/" class="btn btn--secondary btn--sm">Regulatory Charter</a>
+        <a href="/about/" class="btn btn--ink-primary btn--sm">About &amp; Standards</a>
+        <a href="/legal/" class="btn btn--ink-secondary btn--sm">Regulatory Charter</a>
       </div>
     </div>
   </section>

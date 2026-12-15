@@ -147,11 +147,43 @@ a:hover {
   border-bottom: 1px solid var(--border);
 }
 
+.section--ink {
+  background-color: var(--ink-primary);
+  color: #f7f6f2;
+  border-top: 2px solid var(--brass);
+  border-bottom: 1px solid #243347;
+}
+
+.section--ink h2,
+.section--ink h3 {
+  color: #f7f6f2;
+}
+
+.section--ink p {
+  color: #c7d0dc;
+}
+
+.section--ink .eyebrow {
+  color: var(--brass-bright);
+}
+
+h1 em,
+h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brass-strong);
+}
+
+.section--ink h1 em,
+.section--ink h2 em {
+  color: var(--brass-bright);
+}
+
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }

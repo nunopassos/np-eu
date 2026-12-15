@@ -1813,5 +1813,125 @@ textarea:focus {
   }
 }
 
+/* ==========================================================================
+   V5 Architectural Editorial Grammar — Folio Numerals, Hairline Grids & Ink Band
+   ========================================================================== */
+
+.folio-num {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-step--gate .folio-num {
+  color: var(--status-warn-fg);
+}
+
+/* Open Architectural Hairline Grid (Replaces Rounded Box Cards for Editorial Content) */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+}
+
+.editorial-col {
+  padding: 1.65rem 1.65rem 1.5rem 0;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.editorial-col:not(:first-child) {
+  padding-left: 1.65rem;
+}
+
+.editorial-col:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+@media (max-width: 920px) {
+  .editorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editorial-col,
+  .editorial-col:not(:first-child),
+  .editorial-col:last-child {
+    padding: 1.35rem 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .editorial-col:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Deep-Ink Band High-Contrast Buttons */
+.btn--ink-primary {
+  background-color: var(--brass-bright);
+  color: var(--ink-primary);
+  border-color: var(--brass-bright);
+  font-weight: 600;
+}
+
+.btn--ink-primary:hover {
+  background-color: #d6ad6e;
+  border-color: #d6ad6e;
+  color: var(--ink-primary);
+}
+
+.btn--ink-secondary {
+  background-color: transparent;
+  color: #f7f6f2;
+  border-color: rgba(247, 246, 242, 0.32);
+}
+
+.btn--ink-secondary:hover {
+  background-color: rgba(247, 246, 242, 0.08);
+  border-color: var(--brass-bright);
+  color: #ffffff;
+}
+
+/* Principal Colophon / Portrait Frame on About */
+.about-lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+@media (max-width: 840px) {
+  .about-lead-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.colophon-card {
+  background: var(--ink-primary);
+  color: #f7f6f2;
+  border-top: 3px solid var(--brass-bright);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.colophon-card__meta {
+  border-top: 1px solid rgba(247, 246, 242, 0.14);
+  padding-top: 0.9rem;
+  display: grid;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #b8c2ce;
+}
+
+
 
 
