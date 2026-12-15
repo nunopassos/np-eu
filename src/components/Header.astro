@@ -35,16 +35,30 @@ function isActive(href: string): boolean {
       }
     </nav>
 
-    <button
-      id="nav-toggle-btn"
-      class="nav-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="mobile-drawer"
-      aria-label="Toggle navigation menu"
-    >
-      Menu
-    </button>
+    <div class="header-actions">
+      <button
+        id="theme-toggle-btn"
+        class="theme-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+        title="Switch light / dark appearance"
+      >
+        <span class="theme-toggle__dot" aria-hidden="true"></span>
+        <span id="theme-toggle-label">Dark</span>
+      </button>
+
+      <button
+        id="nav-toggle-btn"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+    </div>
   </div>
 
   <div id="mobile-drawer" class="mobile-drawer" data-open="false">
@@ -90,12 +104,35 @@ function isActive(href: string): boolean {
   (function () {
     const btn = document.getElementById('nav-toggle-btn');
     const drawer = document.getElementById('mobile-drawer');
-    if (!btn || !drawer) return;
-    btn.addEventListener('click', () => {
-      const open = drawer.getAttribute('data-open') === 'true';
-      drawer.setAttribute('data-open', String(!open));
-      btn.setAttribute('aria-expanded', String(!open));
-      btn.textContent = open ? 'Menu' : 'Close';
-    });
+    if (btn && drawer) {
+      btn.addEventListener('click', () => {
+        const open = drawer.getAttribute('data-open') === 'true';
+        drawer.setAttribute('data-open', String(!open));
+        btn.setAttribute('aria-expanded', String(!open));
+        btn.textContent = open ? 'Menu' : 'Close';
+      });
+    }
+
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    const themeLabel = document.getElementById('theme-toggle-label');
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', String(isDark));
+      if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    }
+    syncThemeUI();
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('np-theme', 'light'); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('np-theme', 'dark'); } catch (e) {}
+        }
+        syncThemeUI();
+      });
+    }
   })();
 </script>

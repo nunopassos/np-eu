@@ -2109,34 +2109,39 @@ textarea:focus {
   border-bottom-color: var(--accent);
 }
 
-/* Visual Prioritization Tiers (Obsidian Primary KPI & Subtle Pine Output Surface) */
+/* Visual Prioritization Tiers — Monochrome High-Contrast KPI & Elevated Priority Surface */
 .kpi-primary {
-  background-color: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: #f6f5f1;
+  background-color: var(--bg-invert);
+  border-color: var(--bg-invert);
+  color: var(--ink-invert);
+}
+
+html[data-theme='dark'] .kpi-primary {
+  border-color: var(--border-strong);
 }
 
 .kpi-primary .eyebrow {
-  color: var(--brass-bright);
+  color: var(--ink-invert-muted);
 }
 
 .kpi-primary .card__value {
-  color: #f6f5f1;
+  color: var(--ink-invert);
 }
 
 .kpi-primary .field-hint {
-  color: #b8c0bc;
+  color: var(--ink-invert-muted);
 }
 
 .surface--priority {
-  background-color: #f2f6f5;
-  border-color: var(--brass-border);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-elevated);
 }
 
 .chapter-tab__num {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--accent);
+  color: var(--ink-muted);
 }
 
 .chapter-panel {
@@ -2153,22 +2158,26 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
 }
 
 .status-dot::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--border-strong);
   flex-shrink: 0;
 }
 
+.status-dot--ok { color: var(--status-ok-fg); }
 .status-dot--ok::before { background: var(--status-ok-fg); }
+.status-dot--warn { color: var(--status-warn-fg); }
 .status-dot--warn::before { background: var(--status-warn-fg); }
+.status-dot--risk { color: var(--status-risk-fg); }
 .status-dot--risk::before { background: var(--status-risk-fg); }
 
 /* De-noise Pulse & Route Finder borders */
@@ -2190,8 +2199,11 @@ textarea:focus {
 }
 
 .route-finder {
-  border-top: 1px solid var(--border-strong);
-  box-shadow: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
 
 /* Monograph 30-Second Summary Strip for Briefings */
@@ -2223,8 +2235,203 @@ textarea:focus {
 .briefing-tldr__num {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--accent);
+  color: var(--ink-muted);
   padding-top: 0.15rem;
+}
+
+/* ==========================================================================
+   V8 Neutral Fintech Layer (X / Revolut Aesthetic + Light/Dark Mode)
+   ========================================================================== */
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background: var(--bg-inset);
+  border-color: var(--ink-secondary);
+}
+
+.theme-toggle__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-primary);
+}
+
+.site-nav__link {
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+
+.site-nav__link[aria-current='page'] {
+  color: var(--ink-primary);
+  font-weight: 600;
+  background-color: var(--bg-subtle);
+  box-shadow: none;
+}
+
+.nav-toggle {
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.brand-wordmark__name {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.brand-wordmark__sub {
+  color: var(--ink-muted);
+}
+
+/* Crisp Geometric Numerals & Editorial Rows */
+.metric-strip {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.metric-strip__label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--ink-secondary);
+}
+
+.metric-strip__val {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-size: 1.4rem;
+}
+
+.editorial-row__num,
+.folio-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink-muted);
+}
+
+.editorial-row__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.22rem;
+}
+
+.card__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Pill badges & chapter tabs */
+.badge {
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: 0.22rem 0.62rem;
+}
+
+.chapter-tab[aria-selected='true'],
+.chapter-tab[aria-pressed='true'] {
+  color: var(--ink-primary);
+  font-weight: 600;
+  border-bottom-color: var(--ink-primary);
+}
+
+/* Inverted Band Buttons (Pure White Pill on Obsidian) */
+.btn--ink-primary {
+  background-color: #FFFFFF;
+  color: #0F1419;
+  border-color: #FFFFFF;
+  font-weight: 600;
+}
+
+.btn--ink-primary:hover {
+  background-color: #E5E7EB;
+  border-color: #E5E7EB;
+  color: #0F1419;
+}
+
+.btn--ink-secondary {
+  background-color: transparent;
+  color: var(--ink-invert);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn--ink-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+/* Colophon Card (Dark-mode safe) */
+.colophon-card {
+  background: var(--bg-invert);
+  color: var(--ink-invert);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--ink-invert);
+  border-radius: var(--radius-md);
+}
+
+.colophon-card__meta {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ink-invert-muted);
+}
+
+/* Form controls (Clean Light & Dark readability) */
+input,
+select,
+textarea {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 520px) {
+  .brand-wordmark__rule,
+  .brand-wordmark__sub {
+    display: none;
+  }
+  .theme-toggle {
+    padding: 0.34rem 0.56rem;
+    font-size: 0.72rem;
+  }
+  .header-actions {
+    gap: 0.38rem;
+  }
 }
 
 
