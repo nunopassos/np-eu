@@ -85,7 +85,7 @@ function getTone(status: string): DotTone {
                 {section.items.map((item) => {
                   const tone = getTone(item.status);
                   return (
-                    <article class="pulse-row">
+                    <article class="pulse-row" data-tone={tone}>
                       <div class="pulse-row__metric">
                         <span class="pulse-row__label">{item.label}</span>
                         <span class={`status-dot status-dot--${tone}`}>{item.status}</span>
