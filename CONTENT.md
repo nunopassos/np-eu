@@ -1,0 +1,69 @@
+# CONTENT.md — `nunopassos.eu` Content & Live Data Control Sheet
+
+> **Purpose:** Human-readable dashboard for monitoring and editing live data, regulatory status, tax rules, and editorial briefings on `nunopassos.eu`. You can edit the source files directly—or jot plain-English changes here and ask to *"sync the site to `CONTENT.md`"*.
+
+---
+
+## 1. Where Every Piece of Content & Data Lives
+
+| Domain | Authoritative File | What It Automatically Updates | Guardrail / Test |
+| :--- | :--- | :--- | :--- |
+| **Registration Mode & Brand Config** | `src/config/site.ts` | Header, Footer regulatory disclosure, Contact/Legal banners, `dataSnapshotDate` | `npx astro check` |
+| **Live Rates, Caps & 21 Statutory Rules** | `src/data/pulse.json` | Top `SignalBar`, `/pulse/`, `/pulse.json`, `/llms.txt` | `npx astro build` |
+| **2026 / 2027 IMT Brackets & BdP 45% Cap** | `src/data/taxRules.ts` | `/planner/` deterministic engine (`src/lib/plannerEngine.ts`) | `npm run test:math` |
+| **7 Deep-Dive Briefings** | `src/content/briefings/01..07.md` | `/briefings/`, individual articles, `/rss.xml`, `/llms.txt`, Homepage featured 3 | Content schema (`src/content.config.ts`) |
+| **Homepage `Latest Rules` Rail** | `src/pages/index.astro` | Right-hand dated rail in Homepage Hero (`4` headline milestones) | Manual sync on major law changes |
+| **Legal Sources & Regulatory Charter** | `src/pages/legal/index.astro` | `/legal/` statutory fences & Section 6 official supervisory links | Compliance review |
+
+---
+
+## 2. Current Snapshot & Active Registration Status
+
+- **Last Verified Snapshot:** `2026-12-15`
+- **Compliance Mode (`src/config/site.ts`):** `pre-registration`
+  - **Credit Intermediation (Banco de Portugal · DL 81-C/2017):** *In progress*
+  - **Real Estate Mediation (IMPIC · Lei 15/2013):** *In progress*
+  - **Insurance Distribution (ASF · Lei 7/2019):** *In progress*
+  - **Legal Acts Boundary (Lei 10/2024):** *Always informational only — never legal representation*
+
+> **Milestone Switch:** When Banco de Portugal / IMPIC / ASF registrations are finalized, update `mode: 'registered'` and fill in `regulatory` fields in `src/config/site.ts`. Header/Footer/Legal/Contact disclosures will automatically flip to registered statutory disclosures.
+
+---
+
+## 3. Live Figures Watchlist (Review Cadence)
+
+### Monthly / Policy-Meeting Watch (`src/data/pulse.json`)
+| Indicator (`pulse.json` ID) | Current Value | Source Authority | Next Check Trigger |
+| :--- | :--- | :--- | :--- |
+| `ecb-dfr` (ECB Deposit Rate) | `2.50%` | European Central Bank | After each ECB Governing Council meeting (next: **17 Dec 2026**) |
+| `euribor-benchmarks` (3M / 6M / 12M) | `2.843% / 3.131% / 3.298%` | EMMI Daily Fixings | Monthly (or after ECB move) |
+| `euro-inflation` (Euro HICP) | `3.7% y/y` | Eurostat | Monthly flash release |
+
+### Event-Driven Legislation Watch (`src/data/pulse.json` + `src/data/taxRules.ts`)
+| Indicator / Rule | Current Status | What Changes When Promulgated |
+| :--- | :--- | :--- |
+| `oe2027-imt-brackets` (**OE 2027 Art. 65.º**) | `Approved · Pending Promulgation` (`+2.3%`) | Flip status to `In Force` in `pulse.json`, update `YEAR_METADATA['2027']` in `taxRules.ts`, and default Planner to `2027` on 1 Jan 2027 |
+| `early-repayment` (0% Variable Fee Cap) | `Approved · Pending Promulgation` | Flip status to `In Force` once OE 2027 is promulgated |
+| `non-resident-imt` (`DL 97/2026` + `Circ. 40131/2026`) | `In Force` (`7.5%` flat + exemptions) | Monitor AT circulars or constitutional/parliamentary amendments |
+| `bdp-dsti-cap` (`Rec. n.º 1/2026`) | `In Force` (`45%` net income, `+1.5 pp` shock) | Monitor Banco de Portugal macroprudential updates |
+| `eu-amler-2027` (EU AMLR €10k Cash Cap) | `Upcoming` (`10 July 2027`) | Flip to `In Force` in July 2027 |
+
+---
+
+## 4. Published Briefings Inventory (`src/content/briefings/`)
+
+1. `01-day-zero-nif-and-portuguese-bank-account.md` — NIF, in-person branch KYC, SPIN + VoP, Revolut PT50
+2. `02-pre-approval-vs-binding-fine.md` — Simulation vs. Approval FINE, 7-day cooling-off, BdP 45% DSTI
+3. `03-dual-jurisdiction-paperwork-apostille-translations.md` — EU Reg. 2016/1191 vs. Hague Apostille, 60–90d freshness
+4. `04-non-resident-imt-and-real-cash-to-close.md` — DL 97/2026 7.5% flat IMT, Circular 40131/2026, Stamp Duty, OE 2027
+5. `05-post-simplex-licensing-and-escrow-reality.md` — CPCV without escrow, Art. 410.º n.º 3 CC, CMVM PAI appraisal
+6. `06-lifecycle-mais-valias-aimi-rental-succession.md` — Mais-Valias, AIMI (€600k), rental IRS, EU Succession Reg. 650/2012
+7. `07-insurance-health-property-and-mortgage-life.md` — Condo fire (Art. 1429.º CC), DL 74-A/2017 Art. 11.º, Schengen €30k, SNS/S1
+
+---
+
+## 5. Pending Content / Data Notes (Edit Here Anytime)
+
+Use this scratchpad to note upcoming updates, then ask to sync the site:
+
+- *(No pending changes — all figures verified as of `2026-12-15`.)*

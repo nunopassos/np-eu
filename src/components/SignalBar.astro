@@ -1,4 +1,6 @@
 ---
+import pulseData from '../data/pulse.json';
+
 interface SignalItem {
   label: string;
   value: string;
@@ -9,72 +11,105 @@ interface SignalItem {
   ariaLabel: string;
 }
 
+const byId = new Map(pulseData.items.map((item) => [item.id, item]));
+
+function getVal(id: string, fallback: string): string {
+  return byId.get(id)?.value ?? fallback;
+}
+
+function getStatus(id: string, fallback: string): string {
+  const s = byId.get(id)?.status ?? fallback;
+  return s.includes('Pending') ? 'Pending' : s;
+}
+
+// Parse live Euribor "2.843% / 3.131% / 3.298%" directly from pulse.json
+const euriborParts = getVal('euribor-benchmarks', '2.843% / 3.131% / 3.298%')
+  .split('/')
+  .map((s) => s.trim());
+const euribor3m = euriborParts[0] || '2.843%';
+const euribor6m = euriborParts[1] || '3.131%';
+const euribor12m = euriborParts[2] || '3.298%';
+
+const ecbRate = getVal('ecb-dfr', '2.50%');
+const euroHicp = getVal('euro-inflation', '3.7% y/y').replace(/\s*y\/y$/i, '');
+const dstiCap = getVal('bdp-dsti-cap', '45%').match(/\d+%/)?.[0] ?? '45%';
+const nonResImt = getVal('non-resident-imt', '7.5%').match(/[\d.]+%/)?.[0] ?? '7.5%';
+const nonResImtStatus = getStatus('non-resident-imt', 'In Force');
+const oe2027Pct = getVal('oe2027-imt-brackets', '+2.3%').match(/[+-]?[\d.]+%/)?.[0] ?? '+2.3%';
+const oe2027Status = getStatus('oe2027-imt-brackets', 'Pending');
+const nonResLtv = getVal('ltv-limits', '60%–75%').match(/\d+%[–-]\d+%/)?.[0] ?? '60–75%';
+const fineCooling = getVal('fine-reflection', '7 days').match(/\d+-Day/i)?.[0]?.toLowerCase().replace('-day', ' days') ?? '7 days';
+
+const stampMatches = getVal('stamp-duty-deed', '0.8% Purchase + 0.6% Loan').match(/[\d.]+%/g) ?? ['0.8%', '0.6%'];
+const stampPurchase = stampMatches[0] ?? '0.8%';
+const stampLoan = stampMatches[1] ?? '0.6%';
+
 const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
   key: {
     label: 'Key Signals',
     items: [
       {
         label: 'ECB Rate',
-        value: '2.50%',
+        value: ecbRate,
         trend: '+50 bps',
         dir: 'up',
         tone: 'warn',
         href: '/pulse/#heading-rates-macro',
-        ariaLabel: 'ECB Deposit Facility Rate 2.50%, up 50 basis points in 2026',
+        ariaLabel: `ECB Deposit Facility Rate ${ecbRate}`,
       },
       {
         label: 'Euribor 6M',
-        value: '3.131%',
+        value: euribor6m,
         trend: '+100 bps',
         dir: 'up',
         tone: 'warn',
         href: '/pulse/#heading-rates-macro',
-        ariaLabel: '6-Month Euribor 3.131%, up roughly 100 basis points across 2026',
+        ariaLabel: `6-Month Euribor ${euribor6m}`,
       },
       {
         label: 'BdP DSTI Cap',
-        value: '45%',
+        value: dstiCap,
         trend: '−5 pp',
         dir: 'down',
         tone: 'warn',
         href: '/pulse/#heading-mortgage-macroprudential',
-        ariaLabel: 'Banco de Portugal max stress-tested DSTI 45%, tightened by 5 percentage points',
+        ariaLabel: `Banco de Portugal max stress-tested DSTI ${dstiCap}`,
       },
       {
         label: 'Non-Res IMT',
-        value: '7.5%',
-        trend: 'In Force',
+        value: nonResImt,
+        trend: nonResImtStatus,
         dir: 'flat',
         tone: 'ok',
         href: '/pulse/#heading-taxes-licensing',
-        ariaLabel: 'Non-Resident Residential IMT 7.5% flat rate, in force under DL 97/2026',
+        ariaLabel: `Non-Resident Residential IMT ${nonResImt} flat rate, ${nonResImtStatus}`,
       },
       {
         label: 'OE 2027 IMT',
-        value: '+2.3%',
-        trend: 'Pending',
+        value: oe2027Pct,
+        trend: oe2027Status,
         dir: 'up',
-        tone: 'info',
+        tone: oe2027Status === 'Pending' ? 'info' : 'ok',
         href: '/pulse/#heading-taxes-licensing',
-        ariaLabel: '2027 State Budget IMT brackets +2.3% indexation, pending promulgation',
+        ariaLabel: `2027 State Budget IMT brackets ${oe2027Pct}, ${oe2027Status}`,
       },
       {
         label: 'Euro HICP',
-        value: '3.7%',
+        value: euroHicp,
         trend: 'y/y',
         dir: 'up',
         tone: 'warn',
         href: '/pulse/#heading-rates-macro',
-        ariaLabel: 'Euro-area flash inflation 3.7% year-over-year',
+        ariaLabel: `Euro-area flash inflation ${euroHicp} year-over-year`,
       },
       {
         label: 'Non-Res LTV',
-        value: '60–75%',
+        value: nonResLtv,
         trend: 'Practice',
         dir: 'flat',
         tone: 'neutral',
         href: '/pulse/#heading-mortgage-macroprudential',
-        ariaLabel: 'Non-resident lending practice 60% to 75% loan-to-value',
+        ariaLabel: `Non-resident lending practice ${nonResLtv} loan-to-value`,
       },
     ],
   },
@@ -83,66 +118,66 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
     items: [
       {
         label: 'ECB Rate',
-        value: '2.50%',
+        value: ecbRate,
         trend: '+50 bps',
         dir: 'up',
         tone: 'warn',
         href: '/pulse/#heading-rates-macro',
-        ariaLabel: 'ECB Deposit Facility Rate 2.50%',
+        ariaLabel: `ECB Deposit Facility Rate ${ecbRate}`,
       },
       {
         label: 'Euribor 3M',
-        value: '2.843%',
+        value: euribor3m,
         trend: '2y high',
         dir: 'up',
         tone: 'warn',
         href: '/pulse/#heading-rates-macro',
-        ariaLabel: '3-Month Euribor 2.843%',
+        ariaLabel: `3-Month Euribor ${euribor3m}`,
       },
       {
         label: 'Euribor 6M',
-        value: '3.131%',
+        value: euribor6m,
         trend: '+100 bps',
         dir: 'up',
         tone: 'warn',
         href: '/pulse/#heading-rates-macro',
-        ariaLabel: '6-Month Euribor 3.131%',
+        ariaLabel: `6-Month Euribor ${euribor6m}`,
       },
       {
         label: 'Euribor 12M',
-        value: '3.298%',
+        value: euribor12m,
         trend: '+100 bps',
         dir: 'up',
         tone: 'warn',
         href: '/pulse/#heading-rates-macro',
-        ariaLabel: '12-Month Euribor 3.298%',
+        ariaLabel: `12-Month Euribor ${euribor12m}`,
       },
       {
         label: 'BdP DSTI Cap',
-        value: '45%',
+        value: dstiCap,
         trend: '−5 pp',
         dir: 'down',
         tone: 'warn',
         href: '/pulse/#heading-mortgage-macroprudential',
-        ariaLabel: 'Banco de Portugal max stress-tested DSTI 45%',
+        ariaLabel: `Banco de Portugal max stress-tested DSTI ${dstiCap}`,
       },
       {
         label: 'Non-Res LTV',
-        value: '60–75%',
+        value: nonResLtv,
         trend: 'Practice',
         dir: 'flat',
         tone: 'neutral',
         href: '/pulse/#heading-mortgage-macroprudential',
-        ariaLabel: 'Non-resident LTV practice 60% to 75%',
+        ariaLabel: `Non-resident LTV practice ${nonResLtv}`,
       },
       {
         label: 'Approval FINE',
-        value: '7 days',
+        value: fineCooling,
         trend: 'Cooling-off',
         dir: 'flat',
         tone: 'ok',
         href: '/pulse/#heading-mortgage-macroprudential',
-        ariaLabel: 'Statutory 7-day borrower reflection period after Approval FINE',
+        ariaLabel: `Statutory ${fineCooling} borrower reflection period after Approval FINE`,
       },
     ],
   },
@@ -151,39 +186,39 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
     items: [
       {
         label: 'Non-Res IMT',
-        value: '7.5%',
+        value: nonResImt,
         trend: 'DL 97/2026',
         dir: 'flat',
         tone: 'warn',
         href: '/pulse/#heading-taxes-licensing',
-        ariaLabel: 'Non-resident flat IMT 7.5% under DL 97/2026',
+        ariaLabel: `Non-resident flat IMT ${nonResImt} under DL 97/2026`,
       },
       {
         label: 'OE 2027 IMT',
-        value: '+2.3%',
-        trend: 'Pending',
+        value: oe2027Pct,
+        trend: oe2027Status,
         dir: 'up',
-        tone: 'info',
+        tone: oe2027Status === 'Pending' ? 'info' : 'ok',
         href: '/pulse/#heading-taxes-licensing',
-        ariaLabel: 'OE 2027 IMT bracket indexation +2.3%, pending promulgation',
+        ariaLabel: `OE 2027 IMT bracket indexation ${oe2027Pct}, ${oe2027Status}`,
       },
       {
         label: 'Purchase Stamp',
-        value: '0.8%',
+        value: stampPurchase,
         trend: 'IS 1.1',
         dir: 'flat',
         tone: 'neutral',
         href: '/pulse/#heading-taxes-licensing',
-        ariaLabel: 'Property purchase Stamp Duty 0.8%',
+        ariaLabel: `Property purchase Stamp Duty ${stampPurchase}`,
       },
       {
         label: 'Loan Stamp (>5y)',
-        value: '0.6%',
+        value: stampLoan,
         trend: 'IS 17.1',
         dir: 'flat',
         tone: 'neutral',
         href: '/pulse/#heading-taxes-licensing',
-        ariaLabel: 'Mortgage Stamp Duty 0.6% for terms over 5 years',
+        ariaLabel: `Mortgage Stamp Duty ${stampLoan} for terms over 5 years`,
       },
       {
         label: 'Schengen Health',
