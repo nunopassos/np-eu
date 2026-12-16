@@ -2669,22 +2669,76 @@ html[data-theme='dark'] .signal-pill:hover {
   border-bottom: 1px solid #1F2329;
 }
 
-.brand-wordmark {
+.site-header .brand-wordmark {
   color: #FFFFFF;
 }
 
-.brand-wordmark__name {
+.site-header .brand-wordmark__name {
   color: #FFFFFF;
   font-weight: 700;
   letter-spacing: 0.13em;
 }
 
-.brand-wordmark__rule {
+.site-header .brand-wordmark__rule {
   background: rgba(255, 255, 255, 0.25);
 }
 
-.brand-wordmark__sub {
+.site-header .brand-wordmark__sub {
   color: #9CA3AF;
+}
+
+/* Restore crisp theme-aware wordmark inside Footer & non-header contexts */
+.site-footer .brand-wordmark {
+  color: var(--ink-primary);
+}
+
+.site-footer .brand-wordmark__name {
+  color: var(--ink-primary);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.site-footer .brand-wordmark__rule {
+  background: var(--border-strong);
+}
+
+.site-footer .brand-wordmark__sub {
+  color: var(--ink-muted);
+}
+
+.footer-links a:hover {
+  color: var(--ink-primary);
+}
+
+/* Unified Custom SVG Chevron for ALL <select> Controls Globally (Light & Dark) */
+select,
+.signal-bar__select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%230F1419' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 0.78rem center;
+  background-size: 12px 12px;
+  padding-right: 2.35rem;
+}
+
+.signal-bar__select {
+  padding: 0 1.9rem 0 0.65rem;
+  background-position: right 0.55rem center;
+  background-size: 11px 11px;
+}
+
+@media (max-width: 640px) {
+  .signal-bar__select {
+    padding: 0 1.7rem 0 0.5rem;
+    background-position: right 0.45rem center;
+  }
+}
+
+html[data-theme='dark'] select,
+html[data-theme='dark'] .signal-bar__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%23F7F9F9' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .site-nav__link {
