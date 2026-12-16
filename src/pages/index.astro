@@ -23,24 +23,73 @@ const personSchema = {
   canonicalPath="/"
   schemaData={personSchema}
 >
-  <!-- CHAPTER 1: OPEN, SPACIOUS HERO + UNBOXED 4-METRIC HAIRLINE STRIP -->
-  <section class="hero" style="padding-block: clamp(4rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);">
+  <!-- CHAPTER 1: ASYMMETRIC 68:32 HERO + VERTICAL HAIRLINE LATEST RAIL -->
+  <section class="hero" style="padding-block: clamp(3rem, 6vw, 4.75rem) clamp(2.5rem, 5vw, 4rem);">
     <div class="container">
-      <div style="display: grid; gap: 1.5rem; max-width: 64ch;">
-        <p class="eyebrow" style="color: var(--accent);">
-          Portugal Hub · EU Cross-Border Context · Verified {pulseData.snapshotDate}
-        </p>
-        <h1 style="font-size: clamp(2.35rem, 4.4vw, 3.5rem); line-height: 1.12;">
-          Move to Portugal or buy property with clarity—<em>before</em> capital is at risk.
-        </h1>
-        <p class="lead" style="max-width: 58ch; line-height: 1.7;">
-          International transactions rarely stall on headline rates. They stall on wrong-order banking, expired
-          apostilles, unverified municipal building permits, and outdated transfer-tax assumptions.
-        </p>
-        <div class="btn-row" style="padding-top: 0.35rem;">
-          <a href="/planner/" class="btn btn--primary">Open Interactive Planner</a>
-          <a href="/framework/" class="btn btn--secondary">Explore Execution Framework</a>
+      <div class="hero-split">
+        <div style="display: grid; gap: 1.4rem; max-width: 60ch;">
+          <p class="eyebrow" style="color: var(--accent);">
+            Portugal Hub · EU Cross-Border Context · Verified {pulseData.snapshotDate}
+          </p>
+          <h1 style="font-size: clamp(2.3rem, 4.1vw, 3.35rem); line-height: 1.09;">
+            Move to Portugal or buy property with clarity—<em>before</em> capital is at risk.
+          </h1>
+          <p class="lead" style="max-width: 56ch; line-height: 1.65;">
+            International transactions rarely stall on headline rates. They stall on wrong-order banking, expired
+            apostilles, unverified municipal building permits, and outdated transfer-tax assumptions.
+          </p>
+          <div class="btn-row" style="padding-top: 0.35rem;">
+            <a href="/planner/" class="btn btn--primary">Open Interactive Planner</a>
+            <a href="/framework/" class="btn btn--secondary">Explore Execution Framework</a>
+          </div>
         </div>
+
+        <aside class="hero-latest" aria-label="Latest statutory and market changes">
+          <div class="hero-latest__head">
+            <span class="hero-latest__label">Latest Rules</span>
+            <a href="/pulse/" style="font-size: 0.76rem; font-weight: 600; text-decoration: none;">
+              All {pulseData.items.length} &rarr;
+            </a>
+          </div>
+          <ul class="hero-latest__list">
+            <li>
+              <a href="/pulse/#heading-taxes-licensing" class="latest-row">
+                <span class="latest-row__date">11 Dec</span>
+                <span class="latest-row__title">
+                  OE 2027 IMT brackets (+2.3%) approved by Parliament
+                  <span class="latest-row__sub">Awaiting Presidential promulgation · Art. 65.º</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="/pulse/#heading-rates-macro" class="latest-row">
+                <span class="latest-row__date">11 Dec</span>
+                <span class="latest-row__title">
+                  Euribor 6M reaches 3.131% ahead of ECB decision
+                  <span class="latest-row__sub">Up ~100 bps in 2026 · lifts mortgage stress tests</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="/pulse/#heading-mortgage-macroprudential" class="latest-row">
+                <span class="latest-row__date">1 Aug</span>
+                <span class="latest-row__title">
+                  Banco de Portugal tightens max stress DSTI to 45%
+                  <span class="latest-row__sub">Rec. n.º 1/2026 · +1.5 pp variable rate shock</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="/pulse/#heading-taxes-licensing" class="latest-row">
+                <span class="latest-row__date">25 May</span>
+                <span class="latest-row__title">
+                  DL 97/2026 introduces 7.5% flat non-resident IMT
+                  <span class="latest-row__sub">Exemptions clarified in Circular 40131/2026</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </aside>
       </div>
     </div>
   </section>

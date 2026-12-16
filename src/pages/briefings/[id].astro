@@ -139,12 +139,12 @@ const governingSignals = BRIEFING_SIGNALS[entry.id] ?? [];
       </p>
       {
         governingSignals.length > 0 && (
-          <div class="context-pills" aria-label="Governing rules for this briefing">
+          <div class="kv-strip" aria-label="Governing rules for this briefing">
             {governingSignals.map((sig) => (
-              <a href={sig.href} class="signal-pill">
-                <span class="signal-pill__name">{sig.label}</span>
-                <span class="signal-pill__val tabular">{sig.value}</span>
-                <span class={`signal-pill__delta signal-pill__delta--${sig.tone}`}>{sig.delta}</span>
+              <a href={sig.href} class="kv-strip__item">
+                <span class="kv-strip__label">{sig.label}</span>
+                <span class="kv-strip__val">{sig.value}</span>
+                <span class={`status-dot status-dot--${sig.tone === 'info' ? 'ok' : sig.tone === 'neutral' ? 'ok' : sig.tone}`}>{sig.delta.replace(/^[•▲▼]\s*/, '')}</span>
               </a>
             ))}
           </div>

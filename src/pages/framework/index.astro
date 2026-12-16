@@ -19,7 +19,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </section>
 
   <!-- DUAL-TRACK CRITICAL-PATH SWIMLANE DIAGRAM -->
-  <section class="section--tight">
+  <section class="section--tight section--subtle">
     <div class="container">
       <figure class="diagram-frame" style="margin: 0; box-shadow: none;">
         <div class="diagram-frame__head">
@@ -33,45 +33,45 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <div class="diagram-frame__scroll">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 920 226"
+            viewBox="0 -14 920 240"
             width="920"
-            height="226"
+            height="240"
             role="img"
             aria-label="Dual-track cross-border timeline showing Origin Country and Portugal tasks converging at the Deposit Risk Gate (CPCV) and Closing Deed"
             style="width: 100%; min-width: 720px; height: auto;"
           >
-            <rect x="0" y="10" width="920" height="86" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" />
+            <rect x="0" y="14" width="920" height="84" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" />
             <rect x="0" y="114" width="920" height="94" rx="8" fill="var(--bg-surface)" stroke="var(--border)" />
 
-            <text x="16" y="34" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="var(--ink-muted)" letter-spacing="0.06em">ORIGIN COUNTRY</text>
-            <text x="16" y="50" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">Docs, Apostilles &amp; FX</text>
+            <text x="16" y="38" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="var(--ink-muted)" letter-spacing="0.06em">ORIGIN COUNTRY</text>
+            <text x="16" y="54" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">Docs, Apostilles &amp; FX</text>
 
             <text x="16" y="138" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="var(--ink-primary)" letter-spacing="0.06em">PORTUGAL / EU</text>
             <text x="16" y="154" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">Tax ID, Bank, Loan &amp; Deed</text>
 
-            <line x1="518" y1="20" x2="518" y2="220" stroke="var(--status-warn-fg)" stroke-width="2" stroke-dasharray="5 4" />
-            <rect x="448" y="0" width="140" height="20" rx="10" fill="var(--status-warn-bg)" stroke="var(--status-warn-border)" />
-            <text x="518" y="13.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="var(--status-warn-fg)">DEPOSIT GATE (CPCV)</text>
+            <line x1="518" y1="8" x2="518" y2="220" stroke="var(--status-warn-fg)" stroke-width="2" stroke-dasharray="5 4" />
+            <rect x="448" y="-12" width="140" height="20" rx="10" fill="var(--status-warn-bg)" stroke="var(--status-warn-border)" />
+            <text x="518" y="1.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="var(--status-warn-fg)">DEPOSIT GATE (CPCV)</text>
 
-            <rect x="166" y="28" width="144" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
-            <text x="178" y="48" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink-primary)">Income &amp; Tax Filings</text>
-            <text x="178" y="65" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-muted)">60–90d freshness clock</text>
+            <rect x="166" y="30" width="144" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+            <text x="178" y="50" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink-primary)">Income &amp; Tax Filings</text>
+            <text x="178" y="67" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-muted)">60–90d freshness clock</text>
 
-            <line x1="310" y1="53" x2="338" y2="53" stroke="var(--ink-muted)" stroke-width="1.6" />
-            <polygon points="338,49 346,53 338,57" fill="var(--ink-muted)" />
+            <line x1="310" y1="55" x2="338" y2="55" stroke="var(--ink-muted)" stroke-width="1.6" />
+            <polygon points="338,51 346,55 338,59" fill="var(--ink-muted)" />
 
-            <rect x="346" y="28" width="150" height="50" rx="8" fill="var(--status-info-bg)" stroke="var(--status-info-border)" />
-            <text x="358" y="48" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--status-info-fg)">Hague Apostilles</text>
-            <text x="358" y="65" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">Origin first · 3–8 wks</text>
+            <rect x="346" y="30" width="150" height="50" rx="8" fill="var(--status-info-bg)" stroke="var(--status-info-border)" />
+            <text x="358" y="50" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--status-info-fg)">Hague Apostilles</text>
+            <text x="358" y="67" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">Origin first · 3–8 wks</text>
 
-            <path d="M421 78 V100 H494 V126" fill="none" stroke="var(--status-warn-fg)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <path d="M421 80 V102 H494 V126" fill="none" stroke="var(--status-warn-fg)" stroke-width="1.5" stroke-dasharray="3 3" />
             <polygon points="490,124 494,132 498,124" fill="var(--status-warn-fg)" />
 
-            <rect x="540" y="28" width="166" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
-            <text x="552" y="48" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink-primary)">FX &amp; Source of Funds</text>
-            <text x="552" y="65" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-muted)">Pre-notify PT branch AML</text>
+            <rect x="540" y="30" width="166" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+            <text x="552" y="50" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink-primary)">FX &amp; Source of Funds</text>
+            <text x="552" y="67" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-muted)">Pre-notify PT branch AML</text>
 
-            <path d="M706 53 H825 V126" fill="none" stroke="var(--status-ok-fg)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <path d="M706 55 H825 V126" fill="none" stroke="var(--status-ok-fg)" stroke-width="1.5" stroke-dasharray="3 3" />
             <polygon points="821,124 825,132 829,124" fill="var(--status-ok-fg)" />
 
             <rect x="166" y="134" width="144" height="54" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
@@ -88,7 +88,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <line x1="496" y1="161" x2="532" y2="161" stroke="var(--status-warn-fg)" stroke-width="1.8" />
             <polygon points="532,157 540,161 532,165" fill="var(--status-warn-fg)" />
 
-            <rect x="540" y="134" width="166" height="54" rx="8" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.5" />
+            <rect x="540" y="134" width="166" height="54" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.4" />
             <text x="552" y="155" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--ink-primary)">Appraisal &amp; Loan Offer</text>
             <text x="552" y="172" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-secondary)">Binding Offer + 7d wait</text>
 
@@ -124,21 +124,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       <!-- CHAPTER 01: DAY-ZERO & PAPERWORK -->
       <div id="fpanel-1" role="tabpanel" aria-labelledby="ftab-1" class="chapter-panel">
-        <div class="context-pills" aria-label="Chapter 1 key lead times and gates">
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Apostille Lead</span>
-            <span class="signal-pill__val tabular">3–8 wks</span>
-            <span class="signal-pill__delta signal-pill__delta--warn">▲ Origin First</span>
+        <div class="kv-strip" aria-label="Chapter 1 key lead times and gates">
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Apostille Lead</span>
+            <span class="kv-strip__val">3–8 wks</span>
+            <span class="status-dot status-dot--warn">Origin First</span>
           </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Bank KYC</span>
-            <span class="signal-pill__val">In-Branch</span>
-            <span class="signal-pill__delta signal-pill__delta--warn">• 1–4 wks AML</span>
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Bank KYC</span>
+            <span class="kv-strip__val">In-Branch</span>
+            <span class="status-dot status-dot--warn">1–4 wks AML</span>
           </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">EU Civil Docs</span>
-            <span class="signal-pill__val">Exempt</span>
-            <span class="signal-pill__delta signal-pill__delta--ok">• Reg. 2016/1191</span>
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">EU Civil Docs</span>
+            <span class="kv-strip__val">Exempt</span>
+            <span class="status-dot status-dot--ok">Reg. 2016/1191</span>
           </div>
         </div>
 
@@ -240,21 +240,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       <!-- CHAPTER 02: FINANCING & INSURANCE -->
       <div id="fpanel-2" role="tabpanel" aria-labelledby="ftab-2" class="chapter-panel" hidden>
-        <div class="context-pills" aria-label="Chapter 2 financing and insurance gates">
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">BdP DSTI Cap</span>
-            <span class="signal-pill__val tabular">45%</span>
-            <span class="signal-pill__delta signal-pill__delta--warn">▼ −5 pp</span>
+        <div class="kv-strip" aria-label="Chapter 2 financing and insurance gates">
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">BdP DSTI Cap</span>
+            <span class="kv-strip__val">45%</span>
+            <span class="status-dot status-dot--warn">−5 pp Tightened</span>
           </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Non-Res LTV</span>
-            <span class="signal-pill__val tabular">60–75%</span>
-            <span class="signal-pill__delta signal-pill__delta--neutral">• Appraisal Cap</span>
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Non-Res LTV</span>
+            <span class="kv-strip__val">60–75%</span>
+            <span class="status-dot">Appraisal Cap</span>
           </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Insurance Choice</span>
-            <span class="signal-pill__val">DL 74-A</span>
-            <span class="signal-pill__delta signal-pill__delta--ok">• Art. 11.º Right</span>
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Insurance Choice</span>
+            <span class="kv-strip__val">DL 74-A</span>
+            <span class="status-dot status-dot--ok">Art. 11.º Right</span>
           </div>
         </div>
 
@@ -429,21 +429,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       <!-- CHAPTER 03: CLOSING & OWNERSHIP -->
       <div id="fpanel-3" role="tabpanel" aria-labelledby="ftab-3" class="chapter-panel" hidden>
-        <div class="context-pills" aria-label="Chapter 3 closing and ownership gates">
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Deposit Gate</span>
-            <span class="signal-pill__val">Before CPCV</span>
-            <span class="signal-pill__delta signal-pill__delta--warn">▲ Guard Clause</span>
+        <div class="kv-strip" aria-label="Chapter 3 closing and ownership gates">
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Deposit Gate</span>
+            <span class="kv-strip__val">Before CPCV</span>
+            <span class="status-dot status-dot--warn">Guard Clause</span>
           </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Non-Res IMT</span>
-            <span class="signal-pill__val tabular">7.5%</span>
-            <span class="signal-pill__delta signal-pill__delta--warn">• DL 97/2026</span>
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Non-Res IMT</span>
+            <span class="kv-strip__val">7.5%</span>
+            <span class="status-dot status-dot--warn">DL 97/2026</span>
           </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Condo Fire</span>
-            <span class="signal-pill__val">Mandatory</span>
-            <span class="signal-pill__delta signal-pill__delta--ok">• Art. 1429 CC</span>
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Condo Fire</span>
+            <span class="kv-strip__val">Mandatory</span>
+            <span class="status-dot status-dot--ok">Art. 1429 CC</span>
           </div>
         </div>
 
@@ -568,21 +568,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       <!-- CHAPTER 04: EU CONTEXT & TRANSLATION KEY -->
       <div id="fpanel-4" role="tabpanel" aria-labelledby="ftab-4" class="chapter-panel" hidden>
-        <div class="context-pills" aria-label="Chapter 4 reference scope">
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Translation Key</span>
-            <span class="signal-pill__val tabular">14 Terms</span>
-            <span class="signal-pill__delta signal-pill__delta--ok">• Plain English</span>
+        <div class="kv-strip" aria-label="Chapter 4 reference scope">
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Translation Key</span>
+            <span class="kv-strip__val">14 Terms</span>
+            <span class="status-dot status-dot--ok">Plain English</span>
           </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Jurisdiction</span>
-            <span class="signal-pill__val">EU vs PT</span>
-            <span class="signal-pill__delta signal-pill__delta--info">• Direct Rules</span>
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Jurisdiction</span>
+            <span class="kv-strip__val">EU vs PT</span>
+            <span class="status-dot">Direct Rules</span>
           </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Benchmarks</span>
-            <span class="signal-pill__val">PT vs Peers</span>
-            <span class="signal-pill__delta signal-pill__delta--neutral">• Reference</span>
+          <div class="kv-strip__item">
+            <span class="kv-strip__label">Benchmarks</span>
+            <span class="kv-strip__val">PT vs Peers</span>
+            <span class="status-dot">Reference</span>
           </div>
         </div>
 

@@ -67,32 +67,6 @@ import { siteConfig } from '../../config/site';
         </div>
       </div>
 
-      <!-- LIVE STICKY TELEMETRY SUMMARY STRIP -->
-      <div class="planner-live-strip no-print" aria-live="polite" aria-label="Live calculated scenario summary">
-        <div class="planner-live-strip__track">
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Cash to Close</span>
-            <span id="ps-cash" class="signal-pill__val tabular">—</span>
-            <span id="ps-cash-pct" class="signal-pill__delta signal-pill__delta--neutral">—</span>
-          </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Est. Monthly</span>
-            <span id="ps-monthly" class="signal-pill__val tabular">—</span>
-            <span id="ps-ltv" class="signal-pill__delta signal-pill__delta--neutral">—</span>
-          </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">BdP Stress</span>
-            <span id="ps-dsti" class="signal-pill__val tabular">—</span>
-            <span id="ps-dsti-state" class="signal-pill__delta signal-pill__delta--ok">—</span>
-          </div>
-          <div class="signal-pill signal-pill--static">
-            <span class="signal-pill__name">Readiness</span>
-            <span id="ps-ready" class="signal-pill__val tabular">0/4</span>
-            <span id="ps-ready-state" class="signal-pill__delta signal-pill__delta--warn">Gates Ready</span>
-          </div>
-        </div>
-      </div>
-
       <!-- TAB 1: CASH & DSTI SIMULATOR -->
       <div id="panel-cash" role="tabpanel" aria-labelledby="tab-btn-cash" class="workbench-grid">
         <form id="cash-form" class="card" style="gap: 1.05rem;">

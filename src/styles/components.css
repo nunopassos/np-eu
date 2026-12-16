@@ -2659,55 +2659,331 @@ html[data-theme='dark'] .signal-pill:hover {
   }
 }
 
-.signal-pill--static {
-  cursor: default;
+/* ==========================================================================
+   V9 Cohesive Bloomberg-Inspired Monochrome Architecture
+   ========================================================================== */
+
+/* 1. Jet-Black Global Masthead (#000000) Over Stark SignalBar */
+.site-header {
+  background-color: #000000;
+  border-bottom: 1px solid #1F2329;
 }
 
-.signal-pill--static:hover {
-  background: #14171A;
-  border-color: #24292E;
+.brand-wordmark {
+  color: #FFFFFF;
 }
 
-html[data-theme='dark'] .signal-pill--static:hover {
-  background: #161A20;
-  border-color: #2A303B;
+.brand-wordmark__name {
+  color: #FFFFFF;
+  font-weight: 700;
+  letter-spacing: 0.13em;
 }
 
-.signal-pill__delta--risk {
-  color: #F87171;
+.brand-wordmark__rule {
+  background: rgba(255, 255, 255, 0.25);
 }
 
-/* Sticky Live Summary Strip inside Planner */
-.planner-live-strip {
-  position: sticky;
-  top: 4.45rem;
-  z-index: 40;
-  background: var(--bg-canvas);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 0.55rem 0;
+.brand-wordmark__sub {
+  color: #9CA3AF;
 }
 
-.planner-live-strip__track {
+.site-nav__link {
+  color: #D1D5DB;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+
+.site-nav__link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.site-nav__link[aria-current='page'] {
+  color: #FFFFFF;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+}
+
+.theme-toggle,
+.nav-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+.theme-toggle:hover,
+.nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+
+.theme-toggle__dot {
+  background: #FFFFFF;
+}
+
+.mobile-drawer {
+  background: #0B0D10;
+  border-top: 1px solid #1F2329;
+}
+
+.mobile-drawer__link {
+  color: #E5E7EB;
+}
+
+.mobile-drawer__link[aria-current='page'] {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-left: 3px solid #FFFFFF;
+}
+
+/* 2. SignalBar Smooth Right-Edge Fade Mask Before < > Controls */
+.signal-bar__viewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 36px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--bg-canvas) 100%);
+}
+
+html[data-theme='dark'] .signal-bar__viewport::after {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, var(--bg-canvas) 100%);
+}
+
+/* 3. Fix 216px Left-Edge Alignment Break on All Inner Pages */
+.container.page-header__inner {
+  max-width: var(--container-max);
+}
+
+.page-header__inner > h1,
+.page-header__inner > .lead,
+.page-header__inner > p {
+  max-width: 68ch;
+}
+
+/* 4. Asymmetric 68:32 Homepage Hero + Vertical Hairline Latest Statutory Rail */
+.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4vw, 3.25rem);
+  align-items: start;
+}
+
+.hero-latest {
+  border-left: 1px solid var(--border);
+  padding-left: clamp(1.5rem, 3vw, 2.25rem);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.hero-latest__head {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-strong);
 }
 
-.planner-live-strip__track::-webkit-scrollbar {
-  display: none;
+.hero-latest__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-/* Reusable Contextual Telemetry Pill Strip (Briefings & Framework Chapters) */
-.context-pills {
+.hero-latest__label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-warn-fg);
+}
+
+.hero-latest__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.latest-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: baseline;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+}
+
+.latest-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.latest-row__date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--status-warn-fg);
+  white-space: nowrap;
+}
+
+.latest-row__title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  transition: color var(--transition-fast);
+}
+
+.latest-row:hover .latest-row__title {
+  color: var(--accent);
+}
+
+.latest-row__sub {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-top: 0.16rem;
+}
+
+@media (max-width: 960px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+  .hero-latest {
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+    padding-left: 0;
+    padding-top: 1.5rem;
+  }
+}
+
+/* 5. Planner Sticky Input Column + True 2-Tier KPI Hierarchy */
+@media (min-width: 961px) {
+  #cash-form {
+    position: sticky;
+    top: 5.25rem;
+    align-self: start;
+  }
+}
+
+#kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+#kpi-grid .kpi-primary {
+  grid-column: 1 / -1;
+  background-color: #000000;
+  border-color: #000000;
+  padding: 1.45rem 1.55rem;
+}
+
+html[data-theme='dark'] #kpi-grid .kpi-primary {
+  background-color: #161A20;
+  border-color: #373E4A;
+}
+
+#kpi-grid .kpi-primary .card__value {
+  font-size: clamp(1.9rem, 2.8vw, 2.35rem);
+}
+
+@media (max-width: 600px) {
+  #kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 6. Bloomberg-Style 1px Hairline Key-Value Telemetry Strip (Briefings & Framework) */
+.kv-strip {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  gap: 0.65rem 1.75rem;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 0;
+  margin-top: 0.35rem;
+}
+
+.kv-strip__item {
+  display: inline-flex;
+  align-items: baseline;
   gap: 0.45rem;
-  padding-top: 0.35rem;
+  text-decoration: none;
+  color: inherit;
+  font-size: 0.82rem;
+}
+
+.kv-strip__label {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.kv-strip__val {
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kv-strip__item:hover .kv-strip__val {
+  color: var(--accent);
+}
+
+/* 7. Unify Monochrome Controls & Kill Legacy Blue Accordions */
+.disclosure {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.disclosure > summary {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.disclosure > summary:hover {
+  color: var(--ink-primary);
+}
+
+.preset-btn {
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.preset-btn:hover {
+  background: var(--bg-inset);
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+/* Crisp Dark Mode Bottom Separation (Alignment Band vs Footer) */
+html[data-theme='dark'] .section--ink {
+  background-color: #11141A;
+  border-top: 1px solid #2A303B;
+  border-bottom: 1px solid #2A303B;
+}
+
+html[data-theme='dark'] .site-footer {
+  background-color: #000000;
+  border-top: 1px solid #252A33;
 }
 
 
