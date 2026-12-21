@@ -317,6 +317,7 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
 <script is:inline>
   (function () {
     const select = document.getElementById('signal-bar-preset');
+    const viewport = document.querySelector('.signal-bar__viewport');
     const tracks = Array.from(document.querySelectorAll('.signal-bar__track'));
     const prevBtn = document.getElementById('signal-prev');
     const nextBtn = document.getElementById('signal-next');
@@ -328,7 +329,9 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
 
     function syncButtons() {
       const track = getActiveTrack();
-      if (!track || !prevBtn || !nextBtn) return;
+      if (!track) return;
+      if (viewport) viewport.classList.toggle('is-scrolled', track.scrollLeft > 4);
+      if (!prevBtn || !nextBtn) return;
       const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
       prevBtn.disabled = track.scrollLeft <= 2;
       nextBtn.disabled = track.scrollLeft >= maxScroll - 2;

@@ -53,46 +53,44 @@ const isPreReg = siteConfig.mode === 'pre-registration';
             </div>
           </div>
 
-          <div class="field-row">
-            <div class="field-group">
-              <label class="field-label" for="ct-residency">Current Tax Residency / Corridor</label>
-              <select id="ct-residency" name="residency">
-                <option value="Non-EU (US / UK / Canada / Other)">Non-EU (US / UK / Canada / Other)</option>
-                <option value="EU / EEA Resident (Non-PT)">EU / EEA Resident (Non-PT)</option>
-                <option value="Returning Diaspora">Returning Portuguese Diaspora</option>
-                <option value="Already Tax-Resident in Portugal">Already Tax-Resident in Portugal</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="ct-objective">Primary Focus</label>
-              <select id="ct-objective" name="objective">
-                <option value="Relocation + Financed Property">Relocation + Financed Property</option>
-                <option value="Non-Resident Financed Acquisition">Non-Resident Financed Acquisition</option>
-                <option value="Cash Acquisition & Diligence Sequence">Cash Acquisition &amp; Diligence Sequence</option>
-                <option value="Day-Zero Banking / Tax ID (NIF) Sequencing">Day-Zero Banking &amp; Tax ID (NIF) Sequencing</option>
-                <option value="General Orientation">General Orientation</option>
-              </select>
-            </div>
+          <div class="field-group">
+            <label class="field-label" for="ct-residency">Current Tax Residency / Corridor</label>
+            <select id="ct-residency" name="residency">
+              <option value="Non-EU (US / UK / Canada / Other)">Non-EU (US / UK / Canada / Other)</option>
+              <option value="EU / EEA Resident (Non-PT)">EU / EEA Resident (Non-PT)</option>
+              <option value="Returning Diaspora">Returning Portuguese Diaspora</option>
+              <option value="Already Tax-Resident in Portugal">Already Tax-Resident in Portugal</option>
+            </select>
           </div>
 
-          <div class="field-row">
-            <div class="field-group">
-              <label class="field-label" for="ct-horizon">Target Timeline</label>
-              <select id="ct-horizon" name="horizon">
-                <option value="0–3 Months (Near Deposit Contract / CPCV)">0–3 Months (Near Deposit Contract / CPCV)</option>
-                <option value="3–6 Months (Active Preparation)">3–6 Months (Active Preparation)</option>
-                <option value="6–12 Months (Early Sequencing)">6–12 Months (Early Sequencing)</option>
-                <option value="12+ Months (Exploratory)">12+ Months (Exploratory)</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="ct-nif-bank">Day-Zero Readiness</label>
-              <select id="ct-nif-bank" name="dayZero">
-                <option value="Neither Tax ID (NIF) nor PT Bank yet">Neither Tax ID (NIF) nor PT Bank yet</option>
-                <option value="Have Tax ID (NIF), need PT Bank strategy">Have Tax ID (NIF), need PT Bank strategy</option>
-                <option value="Have both Tax ID (NIF) & active PT Bank">Have both Tax ID (NIF) &amp; active PT Bank</option>
-              </select>
-            </div>
+          <div class="field-group">
+            <label class="field-label" for="ct-objective">Primary Focus</label>
+            <select id="ct-objective" name="objective">
+              <option value="Relocation + Financed Property">Relocation + Financed Property</option>
+              <option value="Non-Resident Financed Acquisition">Non-Resident Financed Acquisition</option>
+              <option value="Cash Acquisition & Diligence Sequence">Cash Acquisition &amp; Diligence Sequence</option>
+              <option value="Day-Zero Banking / Tax ID (NIF) Sequencing">Day-Zero Banking &amp; Tax ID (NIF) Sequencing</option>
+              <option value="General Orientation">General Orientation</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ct-horizon">Target Timeline</label>
+            <select id="ct-horizon" name="horizon">
+              <option value="0–3 Months (Near Deposit Contract / CPCV)">0–3 Months (Near Deposit Contract / CPCV)</option>
+              <option value="3–6 Months (Active Preparation)">3–6 Months (Active Preparation)</option>
+              <option value="6–12 Months (Early Sequencing)">6–12 Months (Early Sequencing)</option>
+              <option value="12+ Months (Exploratory)">12+ Months (Exploratory)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ct-nif-bank">Day-Zero Readiness</label>
+            <select id="ct-nif-bank" name="dayZero">
+              <option value="Neither Tax ID (NIF) nor PT Bank yet">Neither Tax ID (NIF) nor PT Bank yet</option>
+              <option value="Have Tax ID (NIF), need PT Bank strategy">Have Tax ID (NIF), need PT Bank strategy</option>
+              <option value="Have both Tax ID (NIF) & active PT Bank">Have both Tax ID (NIF) &amp; active PT Bank</option>
+            </select>
           </div>
 
           <div class="field-group">
@@ -145,7 +143,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
                 </span>
               </div>
               <div class="kv-row">
-                <span>Response Cadence</span>
+                <span style="white-space: nowrap;">Response</span>
                 <span class="kv-row__val">{contact.responseWindow}</span>
               </div>
               <div class="kv-row">
@@ -205,7 +203,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
             <p style="font-size: 0.88rem;">
               Running the <a href="/planner/">Cash-to-Close &amp; Readiness Planner</a> takes two minutes and clarifies
               your 7.5% IMT reserve, appraisal-gap sensitivity, and Day-Zero sequence—clicking{' '}
-              <em>Carry Scenario to Contact Inquiry</em> pre-fills the non-sensitive summary directly into this form.
+              <em>Carry to Contact Brief</em> pre-fills the non-sensitive summary directly into this form.
             </p>
           </article>
         </aside>
@@ -217,6 +215,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
     (function () {
       const notesEl = document.getElementById('ct-notes');
       const hintEl = document.getElementById('ct-carried-hint');
+      const objectiveEl = document.getElementById('ct-objective');
       const formEl = document.getElementById('contact-form');
       const copyBtn = document.getElementById('btn-copy-brief');
       const feedbackEl = document.getElementById('ct-feedback');
@@ -226,6 +225,9 @@ const isPreReg = siteConfig.mode === 'pre-registration';
         if (carried && notesEl && !notesEl.value.trim()) {
           notesEl.value = carried;
           if (hintEl) hintEl.style.display = 'block';
+          if (objectiveEl && /0(?:\.0)?%\s*LTV|Effective Loan:\s*€0|100%\s*Cash|Cash purchase/i.test(carried)) {
+            objectiveEl.value = 'Cash Acquisition & Diligence Sequence';
+          }
         }
       } catch {
         // Ignore restricted storage

@@ -3040,6 +3040,112 @@ html[data-theme='dark'] .site-footer {
   border-top: 1px solid #252A33;
 }
 
+/* ==========================================================================
+   V9.1 Full-Site UX & UI Integrity Polish
+   ========================================================================== */
+
+/* 1. SignalBar Left-Edge Fade Mask When Scrolled Horizontally */
+.signal-bar__viewport::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, var(--bg-canvas) 100%);
+}
+
+html[data-theme='dark'] .signal-bar__viewport::before {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, var(--bg-canvas) 100%);
+}
+
+.signal-bar__viewport.is-scrolled::before {
+  opacity: 1;
+}
+
+/* 2. Planner Cash Mode (0% LTV): Balanced 50/50 KPI Row (No Orphan Half Card) */
+#kpi-grid.grid--2 .kpi-primary {
+  grid-column: auto;
+}
+
+/* 3. Distinct Palette for Planner Liquidity Breakdown Stacked Bar */
+.stack-bar__seg--down {
+  background: var(--ink-primary);
+}
+
+.stack-bar__seg--imt {
+  background: var(--status-warn-fg);
+}
+
+.stack-bar__seg--stamp {
+  background: var(--status-info-fg);
+}
+
+.stack-bar__seg--closing {
+  background: #8B95A1;
+}
+
+.stack-bar__seg--gap {
+  background: var(--status-risk-fg);
+}
+
+/* 4. Clean 1px Hairline Divider for Briefing Markdown <hr> */
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  height: 0;
+  width: 100%;
+  margin: 1.75rem 0;
+  background: none;
+}
+
+.prose hr::before,
+.prose hr::after {
+  display: none;
+  content: none;
+}
+
+/* 5. Mobile-Friendly 3-Column Tables (Zero Mid-Word Right-Edge Clipping at 390px) */
+@media (max-width: 640px) {
+  .table-wrap table,
+  .table-wrap tbody,
+  .table-wrap tr,
+  .table-wrap td {
+    display: block;
+    width: 100%;
+  }
+
+  .table-wrap thead {
+    display: none;
+  }
+
+  .table-wrap tr {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .table-wrap tr:last-child {
+    border-bottom: none;
+  }
+
+  .table-wrap td {
+    padding: 0;
+    border-bottom: none;
+    overflow-wrap: anywhere;
+  }
+
+  .table-wrap td:first-child {
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+}
+
 
 
 
