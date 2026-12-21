@@ -19,7 +19,7 @@
 
 ## 2. Current Snapshot & Active Registration Status
 
-- **Last Verified Snapshot:** `2026-12-15`
+- **Last Verified Snapshot:** `2026-12-21`
 - **Compliance Mode (`src/config/site.ts`):** `pre-registration`
   - **Credit Intermediation (Banco de Portugal · DL 81-C/2017):** *In progress*
   - **Real Estate Mediation (IMPIC · Lei 15/2013):** *In progress*
@@ -35,14 +35,14 @@
 ### Monthly / Policy-Meeting Watch (`src/data/pulse.json`)
 | Indicator (`pulse.json` ID) | Current Value | Source Authority | Next Check Trigger |
 | :--- | :--- | :--- | :--- |
-| `ecb-dfr` (ECB Deposit Rate) | `2.50%` | European Central Bank | After each ECB Governing Council meeting (next: **17 Dec 2026**) |
-| `euribor-benchmarks` (3M / 6M / 12M) | `2.843% / 3.131% / 3.298%` | EMMI Daily Fixings | Monthly (or after ECB move) |
-| `euro-inflation` (Euro HICP) | `3.7% y/y` | Eurostat | Monthly flash release |
+| `ecb-dfr` (ECB Deposit Rate) | `2.75%` *(eff. 23 Dec 2026)* | European Central Bank | Next ECB Governing Council decision: **4 Feb 2027** |
+| `euribor-benchmarks` (3M / 6M / 12M) | `2.931% / 3.171% / 3.348%` | EMMI Daily Fixings (18 Dec 2026) | Monthly (or after ECB move) |
+| `euro-inflation` (Euro HICP) | `3.7% y/y` *(Nov final)* | Eurostat (17 Dec 2026) | Next flash estimate: **6 Jan 2027** |
 
 ### Event-Driven Legislation Watch (`src/data/pulse.json` + `src/data/taxRules.ts`)
 | Indicator / Rule | Current Status | What Changes When Promulgated |
 | :--- | :--- | :--- |
-| `oe2027-imt-brackets` (**OE 2027 Art. 65.º**) | `Approved · Pending Promulgation` (`+2.3%`) | Flip status to `In Force` in `pulse.json`, update `YEAR_METADATA['2027']` in `taxRules.ts`, and default Planner to `2027` on 1 Jan 2027 |
+| `oe2027-imt-brackets` (**OE 2027 Art. 65.º**) | `Approved · Pending Promulgation` (`+2.3%`, at Belém since 15 Dec) | Decision expected before **23 Dec 2026** (deadline 4 Jan 2027); flip status to `In Force` in `pulse.json` and default Planner to `2027` on 1 Jan 2027 |
 | `early-repayment` (0% Variable Fee Cap) | `Approved · Pending Promulgation` | Flip status to `In Force` once OE 2027 is promulgated |
 | `non-resident-imt` (`DL 97/2026` + `Circ. 40131/2026`) | `In Force` (`7.5%` flat + exemptions) | Monitor AT circulars or constitutional/parliamentary amendments |
 | `bdp-dsti-cap` (`Rec. n.º 1/2026`) | `In Force` (`45%` net income, `+1.5 pp` shock) | Monitor Banco de Portugal macroprudential updates |
@@ -66,4 +66,4 @@
 
 Use this scratchpad to note upcoming updates, then ask to sync the site:
 
-- *(No pending changes — all figures verified as of `2026-12-15`.)*
+- *(No pending changes — all figures verified as of `2026-12-21`.)*
