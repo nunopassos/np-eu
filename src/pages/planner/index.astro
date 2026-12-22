@@ -14,6 +14,9 @@ import { siteConfig } from '../../config/site';
       <div class="print-only-header">
         <strong>{siteConfig.brand.name} ({siteConfig.brand.domain})</strong>
         <span class="mono" style="font-size: 0.85rem;">Executive Scenario Brief · Snapshot {siteConfig.dataSnapshotDate}</span>
+        <span style="display: block; font-size: 0.76rem; color: var(--ink-muted); margin-top: 0.2rem;">
+          Illustrative simulation only — pre-registration informational tool; not binding credit, tax, or legal advice.
+        </span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
         <span class="eyebrow">100% Browser-Local · Deterministic Math</span>
@@ -53,18 +56,6 @@ import { siteConfig } from '../../config/site';
             2. Pre-Deposit Readiness Check
           </button>
         </div>
-
-        <div class="btn-row no-print">
-          <button id="btn-copy-link" type="button" class="btn btn--secondary btn--sm">
-            Copy Scenario Link
-          </button>
-          <button id="btn-print-brief" type="button" class="btn btn--secondary btn--sm">
-            Print / PDF Brief
-          </button>
-          <button id="btn-carry-contact" type="button" class="btn btn--primary btn--sm">
-            Carry to Contact Brief &rarr;
-          </button>
-        </div>
       </div>
 
       <!-- TAB 1: CASH & DSTI SIMULATOR -->
@@ -76,13 +67,13 @@ import { siteConfig } from '../../config/site';
               <span class="eyebrow">Quick Presets</span>
             </div>
             <div class="preset-bar no-print" role="group" aria-label="Scenario presets">
-              <button type="button" class="preset-btn" data-preset="non-resident">
-                Non-Resident · €400k @ 70% LTV
+              <button type="button" class="preset-btn" data-preset="non-resident" aria-pressed="true">
+                Non-Resident · €400k @ 70%
               </button>
-              <button type="button" class="preset-btn" data-preset="relocating">
-                Former PT Resident / Mixed Couple · €450k
+              <button type="button" class="preset-btn" data-preset="relocating" aria-pressed="false">
+                Former PT / Mixed Couple · €450k
               </button>
-              <button type="button" class="preset-btn" data-preset="cash">
+              <button type="button" class="preset-btn" data-preset="cash" aria-pressed="false">
                 Cash Buyer · €350k
               </button>
             </div>
@@ -92,29 +83,42 @@ import { siteConfig } from '../../config/site';
             <label class="field-label" for="inp-profile">Buyer Tax Residency &amp; Property Purpose</label>
             <select id="inp-profile" name="profile">
               <option value="non-resident" selected>Never PT Tax-Resident — 7.5% Flat Transfer Tax (IMT)</option>
-              <option value="non-resident-exempt">Former PT Resident or Married Joint-Property Couple — Progressive IMT (Circ. 40131/2026)</option>
+              <option value="non-resident-exempt">Former PT Resident or Married Joint-Property Couple — Progressive IMT (Circ. 40131/2026, Secondary Table)</option>
               <option value="resident-hpp">PT Tax Resident — Primary Residence (HPP)</option>
               <option value="resident-jovem">PT Tax Resident ≤35 — Youth 1st-Home Exemption (IMT Jovem)</option>
               <option value="resident-secondary">PT Tax Resident — Secondary / Rental Property</option>
             </select>
+            <span id="out-jovem-age-warn" class="field-hint" style="display: none; color: var(--status-warn-fg); font-weight: 600;">
+              Note: IMT Jovem requires buyer age ≤ 35 at deed; your current borrower age input exceeds 35.
+            </span>
           </div>
 
-          <div class="field-row">
-            <div class="field-group">
+          <div class="field-group">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
               <label class="field-label" for="inp-price">Purchase Price (€)</label>
-              <input id="inp-price" name="purchasePrice" type="number" min="25000" max="10000000" step="5000" value="400000" />
+              <span id="lbl-price-fmt" class="mono tabular" style="font-size: 0.8rem; color: var(--ink-muted);">€400,000</span>
             </div>
-            <div class="field-group">
-              <label class="field-label" for="inp-ltv">Requested Loan-to-Value / LTV (%)</label>
-              <input id="inp-ltv" name="requestedLtvPct" type="number" min="0" max="100" step="5" value="70" />
-              <span class="field-hint">0% = Cash purchase · Non-residents typically 60%–75%.</span>
+            <input id="inp-price" name="purchasePrice" type="number" min="25000" max="10000000" step="5000" value="400000" />
+            <input id="range-price" class="range-slider no-print" type="range" min="150000" max="1500000" step="10000" value="400000" aria-label="Adjust purchase price" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-ltv">Requested Loan-to-Value / LTV (%)</label>
+            <div class="ltv-chips no-print" role="group" aria-label="Quick LTV presets">
+              <button type="button" class="ltv-chip" data-ltv="0" aria-pressed="false">0% Cash</button>
+              <button type="button" class="ltv-chip" data-ltv="60" aria-pressed="false">60%</button>
+              <button type="button" class="ltv-chip" data-ltv="70" aria-pressed="true">70%</button>
+              <button type="button" class="ltv-chip" data-ltv="75" aria-pressed="false">75%</button>
             </div>
+            <input id="inp-ltv" name="requestedLtvPct" type="number" min="0" max="100" step="5" value="70" />
+            <span class="field-hint">0% = Cash purchase · Non-residents typically 60%–75%.</span>
           </div>
 
           <div id="mortgage-core-row" class="field-row">
             <div class="field-group">
               <label class="field-label" for="inp-income">Household Net Monthly Income (€)</label>
               <input id="inp-income" name="monthlyNetIncome" type="number" min="0" max="200000" step="100" value="6500" />
+              <input id="range-income" class="range-slider no-print" type="range" min="2000" max="20000" step="250" value="6500" aria-label="Adjust household net monthly income" />
             </div>
             <div class="field-group">
               <label class="field-label" for="inp-age">Oldest Borrower Age</label>
@@ -130,7 +134,7 @@ import { siteConfig } from '../../config/site';
                   <label class="field-label" for="inp-year">Tax Year Schedule</label>
                   <select id="inp-year" name="taxYear">
                     <option value="2026" selected>2026 · In Force</option>
-                    <option value="2027">2027 · State Budget Proposal (+2.3% Pending)</option>
+                    <option value="2027">2027 · OE Approved (+2.3% Pending Promulgation)</option>
                   </select>
                 </div>
                 <div class="field-group">
@@ -169,12 +173,12 @@ import { siteConfig } from '../../config/site';
 
                 <div class="field-row">
                   <div class="field-group">
-                    <label class="field-label" for="inp-rate-type">Rate Structure (Central Bank Stress Shock)</label>
+                    <label class="field-label" for="inp-rate-type">Rate Structure (BdP Shock by Total Maturity)</label>
                     <select id="inp-rate-type" name="rateStructure">
-                      <option value="variable" selected>Variable (+1.50 pp shock)</option>
-                      <option value="mixed-5">Mixed ≤5y Fixed (+1.50 pp shock)</option>
-                      <option value="mixed-10">Mixed 5–10y Fixed (+0.50 pp shock)</option>
-                      <option value="fixed">Full Fixed (+0.00 pp shock)</option>
+                      <option value="variable" selected>Variable (+0.5 / +1.0 / +1.5 pp by term)</option>
+                      <option value="mixed-5">Mixed ≤5y Fixed (+0.5 / +1.0 / +1.5 pp by term)</option>
+                      <option value="mixed-10">Mixed 5–10y Fixed (+0.5 / +1.0 / +1.5 pp by term)</option>
+                      <option value="fixed">Full-Term Fixed (+0.00 pp shock)</option>
                     </select>
                   </div>
                   <div class="field-group">
@@ -215,10 +219,23 @@ import { siteConfig } from '../../config/site';
               <span class="eyebrow">BdP Stressed DSTI</span>
               <div id="out-dsti-stressed" class="card__value tabular">35.6%</div>
               <div style="display: grid; gap: 0.25rem;">
-                <span id="out-dsti-badge" class="badge badge--ok">Passes 45% Cap</span>
+                <span id="out-dsti-badge" class="badge badge--warn">Passes (Watch Zone)</span>
                 <span id="out-dsti-buffer" class="field-hint tabular">+9.4% headroom vs 45%</span>
               </div>
             </article>
+          </div>
+
+          <!-- Results Action Bar (Positioned Where Output Lives) -->
+          <div class="results-action-bar no-print">
+            <button id="btn-carry-contact" type="button" class="btn btn--primary btn--sm">
+              Carry to Contact Brief &rarr;
+            </button>
+            <button id="btn-copy-link" type="button" class="btn btn--secondary btn--sm">
+              Copy Scenario Link
+            </button>
+            <button id="btn-print-brief" type="button" class="btn btn--secondary btn--sm">
+              Print / PDF Brief
+            </button>
           </div>
 
           <!-- Upfront Liquidity Card -->
@@ -315,7 +332,7 @@ import { siteConfig } from '../../config/site';
                   <div class="compare-bar-track">
                     <div id="cmp-hpp-bar" class="compare-bar-fill" style="width: 61%; background: var(--status-ok-fg); opacity: 0.7;"></div>
                   </div>
-                  <span id="cmp-hpp-val" style="text-align: right; color: var(--ink-muted);">€18,225</span>
+                  <span id="cmp-hpp-val" style="text-align: right; color: var(--ink-muted);">€18,237</span>
                 </div>
               </div>
             </div>
@@ -431,43 +448,41 @@ import { siteConfig } from '../../config/site';
             </select>
           </div>
 
-          <div class="field-row">
-            <div class="field-group">
-              <label class="field-label" for="rd-corridor">4. Document Origin</label>
-              <select id="rd-corridor">
-                <option value="uk-us-other" selected>US / UK / Non-EU (Apostille)</option>
-                <option value="eu-eea">EU / EEA (Reg. 2016/1191)</option>
-                <option value="self-employed-or-mixed">Self-Employed / Multi-Currency</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="rd-paperwork">5. Apostille &amp; Translation Status</label>
-              <select id="rd-paperwork">
-                <option value="not-started">Not gathered yet</option>
-                <option value="origin-gathered" selected>Gathered; Apostille / PT cert pending</option>
-                <option value="apostilled-translated">Completed &amp; certified</option>
-              </select>
-            </div>
+          <div class="field-group">
+            <label class="field-label" for="rd-corridor">4. Document Origin</label>
+            <select id="rd-corridor">
+              <option value="uk-us-other" selected>US / UK / Non-EU (Hague Apostille)</option>
+              <option value="eu-eea">EU / EEA (Reg. 2016/1191)</option>
+              <option value="self-employed-or-mixed">Self-Employed / Multi-Currency</option>
+            </select>
           </div>
 
-          <div class="field-row">
-            <div class="field-group">
-              <label class="field-label" for="rd-licensing">6. Municipal Building &amp; Permit Audit</label>
-              <select id="rd-licensing">
-                <option value="unverified" selected>Not yet verified</option>
-                <option value="pending-review">Lawyer reviewing</option>
-                <option value="verified-aligned">Verified aligned</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="rd-cpcv">7. Deposit Contract (CPCV) Status</label>
-              <select id="rd-cpcv">
-                <option value="searching" selected>Still searching</option>
-                <option value="draft-with-financing-clause">Draft WITH financing exit clause</option>
-                <option value="draft-no-financing-clause">Draft WITHOUT financing exit clause</option>
-                <option value="already-signed">Already signed</option>
-              </select>
-            </div>
+          <div class="field-group">
+            <label class="field-label" for="rd-paperwork">5. Apostille &amp; Translation Status</label>
+            <select id="rd-paperwork">
+              <option value="not-started">Not gathered yet</option>
+              <option value="origin-gathered" selected>Gathered; Apostille / PT certification pending</option>
+              <option value="apostilled-translated">Completed &amp; certified</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rd-licensing">6. Municipal Building &amp; Permit Audit</label>
+            <select id="rd-licensing">
+              <option value="unverified" selected>Not yet verified</option>
+              <option value="pending-review">Lawyer reviewing</option>
+              <option value="verified-aligned">Verified aligned</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="rd-cpcv">7. Deposit Contract (CPCV) Status</label>
+            <select id="rd-cpcv">
+              <option value="searching" selected>Still searching</option>
+              <option value="draft-with-financing-clause">Draft WITH financing exit clause</option>
+              <option value="draft-no-financing-clause">Draft WITHOUT financing exit clause</option>
+              <option value="already-signed">Already signed</option>
+            </select>
           </div>
         </form>
 
@@ -518,6 +533,21 @@ import { siteConfig } from '../../config/site';
         </div>
       </div>
     </div>
+
+    <!-- Sticky Mobile Bottom Live KPI Bar (Visible on <= 860px) -->
+    <div id="mobile-kpi-bar" class="mobile-kpi-bar no-print" aria-live="polite">
+      <div class="mobile-kpi-bar__metrics">
+        <div>
+          <span class="mobile-kpi-bar__label">Cash-to-Close</span>
+          <strong id="mkpi-cash" class="mobile-kpi-bar__val tabular">€157,880</strong>
+        </div>
+        <div>
+          <span class="mobile-kpi-bar__label">BdP Stress</span>
+          <strong id="mkpi-dsti" class="mobile-kpi-bar__val tabular">35.6%</strong>
+        </div>
+      </div>
+      <a href="#kpi-grid" class="btn btn--ink-primary btn--sm">Results &darr;</a>
+    </div>
   </section>
 
   <script>
@@ -542,6 +572,8 @@ import { siteConfig } from '../../config/site';
 
     let activeTab: 'cash' | 'readiness' = 'cash';
 
+    const mobileKpiBar = document.getElementById('mobile-kpi-bar') as HTMLElement | null;
+
     function switchTab(target: 'cash' | 'readiness', updateHash = true) {
       activeTab = target;
       const isCash = target === 'cash';
@@ -551,6 +583,9 @@ import { siteConfig } from '../../config/site';
       tabReady.tabIndex = !isCash ? 0 : -1;
       panelCash.style.display = isCash ? 'grid' : 'none';
       panelReady.style.display = !isCash ? 'grid' : 'none';
+      if (mobileKpiBar) {
+        mobileKpiBar.dataset.tab = target;
+      }
       if (updateHash) {
         history.replaceState(null, '', `#${target}`);
       }
@@ -570,6 +605,34 @@ import { siteConfig } from '../../config/site';
     });
 
     const g = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement;
+    const presetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-preset]'));
+    const ltvChips = Array.from(document.querySelectorAll<HTMLButtonElement>('.ltv-chip'));
+    const rangePrice = document.getElementById('range-price') as HTMLInputElement | null;
+    const rangeIncome = document.getElementById('range-income') as HTMLInputElement | null;
+    const lblPriceFmt = document.getElementById('lbl-price-fmt') as HTMLElement | null;
+
+    function setActivePreset(name: string | null) {
+      presetBtns.forEach((b) => {
+        b.setAttribute('aria-pressed', String(name !== null && b.getAttribute('data-preset') === name));
+      });
+    }
+
+    function syncVisualControls(price: number, income: number, ltv: number) {
+      if (lblPriceFmt) {
+        lblPriceFmt.textContent = eurRound.format(price);
+      }
+      if (rangePrice) {
+        const clamped = Math.min(1500000, Math.max(150000, price));
+        rangePrice.value = String(clamped);
+      }
+      if (rangeIncome) {
+        const clampedInc = Math.min(20000, Math.max(2000, income));
+        rangeIncome.value = String(clampedInc);
+      }
+      ltvChips.forEach((chip) => {
+        chip.setAttribute('aria-pressed', String(Number(chip.getAttribute('data-ltv')) === ltv));
+      });
+    }
 
     function applyPreset(name: string) {
       if (name === 'non-resident') {
@@ -580,6 +643,8 @@ import { siteConfig } from '../../config/site';
         g('inp-age').value = '38';
         g('inp-valuation-pct').value = '100';
         g('inp-haircut').value = '15';
+        g('rd-financing').value = 'online-sim-only';
+        g('rd-bank').value = 'non-lender-pt-bank';
       } else if (name === 'relocating') {
         g('inp-profile').value = 'non-resident-exempt';
         g('inp-price').value = '450000';
@@ -588,6 +653,8 @@ import { siteConfig } from '../../config/site';
         g('inp-age').value = '40';
         g('inp-valuation-pct').value = '100';
         g('inp-haircut').value = '10';
+        g('rd-financing').value = 'online-sim-only';
+        g('rd-bank').value = 'non-lender-pt-bank';
       } else if (name === 'cash') {
         g('inp-profile').value = 'non-resident';
         g('inp-price').value = '350000';
@@ -595,14 +662,38 @@ import { siteConfig } from '../../config/site';
         g('rd-financing').value = 'cash-buyer';
         g('rd-bank').value = 'revolut-wise-only';
       }
+      setActivePreset(name);
       renderCash();
       renderReadiness();
     }
 
-    document.querySelectorAll('[data-preset]').forEach((btn) => {
+    presetBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const preset = btn.getAttribute('data-preset');
         if (preset) applyPreset(preset);
+      });
+    });
+
+    rangePrice?.addEventListener('input', () => {
+      g('inp-price').value = rangePrice.value;
+      setActivePreset(null);
+      renderCash();
+    });
+
+    rangeIncome?.addEventListener('input', () => {
+      g('inp-income').value = rangeIncome.value;
+      setActivePreset(null);
+      renderCash();
+    });
+
+    ltvChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const val = chip.getAttribute('data-ltv');
+        if (val !== null) {
+          g('inp-ltv').value = val;
+          setActivePreset(null);
+          renderCash();
+        }
       });
     });
 
@@ -631,6 +722,7 @@ import { siteConfig } from '../../config/site';
 
     function renderCash() {
       const inp = getCashInput();
+      syncVisualControls(inp.purchasePrice, inp.monthlyNetIncome, inp.requestedLtvPct);
       const res = calculateScenario(inp);
       const yearMeta = YEAR_METADATA[inp.taxYear];
       const isCash = res.effectiveMaxLoan === 0;
@@ -663,60 +755,65 @@ import { siteConfig } from '../../config/site';
       const markerStress = document.getElementById('marker-dsti-stress') as HTMLElement;
       const dotStress = document.getElementById('dot-dsti-stress') as HTMLElement;
 
-      if (!isCash) {
-        dstiEl.textContent = `${res.stressedDstiPct.toFixed(1)}%`;
-        const basePos = Math.min(98, Math.max(2, (res.baseDstiPct / 60) * 100));
-        const stressPos = Math.min(98, Math.max(2, (res.stressedDstiPct / 60) * 100));
-        dstiBar.style.width = `${stressPos.toFixed(1)}%`;
-        markerBase.style.left = `${basePos.toFixed(1)}%`;
-        markerStress.style.left = `${stressPos.toFixed(1)}%`;
+      const jovemWarnEl = document.getElementById('out-jovem-age-warn') as HTMLElement | null;
+      if (jovemWarnEl) {
+        jovemWarnEl.style.display = inp.profile === 'resident-jovem' && inp.borrowerAge > 35 ? 'block' : 'none';
+      }
 
-        if (res.dstiPass) {
-          const isWatch = res.stressedDstiPct > 35;
-          const color = isWatch ? 'var(--status-warn-fg)' : 'var(--status-ok-fg)';
-          dstiBadge.className = isWatch ? 'badge badge--warn' : 'badge badge--ok';
-          dstiBadge.textContent = isWatch ? 'Passes (Watch Zone)' : 'Passes 45% Cap';
-          dstiBufferEl.textContent = `+${res.dstiBufferPct.toFixed(1)}% headroom vs 45%`;
-          markerStress.style.backgroundColor = color;
-          dotStress.style.backgroundColor = color;
-        } else {
+      if (!isCash) {
+        if (res.incomeMissing) {
+          dstiEl.textContent = 'Enter income';
+          dstiBar.style.width = '0%';
+          markerBase.style.left = '0%';
+          markerStress.style.left = '0%';
           dstiBadge.className = 'badge badge--risk';
-          dstiBadge.textContent = 'Exceeds 45% Cap';
-          dstiBufferEl.textContent = `${Math.abs(res.dstiBufferPct).toFixed(1)}% over 45% cap`;
+          dstiBadge.textContent = 'Income Required';
+          dstiBufferEl.textContent = 'Enter household net monthly income to evaluate DSTI';
           markerStress.style.backgroundColor = 'var(--status-risk-fg)';
           dotStress.style.backgroundColor = 'var(--status-risk-fg)';
+        } else {
+          dstiEl.textContent = `${res.stressedDstiPct.toFixed(1)}%`;
+          const basePos = Math.min(98, Math.max(2, (res.baseDstiPct / 60) * 100));
+          const stressPos = Math.min(98, Math.max(2, (res.stressedDstiPct / 60) * 100));
+          dstiBar.style.width = `${stressPos.toFixed(1)}%`;
+          markerBase.style.left = `${basePos.toFixed(1)}%`;
+          markerStress.style.left = `${stressPos.toFixed(1)}%`;
+
+          if (res.dstiPass) {
+            const isWatch = res.stressedDstiPct > 35;
+            const color = isWatch ? 'var(--status-warn-fg)' : 'var(--status-ok-fg)';
+            dstiBadge.className = isWatch ? 'badge badge--warn' : 'badge badge--ok';
+            dstiBadge.textContent = isWatch ? 'Passes (Watch Zone)' : 'Passes 45% Cap';
+            dstiBufferEl.textContent = `+${res.dstiBufferPct.toFixed(1)}% headroom vs 45%`;
+            markerStress.style.backgroundColor = color;
+            dotStress.style.backgroundColor = color;
+          } else {
+            dstiBadge.className = 'badge badge--risk';
+            dstiBadge.textContent = 'Exceeds 45% Cap';
+            dstiBufferEl.textContent = `${Math.abs(res.dstiBufferPct).toFixed(1)}% over 45% cap`;
+            markerStress.style.backgroundColor = 'var(--status-risk-fg)';
+            dotStress.style.backgroundColor = 'var(--status-risk-fg)';
+          }
         }
       }
 
-      // Sync sticky live telemetry pills
-      const psCash = document.getElementById('ps-cash');
-      const psCashPct = document.getElementById('ps-cash-pct');
-      const psMonthly = document.getElementById('ps-monthly');
-      const psLtv = document.getElementById('ps-ltv');
-      const psDsti = document.getElementById('ps-dsti');
-      const psDstiState = document.getElementById('ps-dsti-state');
-      if (psCash) psCash.textContent = eurRound.format(res.totalCashToClose);
-      if (psCashPct) psCashPct.textContent = `${pctOfPrice.toFixed(1)}% of price`;
-      if (psMonthly) psMonthly.textContent = isCash ? '€0 / mo' : `${eurRound.format(res.baseMonthlyPayment)} / mo`;
-      if (psLtv) psLtv.textContent = isCash ? '100% Cash' : `${res.effectiveLtvOnPricePct.toFixed(0)}% LTV`;
-      if (psDsti && psDstiState) {
-        if (isCash) {
-          psDsti.textContent = 'N/A';
-          psDstiState.className = 'signal-pill__delta signal-pill__delta--neutral';
-          psDstiState.textContent = 'Cash Purchase';
-        } else {
-          psDsti.textContent = `${res.stressedDstiPct.toFixed(1)}%`;
-          if (!res.dstiPass) {
-            psDstiState.className = 'signal-pill__delta signal-pill__delta--risk';
-            psDstiState.textContent = '▲ Over 45%';
-          } else if (res.stressedDstiPct > 35) {
-            psDstiState.className = 'signal-pill__delta signal-pill__delta--warn';
-            psDstiState.textContent = '• Watch';
-          } else {
-            psDstiState.className = 'signal-pill__delta signal-pill__delta--ok';
-            psDstiState.textContent = '• Pass';
-          }
-        }
+      // Sync sticky mobile bottom KPI bar
+      const mkpiCash = document.getElementById('mkpi-cash');
+      const mkpiDsti = document.getElementById('mkpi-dsti');
+      if (mkpiCash) mkpiCash.textContent = eurRound.format(res.totalCashToClose);
+      if (mkpiDsti) {
+        mkpiDsti.textContent = isCash
+          ? '0% LTV'
+          : res.incomeMissing
+            ? '—'
+            : `${res.stressedDstiPct.toFixed(1)}%`;
+        mkpiDsti.style.color = isCash
+          ? ''
+          : res.incomeMissing || !res.dstiPass
+            ? 'var(--status-risk-fg)'
+            : res.stressedDstiPct > 35
+              ? 'var(--status-warn-fg)'
+              : 'var(--status-ok-fg)';
       }
 
       const yearStatusEl = document.getElementById('out-year-status') as HTMLElement;
@@ -776,8 +873,9 @@ import { siteConfig } from '../../config/site';
       if (inp.profile === 'non-resident' && res.potentialTwoYearImtRefund > 0) {
         refundCallout.style.display = 'grid';
         refundText.textContent =
-          `Compared to a Resident Primary Residence (${eur.format(res.comparableResidentHppImt)}), DL 97/2026 requires ${eur.format(res.potentialTwoYearImtRefund)} extra upfront cash. ` +
-          `Individuals relocating tax residency within 2 years—or leasing ≤ €2,300/mo starting within 6 months for 36 months over 5 years—may file a formal tax refund claim (reclamação graciosa) within 6 months of the qualifying event (Art. 17.º n.º 12 CIMT).`;
+          `Upfront 7.5% IMT (DL 97/2026) adds ${eur.format(res.potentialTwoYearImtRefund)} vs. Resident HPP (${eur.format(res.comparableResidentHppImt)}) ` +
+          `or ${eur.format(res.potentialRentalImtRefund)} vs. Secondary/Rental (${eur.format(res.comparableSecondaryImt)}). ` +
+          `Claim the difference via reclamação graciosa within 6 months if relocating PT tax residency within 2 years (vs. HPP) or starting a moderate-rent lease (2.5× 2026 RMMG = €2,300/mo, subject to NRAU updates) within 6 months for 36 months over 5 years (vs. Secondary, Art. 17.º n.º 11–12 CIMT).`;
       } else {
         refundCallout.style.display = 'none';
       }
@@ -788,19 +886,32 @@ import { siteConfig } from '../../config/site';
           : `${res.effectiveTermYears}y Term`;
         (document.getElementById('out-effective-term') as HTMLElement).textContent =
           `${res.effectiveTermYears} yrs (cap ${res.maxTermAllowedByAge}y · matures age ${res.finalAgeAtMaturity})`;
-        (document.getElementById('out-adj-income') as HTMLElement).textContent = `${eur.format(res.adjustedMonthlyNetIncome)} / mo`;
+        (document.getElementById('out-adj-income') as HTMLElement).textContent =
+          res.post70IncomeReductionPct > 0
+            ? `${eur.format(res.stressedMonthlyNetIncome)} / mo (incl. −${res.post70IncomeReductionPct.toFixed(1)}% post-70 BdP cut)`
+            : `${eur.format(res.adjustedMonthlyNetIncome)} / mo`;
         (document.getElementById('out-base-pmt') as HTMLElement).textContent = eur.format(res.baseMonthlyPayment);
-        (document.getElementById('out-stress-rate') as HTMLElement).textContent = `${res.stressedInterestRatePct.toFixed(2)}%`;
+        (document.getElementById('out-stress-rate') as HTMLElement).textContent =
+          `${res.stressedInterestRatePct.toFixed(2)}% (+${res.stressRateShockPct.toFixed(2)} pp)`;
         (document.getElementById('out-stress-pmt') as HTMLElement).textContent = eur.format(res.stressedMonthlyPayment);
-        (document.getElementById('out-dsti-pair') as HTMLElement).textContent =
-          `${res.baseDstiPct.toFixed(1)}% → ${res.stressedDstiPct.toFixed(1)}%`;
+        (document.getElementById('out-dsti-pair') as HTMLElement).textContent = res.incomeMissing
+          ? 'Enter income'
+          : `${res.baseDstiPct.toFixed(1)}% → ${res.stressedDstiPct.toFixed(1)}%`;
 
         const ageWarn = document.getElementById('out-age-warning') as HTMLElement;
-        if (res.termCappedByAge || res.exceeds75AtMaturity) {
+        const notes: string[] = [];
+        if (res.termCappedByAge) {
+          notes.push(`Requested term (${inp.requestedTermYears}y) was capped at ${res.effectiveTermYears}y under BdP Rec. 1/2026 age limits (40y ≤35 / 35y >35; age 75 bank ceiling).`);
+        }
+        if (res.exceeds75AtMaturity) {
+          notes.push('Maturing beyond age 75 exceeds most Portuguese retail lenders’ maturity limits.');
+        }
+        if (res.post70IncomeReductionPct > 0) {
+          notes.push(`BdP Rec. 1/2026 post-age-70 stress applied: −${res.post70IncomeReductionPct.toFixed(1)}% pro-rata income reduction for loan years running past age 70.`);
+        }
+        if (notes.length > 0) {
           ageWarn.style.display = 'block';
-          ageWarn.textContent = res.exceeds75AtMaturity
-            ? 'Note: Maturing beyond age 75 exceeds most Portuguese retail lenders’ maturity limits.'
-            : `Requested term (${inp.requestedTermYears}y) was capped at ${res.effectiveTermYears}y under BdP age limits.`;
+          ageWarn.textContent = `Note: ${notes.join(' ')}`;
         } else {
           ageWarn.style.display = 'none';
         }
@@ -812,7 +923,8 @@ import { siteConfig } from '../../config/site';
         `• IMT: ${eur.format(res.imt.imtAmount)} | Stamp Duties: ${eur.format(res.purchaseStampDuty + res.loanStampDuty)} | Total Cash-to-Close: ${eurRound.format(res.totalCashToClose)}` +
         (isCash
           ? ''
-          : `\n• Term: ${res.effectiveTermYears}y | Base Pmt: ${eur.format(res.baseMonthlyPayment)} | BdP Stressed DSTI: ${res.stressedDstiPct.toFixed(1)}% (${res.dstiPass ? 'PASS' : 'EXCEEDS 45%'})`);
+          : `\n• Term: ${res.effectiveTermYears}y | Base Pmt: ${eur.format(res.baseMonthlyPayment)} | BdP Stressed DSTI: ${res.incomeMissing ? 'N/A (no income)' : `${res.stressedDstiPct.toFixed(1)}% (${res.dstiPass ? 'PASS' : 'EXCEEDS 45%'})`}`) +
+        `\n(Illustrative pre-registration simulation only — not binding credit, tax, or legal advice.)`;
     }
 
     function getReadinessInput(): ReadinessInput {
@@ -850,58 +962,13 @@ import { siteConfig } from '../../config/site';
           : 'Have PT account, not yet aligned with mortgage lender';
       }
 
-      // Update 4-Gate Traffic-Light Scoreboard
-      const g1: 'ok' | 'warn' | 'risk' =
-        inp.financingStage === 'binding-fine' || inp.financingStage === 'cash-buyer'
-          ? 'ok'
-          : inp.financingStage === 'underwritten-pre-approval'
-            ? 'warn'
-            : 'risk';
-      const g2: 'ok' | 'warn' | 'risk' =
-        inp.nifStatus === 'nif-and-portal' && inp.bankStatus === 'pt-lender-active'
-          ? 'ok'
-          : inp.nifStatus === 'none' || inp.bankStatus === 'none' || inp.bankStatus === 'revolut-wise-only'
-            ? 'risk'
-            : 'warn';
-      const g3: 'ok' | 'warn' | 'risk' =
-        inp.paperworkStatus === 'apostilled-translated'
-          ? 'ok'
-          : inp.paperworkStatus === 'not-started'
-            ? 'risk'
-            : 'warn';
-      const g4: 'ok' | 'warn' | 'risk' =
-        inp.urbanLicensingCheck === 'verified-aligned' &&
-        (inp.cpcvStatus === 'searching' || inp.cpcvStatus === 'draft-with-financing-clause')
-          ? 'ok'
-          : inp.cpcvStatus === 'draft-no-financing-clause' ||
-              inp.cpcvStatus === 'already-signed' ||
-              inp.urbanLicensingCheck === 'unverified'
-            ? 'risk'
-            : 'warn';
-
-      setGateTile(1, g1);
-      setGateTile(2, g2);
-      setGateTile(3, g3);
-      setGateTile(4, g4);
-
-      const okCount = [g1, g2, g3, g4].filter((g) => g === 'ok').length;
-      const psReady = document.getElementById('ps-ready');
-      const psReadyState = document.getElementById('ps-ready-state');
-      if (psReady) psReady.textContent = `${okCount}/4`;
-      if (psReadyState) {
-        if (okCount === 4) {
-          psReadyState.className = 'signal-pill__delta signal-pill__delta--ok';
-          psReadyState.textContent = '• All Clear';
-        } else if (okCount >= 2) {
-          psReadyState.className = 'signal-pill__delta signal-pill__delta--warn';
-          psReadyState.textContent = '• In Progress';
-        } else {
-          psReadyState.className = 'signal-pill__delta signal-pill__delta--risk';
-          psReadyState.textContent = '▲ Guard Deposit';
-        }
-      }
-
       const res = evaluateReadiness(inp);
+
+      // Update 4-Gate Traffic-Light Scoreboard directly from engine (single source of truth)
+      setGateTile(1, res.gateStates.g1);
+      setGateTile(2, res.gateStates.g2);
+      setGateTile(3, res.gateStates.g3);
+      setGateTile(4, res.gateStates.g4);
 
       (document.getElementById('rd-verdict') as HTMLElement).textContent = res.verdict;
       const badge = document.getElementById('rd-verdict-badge') as HTMLElement;
@@ -956,13 +1023,27 @@ import { siteConfig } from '../../config/site';
 
     document.getElementById('cash-form')?.addEventListener('submit', (e) => e.preventDefault());
     document.getElementById('readiness-form')?.addEventListener('submit', (e) => e.preventDefault());
-    document.getElementById('cash-form')?.addEventListener('input', renderCash);
-    document.getElementById('cash-form')?.addEventListener('change', renderCash);
+    document.getElementById('cash-form')?.addEventListener('input', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target && target.id !== 'range-price' && target.id !== 'range-income') {
+        setActivePreset(null);
+        renderCash();
+      }
+    });
+    document.getElementById('cash-form')?.addEventListener('change', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target && target.id !== 'range-price' && target.id !== 'range-income') {
+        setActivePreset(null);
+        renderCash();
+      }
+    });
     document.getElementById('readiness-form')?.addEventListener('change', renderReadiness);
 
     const shareParamMap: Array<[string, string]> = [
       ['profile', 'inp-profile'],
       ['price', 'inp-price'],
+      ['vpt', 'inp-vpt'],
+      ['fees', 'inp-fees'],
       ['ltv', 'inp-ltv'],
       ['income', 'inp-income'],
       ['age', 'inp-age'],

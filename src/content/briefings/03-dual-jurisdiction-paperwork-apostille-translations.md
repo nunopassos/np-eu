@@ -2,13 +2,13 @@
 title: "Dual-Jurisdiction Paperwork, Hague Apostilles & Certified Translations in Portugal"
 summary: "Why origin-country apostilles MUST come before Portuguese certified translations, how EU Reg. 2016/1191 splits EU vs. non-EU timelines, and the validity-window trap that causes expired dossiers mid-mortgage."
 publishedDate: "2026-12-15"
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-21"
 category: "Documentation & Compliance"
 order: 3
 readingTime: "7 min read"
 statusBadge: "In Force"
 keyTakeaways:
-  - "Portugal has no statutory 'sworn translator' guild; certified translations (tradução certificada) are executed or certified by a Portuguese lawyer, solicitor, notary, or chamber under DL 76-A/2006 Art. 38.º and Código do Notariado Art. 44.º(3)."
+  - "Portugal has no statutory 'sworn translator' guild; certified translations (tradução certificada) are executed or certified by a Portuguese lawyer (Advogado), licensed conveyancing practitioner (Solicitador, OSAE), notary, or chamber under DL 76-A/2006 Art. 38.º and Código do Notariado Art. 44.º(3)."
   - "Sequence rule: The Hague Apostille ALWAYS comes from the country that issued the original document BEFORE translation in Portugal. Portuguese authorities (PGR, and from Jan 2027 Portuguese notaries) can only apostille Portuguese documents going abroad."
   - "EU citizens benefit from Regulation (EU) 2016/1191 waiving apostilles on core EU civil documents and allowing multilingual forms; UK (post-Brexit), US, Canadian, Brazilian, and other third-country buyers face full Hague Apostille workflows."
   - "Because mortgage bank income/bank statements expire after 60–90 days while apostille queues take weeks, gathering civil vs. time-sensitive financial documents in the wrong order forces expensive re-certification."
@@ -23,9 +23,9 @@ sources:
     citation: "Décret n.º 2021-1205 / Arrêtés 2025 (15 Regional Notarial Centres active May–Sep 2025)"
 faqs:
   - q: "If a document is apostilled in the US or UK, do I need a second apostille after it is translated in Portugal?"
-    a: "Usually no. When a foreign document bears a valid origin-country Hague Apostille and is then translated in Portugal with a formal tradução certificada executed or certified by a Portuguese lawyer, solicitor, or notary, Portuguese authorities and lenders recognize the domestic certification directly without another international apostille."
+    a: "Usually no. When a foreign document bears a valid origin-country Hague Apostille and is then translated in Portugal with a formal tradução certificada executed or certified by a Portuguese lawyer (Advogado), Solicitador (OSAE), or notary, Portuguese authorities and lenders recognize the domestic certification directly without another international apostille."
   - q: "Should I pay for an official translation in my home country before flying to Portugal?"
-    a: "Generally wait unless specifically instructed. Foreign translations are frequently rejected by Portuguese Conservatórias, notaries, and Finanças unless the translation itself is certified by a Portuguese consul, Portuguese notary, or registered Portuguese lawyer/solicitor under DL 76-A/2006."
+    a: "Generally wait unless specifically instructed. Foreign translations are frequently rejected by Portuguese Conservatórias, notaries, and Finanças unless the translation itself is certified by a Portuguese consul, Portuguese notary, or registered Portuguese Advogado/Solicitador under DL 76-A/2006."
   - q: "Why does EU Regulation 2016/1191 not remove all translation needs for EU buyers?"
     a: "EU Reg. 2016/1191 waives the apostille stamp on qualifying public civil documents (birth, marriage, no-criminal-record) issued by EU Member States and introduces multilingual standard forms, but private income documents—such as employment contracts, bank statements, and tax assessments—still depend on each Portuguese lender's internal language rules."
 ---
@@ -54,7 +54,7 @@ A recurring point of confusion is who stamps what. Under the **1961 Hague Aposti
 Foreign Issuing Authority (e.g., US State Dept, UK FCDO, Brazilian Cartório)
    └─► 1. Origin Hague Apostille attached FIRST
           └─► 2. Translate BOTH original + Apostille into Portuguese in Portugal
-                 └─► 3. Certify via Portuguese Lawyer / Solicitor / Notary (DL 76-A/2006)
+                 └─► 3. Certify via Portuguese Advogado / Solicitador (OSAE) / Notary (DL 76-A/2006)
 ```
 
 - **Portuguese authorities (PGR — *Procuradoria-Geral da República*, with competence transitioning to Portuguese notaries from 2027) CANNOT apostille US, UK, or Canadian documents.** They can only apostille *Portuguese* documents being sent abroad.

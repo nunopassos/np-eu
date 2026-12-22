@@ -40,7 +40,7 @@
       "authority": "European Central Bank",
       "citation": "ECB Monetary Policy Decisions (17 Dec 2026)",
       "category": "Regulator",
-      "status": "In Force",
+      "status": "Effective 23 Dec 2026",
       "verifiedDate": "2026-12-21",
       "highlightHome": true
     },
@@ -78,12 +78,12 @@
       "label": "Max Stress-Tested DSTI",
       "value": "45% of Net Income",
       "takeaway": "Tightened from 50% to 45% in Aug 2026; exceptions cut to 10%.",
-      "detail": "Banco de Portugal Macroprudential Recommendation n.º 1/2026 (effective 1 Aug 2026) lowered the debt-service-to-income ceiling to 45% including a +1.5 pp rate shock on variable and ≤5y mixed loans.",
+      "detail": "Banco de Portugal Macroprudential Recommendation n.º 1/2026 (effective 1 Aug 2026) lowered the DSTI ceiling to 45% and requires rate shocks on variable and mixed loans by total maturity (+0.5 pp ≤5y, +1.0 pp 5–10y, +1.5 pp >10y; 0 pp full fixed) plus a ≥20% pro-rata income reduction for loan years running past age 70.",
       "authority": "Banco de Portugal",
       "citation": "Recomendação Macroprudencial n.º 1/2026 (Art. 4.º & 11.º)",
       "category": "Regulator",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": true
     },
     {
@@ -92,26 +92,26 @@
       "label": "LTV Caps (Statutory vs. Non-Resident)",
       "value": "90% / 80% Cap · 60%–75% Practice",
       "takeaway": "Calculated on the lower of purchase price or CMVM bank appraisal.",
-      "detail": "Statutory caps are 90% (primary residence) and 80% (other) on min(price, appraisal). In practice, Portuguese banks cap non-residents at 60%–75% LTV and apply 15%–30% foreign-income haircuts.",
+      "detail": "Statutory caps are 90% (primary residence) and 80% (other) on min(price, appraisal); Rec. 1/2026 also removed the former 100% LTV exception for bank-owned properties. In practice, Portuguese banks cap non-residents at 60%–75% LTV and apply 15%–30% foreign-income haircuts.",
       "authority": "Banco de Portugal & Lending Banks",
       "citation": "Recomendação n.º 1/2026 & Lei n.º 153/2015 (PAI / CMVM)",
       "category": "Market Practice",
       "status": "Market Range",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
       "id": "age-maturity-caps",
       "group": "mortgage-macroprudential",
       "label": "Borrower Age & Maturity Caps",
-      "value": "40y (≤30) · 37y (31–35) · 35y (>35)",
-      "takeaway": "Shorter terms above age 40–45 raise monthly debt service.",
-      "detail": "Statutory maximum maturity by oldest borrower's age at origination; banks additionally cap payoff around age 75.",
+      "value": "40y (≤35) · 35y (>35)",
+      "takeaway": "Simplified to two tiers from Aug 2026; loans past age 70 trigger a ≥20% income stress cut.",
+      "detail": "Recomendação Macroprudencial n.º 1/2026 (in force 1 Aug 2026) eliminated the legacy 37-year tier: maximum maturity is 40 years for borrowers aged ≤35 and 35 years for >35 (oldest borrower). Banks also cap payoff around age 75 and apply a pro-rata ≥20% income reduction for years extending past age 70.",
       "authority": "Banco de Portugal",
       "citation": "Recomendação Macroprudencial n.º 1/2026",
       "category": "Regulator",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -125,7 +125,7 @@
       "citation": "Decreto-Lei n.º 74-A/2017, Art. 13.º",
       "category": "Law",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -139,7 +139,7 @@
       "citation": "DL 74-A/2017 Art. 23.º · OE 2027 Final Text",
       "category": "Law",
       "status": "Approved · Pending Promulgation",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -148,12 +148,12 @@
       "label": "Non-Resident Residential IMT",
       "value": "7.5% Flat (With Key Exemptions)",
       "takeaway": "Applies only if you have never been PT tax-resident; former PT residents & mixed community-property spouses are exempt.",
-      "detail": "Since 25 May 2026 (DL 97/2026, clarified by Ofício-Circulado n.º 40131/2026 of 4 Sep 2026), residential buyers who have never been Portuguese tax-resident pay 7.5% flat IMT. Anyone previously PT tax-resident, or married in comunhão de bens where either spouse is/was PT tax-resident, pays standard progressive rates. Refunds (via reclamação graciosa within 6 months) apply if becoming PT resident within 2 years or starting a moderate-rent lease within 6 months (36 months over 5 years).",
+      "detail": "Since 25 May 2026 (DL 97/2026, de 20 de maio, clarified by Ofício-Circulado n.º 40131/2026 of 4 Sep 2026), residential buyers who have never been Portuguese tax-resident pay 7.5% flat IMT (also extending the DUC payment window to 30 days under Art. 36.º CIMT, with proof still required before deed). Anyone previously PT tax-resident, or married in comunhão de bens where either spouse is/was PT tax-resident, pays standard progressive rates. Refunds (via reclamação graciosa within 6 months) apply if becoming PT resident within 2 years (vs. HPP rates) or starting a moderate-rent lease within 6 months for 36 months over 5 years (vs. secondary/rental rates).",
       "authority": "Portuguese Government & AT",
-      "citation": "DL 97/2026 · CIMT Art. 17.º n.º 10–12 · Ofício-Circulado 40131/2026",
+      "citation": "DL 97/2026 · CIMT Art. 17.º n.º 10–12 & Art. 36.º · Ofício-Circulado 40131/2026",
       "category": "Law",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": true
     },
     {
@@ -167,7 +167,7 @@
       "citation": "OE 2027 Art. 65.º (Final Text 11 Dec 2026)",
       "category": "Law",
       "status": "Approved · Pending Promulgation",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -176,12 +176,12 @@
       "label": "Stamp Duty (Purchase & Loan)",
       "value": "0.8% Purchase + 0.6% Loan (≥ 5y)",
       "takeaway": "Charged on max(price, VPT) plus 0.6% on mortgage principal at closing.",
-      "detail": "Eligible IMT Jovem buyers (≤35, first HPP) receive a Stamp Duty credit up to €2,644.31 in 2026 (€2,705.13 in OE 2027) on Mainland purchases under CIS Art. 7.º-A; loan Stamp Duty still applies.",
+      "detail": "Eligible IMT Jovem buyers (≤35, first HPP) receive a Stamp Duty credit up to €2,644.31 in 2026 (€2,705.13 in OE 2027) on Mainland purchases up to the upper ceiling (€660,982 in 2026 / €676,185 in OE 2027; €0 credit above that ceiling under CIS Art. 7.º-A); loan Stamp Duty still applies.",
       "authority": "Autoridade Tributária (CIS)",
       "citation": "CIS Verbas 1.1 & 17.1 · Art. 7.º-A (DL 48-A/2024)",
       "category": "Law",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -190,12 +190,12 @@
       "label": "Post-Simplex Urban Title Rule",
       "value": "Deed Disclosure Only (1 Oct 2026)",
       "takeaway": "Deeds now record title status, but notaries do not verify physical legality.",
-      "detail": "DL 10/2024 removed mandatory license presentation at deed. Since 1 Oct 2026 (DL 108/2026), deeds must state urban-title status (omission makes the act voidable), yet unpermitted works still transfer liability to the buyer and block mortgage approval.",
+      "detail": "DL 10/2024 removed mandatory license presentation at deed. Since 1 Oct 2026 (DL 108/2026, postponed from 3 Aug via DL 155-B/2026), deeds must state urban-title status (omission makes the act voidable), yet unpermitted works still transfer liability to the buyer and block mortgage approval.",
       "authority": "Portuguese Government",
-      "citation": "DL 10/2024 & DL 108/2026 (effective via DL 155-B/2026)",
+      "citation": "DL 10/2024 & DL 108/2026 (effective 1 Oct 2026 via DL 155-B/2026)",
       "category": "Law",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -203,13 +203,13 @@
       "group": "taxes-licensing",
       "label": "AIMI Wealth Tax & Rental IRS",
       "value": "€600k Indiv. (0.4% Co.) · 25% Rental",
-      "takeaway": "Companies lose the €600k AIMI allowance; OE 2027 moves to revoke the 10% rent concession.",
+      "takeaway": "AIMI and 25% rental IRS are in force; OE 2027 moves to revoke the 10% moderate-rent concession.",
       "detail": "Individuals get a €600k VPT AIMI allowance (€1.2M joint couples); companies pay 0.4% from €0. Standard residential rental IRS is 25% (15%/10%/5% on 5+/10+/20+y leases); OE 2027 revokes DL 97/2026's 10% moderate-rent rate from 2027 pending promulgation.",
       "authority": "Autoridade Tributária / Assembly",
       "citation": "CIMI Art. 135.º-A+ · CIRS Art. 72.º · OE 2027",
       "category": "Law",
-      "status": "Approved · Pending Promulgation",
-      "verifiedDate": "2026-12-14",
+      "status": "In Force (OE 2027 Pending on 10%)",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -223,7 +223,7 @@
       "citation": "LGT Art. 19.º (DL 44/2022) & Aviso BdP 1/2022",
       "category": "Market Practice",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -237,7 +237,7 @@
       "citation": "DL 139/2025 & 2027 Tripartite Wage Path",
       "category": "Law",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -245,13 +245,13 @@
       "group": "day-zero-mobility",
       "label": "Portuguese Nationality Clock",
       "value": "10 Yrs General · 7 Yrs EU/CPLP (PR stays 5y)",
-      "takeaway": "Clock starts at first residence permit issue, not AIMA application date.",
-      "detail": "Lei Orgânica n.º 1/2026 (in force 19 May 2026) extended naturalization to 10 years (7 years for EU/CPLP nationals) from first residence permit issue; permanent residency remains 5 years.",
-      "authority": "Assembly of the Republic",
-      "citation": "Lei Orgânica n.º 1/2026 (18 May 2026)",
+      "takeaway": "Clock starts at first residence permit issue; new implementing regulation (DL 234/2026) takes effect 1 Jan 2027.",
+      "detail": "Lei Orgânica n.º 1/2026 (in force 19 May 2026) extended naturalization to 10 years (7 years for EU/CPLP nationals) from first residence permit issue; permanent residency remains 5 years. Decreto-Lei n.º 234/2026 (published 18 Dec 2026) publishes the implementing Nationality Regulation entering force 1 Jan 2027.",
+      "authority": "Assembly of the Republic / Government",
+      "citation": "Lei Orgânica n.º 1/2026 (18 May 2026) & DL 234/2026 (18 Dec 2026)",
       "category": "Law",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -265,7 +265,7 @@
       "citation": "Reg. (EU) 2024/886 & Instrução BdP n.º 11/2025 (SICOI)",
       "category": "EU Regulation",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -279,7 +279,7 @@
       "citation": "Reg. (EU) 2024/1624 & LGT Art. 63.º-E",
       "category": "EU Regulation",
       "status": "Upcoming",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -293,7 +293,7 @@
       "citation": "Reg. (EU) 2024/1689 & Reg. (EU) 2026/1744",
       "category": "EU Regulation",
       "status": "In Force",
-      "verifiedDate": "2026-12-14",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -307,7 +307,7 @@
       "citation": "DL 74-A/2017 Art. 11.º · Lei n.º 75/2021",
       "category": "Statute",
       "status": "In Force",
-      "verifiedDate": "2026-12-15",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     },
     {
@@ -321,11 +321,23 @@
       "citation": "Artigo 1429.º Código Civil · Lei n.º 7/2019",
       "category": "Statute",
       "status": "In Force",
-      "verifiedDate": "2026-12-15",
+      "verifiedDate": "2026-12-21",
       "highlightHome": false
     }
   ],
   "changelog": [
+    {
+      "date": "2026-05-25",
+      "status": "In Force",
+      "title": "DL 97/2026 (7.5% Non-Resident IMT & 30-Day DUC Payment Window)",
+      "summary": "Published 20 May 2026 and in force 25 May 2026: introduced 7.5% flat residential IMT for never-PT tax residents and extended the IMT DUC payment validity window to 30 days (Art. 36.º CIMT)."
+    },
+    {
+      "date": "2026-08-01",
+      "status": "In Force",
+      "title": "BdP Macroprudential Recommendation n.º 1/2026 (45% DSTI & 40y/35y Caps)",
+      "summary": "Lowered maximum stress-tested DSTI from 50% to 45% (10% exception quota), simplified age-maturity caps to 40y (≤35) and 35y (>35), and removed the 100% LTV exception for bank-owned properties."
+    },
     {
       "date": "2026-09-04",
       "status": "In Force",
@@ -335,14 +347,20 @@
     {
       "date": "2026-10-01",
       "status": "In Force",
-      "title": "DL 97/2026 (7.5% Non-Resident IMT) & Post-Simplex Deed Disclosure",
-      "summary": "7.5% flat residential IMT for never-PT tax residents took effect alongside post-Simplex urban licensing disclosure rules at closing deeds."
+      "title": "DL 108/2026 (Post-Simplex Urban Licensing & Deed Disclosure)",
+      "summary": "Entered into force on 1 Oct 2026 (postponed from 3 Aug via DL 155-B/2026): closing deeds must record urban-title status, though notaries still do not verify physical legality."
     },
     {
       "date": "2026-12-15",
       "status": "Pending Promulgation",
       "title": "OE 2027 IMT Bracket Indexation (+2.3%) Awaiting Promulgation",
-      "summary": "Parliament approved 2027 IMT bracket updates (+2.3%) and IMT Jovem ceilings; modeled separately in the Planner until Presidential promulgation."
+      "summary": "Parliament approved 2027 IMT bracket updates (+2.3%), IMT Jovem ceilings, and 0% variable early-repayment waiver; modeled separately in the Planner until Presidential promulgation."
+    },
+    {
+      "date": "2026-12-18",
+      "status": "Upcoming",
+      "title": "DL 234/2026 — Implementing Nationality Regulation (Effective 1 Jan 2027)",
+      "summary": "Published 18 Dec 2026 to operationalize Lei Orgânica n.º 1/2026 (7-year EU/CPLP and 10-year general naturalization residence periods) from 1 Jan 2027."
     },
     {
       "date": "2027-07-10",

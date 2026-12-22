@@ -102,7 +102,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
               placeholder="Outline target city/region, employment/income structure, or specific friction points (no passport numbers or sensitive IDs)."
             ></textarea>
             <span id="ct-carried-hint" class="field-hint" style="display: none; color: var(--status-ok-fg);">
-              Scenario summary carried over from your Planner session—review or edit freely below.
+              Scenario summary carried over from your Planner session—review or edit freely above.
             </span>
           </div>
 
@@ -110,9 +110,10 @@ const isPreReg = siteConfig.mode === 'pre-registration';
             <input id="ct-consent" type="checkbox" required style="margin-top: 0.2rem; width: auto;" />
             <label for="ct-consent">
               I understand {siteConfig.brand.domain} operates in{' '}
-              <strong>{siteConfig.mode === 'pre-registration' ? 'pre-registration mode' : 'regulated disclosure mode'}</strong>,
-              is not providing legal advice (Lei n.º 10/2024), and I have excluded sensitive KYC or health documents.{' '}
-              (<a href="/legal/">RGPD &amp; Privacy Notice</a>)
+              <strong>{siteConfig.mode === 'pre-registration' ? 'pre-registration informational mode' : 'regulated disclosure mode'}</strong>,
+              is not providing credit intermediation/advisory (DL 81-C/2017), real estate brokerage (Lei 15/2013),
+              insurance distribution (Lei 7/2019), or legal advice (Lei 10/2024), and I have excluded sensitive KYC or
+              health documents. (<a href="/legal/">RGPD &amp; Privacy Notice</a>)
             </label>
           </div>
 
@@ -133,7 +134,9 @@ const isPreReg = siteConfig.mode === 'pre-registration';
             <span class="eyebrow">Direct Channels</span>
             <h2 style="font-size: 1.35rem;">Direct Human Contact</h2>
             <p style="font-size: 0.9rem;">
-              Prefer reaching out directly or scheduling directly once you have run your numbers?
+              {contact.bookingUrl
+                ? 'Prefer reaching out directly or scheduling a call once you have run your numbers?'
+                : 'Prefer reaching out directly by email once you have run your numbers?'}
             </p>
             <div class="kv-list" style="margin-top: 0.25rem;">
               <div class="kv-row">
@@ -187,14 +190,6 @@ const isPreReg = siteConfig.mode === 'pre-registration';
                 )
               }
             </div>
-            {
-              (!contact.bookingUrl || !contact.whatsappUrl || !contact.linkedinUrl) && (
-                <p class="field-hint" style="margin-top: 0.35rem;">
-                  Direct booking, WhatsApp, and LinkedIn links appear automatically when enabled in site configuration;
-                  direct email and the structured brief composer above are active now.
-                </p>
-              )
-            }
           </article>
 
           <article class="card card--subtle">
@@ -305,10 +300,18 @@ const isPreReg = siteConfig.mode === 'pre-registration';
         const subject = encodeURIComponent(
           `[nunopassos.eu Brief] ${document.getElementById('ct-objective').value}`,
         );
-        const body = encodeURIComponent(payloadText);
+        const maxMailtoLen = 1500;
+        const truncated = payloadText.length > maxMailtoLen;
+        const mailtoBody = truncated
+          ? `${payloadText.slice(0, maxMailtoLen)}\n\n[Truncated for email client URL limit — use "Copy Structured Brief" for full text.]`
+          : payloadText;
+        const body = encodeURIComponent(mailtoBody);
+        try { sessionStorage.removeItem('np_planner_brief'); } catch {}
         window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
         showStatus(
-          `Opened your email client addressed to ${targetEmail} with your structured brief. You can also click "Copy Structured Brief" to paste manually.`,
+          truncated
+            ? `Opened your email client addressed to ${targetEmail} (summary shortened for mailto URL limits — click "Copy Structured Brief" to paste the full text).`
+            : `Opened your email client addressed to ${targetEmail} with your structured brief. You can also click "Copy Structured Brief" to paste manually.`,
           true,
         );
       });

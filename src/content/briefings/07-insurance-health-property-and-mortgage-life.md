@@ -70,3 +70,9 @@ Healthcare transitions follow a clear two-phase sequence when moving to Portugal
 ## 4. Regulatory Boundary (`ASF` — `Lei n.º 7/2019`)
 
 In Portugal, advising on, comparing for placement, or brokering individual insurance policies is a regulated activity supervised by the **ASF** (*Autoridade de Supervisão de Seguros e Fundos de Pensões*) under `Lei n.º 7/2019`. Always verify that any insurance intermediary (*Mediador de Seguros*) placing your life, property, or health cover holds an active ASF registration—and keep insurance decisions independent from unverified real-estate or bank-branch sales pressure.
+
+---
+
+## Pre-Registration Compliance Note
+
+During pre-registration, `nunopassos.eu` publishes educational market mechanics only—it is **not** an ASF-registered insurance intermediary (`Lei n.º 7/2019`), does not broker or place life, property, or health policies, and does not provide individualized insurance recommendations. Policy quotes and contracting occur solely with ASF-authorized insurers or registered insurance intermediaries.

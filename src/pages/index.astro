@@ -18,29 +18,34 @@ const personSchema = {
 ---
 
 <BaseLayout
-  title={`${siteConfig.brand.name} (${siteConfig.brand.domain}) — Cross-Border Portugal & EU Advisory`}
+  title={`${siteConfig.brand.name} (${siteConfig.brand.domain}) — Portugal & EU Cross-Border Reference`}
   description="Clear cross-border sequencing, live Portugal statutory metrics, and browser-local cash & readiness planning for international buyers and relocators."
   canonicalPath="/"
   schemaData={personSchema}
 >
   <!-- CHAPTER 1: ASYMMETRIC 68:32 HERO + VERTICAL HAIRLINE LATEST RAIL -->
-  <section class="hero" style="padding-block: clamp(3rem, 6vw, 4.75rem) clamp(2.5rem, 5vw, 4rem);">
+  <section class="hero" style="padding-block: clamp(2.25rem, 4vw, 3.25rem) clamp(1.75rem, 3vw, 2.5rem);">
     <div class="container">
       <div class="hero-split">
-        <div style="display: grid; gap: 1.4rem; max-width: 60ch;">
+        <div style="display: grid; gap: 1.25rem; max-width: 60ch;">
           <p class="eyebrow" style="color: var(--accent);">
             Portugal Hub · EU Cross-Border Context · Verified {pulseData.snapshotDate}
           </p>
-          <h1 style="font-size: clamp(2.3rem, 4.1vw, 3.35rem); line-height: 1.09;">
+          <h1 style="font-size: clamp(2.2rem, 3.9vw, 3.2rem); line-height: 1.09;">
             Move to Portugal or buy property with clarity—<em>before</em> capital is at risk.
           </h1>
-          <p class="lead" style="max-width: 56ch; line-height: 1.65;">
+          <p class="lead" style="max-width: 56ch; line-height: 1.62;">
             International transactions rarely stall on headline rates. They stall on wrong-order banking, expired
             apostilles, unverified municipal building permits, and outdated transfer-tax assumptions.
           </p>
-          <div class="btn-row" style="padding-top: 0.35rem;">
-            <a href="/planner/" class="btn btn--primary">Open Interactive Planner</a>
-            <a href="/framework/" class="btn btn--secondary">Explore Execution Framework</a>
+          <div style="display: grid; gap: 0.55rem; padding-top: 0.25rem;">
+            <div class="btn-row">
+              <a href="/planner/" class="btn btn--primary">Open Interactive Planner &rarr;</a>
+              <a href="/framework/" class="btn btn--secondary">Explore Execution Framework</a>
+            </div>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
+              45 sec · No login · 100% browser-local deterministic math
+            </span>
           </div>
         </div>
 
@@ -101,47 +106,88 @@ const personSchema = {
         <div class="section-head__main">
           <p class="eyebrow" style="color: var(--accent);">Start Here · Runs Privately in Your Browser</p>
           <h2 id="route-finder-heading">See your exact order of steps in 45 seconds</h2>
-          <p>Choose the four options that fit your situation to see what comes first—and pre-fill the Planner.</p>
+          <p>Tap the four options that fit your situation to see what comes first—and pre-fill the Planner.</p>
         </div>
       </div>
 
       <div class="route-finder">
         <div class="route-finder__grid">
-          <form id="rf-form" class="route-finder__inputs" aria-label="Route finder parameters">
+          <div id="rf-form" class="route-finder__inputs" aria-label="Route finder parameters">
             <div class="field-group">
-              <label class="field-label" for="rf-origin">1. Document &amp; Income Origin</label>
-              <select id="rf-origin">
-                <option value="non-eu" selected>US / UK / Non-EU (Hague Apostille required)</option>
-                <option value="eu">EU / EEA (Reg. 2016/1191 civil exemption)</option>
-              </select>
+              <span class="field-label">1. Document &amp; Income Origin</span>
+              <div class="chip-group" role="group" aria-label="Document and income origin">
+                <button type="button" class="choice-chip" data-rf-key="origin" data-rf-val="non-eu" aria-pressed="true">
+                  US / UK / Non-EU
+                  <span class="choice-chip__sub">Hague Apostille</span>
+                </button>
+                <button type="button" class="choice-chip" data-rf-key="origin" data-rf-val="eu" aria-pressed="false">
+                  EU / EEA
+                  <span class="choice-chip__sub">Reg. 2016/1191 exempt</span>
+                </button>
+              </div>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="rf-tax">2. Portuguese Tax Residency History</label>
-              <select id="rf-tax">
-                <option value="non-resident" selected>Never PT tax-resident (7.5% flat transfer tax)</option>
-                <option value="non-resident-exempt">Former PT tax resident or married joint-property couple (exempt from 7.5%)</option>
-                <option value="resident-hpp">Already PT tax-resident (buying primary residence)</option>
-              </select>
+              <span class="field-label">2. Portuguese Tax Residency</span>
+              <div class="chip-group chip-group--3" role="group" aria-label="Portuguese tax residency">
+                <button type="button" class="choice-chip" data-rf-key="tax" data-rf-val="non-resident" aria-pressed="true">
+                  Non-Resident
+                  <span class="choice-chip__sub">7.5% flat IMT</span>
+                </button>
+                <button type="button" class="choice-chip" data-rf-key="tax" data-rf-val="non-resident-exempt" aria-pressed="false">
+                  Exempt Couple / Former
+                  <span class="choice-chip__sub">Circ. 40131/2026</span>
+                </button>
+                <button type="button" class="choice-chip" data-rf-key="tax" data-rf-val="resident-hpp" aria-pressed="false">
+                  PT Resident
+                  <span class="choice-chip__sub">Primary home</span>
+                </button>
+              </div>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="rf-mode">3. Transaction Structure</label>
-              <select id="rf-mode">
-                <option value="mortgage" selected>Buying with a Portuguese mortgage (60%–75% LTV)</option>
-                <option value="cash">100% Cash property purchase</option>
-                <option value="visa">Relocating / Visa-first (D7 / D8 / renting first)</option>
-              </select>
+              <span class="field-label">3. Transaction Structure</span>
+              <div class="chip-group chip-group--3" role="group" aria-label="Transaction structure">
+                <button type="button" class="choice-chip" data-rf-key="mode" data-rf-val="mortgage" aria-pressed="true">
+                  PT Mortgage
+                  <span class="choice-chip__sub">60%–75% LTV</span>
+                </button>
+                <button type="button" class="choice-chip" data-rf-key="mode" data-rf-val="cash" aria-pressed="false">
+                  100% Cash
+                  <span class="choice-chip__sub">No financing</span>
+                </button>
+                <button type="button" class="choice-chip" data-rf-key="mode" data-rf-val="visa" aria-pressed="false">
+                  Visa-First
+                  <span class="choice-chip__sub">D7 / D8 / Rent</span>
+                </button>
+              </div>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="rf-timeline">4. Target Timeline</label>
-              <select id="rf-timeline">
-                <option value="urgent" selected>Viewing / signing deposit contract (CPCV) within 60 days</option>
-                <option value="planned">3–9 months out (planning ahead)</option>
-              </select>
+              <span class="field-label">4. Target Timeline</span>
+              <div class="chip-group" role="group" aria-label="Target timeline">
+                <button type="button" class="choice-chip" data-rf-key="timeline" data-rf-val="urgent" aria-pressed="true">
+                  Under 60 Days
+                  <span class="choice-chip__sub">Near deposit (CPCV)</span>
+                </button>
+                <button type="button" class="choice-chip" data-rf-key="timeline" data-rf-val="planned" aria-pressed="false">
+                  3–9 Months Out
+                  <span class="choice-chip__sub">Planning ahead</span>
+                </button>
+              </div>
             </div>
-          </form>
+
+            <div class="rf-summary-box" aria-live="polite">
+              <div class="rf-summary-box__row">
+                <span class="rf-summary-box__k">Est. Critical Path</span>
+                <strong id="rf-leadtime" class="rf-summary-box__v tabular">8–14 weeks</strong>
+              </div>
+              <div class="rf-summary-box__row">
+                <span class="rf-summary-box__k">Primary Risk Gate</span>
+                <strong id="rf-riskgate" class="rf-summary-box__v">Deposit protection before CPCV</strong>
+              </div>
+            </div>
+          </div>
 
           <div class="route-finder__output surface--priority" aria-live="polite">
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
@@ -152,7 +198,7 @@ const personSchema = {
             <ol id="rf-steps" class="route-step-list"></ol>
 
             <div class="btn-row" style="padding-top: 0.4rem;">
-              <a id="rf-planner-cta" href="/planner/?profile=non-resident&ltv=70&corridor=uk-us-other#cash" class="btn btn--primary btn--sm">
+              <a id="rf-planner-cta" href="/planner/?profile=non-resident&ltv=70&corridor=uk-us-other&fin=online-sim-only#readiness" class="btn btn--primary btn--sm">
                 Open Pre-Filled Planner &rarr;
               </a>
               <a href="/framework/#glossary" class="btn btn--secondary btn--sm">
@@ -171,7 +217,7 @@ const personSchema = {
       <div class="section-head">
         <div class="section-head__main">
           <p class="eyebrow" style="color: var(--accent);">Deep-Dive Briefings</p>
-          <h2>Clear guides when you need the full <em>legal</em> picture</h2>
+          <h2>Clear guides when you need the full <em>statutory</em> picture</h2>
         </div>
         <a href="/briefings/" class="btn btn--secondary btn--sm">All 7 Briefings &rarr;</a>
       </div>
@@ -218,20 +264,52 @@ const personSchema = {
 
   <script is:inline>
     (function () {
-      const originEl = document.getElementById('rf-origin');
-      const taxEl = document.getElementById('rf-tax');
-      const modeEl = document.getElementById('rf-mode');
-      const timeEl = document.getElementById('rf-timeline');
+      const formEl = document.getElementById('rf-form');
       const stepsEl = document.getElementById('rf-steps');
       const badgeEl = document.getElementById('rf-badge');
       const ctaEl = document.getElementById('rf-planner-cta');
-      if (!originEl || !taxEl || !modeEl || !timeEl || !stepsEl || !badgeEl || !ctaEl) return;
+      const leadEl = document.getElementById('rf-leadtime');
+      const gateEl = document.getElementById('rf-riskgate');
+      if (!formEl || !stepsEl || !badgeEl || !ctaEl) return;
+
+      const state = {
+        origin: 'non-eu',
+        tax: 'non-resident',
+        mode: 'mortgage',
+        timeline: 'urgent',
+      };
+
+      const chips = Array.from(formEl.querySelectorAll('.choice-chip'));
+      chips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-rf-key');
+          const val = btn.getAttribute('data-rf-val');
+          if (!key || !val) return;
+          state[key] = val;
+          chips
+            .filter((c) => c.getAttribute('data-rf-key') === key)
+            .forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
+          renderRoute();
+        });
+      });
 
       function renderRoute() {
-        const origin = originEl.value;
-        const tax = taxEl.value;
-        const mode = modeEl.value;
-        const timeline = timeEl.value;
+        const { origin, tax, mode, timeline } = state;
+
+        if (leadEl) {
+          if (mode === 'cash' && origin === 'eu') leadEl.textContent = '4–7 weeks';
+          else if (mode === 'cash') leadEl.textContent = '6–10 weeks';
+          else if (mode === 'visa') leadEl.textContent = '10–16 weeks';
+          else if (origin === 'eu') leadEl.textContent = '6–10 weeks';
+          else leadEl.textContent = '8–14 weeks';
+        }
+        if (gateEl) {
+          if (mode === 'visa') gateEl.textContent = 'Funded PT bank account + €30k health cover';
+          else if (mode === 'cash') gateEl.textContent = 'Municipal permit audit + PT settlement rail';
+          else if (timeline === 'urgent') gateEl.textContent = 'Financing & permit clause before CPCV';
+          else if (origin === 'non-eu') gateEl.textContent = 'Origin Hague Apostille lead time';
+          else gateEl.textContent = '45% BdP stress test + municipal permit check';
+        }
 
         const steps = [];
 
@@ -260,24 +338,34 @@ const personSchema = {
         } else {
           steps.push({
             t: 'Use EU multilingual civil forms where applicable (Reg. 2016/1191)',
-            n: 'EU civil records waive apostilles; align your 60–90 day bank statement freshness windows before underwriting.',
+            n: 'EU civil records waive apostilles; align your 60–90 day bank statement freshness windows before underwriting or consular filing.',
           });
         }
 
-        if (tax === 'non-resident-exempt') {
+        if (mode === 'visa') {
           steps.push({
-            t: 'Document your progressive transfer-tax exemption (Circular 40131/2026)',
+            t: 'Verify D7 / D8 wage anchors & plan tax-residency timing before buying',
+            n: 'D7 anchors at 1× mainland RMMG (€920/mo in 2026 → €970 in 2027) and D8 at 4× (€3,680 → €3,880); becoming PT tax-resident first avoids the 7.5% flat non-resident IMT.',
+          });
+        } else if (tax === 'non-resident-exempt') {
+          steps.push({
+            t: 'Document your progressive transfer-tax exemption (Ofício-Circulado 40131/2026)',
             n: 'Gather prior PT tax-residency proof or joint-property marriage certificate to avoid the 7.5% flat non-resident rate.',
           });
         } else if (tax === 'non-resident') {
           steps.push({
             t: 'Budget 7.5% flat transfer tax (IMT) upfront + track 2-year refund clock',
-            n: 'If you become a PT tax resident within 2 years (or lease under moderate-rent caps), claim the difference via a formal tax refund filing.',
+            n: 'If you become a PT tax resident within 2 years (vs. HPP rates) or lease under moderate-rent caps (vs. secondary rates), claim the difference via reclamação graciosa within 6 months.',
+          });
+        } else if (mode === 'cash') {
+          steps.push({
+            t: 'Model progressive primary-home transfer tax & 0.8% purchase Stamp Duty',
+            n: 'Verify marginal brackets (plus IMT Jovem if ≤35 on a first HPP) and remember IMT is assessed on max(price, VPT).',
           });
         } else {
           steps.push({
             t: 'Model progressive primary-home transfer tax & 45% stress-tested debt limit',
-            n: 'Verify marginal brackets (plus Youth Exemption if ≤35) and Bank of Portugal age-capped loan maturity.',
+            n: 'Verify marginal brackets (plus IMT Jovem if ≤35) and Banco de Portugal age-capped loan maturity (40y ≤35 / 35y >35).',
           });
         }
 
@@ -298,16 +386,38 @@ const personSchema = {
           });
         }
 
-        if (timeline === 'urgent') {
+        if (mode === 'visa') {
+          steps.push({
+            t: timeline === 'urgent'
+              ? 'Align criminal-record 90-day expiry with your VFS / Consulate appointment'
+              : 'Sequence consulate dossier, AIMA arrival & 10-year / 7-year nationality clock',
+            n: timeline === 'urgent'
+              ? 'With <60 days, avoid pulling 90-day criminal records too early before your consulate slot is locked.'
+              : 'Remember the naturalization clock (10y general / 7y EU & CPLP under LO 1/2026 & DL 234/2026) starts at first residence permit issue.',
+          });
+          badgeEl.className = timeline === 'urgent' ? 'status-dot status-dot--warn' : 'status-dot status-dot--ok';
+          badgeEl.textContent = timeline === 'urgent' ? 'Tight Consular Window' : 'Optimal Relocation Sequence';
+        } else if (mode === 'cash') {
+          steps.push({
+            t: timeline === 'urgent'
+              ? 'Hold your deposit until title/licensing clearance & branch AML pre-notification pass'
+              : 'Pre-notify your Portuguese branch on wire AML & prepare DUC tax slips before deed',
+            n: timeline === 'urgent'
+              ? 'With <60 days, confirm source-of-funds clearance and cheque bancário lead time before signing an unconditional CPCV.'
+              : 'DL 97/2026 gives a 30-day DUC payment window (proof still required before deed) alongside free SEPA Verification of Payee.',
+          });
+          badgeEl.className = timeline === 'urgent' ? 'status-dot status-dot--warn' : 'status-dot status-dot--ok';
+          badgeEl.textContent = timeline === 'urgent' ? 'Tight Timeline · Verify Title First' : 'Optimal Cash Sequence';
+        } else if (timeline === 'urgent') {
           steps.push({
             t: 'Hold your deposit until the 4-Gate Readiness Check passes',
-            n: 'With <60 days, consider staged lawyer trust-account (conta-cliente) release and budget ≥7 days after your binding loan offer.',
+            n: 'With <60 days, consider staged lawyer trust-account (conta-cliente) release and budget ≥7 days after your binding Approval FINE.',
           });
           badgeEl.className = 'status-dot status-dot--warn';
           badgeEl.textContent = 'Tight Timeline · Guard Deposit';
         } else {
           steps.push({
-            t: 'Sequence independent bank appraisal, binding loan offer & 7-day cooling-off',
+            t: 'Sequence independent bank appraisal, Approval FINE & 7-day cooling-off',
             n: '3–9 months gives clean headroom for comparing banks in parallel (no US-style credit score penalty), insurance quotes & tax setup.',
           });
           badgeEl.className = 'status-dot status-dot--ok';
@@ -335,7 +445,7 @@ const personSchema = {
         );
 
         const ltv = mode === 'cash' || mode === 'visa' ? '0' : '70';
-        const fin = mode === 'cash' ? 'cash-buyer' : 'online-sim-only';
+        const fin = mode === 'cash' || mode === 'visa' ? 'cash-buyer' : 'online-sim-only';
         const corridor = origin === 'eu' ? 'eu-eea' : 'uk-us-other';
         const hash = timeline === 'urgent' ? '#readiness' : '#cash';
         ctaEl.setAttribute(
@@ -344,7 +454,6 @@ const personSchema = {
         );
       }
 
-      [originEl, taxEl, modeEl, timeEl].forEach((el) => el.addEventListener('change', renderRoute));
       renderRoute();
     })();
   </script>

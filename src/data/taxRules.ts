@@ -28,7 +28,7 @@ export const YEAR_METADATA: Record<TaxYear, YearMetadata> = {
     year: '2026',
     label: '2026 In Force (OE 2026 + DL 97/2026)',
     legalBasis:
-      'Lei n.º 73-A/2025, Ofício Circulado n.º 40129/2026, Decreto-Lei n.º 48-A/2024 & Decreto-Lei n.º 97/2026 (25 May 2026)',
+      'Lei n.º 73-A/2025, Ofício-Circulado n.º 40129/2026, Decreto-Lei n.º 48-A/2024 & Decreto-Lei n.º 97/2026, de 20 de maio (in force 25 May 2026)',
     statusLabel: 'In Force',
     jovemExemptionCredit: {
       mainland: 330539,

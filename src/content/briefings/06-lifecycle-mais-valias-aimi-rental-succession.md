@@ -54,7 +54,7 @@ Many international buyers arrive asking to put a €450,000 home inside a compan
 
 ### Rental Income (`Categoria F`) & OE 2027 Shifts
 - **Standard Autonomous Rate:** Long-term residential rental net income is taxed at **25%** (dropping dynamically to **15% / 10% / 5%** for qualifying 5–10y, 10–20y, and 20+ year lease contracts). Short-term lodging (*Alojamento Local* — Cat. B simplified regime) operates under separate municipal licensing restrictions and taxable coefficients.
-- **Watch OE 2027 on the 10% Moderate-Rent Rate:** `DL 97/2026` temporarily introduced a headline **10% rate** on moderate rents (≤ €2,300/month), **but Parliament's OE 2027 vote moved to revoke that 10% concession from 2027** (awaiting promulgation). Never underwrite a rental acquisition relying on an un-promulgated or sunsetting tax rate.
+- **Watch OE 2027 on the 10% Moderate-Rent Rate:** `DL 97/2026` temporarily introduced a headline **10% rate** on moderate rents (≤ €2,300/month in 2026, set at 2.5 × 2026 RMMG and subject to NRAU updates), **but Parliament's OE 2027 vote moved to revoke that 10% concession from 2027** (awaiting promulgation). Never underwrite a rental acquisition relying on an un-promulgated or sunsetting tax rate.
 
 ---
 

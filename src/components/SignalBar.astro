@@ -22,15 +22,15 @@ function getStatus(id: string, fallback: string): string {
   return s.includes('Pending') ? 'Pending' : s;
 }
 
-// Parse live Euribor "2.843% / 3.131% / 3.298%" directly from pulse.json
-const euriborParts = getVal('euribor-benchmarks', '2.843% / 3.131% / 3.298%')
+// Parse live Euribor "2.931% / 3.171% / 3.348%" directly from pulse.json
+const euriborParts = getVal('euribor-benchmarks', '2.931% / 3.171% / 3.348%')
   .split('/')
   .map((s) => s.trim());
-const euribor3m = euriborParts[0] || '2.843%';
-const euribor6m = euriborParts[1] || '3.131%';
-const euribor12m = euriborParts[2] || '3.298%';
+const euribor3m = euriborParts[0] || '2.931%';
+const euribor6m = euriborParts[1] || '3.171%';
+const euribor12m = euriborParts[2] || '3.348%';
 
-const ecbRate = getVal('ecb-dfr', '2.50%');
+const ecbRate = getVal('ecb-dfr', '2.75%');
 const euroHicp = getVal('euro-inflation', '3.7% y/y').replace(/\s*y\/y$/i, '');
 const dstiCap = getVal('bdp-dsti-cap', '45%').match(/\d+%/)?.[0] ?? '45%';
 const nonResImt = getVal('non-resident-imt', '7.5%').match(/[\d.]+%/)?.[0] ?? '7.5%';
@@ -100,7 +100,7 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
         dir: 'up',
         tone: 'warn',
         href: '/pulse/#heading-rates-macro',
-        ariaLabel: `Euro-area flash inflation ${euroHicp} year-over-year`,
+        ariaLabel: `Euro-area final inflation ${euroHicp} year-over-year`,
       },
       {
         label: 'Non-Res LTV',
@@ -212,13 +212,13 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
         ariaLabel: `Property purchase Stamp Duty ${stampPurchase}`,
       },
       {
-        label: 'Loan Stamp (>5y)',
+        label: 'Loan Stamp (≥5y)',
         value: stampLoan,
         trend: 'IS 17.1',
         dir: 'flat',
         tone: 'neutral',
         href: '/pulse/#heading-taxes-licensing',
-        ariaLabel: `Mortgage Stamp Duty ${stampLoan} for terms over 5 years`,
+        ariaLabel: `Mortgage Stamp Duty ${stampLoan} for terms of 5 years or more`,
       },
       {
         label: 'Schengen Health',

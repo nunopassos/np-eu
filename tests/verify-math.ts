@@ -5,6 +5,7 @@ import {
   calculatePurchaseStampDuty,
   calculateScenario,
   evaluateReadiness,
+  getBdpRateShockPct,
 } from '../src/lib/plannerEngine.ts';
 
 function assertClose(actual: number, expected: number, label: string): void {
@@ -110,22 +111,30 @@ const jovem330k2026 = calculatePurchaseStampDuty({
 });
 assertClose(jovem330k2026.stampDuty, 0, '2026 Mainland Jovem Exempt <= €330,539');
 
+// Above €676,185 (2027 Mainland ceiling), CIS Art. 7.º-A drops Stamp Duty Jovem credit to €0
 const jovem800k2027 = calculatePurchaseStampDuty({
   taxYear: '2027',
   region: 'mainland',
   profile: 'resident-jovem',
   taxableBase: 800000,
 });
-assertClose(jovem800k2027.creditApplied, 2705.13, '2027 Mainland Jovem Stamp Credit above 2nd bracket');
-assertClose(jovem800k2027.stampDuty, 3694.87, '2027 Mainland Jovem Net Stamp Duty €800k');
+assertClose(jovem800k2027.creditApplied, 0, '2027 Mainland Jovem Stamp Credit above €676,185 ceiling = €0');
+assertClose(jovem800k2027.stampDuty, 6400, '2027 Mainland Jovem Net Stamp Duty €800k = full 0.8%');
 
-// 3. Age-Based Term Caps (BdP Macroprudential Rec. 1/2026)
+// 3. Age-Based Term Caps & Rate Shocks (BdP Macroprudential Rec. 1/2026, effective 1 Aug 2026)
 assert.equal(calculateAgeTermCap(28), 40, 'Age 28 cap = 40y');
-assert.equal(calculateAgeTermCap(34), 37, 'Age 34 cap = 37y');
+assert.equal(calculateAgeTermCap(34), 40, 'Age 34 cap = 40y (37y tier abolished 1 Aug 2026)');
+assert.equal(calculateAgeTermCap(35), 40, 'Age 35 cap = 40y');
 assert.equal(calculateAgeTermCap(38), 35, 'Age 38 cap = 35y');
 assert.equal(calculateAgeTermCap(50), 25, 'Age 50 cap = 25y (75 - 50)');
 
-// 4. Appraisal Gap Cash Injection & BdP 45% DSTI Stress Check
+assert.equal(getBdpRateShockPct('variable', 30), 1.5, 'Variable >10y shock = +1.5 pp');
+assert.equal(getBdpRateShockPct('mixed-10', 30), 1.5, 'Mixed 30y loan shock = +1.5 pp (by total maturity)');
+assert.equal(getBdpRateShockPct('mixed-10', 10), 1.0, 'Mixed 10y loan shock = +1.0 pp');
+assert.equal(getBdpRateShockPct('variable', 5), 0.5, 'Variable <=5y shock = +0.5 pp');
+assert.equal(getBdpRateShockPct('fixed', 30), 0, 'Full fixed shock = 0 pp');
+
+// 4. Appraisal Gap Cash Injection, Dual IMT Refund & BdP 45% DSTI Stress Check
 const appraisalScenario = calculateScenario({
   taxYear: '2026',
   region: 'mainland',
@@ -150,13 +159,16 @@ assertClose(appraisalScenario.appraisalShortfallCash, 28000, 'Appraisal shortfal
 assertClose(appraisalScenario.totalDownPaymentCash, 148000, 'Total down payment cash');
 assertClose(appraisalScenario.imt.imtAmount, 30000, 'Non-resident IMT €400k');
 assertClose(appraisalScenario.comparableResidentHppImt, 18236.65, 'Resident HPP IMT €400k');
-assertClose(appraisalScenario.potentialTwoYearImtRefund, 11763.35, '2-year relocation refund difference');
+assertClose(appraisalScenario.comparableSecondaryImt, 19300.11, 'Secondary/Rental IMT €400k');
+assertClose(appraisalScenario.potentialTwoYearImtRefund, 11763.35, '2-year residency HPP refund difference');
+assertClose(appraisalScenario.potentialRentalImtRefund, 10699.89, 'Moderate-rent secondary refund difference');
 assertClose(appraisalScenario.purchaseStampDuty, 3200, 'Purchase Stamp Duty 0.8% €400k');
 assertClose(appraisalScenario.loanStampDuty, 1512, 'Loan Stamp Duty 0.6% €252k');
 assertClose(appraisalScenario.stressedInterestRatePct, 5.65, 'Variable stress rate = +1.5%');
+assert.equal(appraisalScenario.post70IncomeReductionPct, 0, 'Age 38 + 30y = 68 (<=70, no post-70 haircut)');
 assert.equal(appraisalScenario.dstiPass, true, 'Scenario should pass 45% DSTI ceiling');
 
-// Failing DSTI scenario under tightened 45% Rec. 1/2026
+// Failing DSTI scenario + Post-Age-70 Pro-Rata Income Reduction (BdP Rec. 1/2026)
 const tightDsti = calculateScenario({
   taxYear: '2026',
   region: 'mainland',
@@ -174,9 +186,26 @@ const tightDsti = calculateScenario({
 });
 assert.equal(tightDsti.effectiveTermYears, 29, 'Age 46 caps 35y request at 29y');
 assert.equal(tightDsti.termCappedByAge, true, 'Flag term capped by age');
+assertClose(tightDsti.post70IncomeReductionPct, 3.45, 'Age 46+29y=75 -> 5/29 * 20% = 3.45% post-70 income haircut');
 assert.equal(tightDsti.dstiPass, false, 'High debt + haircut exceeds 45% DSTI limit');
 
-// 5. Readiness Diagnostic Verdicts
+// Zero income guard
+const zeroIncome = calculateScenario({
+  taxYear: '2026',
+  region: 'mainland',
+  profile: 'non-resident',
+  purchasePrice: 400000,
+  requestedLtvPct: 70,
+  rateStructure: 'variable',
+  interestRatePct: 4.15,
+  borrowerAge: 38,
+  requestedTermYears: 30,
+  monthlyNetIncome: 0,
+});
+assert.equal(zeroIncome.incomeMissing, true, 'Zero income flagged cleanly');
+assert.equal(zeroIncome.dstiPass, false, 'Zero income cannot pass DSTI');
+
+// 5. Readiness Diagnostic Verdicts & Unified 4-Gate Scoreboard
 const riskyCase = evaluateReadiness({
   nifStatus: 'none',
   bankStatus: 'revolut-wise-only',
@@ -196,9 +225,21 @@ const readyCase = evaluateReadiness({
   paperworkStatus: 'apostilled-translated',
   financingStage: 'binding-fine',
   urbanLicensingCheck: 'verified-aligned',
-  cpcvStatus: 'draft-with-financing-clause',
+  cpcvStatus: 'already-signed',
 });
 assert.equal(readyCase.verdictLevel, 'ok');
 assert.equal(readyCase.readyScorePct, 100);
+assert.equal(readyCase.gateStates.g4, 'ok', 'Signed CPCV with binding FINE + verified title must not show Gate 4 Blocker');
+
+const cashNoFinClause = evaluateReadiness({
+  nifStatus: 'nif-and-portal',
+  bankStatus: 'pt-lender-active',
+  originCorridor: 'eu-eea',
+  paperworkStatus: 'apostilled-translated',
+  financingStage: 'cash-buyer',
+  urbanLicensingCheck: 'verified-aligned',
+  cpcvStatus: 'draft-no-financing-clause',
+});
+assert.equal(cashNoFinClause.verdictLevel, 'ok', 'Cash buyer with verified licensing should not get a financing-clause blocker');
 
 console.log('All deterministic tax, BdP stress-test, and readiness assertions passed.');

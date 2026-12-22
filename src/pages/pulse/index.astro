@@ -28,7 +28,10 @@ function getTone(status: string): DotTone {
   <section class="page-header">
     <div class="container page-header__inner">
       <p class="eyebrow" style="color: var(--accent);">
-        Snapshot {pulseData.snapshotDate} · Portugal &amp; EU
+        Snapshot {pulseData.snapshotDate} · Portugal &amp; EU ·{' '}
+        <a href="/pulse.json" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">
+          JSON Feed &nearr;
+        </a>
       </p>
       <h1>Portugal Cross-Border Pulse</h1>
       <p class="lead">
@@ -38,16 +41,15 @@ function getTone(status: string): DotTone {
       <div class="btn-row" style="margin-top: 0.35rem;">
         <a href="/planner/" class="btn btn--primary btn--sm">Run Numbers in Planner</a>
         <a href="#changelog" class="btn btn--secondary btn--sm">Statutory Changelog</a>
-        <a href="/pulse.json" class="btn btn--secondary btn--sm">JSON Feed</a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container" style="display: grid; gap: 2.25rem;">
-      <!-- Quiet Architectural Underline Filter Tabs -->
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem;">
-        <div class="chapter-tabs" role="group" aria-label="Filter indicators by category" style="margin-bottom: 0; flex: 1 1 auto;">
+  <section class="section" style="padding-top: 1.5rem;">
+    <div class="container" style="display: grid; gap: 2rem;">
+      <!-- Sticky Filter & Instant Search Toolbar -->
+      <div class="pulse-toolbar">
+        <div class="chapter-tabs chapter-tabs--swipe" role="group" aria-label="Filter indicators by category">
           <button type="button" class="chapter-tab" data-filter="all" aria-pressed="true">
             All <span class="mono" style="font-size: 0.72rem; opacity: 0.7;">({pulseData.items.length})</span>
           </button>
@@ -61,13 +63,26 @@ function getTone(status: string): DotTone {
           }
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 1rem;" aria-label="Status key">
-          <span class="status-dot status-dot--ok">Active</span>
-          <span class="status-dot status-dot--warn">Pending / Upcoming</span>
+        <div class="pulse-toolbar__controls">
+          <input
+            id="pulse-search"
+            class="pulse-search"
+            type="search"
+            placeholder="Filter indicators (e.g. IMT, Euribor, LTV)…"
+            aria-label="Filter Pulse indicators by keyword"
+          />
+          <div class="pulse-toolbar__legend" aria-label="Status key">
+            <span class="status-dot status-dot--ok">Active</span>
+            <span class="status-dot status-dot--warn">Pending</span>
+          </div>
         </div>
       </div>
 
-      <div id="pulse-sections" style="display: grid; gap: 3.25rem;">
+      <p id="pulse-empty" class="callout" style="display: none; font-size: 0.9rem;">
+        No indicators match your current filter. Clear the search box or switch back to <strong>All</strong>.
+      </p>
+
+      <div id="pulse-sections" style="display: grid; gap: 3rem;">
         {
           grouped.map((section) => (
             <section
@@ -95,11 +110,11 @@ function getTone(status: string): DotTone {
 
                       <div class="pulse-row__note">
                         <p style="font-size: 0.9rem; color: var(--ink-primary);">{item.takeaway}</p>
-                        <details class="disclosure disclosure--inline">
-                          <summary>Legal basis &amp; details</summary>
-                          <div class="disclosure__body">
+                        <details class="disclosure--compact">
+                          <summary>Citation</summary>
+                          <div class="disclosure--compact__body">
                             <p>{item.detail}</p>
-                            <p class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">
+                            <p class="mono" style="font-size: 0.75rem; color: var(--ink-muted);">
                               {item.authority} · {item.citation} · Verified {item.verifiedDate}
                             </p>
                           </div>
@@ -148,16 +163,56 @@ function getTone(status: string): DotTone {
     (function () {
       const tabs = document.querySelectorAll('[data-filter]');
       const groups = document.querySelectorAll('.pulse-group');
+      const searchInput = document.getElementById('pulse-search');
+      const emptyMsg = document.getElementById('pulse-empty');
+      let activeGroup = 'all';
+
+      function applyFilters() {
+        const query = (searchInput && 'value' in searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleGroups = 0;
+
+        groups.forEach((g) => {
+          const groupMatch = activeGroup === 'all' || g.getAttribute('data-group') === activeGroup;
+          if (!groupMatch) {
+            g.style.display = 'none';
+            return;
+          }
+          const rows = g.querySelectorAll('.pulse-row');
+          let visibleRows = 0;
+          rows.forEach((row) => {
+            const match = !query || (row.textContent || '').toLowerCase().includes(query);
+            row.style.display = match ? '' : 'none';
+            const det = row.querySelector('details.disclosure--compact');
+            if (det) {
+              if (query && match) {
+                const bodyText = (det.textContent || '').toLowerCase();
+                if (bodyText.includes(query)) det.open = true;
+              } else if (!query) {
+                det.open = false;
+              }
+            }
+            if (match) visibleRows += 1;
+          });
+          g.style.display = visibleRows > 0 ? 'grid' : 'none';
+          if (visibleRows > 0) visibleGroups += 1;
+        });
+
+        if (emptyMsg) {
+          emptyMsg.style.display = visibleGroups === 0 ? 'block' : 'none';
+        }
+      }
+
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          const target = tab.getAttribute('data-filter');
+          activeGroup = tab.getAttribute('data-filter') || 'all';
           tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
-          groups.forEach((g) => {
-            const show = target === 'all' || g.getAttribute('data-group') === target;
-            g.style.display = show ? 'grid' : 'none';
-          });
+          applyFilters();
         });
       });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
     })();
   </script>
 </BaseLayout>

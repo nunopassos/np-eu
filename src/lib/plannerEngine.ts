@@ -6,6 +6,7 @@ import {
   STAMP_DUTY_LOAN_1_TO_5_RATE,
   STAMP_DUTY_LOAN_5PLUS_RATE,
   STAMP_DUTY_PURCHASE_RATE,
+  YEAR_METADATA,
   type BuyerProfile,
   type ImtBracket,
   type Region,
@@ -52,7 +53,9 @@ export interface ScenarioResult {
   totalDownPaymentCash: number;
   imt: ImtCalculationResult;
   comparableResidentHppImt: number;
+  comparableSecondaryImt: number;
   potentialTwoYearImtRefund: number;
+  potentialRentalImtRefund: number;
   purchaseStampDuty: number;
   jovemStampDutyCredit: number;
   loanStampDuty: number;
@@ -64,11 +67,14 @@ export interface ScenarioResult {
   termCappedByAge: boolean;
   finalAgeAtMaturity: number;
   exceeds75AtMaturity: boolean;
+  post70IncomeReductionPct: number;
   baseMonthlyPayment: number;
   stressRateShockPct: number;
   stressedInterestRatePct: number;
   stressedMonthlyPayment: number;
   adjustedMonthlyNetIncome: number;
+  stressedMonthlyNetIncome: number;
+  incomeMissing: boolean;
   baseDstiPct: number;
   stressedDstiPct: number;
   bdpMaxDstiPct: number;
@@ -155,6 +161,12 @@ export function calculatePurchaseStampDuty(params: {
     return { stampDuty: gross, creditApplied: 0 };
   }
 
+  // CIS Art. 7.º-A (DL 48-A/2024): Above the upper IMT Jovem ceiling, both IMT and Stamp Duty exemptions drop to €0.
+  const maxEligibleBase = YEAR_METADATA[params.taxYear].jovemMaxTaxableLimit[params.region];
+  if (base > maxEligibleBase) {
+    return { stampDuty: gross, creditApplied: 0 };
+  }
+
   const maxCredit = STAMP_DUTY_JOVEM_CREDIT_CAP[params.taxYear][params.region];
   const creditApplied = roundCents(Math.min(gross, maxCredit));
   const stampDuty = roundCents(Math.max(0, gross - creditApplied));
@@ -170,23 +182,29 @@ export function calculateLoanStampDuty(loanAmount: number, termYears: number): n
   return roundCents(principal * 0.0004 * months);
 }
 
+/**
+ * Banco de Portugal Recomendação Macroprudencial n.º 1/2026 (effective 1 Aug 2026):
+ * Two statutory maturity tiers: <= 35 years old -> 40y max; > 35 years old -> 35y max.
+ * Most retail lenders also cap final maturity around age 75.
+ */
 export function calculateAgeTermCap(age: number): number {
   const cleanAge = Math.max(18, Math.min(85, Math.round(age)));
-  const statutoryCap = cleanAge <= 30 ? 40 : cleanAge <= 35 ? 37 : 35;
+  const statutoryCap = cleanAge <= 35 ? 40 : 35;
   const age75Window = Math.max(5, 75 - cleanAge);
   return Math.min(statutoryCap, age75Window);
 }
 
-export function getBdpRateShockPct(structure: RateStructure): number {
-  switch (structure) {
-    case 'variable':
-    case 'mixed-5':
-      return 1.5;
-    case 'mixed-10':
-      return 0.5;
-    case 'fixed':
-      return 0;
-  }
+/**
+ * Banco de Portugal Recomendação Macroprudencial n.º 1/2026:
+ * Full fixed-rate contracts carry 0 pp rate shock.
+ * Variable and mixed-rate contracts are stressed by total contract maturity:
+ * <= 5y: +0.5 pp | > 5y to 10y: +1.0 pp | > 10y: +1.5 pp.
+ */
+export function getBdpRateShockPct(structure: RateStructure, termYears = 30): number {
+  if (structure === 'fixed') return 0;
+  if (termYears <= 5) return 0.5;
+  if (termYears <= 10) return 1.0;
+  return 1.5;
 }
 
 export function calculateMonthlyPayment(
@@ -237,9 +255,21 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
     taxableBase,
   });
 
+  const comparableSecondary = calculateIMT({
+    taxYear: input.taxYear,
+    region: input.region,
+    profile: 'resident-secondary',
+    taxableBase,
+  });
+
   const potentialTwoYearImtRefund =
     input.profile === 'non-resident'
       ? roundCents(Math.max(0, imt.imtAmount - comparableResidentHpp.imtAmount))
+      : 0;
+
+  const potentialRentalImtRefund =
+    input.profile === 'non-resident'
+      ? roundCents(Math.max(0, imt.imtAmount - comparableSecondary.imtAmount))
       : 0;
 
   const purchaseStamp = calculatePurchaseStampDuty({
@@ -249,11 +279,12 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
     taxableBase,
   });
 
-  const maxTermAllowedByAge = calculateAgeTermCap(input.borrowerAge);
+  const cleanAge = Math.round(input.borrowerAge);
+  const maxTermAllowedByAge = calculateAgeTermCap(cleanAge);
   const requestedTerm = Math.max(5, Math.min(40, Math.round(input.requestedTermYears)));
   const effectiveTermYears = effectiveMaxLoan > 0 ? Math.min(requestedTerm, maxTermAllowedByAge) : 0;
   const termCappedByAge = effectiveMaxLoan > 0 && requestedTerm > maxTermAllowedByAge;
-  const finalAgeAtMaturity = Math.round(input.borrowerAge) + effectiveTermYears;
+  const finalAgeAtMaturity = cleanAge + effectiveTermYears;
   const exceeds75AtMaturity = effectiveMaxLoan > 0 && finalAgeAtMaturity > 75;
 
   const loanStampDuty = calculateLoanStampDuty(effectiveMaxLoan, effectiveTermYears);
@@ -265,7 +296,8 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
     totalDownPaymentCash + totalStatutoryTaxes + closingFeesEstimate,
   );
 
-  const stressRateShockPct = effectiveMaxLoan > 0 ? getBdpRateShockPct(input.rateStructure) : 0;
+  const stressRateShockPct =
+    effectiveMaxLoan > 0 ? getBdpRateShockPct(input.rateStructure, effectiveTermYears) : 0;
   const baseRate = Math.max(0, input.interestRatePct);
   const stressedInterestRatePct = roundCents(baseRate + stressRateShockPct);
 
@@ -284,20 +316,38 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
   const adjustedMonthlyNetIncome = roundCents(
     Math.max(0, input.monthlyNetIncome) * (1 - haircutPct / 100),
   );
+
+  // BdP Rec. 1/2026: When maturity extends past age 70, model >=20% income reduction pro-rated over years past 70.
+  const yearsOver70 =
+    effectiveMaxLoan > 0 && effectiveTermYears > 0 && cleanAge < 70
+      ? Math.max(0, finalAgeAtMaturity - 70)
+      : 0;
+  const post70IncomeReductionPct =
+    yearsOver70 > 0 && effectiveTermYears > 0
+      ? roundCents((yearsOver70 / effectiveTermYears) * 20)
+      : 0;
+  const stressedMonthlyNetIncome = roundCents(
+    adjustedMonthlyNetIncome * (1 - post70IncomeReductionPct / 100),
+  );
+
   const existingDebt = Math.max(0, input.existingMonthlyDebt ?? 0);
+  const incomeMissing = effectiveMaxLoan > 0 && adjustedMonthlyNetIncome <= 0;
 
   const baseDstiPct =
     adjustedMonthlyNetIncome > 0
       ? roundCents(((baseMonthlyPayment + existingDebt) / adjustedMonthlyNetIncome) * 100)
-      : 999;
+      : 0;
   const stressedDstiPct =
-    adjustedMonthlyNetIncome > 0
-      ? roundCents(((stressedMonthlyPayment + existingDebt) / adjustedMonthlyNetIncome) * 100)
-      : 999;
+    stressedMonthlyNetIncome > 0
+      ? roundCents(((stressedMonthlyPayment + existingDebt) / stressedMonthlyNetIncome) * 100)
+      : 0;
 
   const bdpMaxDstiPct = BDP_MAX_DSTI_RATIO * 100;
-  const dstiPass = effectiveMaxLoan === 0 ? true : stressedDstiPct <= bdpMaxDstiPct;
-  const dstiBufferPct = roundCents(bdpMaxDstiPct - stressedDstiPct);
+  const dstiPass =
+    effectiveMaxLoan === 0
+      ? true
+      : !incomeMissing && stressedDstiPct <= bdpMaxDstiPct;
+  const dstiBufferPct = incomeMissing ? 0 : roundCents(bdpMaxDstiPct - stressedDstiPct);
 
   return {
     taxableBase,
@@ -310,7 +360,9 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
     totalDownPaymentCash,
     imt,
     comparableResidentHppImt: comparableResidentHpp.imtAmount,
+    comparableSecondaryImt: comparableSecondary.imtAmount,
     potentialTwoYearImtRefund,
+    potentialRentalImtRefund,
     purchaseStampDuty: purchaseStamp.stampDuty,
     jovemStampDutyCredit: purchaseStamp.creditApplied,
     loanStampDuty,
@@ -322,11 +374,14 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
     termCappedByAge,
     finalAgeAtMaturity,
     exceeds75AtMaturity,
+    post70IncomeReductionPct,
     baseMonthlyPayment,
     stressRateShockPct,
     stressedInterestRatePct,
     stressedMonthlyPayment,
     adjustedMonthlyNetIncome,
+    stressedMonthlyNetIncome,
+    incomeMissing,
     baseDstiPct,
     stressedDstiPct,
     bdpMaxDstiPct,
@@ -366,12 +421,20 @@ export interface ReadinessBlocker {
   action: string;
 }
 
+export type GateState = 'ok' | 'warn' | 'risk';
+
 export interface ReadinessResult {
   verdict: 'Ready to Sequence Deed / CPCV' | 'Conditional — Close Specific Gaps First' | 'High Deposit & Timeline Exposure';
-  verdictLevel: 'ok' | 'warn' | 'risk';
+  verdictLevel: GateState;
   minWeeksToDeed: number;
   maxWeeksToDeed: number;
   readyScorePct: number;
+  gateStates: {
+    g1: GateState;
+    g2: GateState;
+    g3: GateState;
+    g4: GateState;
+  };
   blockers: ReadinessBlocker[];
 }
 
@@ -382,40 +445,88 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
   let riskCount = 0;
   let warnCount = 0;
 
-  // Gate 1: Day-Zero NIF & Portal
+  const isCash = input.financingStage === 'cash-buyer';
+  const unbackedFinancing =
+    input.financingStage === 'no-bank-contact' || input.financingStage === 'online-sim-only';
+
+  // Gate 01: Financing Readiness
+  let g1: GateState = 'ok';
+  if (unbackedFinancing) {
+    minWeeks += 3;
+    maxWeeks += 6;
+    if (input.cpcvStatus === 'draft-no-financing-clause' || input.cpcvStatus === 'already-signed') {
+      g1 = 'risk';
+      riskCount++;
+      blockers.push({
+        severity: 'risk',
+        gate: 'Gate 01 · Unbacked CPCV Exposure',
+        issue:
+          'Online rate simulations carry zero underwriting commitment while you are at or near binding sinal risk.',
+        action:
+          'Pause unconditional CPCV execution immediately until a bank completes full underwritten pre-approval and property valuation risk is scoped.',
+      });
+    } else {
+      g1 = 'warn';
+      warnCount++;
+      blockers.push({
+        severity: 'warn',
+        gate: 'Gate 01 · Early Financing Stage',
+        issue: 'Relying on generic online calculators rather than bank credit-desk underwriting.',
+        action:
+          'Submit a clean cross-border KYC & income dossier for underwritten pre-approval before signing any non-refundable deposit.',
+      });
+    }
+  } else if (input.financingStage === 'underwritten-pre-approval') {
+    g1 = 'warn';
+    warnCount++;
+    minWeeks += 2;
+    maxWeeks += 4;
+    blockers.push({
+      severity: 'warn',
+      gate: 'Gate 01 · Valuation & Binding Approval FINE Pending',
+      issue: 'Pre-approval covers borrower risk, but NOT bank property appraisal, urban licensing, or 7-day FINE reflection.',
+      action:
+        'Include an explicit financing + bank valuation + licensing resolutive clause in the CPCV and factor 7-day statutory FINE reflection (DL 74-A/2017 Art. 13.º).',
+    });
+  }
+
+  // Gate 02: Day-Zero Tax ID (NIF) & Banking
+  let g2: GateState = 'ok';
   if (input.nifStatus === 'none') {
+    g2 = 'risk';
     warnCount++;
     minWeeks += 1;
     maxWeeks += 2;
     blockers.push({
       severity: 'warn',
-      gate: 'Gate 1 · Day-Zero Tax ID',
+      gate: 'Gate 02 · Day-Zero Tax ID (NIF)',
       issue: 'No Portuguese NIF issued for all buyers / spouses / guarantors yet.',
       action:
-        'Obtain NIFs upfront via a Portuguese lawyer/solicitor (e-balcão POA) or Finanças counter before bank onboarding or CPCV.',
+        'Obtain NIFs upfront via a Portuguese lawyer (Advogado), licensed conveyancing practitioner (Solicitador), or Finanças counter before bank onboarding or CPCV.',
     });
   } else if (input.nifStatus === 'nif-only') {
+    g2 = 'warn';
     warnCount++;
     minWeeks += 1;
     maxWeeks += 1;
     blockers.push({
       severity: 'warn',
-      gate: 'Gate 1 · Portal das Finanças Access',
+      gate: 'Gate 02 · Portal das Finanças Access',
       issue: 'NIF exists without active Portal das Finanças senha or confirmed electronic notifications.',
       action:
         'Confirm Portal access & morada fiscal before closing so IMT/Stamp Duty DUCs can be pulled without postal delays.',
     });
   }
 
-  // Gate 1b: Banking Sequencing
   if (input.bankStatus === 'none' || input.bankStatus === 'revolut-wise-only') {
-    if (input.financingStage === 'cash-buyer') {
+    g2 = 'risk';
+    if (isCash) {
       warnCount++;
       minWeeks += 2;
       maxWeeks += 4;
       blockers.push({
         severity: 'warn',
-        gate: 'Gate 1 · Portuguese Bank Settlement Rail',
+        gate: 'Gate 02 · Portuguese Settlement Account',
         issue:
           input.bankStatus === 'revolut-wise-only'
             ? 'Revolut/Wise alone cannot issue a Portuguese cheque bancário or activate a PT50 IBAN while non-resident.'
@@ -429,33 +540,41 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
       maxWeeks += 5;
       blockers.push({
         severity: 'warn',
-        gate: 'Gate 1 · Lender-Aligned Banking',
+        gate: 'Gate 02 · Lender-Aligned Banking',
         issue: 'Portuguese lending bank onboarding not yet sequenced with mortgage pre-underwriting.',
         action:
-          'Avoid paying for a random non-lending PT bank early; shortlist lending banks first, then book an in-person branch visit at the chosen lender(s).',
+          'Avoid opening an unrelated PT bank account early; shortlist lending banks first, then book an in-person branch visit at your chosen lender(s).',
       });
     }
-  } else if (input.bankStatus === 'non-lender-pt-bank' && input.financingStage !== 'cash-buyer') {
+  } else if (input.bankStatus === 'non-lender-pt-bank') {
+    if (g2 === 'ok') g2 = 'warn';
     warnCount++;
     minWeeks += 1;
-    maxWeeks += 3;
+    maxWeeks += isCash ? 2 : 3;
     blockers.push({
       severity: 'warn',
-      gate: 'Gate 1 · Double-KYC Friction',
-      issue: 'Existing PT account is at a different bank than your likely mortgage lender.',
-      action:
-        'Budget time for secondary onboarding because the chosen mortgage lender will almost always mandate its own current account and direct debit.',
+      gate: isCash ? 'Gate 02 · Large-Wire & AML Limits' : 'Gate 02 · Double-KYC Friction',
+      issue: isCash
+        ? 'Existing Portuguese account AML clearance and large-wire / cheque bancário limits are not yet confirmed.'
+        : 'Existing PT account is at a different bank than your likely mortgage lender.',
+      action: isCash
+        ? 'Pre-notify your branch with source-of-funds evidence and confirm cheque bancário issuance lead times before deed.'
+        : 'Budget time for secondary onboarding because the chosen mortgage lender will almost always mandate its own current account and direct debit.',
     });
+  } else if (input.bankStatus === 'lender-branch-planned') {
+    if (g2 === 'ok') g2 = 'warn';
   }
 
-  // Gate 2: Origin Corridor & Apostille/Certified Translation
+  // Gate 03: Origin Corridor & Apostille/Certified Translation
+  let g3: GateState = 'ok';
   if (input.paperworkStatus === 'not-started') {
+    g3 = 'risk';
     riskCount++;
     minWeeks += input.originCorridor === 'eu-eea' ? 2 : 4;
     maxWeeks += input.originCorridor === 'eu-eea' ? 4 : 8;
     blockers.push({
       severity: 'risk',
-      gate: 'Gate 2 · Dual-Jurisdiction KYC & Income Dossier',
+      gate: 'Gate 03 · Dual-Jurisdiction KYC & Income Dossier',
       issue: 'Foreign origin tax, income, and civil records not yet assembled.',
       action:
         input.originCorridor === 'eu-eea'
@@ -463,99 +582,82 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
           : 'Assemble foreign tax returns, CPA/employer letters, 6-month source-of-funds trail, and budget Hague Apostilles from the origin country before Portuguese certified translation.',
     });
   } else if (input.paperworkStatus === 'origin-gathered') {
+    g3 = 'warn';
     warnCount++;
     minWeeks += input.originCorridor === 'eu-eea' ? 1 : 2;
     maxWeeks += input.originCorridor === 'eu-eea' ? 2 : 5;
     blockers.push({
       severity: 'warn',
-      gate: 'Gate 2 · Legalization & Certified Translation',
+      gate: 'Gate 03 · Legalization & Certified Translation',
       issue: 'Origin documents gathered, but origin-country Apostilles and Portuguese traduções certificadas are pending.',
       action:
         'Sequence origin Hague Apostille BEFORE Portuguese lawyer/notary translation certification; check bank validity windows (typically ≤ 60–90 days for income statements).',
     });
   }
 
-  // Gate 3: Mortgage Approval Stage & Post-Simplex Urban Verification
-  if (input.financingStage === 'no-bank-contact' || input.financingStage === 'online-sim-only') {
-    minWeeks += 3;
-    maxWeeks += 6;
-    if (input.cpcvStatus === 'draft-no-financing-clause' || input.cpcvStatus === 'already-signed') {
-      riskCount++;
-      blockers.push({
-        severity: 'risk',
-        gate: 'Gate 3 · Unbacked CPCV Exposure',
-        issue:
-          'Online rate simulations carry zero underwriting commitment while you are at or near binding sinal risk.',
-        action:
-          'Pause unconditional CPCV execution immediately until a bank completes full underwritten pre-approval and property valuation risk is scoped.',
-      });
-    } else {
-      warnCount++;
-      blockers.push({
-        severity: 'warn',
-        gate: 'Gate 3 · Early Financing Stage',
-        issue: 'Relying on generic online calculators rather than bank credit-desk underwriting.',
-        action:
-          'Submit a clean cross-border KYC & income dossier for underwritten pre-approval before signing any non-refundable deposit.',
-      });
-    }
-  } else if (input.financingStage === 'underwritten-pre-approval') {
-    minWeeks += 2;
-    maxWeeks += 4;
-    blockers.push({
-      severity: 'ok',
-      gate: 'Gate 3 · Valuation & Final FINE Pending',
-      issue: 'Pre-approval covers borrower risk, but NOT bank property appraisal, urban licensing, or 7-day FINE reflection.',
-      action:
-        'Include an explicit financing + bank valuation + licensing resolutive clause in the CPCV and factor 7-day statutory FINE reflection (DL 74-A/2017 Art. 13.º).',
-    });
-  }
-
+  // Gate 04: Title Licensing & Deposit Contract (CPCV)
+  let g4: GateState = 'ok';
   if (input.urbanLicensingCheck === 'unverified') {
+    g4 = 'risk';
     riskCount++;
     minWeeks += 2;
     maxWeeks += 4;
     blockers.push({
       severity: 'risk',
-      gate: 'Gate 3 · Post-Simplex Licensing Audit (DL 108/2026)',
+      gate: 'Gate 04 · Post-Simplex Licensing Audit (DL 108/2026)',
       issue: 'Caderneta Predial, Registo Predial, and municipal título urbanístico alignment unverified.',
       action:
         'Have an independent Portuguese lawyer verify area alignment and valid licensing before CPCV; post-Simplex deeds only record status disclosure without guaranteeing legality.',
     });
   } else if (input.urbanLicensingCheck === 'pending-review') {
+    g4 = 'warn';
     warnCount++;
     minWeeks += 1;
     maxWeeks += 2;
     blockers.push({
       severity: 'warn',
-      gate: 'Gate 3 · Legal Due Diligence In Progress',
+      gate: 'Gate 04 · Legal Due Diligence In Progress',
       issue: 'Independent lawyer review of Registo Predial, caderneta, and urban title is still open.',
       action:
         'Hold CPCV signature or keep deposit held strictly under written legal clearance.',
     });
   }
 
-  // Gate 4: CPCV Protection & Sinal Timing
   if (input.cpcvStatus === 'draft-no-financing-clause') {
-    riskCount++;
-    blockers.push({
-      severity: 'risk',
-      gate: 'Gate 4 · Missing Resolutive Clause on Sinal',
-      issue: 'A standard Portuguese CPCV without a financing/valuation/licensing resolutive clause puts 10%–20% sinal at double-loss/forfeiture risk (Art. 442.º CC).',
-      action:
-        'Have your lawyer draft a conditional CPCV tying refund of sinal to objective bank valuation, FINE issuance, or licensing clearance deadlines.',
-    });
-  } else if (input.cpcvStatus === 'already-signed') {
-    if (input.financingStage === 'no-bank-contact' || input.financingStage === 'online-sim-only') {
+    if (!isCash) {
+      g4 = 'risk';
       riskCount++;
       blockers.push({
         severity: 'risk',
-        gate: 'Gate 4 · Active Deed Countdown Clock',
+        gate: 'Gate 04 · Missing Resolutive Clause on Sinal',
+        issue: 'A standard Portuguese CPCV without a financing/valuation/licensing resolutive clause puts 10%–20% sinal at forfeiture risk (Art. 442.º CC).',
+        action:
+          'Have your lawyer draft a conditional CPCV tying refund of sinal to objective bank valuation, Approval FINE issuance, and licensing clearance deadlines.',
+      });
+    } else if (input.urbanLicensingCheck !== 'verified-aligned') {
+      if (g4 === 'ok') g4 = 'warn';
+      warnCount++;
+      blockers.push({
+        severity: 'warn',
+        gate: 'Gate 04 · Cash CPCV Without Title/Licensing Condition',
+        issue: 'Cash buyers do not need a mortgage clause, but signing without verified licensing leaves your deposit exposed if defects surface.',
+        action:
+          'Complete lawyer title & municipal licensing checks before signing, or include an explicit licensing-clearance condition.',
+      });
+    }
+  } else if (input.cpcvStatus === 'already-signed') {
+    if (unbackedFinancing) {
+      g4 = 'risk';
+      riskCount++;
+      blockers.push({
+        severity: 'risk',
+        gate: 'Gate 04 · Active Deed Countdown Clock',
         issue: 'CPCV already signed without formal underwriting in place.',
         action:
           'Treat this as an urgent underwriting sprint: freeze non-essential credit lines (CRC cleanup), expedite certified translations, and verify appraisal & FINE timing immediately.',
       });
-    } else if (input.financingStage !== 'binding-fine' && input.financingStage !== 'cash-buyer') {
+    } else if (input.financingStage === 'underwritten-pre-approval' || input.urbanLicensingCheck !== 'verified-aligned') {
+      if (g4 === 'ok') g4 = 'warn';
       warnCount++;
     }
   }
@@ -566,12 +668,12 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
       gate: 'All 4 Sequencing Gates Cleared',
       issue: 'Day-Zero rails, legalized paperwork, legal/urban due diligence, and financing/deed safeguards are aligned.',
       action:
-        'Verify DUC IMT/Stamp Duty payment timing (remember DL 97/2026 7.5% rate if non-resident), SEPA VoP / SPIN payee match, and 7-day FINE reflection completion prior to deed.',
+        'Verify DUC IMT/Stamp Duty payment timing (30-day DUC window under DL 97/2026; proof required before deed), SEPA VoP / SPIN payee match, and 7-day FINE reflection completion prior to deed.',
     });
   }
 
   let verdict: ReadinessResult['verdict'] = 'Ready to Sequence Deed / CPCV';
-  let verdictLevel: ReadinessResult['verdictLevel'] = 'ok';
+  let verdictLevel: GateState = 'ok';
   if (riskCount > 0) {
     verdict = 'High Deposit & Timeline Exposure';
     verdictLevel = 'risk';
@@ -589,6 +691,7 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
     minWeeksToDeed: minWeeks,
     maxWeeksToDeed: maxWeeks,
     readyScorePct,
+    gateStates: { g1, g2, g3, g4 },
     blockers,
   };
 }

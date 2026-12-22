@@ -19,8 +19,8 @@ import { siteConfig } from '../../config/site';
         </p>
       </div>
 
-      <!-- Principal Practice Summary -->
-      <aside class="colophon-card" aria-label="Practice summary">
+      <!-- Principal Reference Summary -->
+      <aside class="colophon-card" aria-label="Platform summary">
         <div>
           <div style="font-family: var(--font-sans); font-size: 0.96rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-invert);">
             {siteConfig.brand.name}
@@ -37,7 +37,10 @@ import { siteConfig } from '../../config/site';
 
         <div class="colophon-card__meta">
           <span>FOCUS: PORTUGAL · EU CONTEXT</span>
-          <span>STATUS: PRE-REGISTRATION (INFORMATIONAL)</span>
+          <span>
+            STATUS:{' '}
+            {siteConfig.mode === 'pre-registration' ? 'PRE-REGISTRATION (INFORMATIONAL)' : 'REGISTERED DISCLOSURE MODE'}
+          </span>
           <span>PRIVACY: ZERO TRACKING COOKIES</span>
         </div>
       </aside>
@@ -72,7 +75,7 @@ import { siteConfig } from '../../config/site';
       <section aria-labelledby="principles-heading" style="display: grid; gap: 1.4rem;">
         <div style="display: grid; gap: 0.35rem;">
           <p class="eyebrow" style="color: var(--accent);">Client Standards</p>
-          <h2 id="principles-heading">What you can expect from this practice</h2>
+          <h2 id="principles-heading">What you can expect from this resource</h2>
         </div>
 
         <div class="editorial-grid">
@@ -98,10 +101,12 @@ import { siteConfig } from '../../config/site';
             <span class="folio-num">03</span>
             <h3 class="card__title">Strict respect for regulated boundaries</h3>
             <p style="font-size: 0.91rem;">
-              Registrations are currently in progress. Legal drafting belongs to <em>Advogados</em> and{' '}
-              <em>Solicitadores</em> (<code>Lei 10/2024</code>), real estate brokerage to IMPIC AMI entities, credit
-              intermediation to Banco de Portugal-registered entities, and insurance placement to ASF-registered
-              intermediaries (<code>Lei 7/2019</code>).
+              {siteConfig.mode === 'pre-registration'
+                ? 'Registrations are currently in progress. '
+                : 'Active regulatory disclosures are published on the Legal page. '}
+              Legal drafting belongs to <em>Advogados</em> and <em>Solicitadores</em> (<code>Lei 10/2024</code>), real
+              estate brokerage to IMPIC AMI entities, credit intermediation to Banco de Portugal-registered entities,
+              and insurance placement to ASF-registered intermediaries (<code>Lei 7/2019</code>).
             </p>
           </article>
         </div>
