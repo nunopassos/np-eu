@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test:math": "node --experimental-strip-types tests/verify-math.ts"
+    "test:math": "node --experimental-strip-types tests/verify-math.ts",
+    "audit:content": "node --experimental-strip-types scripts/audit-content.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

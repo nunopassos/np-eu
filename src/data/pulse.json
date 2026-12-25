@@ -38,10 +38,13 @@
       "takeaway": "In force since 23 Dec 2026 (+25 bps hike on 17 Dec); next decision on 4 Feb 2027.",
       "detail": "The ECB Governing Council raised all three key interest rates by 25 bps on 17 December 2026 (effective 23 December 2026; third hike of 2026, +75 bps total) as energy-driven inflation kept projections above 2%. Next policy meeting: 3–4 February 2027.",
       "authority": "European Central Bank",
+      "authorityTier": "statute-regulator",
       "citation": "ECB Monetary Policy Decisions (17 Dec 2026, effective 23 Dec)",
+      "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
       "category": "Regulator",
       "status": "In Force",
       "verifiedDate": "2026-12-25",
+      "reviewCadenceDays": 14,
       "highlightHome": true
     },
     {
@@ -52,10 +55,13 @@
       "takeaway": "Lifted further after the 17 Dec ECB hike; directly raises variable-rate stress tests.",
       "detail": "Daily EMMI / Bank of Finland fixings from 18 December 2026 following the ECB's 25 bps rate hike.",
       "authority": "European Money Markets Institute (EMMI)",
+      "authorityTier": "market-practice",
       "citation": "EMMI Daily Fixings (18 Dec 2026)",
+      "sourceUrl": "https://www.emmi-benchmarks.eu/benchmarks/euribor/rate/",
       "category": "Market Practice",
       "status": "In Force",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 7,
       "highlightHome": true
     },
     {
@@ -66,10 +72,13 @@
       "takeaway": "Confirmed final for Nov 2026 (down from 4.0% in Oct); keeps rate cuts off the table.",
       "detail": "November 2026 Eurostat final HICP release published 17 December 2026; next flash estimate scheduled for 6 January 2027.",
       "authority": "Eurostat",
+      "authorityTier": "statute-regulator",
       "citation": "Eurostat Final Release (17 Dec 2026)",
+      "sourceUrl": "https://ec.europa.eu/eurostat/web/hicp",
       "category": "Regulator",
       "status": "In Force",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 30,
       "highlightHome": false
     },
     {
@@ -80,10 +89,13 @@
       "takeaway": "Tightened from 50% to 45% in Aug 2026; exceptions cut to 10%.",
       "detail": "Banco de Portugal Macroprudential Recommendation n.º 1/2026 (effective 1 Aug 2026) lowered the DSTI ceiling to 45% and requires rate shocks on variable and mixed loans by total maturity (+0.5 pp ≤5y, +1.0 pp 5–10y, +1.5 pp >10y; 0 pp full fixed) plus a ≥20% pro-rata income reduction for loan years running past age 70.",
       "authority": "Banco de Portugal",
+      "authorityTier": "statute-regulator",
       "citation": "Recomendação Macroprudencial n.º 1/2026 (Art. 4.º & 11.º)",
+      "sourceUrl": "https://www.bportugal.pt/page/medida-macroprudencial-no-ambito-dos-novos-contratos-de-credito-consumidores",
       "category": "Regulator",
       "status": "In Force",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 30,
       "highlightHome": true
     },
     {
@@ -94,10 +106,13 @@
       "takeaway": "Calculated on the lower of purchase price or CMVM bank appraisal.",
       "detail": "Statutory caps are 90% (primary residence) and 80% (other) on min(price, appraisal); Rec. 1/2026 also removed the former 100% LTV exception for bank-owned properties. In practice, Portuguese banks cap non-residents at 60%–75% LTV and apply 15%–30% foreign-income haircuts.",
       "authority": "Banco de Portugal & Lending Banks",
+      "authorityTier": "market-practice",
       "citation": "Recomendação n.º 1/2026 & Lei n.º 153/2015 (PAI / CMVM)",
+      "sourceUrl": "https://www.bportugal.pt/page/medida-macroprudencial-no-ambito-dos-novos-contratos-de-credito-consumidores",
       "category": "Market Practice",
       "status": "Market Range",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 30,
       "highlightHome": false
     },
     {
@@ -106,12 +121,15 @@
       "label": "Borrower Age & Maturity Caps",
       "value": "40y (≤35) · 35y (>35)",
       "takeaway": "Simplified to two tiers from Aug 2026; loans past age 70 trigger a ≥20% income stress cut.",
-      "detail": "Recomendação Macroprudencial n.º 1/2026 (in force 1 Aug 2026) eliminated the legacy 37-year tier: maximum maturity is 40 years for borrowers aged ≤35 and 35 years for >35 (oldest borrower). Banks also cap payoff around age 75 and apply a pro-rata ≥20% income reduction for years extending past age 70.",
+      "detail": "Recomendação Macroprudencial n.º 1/2026 (in force 1 Aug 2026) sets two statutory maturity tiers: 40 years (≤35) and 35 years (>35) plus a pro-rata ≥20% income reduction for years past age 70. The common age-75 payoff ceiling is a retail bank commercial policy rather than a BdP statutory cap.",
       "authority": "Banco de Portugal",
+      "authorityTier": "statute-regulator",
       "citation": "Recomendação Macroprudencial n.º 1/2026",
+      "sourceUrl": "https://www.bportugal.pt/page/medida-macroprudencial-no-ambito-dos-novos-contratos-de-credito-consumidores",
       "category": "Regulator",
       "status": "In Force",
-      "verifiedDate": "2026-12-21",
+      "verifiedDate": "2026-12-25",
+      "reviewCadenceDays": 60,
       "highlightHome": false
     },
     {
@@ -122,10 +140,13 @@
       "takeaway": "Only the Approval FINE (with draft contract) binds the bank—never the Simulation FINE.",
       "detail": "Portuguese banks issue a non-binding FINE de simulação first. Only the FINE de aprovação (delivered with the minuta do contrato) binds the lender for ≥30 days and triggers a mandatory 7-day statutory reflection period during which neither borrower nor guarantor may sign.",
       "authority": "Portuguese Republic (MCD Transposition)",
+      "authorityTier": "statute-regulator",
       "citation": "Decreto-Lei n.º 74-A/2017, Art. 13.º",
+      "sourceUrl": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2017-107549844",
       "category": "Law",
       "status": "In Force",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 90,
       "highlightHome": false
     },
     {
@@ -136,10 +157,14 @@
       "takeaway": "0% variable-rate prepayment waiver promulgated in OE 2027 (in force 1 Jan 2027); fixed stays up to 2.0%.",
       "detail": "The 2022–2025 variable-rate waiver expired at end-2025 (0.5% cap applied in 2026). OE 2027 (promulgated 23 Dec 2026, in force 1 Jan 2027) reinstates 0% variable-rate early repayment for 2027; fixed/mixed-fixed periods stay capped at 2.0% (+4% Stamp Duty on fees).",
       "authority": "Assembly of the Republic / DL 74-A/2017",
+      "authorityTier": "statute-regulator",
       "citation": "DL 74-A/2017 Art. 23.º · OE 2027 (Promulgated 23 Dec 2026)",
+      "sourceUrl": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2017-107549844",
       "category": "Law",
       "status": "Promulgated · 1 Jan 2027",
+      "effectiveDate": "2027-01-01",
       "verifiedDate": "2026-12-25",
+      "reviewCadenceDays": 30,
       "highlightHome": false
     },
     {
@@ -150,10 +175,13 @@
       "takeaway": "Applies only if you have never been PT tax-resident; former PT residents & mixed community-property spouses are exempt.",
       "detail": "Since 25 May 2026 (DL 97/2026, de 20 de maio, clarified by Ofício-Circulado n.º 40131/2026 of 4 Sep 2026), residential buyers who have never been Portuguese tax-resident pay 7.5% flat IMT (also extending the DUC payment window to 30 days under Art. 36.º CIMT, with proof still required before deed). Anyone previously PT tax-resident, or married in comunhão de bens where either spouse is/was PT tax-resident, pays standard progressive rates. Refunds (via reclamação graciosa within 6 months) apply if becoming PT resident within 2 years (vs. HPP rates) or starting a moderate-rent lease within 6 months for 36 months over 5 years (vs. secondary/rental rates).",
       "authority": "Portuguese Government & AT",
+      "authorityTier": "statute-regulator",
       "citation": "DL 97/2026 · CIMT Art. 17.º n.º 10–12 & Art. 36.º · Ofício-Circulado 40131/2026",
+      "sourceUrl": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimt/Pages/codigo-do-imt-indice.aspx",
       "category": "Law",
       "status": "In Force",
       "verifiedDate": "2026-12-25",
+      "reviewCadenceDays": 30,
       "highlightHome": true
     },
     {
@@ -164,10 +192,14 @@
       "takeaway": "Promulgated 23 Dec 2026 (in force 1 Jan 2027); keeps the 7.5% non-resident rule.",
       "detail": "OE 2027 was promulgated by the President of the Republic on 23 Dec 2026 and enters force on 1 Jan 2027 (note: 3 separate norms—including the 2nd-home mais-valias exemption—were referred to the Constitutional Court for successive review, without delaying the IMT brackets).",
       "authority": "Assembly of the Republic / Presidência",
+      "authorityTier": "statute-regulator",
       "citation": "OE 2027 Art. 65.º (Promulgated 23 Dec 2026)",
+      "sourceUrl": "https://www.presidencia.pt/",
       "category": "Law",
       "status": "Promulgated · 1 Jan 2027",
+      "effectiveDate": "2027-01-01",
       "verifiedDate": "2026-12-25",
+      "reviewCadenceDays": 14,
       "highlightHome": false
     },
     {
@@ -178,10 +210,13 @@
       "takeaway": "Charged on max(price, VPT) plus 0.6% on mortgage principal at closing.",
       "detail": "Eligible IMT Jovem buyers (≤35, first HPP) receive a Stamp Duty credit up to €2,644.31 in 2026 (€2,705.13 in OE 2027) on Mainland purchases up to the upper ceiling (€660,982 in 2026 / €676,185 in OE 2027; €0 credit above that ceiling under CIS Art. 7.º-A); loan Stamp Duty still applies.",
       "authority": "Autoridade Tributária (CIS)",
+      "authorityTier": "statute-regulator",
       "citation": "CIS Verbas 1.1 & 17.1 · Art. 7.º-A (DL 48-A/2024)",
+      "sourceUrl": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/selo/Pages/codigo-do-imposto-do-selo-indice.aspx",
       "category": "Law",
       "status": "In Force",
       "verifiedDate": "2026-12-25",
+      "reviewCadenceDays": 90,
       "highlightHome": false
     },
     {
@@ -192,10 +227,13 @@
       "takeaway": "Deeds now record title status, but notaries do not verify physical legality.",
       "detail": "DL 10/2024 removed mandatory license presentation at deed. Since 1 Oct 2026 (DL 108/2026, postponed from 3 Aug via DL 155-B/2026), deeds must state urban-title status (omission makes the act voidable), yet unpermitted works still transfer liability to the buyer and block mortgage approval.",
       "authority": "Portuguese Government",
+      "authorityTier": "statute-regulator",
       "citation": "DL 10/2024 & DL 108/2026 (effective 1 Oct 2026 via DL 155-B/2026)",
+      "sourceUrl": "https://diariodarepublica.pt/",
       "category": "Law",
       "status": "In Force",
       "verifiedDate": "2026-12-25",
+      "reviewCadenceDays": 90,
       "highlightHome": false
     },
     {
@@ -206,10 +244,14 @@
       "takeaway": "AIMI and 25% rental IRS are in force; OE 2027 revokes the 10% moderate-rent rate from 1 Jan 2027.",
       "detail": "Individuals get a €600k VPT AIMI allowance (€1.2M joint couples); companies pay 0.4% from €0. Standard residential rental IRS is 25% (15%/10%/5% on 5+/10+/20+y leases); OE 2027 (promulgated 23 Dec 2026) revokes DL 97/2026's 10% moderate-rent rate for new contracts from 1 Jan 2027.",
       "authority": "Autoridade Tributária / Assembly",
+      "authorityTier": "statute-regulator",
       "citation": "CIMI Art. 135.º-A+ · CIRS Art. 72.º · OE 2027 (Promulgated 23 Dec 2026)",
+      "sourceUrl": "https://info.portaldasfinancas.gov.pt/",
       "category": "Law",
       "status": "In Force",
+      "effectiveDate": "2027-01-01",
       "verifiedDate": "2026-12-25",
+      "reviewCadenceDays": 30,
       "highlightHome": false
     },
     {
@@ -217,13 +259,16 @@
       "group": "day-zero-mobility",
       "label": "NIF & Bank Onboarding",
       "value": "NIF 3–10 Days · Branch Visit + 1–4 Wks",
-      "takeaway": "Expect an in-person branch visit for non-resident accounts; Revolut PT50 requires PT tax residency.",
-      "detail": "Dormant NIFs need no fiscal rep (DL 44/2022); non-EU owners must appoint one or activate AT electronic notifications. Non-resident bank onboarding normally requires branch passport verification (Aviso BdP 1/2022) plus 1–4 weeks central AML clearance.",
-      "authority": "AT & Banco de Portugal",
+      "takeaway": "Most retail banks require an in-person branch visit for non-residents by internal policy; Revolut PT50 requires PT tax residency.",
+      "detail": "Dormant NIFs need no fiscal rep (DL 44/2022); non-EU owners must appoint one or activate AT electronic notifications. While Aviso BdP 1/2022 permits video-KYC, most retail banks restrict remote opening to residents/EU eID and require an in-person branch visit (or POA) plus 1–4 weeks central AML clearance for non-residents.",
+      "authority": "AT & Retail Banks (Aviso BdP 1/2022)",
+      "authorityTier": "market-practice",
       "citation": "LGT Art. 19.º (DL 44/2022) & Aviso BdP 1/2022",
+      "sourceUrl": "https://www.bportugal.pt/legislacao/aviso-do-banco-de-portugal-n-12022-de-6-de-junho",
       "category": "Market Practice",
       "status": "In Force",
-      "verifiedDate": "2026-12-21",
+      "verifiedDate": "2026-12-25",
+      "reviewCadenceDays": 60,
       "highlightHome": false
     },
     {
@@ -234,10 +279,14 @@
       "takeaway": "Tied to Portugal's mainland minimum wage (1× for D7, 4× for D8).",
       "detail": "Mainland RMMG is €920/mo in 2026 (DL 139/2025 → €11,040 D7 annual anchor), rising to €970/mo in Jan 2027 (€11,640 D7 / €3,880 D8) pending formal December decree publication.",
       "authority": "Portuguese Government",
+      "authorityTier": "statute-regulator",
       "citation": "DL 139/2025 & 2027 Tripartite Wage Path",
+      "sourceUrl": "https://diariodarepublica.pt/",
       "category": "Law",
       "status": "In Force",
+      "effectiveDate": "2027-01-01",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 30,
       "highlightHome": false
     },
     {
@@ -248,10 +297,14 @@
       "takeaway": "Clock starts at first residence permit issue; new implementing regulation (DL 234/2026) takes effect 1 Jan 2027.",
       "detail": "Lei Orgânica n.º 1/2026 (in force 19 May 2026) extended naturalization to 10 years (7 years for EU/CPLP nationals) from first residence permit issue; permanent residency remains 5 years. Decreto-Lei n.º 234/2026 (published 18 Dec 2026) publishes the implementing Nationality Regulation entering force 1 Jan 2027.",
       "authority": "Assembly of the Republic / Government",
+      "authorityTier": "statute-regulator",
       "citation": "Lei Orgânica n.º 1/2026 (18 May 2026) & DL 234/2026 (18 Dec 2026)",
+      "sourceUrl": "https://diariodarepublica.pt/",
       "category": "Law",
       "status": "In Force",
+      "effectiveDate": "2027-01-01",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 30,
       "highlightHome": false
     },
     {
@@ -262,10 +315,13 @@
       "takeaway": "Verify payee name match before wiring CPCV deposits; SPIN handles mobile/NIF proxy lookup.",
       "detail": "EU Instant Payments Regulation mandates free IBAN-to-name Verification of Payee (Verificação de Beneficiário) on SEPA credit transfers, regulated in Portugal alongside Banco de Portugal's separate SPIN proxy-lookup rail under Instrução n.º 11/2025.",
       "authority": "European Union & Banco de Portugal",
+      "authorityTier": "statute-regulator",
       "citation": "Reg. (EU) 2024/886 & Instrução BdP n.º 11/2025 (SICOI)",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2024/886/oj",
       "category": "EU Regulation",
       "status": "In Force",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 90,
       "highlightHome": false
     },
     {
@@ -276,10 +332,14 @@
       "takeaway": "Portugal already caps resident cash lower (€3,000 resident / €10,000 non-resident).",
       "detail": "Directly applicable EU AML Regulation harmonizes KYC and beneficial ownership across Member States; Portugal retains stricter domestic cash limits under LGT Art. 63.º-E.",
       "authority": "European Union & Portugal AT",
+      "authorityTier": "statute-regulator",
       "citation": "Reg. (EU) 2024/1624 & LGT Art. 63.º-E",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2024/1624/oj",
       "category": "EU Regulation",
       "status": "Upcoming",
+      "effectiveDate": "2027-07-10",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 90,
       "highlightHome": false
     },
     {
@@ -290,10 +350,14 @@
       "takeaway": "Credit-scoring AI faces High-Risk compliance from 2 Dec 2027.",
       "detail": "Regulation (EU) 2026/1744 (Digital Omnibus on AI, in force 27 July 2026) shifted Annex III High-Risk deadlines (including natural-person creditworthiness scoring) to 2 Dec 2027 while keeping Art. 50 transparency live.",
       "authority": "European Union",
+      "authorityTier": "statute-regulator",
       "citation": "Reg. (EU) 2024/1689 & Reg. (EU) 2026/1744",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
       "category": "EU Regulation",
       "status": "In Force",
+      "effectiveDate": "2027-12-02",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 90,
       "highlightHome": false
     },
     {
@@ -304,10 +368,13 @@
       "takeaway": "Banks cannot force tied life/home policies; compare external ASF quotes against spread discounts.",
       "detail": "Article 11.º of Decreto-Lei n.º 74-A/2017 prohibits mandatory tying (vendas associadas obrigatórias) and permits only conditional spread discounts with transparent TAEG disclosure. Lei n.º 75/2021 guarantees Right to Be Forgotten protection in credit-linked life insurance.",
       "authority": "Banco de Portugal / ASF",
+      "authorityTier": "statute-regulator",
       "citation": "DL 74-A/2017 Art. 11.º · Lei n.º 75/2021",
+      "sourceUrl": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2017-107549844",
       "category": "Statute",
       "status": "In Force",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 90,
       "highlightHome": false
     },
     {
@@ -318,10 +385,13 @@
       "takeaway": "Fire cover is mandatory for apartments; insure at reconstruction cost, not market price.",
       "detail": "Article 1429.º of the Portuguese Civil Code mandates fire insurance for horizontal-property units and common areas. Mortgage lenders require Multi-Risk cover at reconstruction value (insuring below triggers proportional claim cuts); seismic risk is usually an optional rider.",
       "authority": "Código Civil / ASF",
+      "authorityTier": "statute-regulator",
       "citation": "Artigo 1429.º Código Civil · Lei n.º 7/2019",
+      "sourceUrl": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1966-34509075",
       "category": "Statute",
       "status": "In Force",
       "verifiedDate": "2026-12-21",
+      "reviewCadenceDays": 90,
       "highlightHome": false
     }
   ],

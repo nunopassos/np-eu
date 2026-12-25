@@ -20,13 +20,21 @@ const briefings = defineCollection({
     ]),
     order: z.number().int().positive(),
     readingTime: z.string(),
-    statusBadge: z.enum(['In Force', 'In Force + OE 2027 Pending', 'Regulatory Briefing']),
+    statusBadge: z.enum([
+      'In Force',
+      'In Force + OE 2027 Pending',
+      'In Force + OE 2027 Promulgated',
+      'Regulatory Briefing',
+    ]),
+    authorityScope: z.enum(['statute-regulator', 'mixed']).default('mixed'),
+    reviewCadenceDays: z.number().int().positive().default(90),
     keyTakeaways: z.array(z.string()).min(3),
     sources: z
       .array(
         z.object({
           label: z.string(),
           citation: z.string(),
+          url: z.url().optional(),
         }),
       )
       .min(2),

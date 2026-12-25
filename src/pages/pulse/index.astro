@@ -190,11 +190,20 @@ const horizonNodes = [
               <div class="pulse-list">
                 {section.items.map((item) => {
                   const tone = getTone(item.status);
+                  const isStatute = item.authorityTier === 'statute-regulator';
                   return (
                     <article class="pulse-row">
                       <div class="pulse-row__metric">
                         <span class="pulse-row__label">{item.label}</span>
-                        <span class={`status-dot status-dot--${tone}`}>{item.status}</span>
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.65rem;">
+                          <span class={`status-dot status-dot--${tone}`}>{item.status}</span>
+                          <span
+                            class="mono"
+                            style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted);"
+                          >
+                            {isStatute ? 'Law / Regulator' : 'Market Practice'}
+                          </span>
+                        </div>
                       </div>
 
                       <div class="pulse-row__val tabular">{item.value}</div>
@@ -202,11 +211,19 @@ const horizonNodes = [
                       <div class="pulse-row__note">
                         <p style="font-size: 0.9rem; color: var(--ink-primary);">{item.takeaway}</p>
                         <details class="disclosure--compact">
-                          <summary>Citation</summary>
+                          <summary>Citation &amp; Source</summary>
                           <div class="disclosure--compact__body">
                             <p>{item.detail}</p>
                             <p class="mono" style="font-size: 0.75rem; color: var(--ink-muted);">
-                              {item.authority} · {item.citation} · Verified {item.verifiedDate}
+                              {item.authority} · {item.citation} · Verified {item.verifiedDate} (Review every {item.reviewCadenceDays}d)
+                              {item.sourceUrl && (
+                                <>
+                                  {' · '}
+                                  <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                    Primary Source &nearr;
+                                  </a>
+                                </>
+                              )}
                             </p>
                           </div>
                         </details>

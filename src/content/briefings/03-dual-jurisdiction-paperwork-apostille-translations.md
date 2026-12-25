@@ -48,14 +48,15 @@ In jurisdictions like Spain (*traductor jurado*), Germany (*vereidigter Überset
 
 ---
 
-## 2. Public Authorities vs. Bank & Branch Discretion (No Single Bank Rule)
+## 2. Law vs. Market Practice: Public Authorities & Bank/Branch Discretion
 
-One of the most costly mistakes international buyers make is treating **public-authority legalization rules** and **commercial bank underwriting checklists** as identical:
+One of the most costly mistakes international buyers make is conflating **hard statutory rules** with **institutional or branch practice**:
 
-| Recipient | Apostille & Translation Reality | Practical Rule |
+| Recipient | **Law / Authority-Verified** | **Observed Market Practice (Not Law)** |
 | :--- | :--- | :--- |
-| **Notaries, Land Registry (*Conservatória*), Consulates & AIMA** | **Strictly enforced by statute.** Non-EU public documents (Powers of Attorney, marriage/birth certificates, criminal records, foreign corporate registry extracts) require an origin Hague Apostille + Portuguese *tradução certificada*. EU civil acts are apostille-exempt under `Reg. (EU) 2016/1191`. | Start origin apostilles early for any non-EU **public/notarial/visa** document. |
-| **Portuguese Mortgage Lenders & Retail Bank Branches** | **No uniform rule across banks—and practice varies even by branch.** For private income/tax/banking files (payslips, tax returns, employer letters, bank statements), acceptance ranges across three tiers: (1) **raw English accepted** with no translation or apostille (common at specialized international lenders), (2) **Portuguese *tradução certificada* only** with no apostille (common at several retail banks/branches for English files), or (3) **full apostille + translation** (more common for non-English files, corporate/self-employed records, or strict central AML desks). | **Never pay for apostilles or translations on income/tax files before confirming your shortlisted lender's and specific branch's exact checklist.** |
+| **Portuguese Mortgage Lenders & Retail Bank Branches** | **`Lei n.º 83/2017`** (AML/CFT) and **`Aviso BdP n.º 1/2022`** require banks to verify identity, residence, income, and source of funds on a **risk-based approach** (*abordagem baseada no risco*). Neither imposes a blanket Hague Apostille or translation mandate on English income/tax files. | **No uniform rule across banks—and practice varies even by branch:** (1) some specialized international lenders accept raw English income/tax PDFs directly; (2) several retail banks/branches accept English files with Portuguese *tradução certificada* only (no apostille); (3) stricter branches or central AML desks require full legalization for non-English, self-employed, or corporate files. **Always confirm your shortlisted lender's and branch's written checklist first.** |
+| **Notaries & Land Registry (*Escritura / DPA*)** | **`Código do Notariado Art. 44.º n.º 1–2`** (*DL 207/95*) admits foreign documents issued per local law **without prior legalization**, permitting legalization only where there are *"fundadas dúvidas"* on authenticity. By contrast, **`Art. 44.º n.º 3`** **strictly mandates Portuguese translation**. | **In practice**, most Portuguese notaries and *Conservatórias* routinely require an origin Hague Apostille on non-EU Powers of Attorney, marriage certificates, and foreign corporate extracts (EU civil docs remain apostille-exempt under `Reg. (EU) 2016/1191`). Confirm with the closing notary before skipping an apostille. |
+| **Consulates / VFS / AIMA (Visas & Residency)** | **`Lei n.º 23/2007`**, **`DR n.º 84/2007`**, and consular instructions strictly require **origin Hague Apostille + Portuguese certified translation** on non-EU criminal records and civil status certificates. | Rigidly enforced with minimal discretion; 90-day criminal record validity is strictly checked. |
 
 ---
 
