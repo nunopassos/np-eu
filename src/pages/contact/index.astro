@@ -69,6 +69,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
               <option value="Relocation + Financed Property">Relocation + Financed Property</option>
               <option value="Non-Resident Financed Acquisition">Non-Resident Financed Acquisition</option>
               <option value="Cash Acquisition & Diligence Sequence">Cash Acquisition &amp; Diligence Sequence</option>
+              <option value="Visa-First Relocation (D7 / D8 / D2)">Visa-First Relocation (D7 / D8 / D2)</option>
               <option value="Day-Zero Banking / Tax ID (NIF) Sequencing">Day-Zero Banking &amp; Tax ID (NIF) Sequencing</option>
               <option value="General Orientation">General Orientation</option>
             </select>
@@ -98,7 +99,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
             <textarea
               id="ct-notes"
               name="notes"
-              rows="6"
+              rows="8"
               placeholder="Outline target city/region, employment/income structure, or specific friction points (no passport numbers or sensitive IDs)."
             ></textarea>
             <span id="ct-carried-hint" class="field-hint" style="display: none; color: var(--status-ok-fg);">
@@ -211,6 +212,8 @@ const isPreReg = siteConfig.mode === 'pre-registration';
       const notesEl = document.getElementById('ct-notes');
       const hintEl = document.getElementById('ct-carried-hint');
       const objectiveEl = document.getElementById('ct-objective');
+      const residencyEl = document.getElementById('ct-residency');
+      const dayZeroEl = document.getElementById('ct-nif-bank');
       const formEl = document.getElementById('contact-form');
       const copyBtn = document.getElementById('btn-copy-brief');
       const feedbackEl = document.getElementById('ct-feedback');
@@ -220,8 +223,32 @@ const isPreReg = siteConfig.mode === 'pre-registration';
         if (carried && notesEl && !notesEl.value.trim()) {
           notesEl.value = carried;
           if (hintEl) hintEl.style.display = 'block';
-          if (objectiveEl && /0(?:\.0)?%\s*LTV|Effective Loan:\s*€0|100%\s*Cash|Cash purchase/i.test(carried)) {
-            objectiveEl.value = 'Cash Acquisition & Diligence Sequence';
+          if (objectiveEl) {
+            if (/Mode:\s*Visa-First|Visa-First Relocation/i.test(carried)) {
+              objectiveEl.value = 'Visa-First Relocation (D7 / D8 / D2)';
+            } else if (/(?:^|[^\d.])0(?:\.0)?%\s*LTV|Effective Loan:\s*€0(?:\b|$)|100%\s*Cash|Cash purchase/i.test(carried)) {
+              objectiveEl.value = 'Cash Acquisition & Diligence Sequence';
+            } else if (/Non-Resident/i.test(carried)) {
+              objectiveEl.value = 'Non-Resident Financed Acquisition';
+            } else {
+              objectiveEl.value = 'Relocation + Financed Property';
+            }
+          }
+          if (residencyEl) {
+            if (/Corridor:\s*EU\s*\/\s*EEA/i.test(carried)) {
+              residencyEl.value = 'EU / EEA Resident (Non-PT)';
+            } else if (/Profile:\s*(?:Resident HPP|IMT Jovem|Secondary)/i.test(carried)) {
+              residencyEl.value = 'Already Tax-Resident in Portugal';
+            } else if (/Corridor:\s*(?:UK|US|Non-EU)/i.test(carried)) {
+              residencyEl.value = 'Non-EU (US / UK / Canada / Other)';
+            }
+          }
+          if (dayZeroEl) {
+            if (/Day-Zero:\s*NIF \+ PT Bank ready/i.test(carried)) {
+              dayZeroEl.value = 'Have both Tax ID (NIF) & active PT Bank';
+            } else if (/Day-Zero:\s*NIF ready/i.test(carried)) {
+              dayZeroEl.value = 'Have Tax ID (NIF), need PT Bank strategy';
+            }
           }
         }
       } catch {

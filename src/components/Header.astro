@@ -105,11 +105,20 @@ function isActive(href: string): boolean {
     const btn = document.getElementById('nav-toggle-btn');
     const drawer = document.getElementById('mobile-drawer');
     if (btn && drawer) {
+      function setDrawer(open) {
+        drawer.setAttribute('data-open', String(open));
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'Close' : 'Menu';
+      }
       btn.addEventListener('click', () => {
-        const open = drawer.getAttribute('data-open') === 'true';
-        drawer.setAttribute('data-open', String(!open));
-        btn.setAttribute('aria-expanded', String(!open));
-        btn.textContent = open ? 'Menu' : 'Close';
+        const isOpen = drawer.getAttribute('data-open') === 'true';
+        setDrawer(!isOpen);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.getAttribute('data-open') === 'true') {
+          setDrawer(false);
+          btn.focus();
+        }
       });
     }
 

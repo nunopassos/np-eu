@@ -3519,6 +3519,314 @@ html[data-theme='dark'] .tab-btn[aria-selected='true'] {
   color: #FFFFFF;
 }
 
+/* ==========================================================================
+   V9.3 7-Pillar Polish — Chip Layout, A11y Focus/Targets, Semantic Color & Data Viz
+   ========================================================================== */
+
+/* 1. Fix Route Finder 2-Line Chip Collision (Stack Title + Sub-Label Cleanly) */
+.choice-chip {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  gap: 0.14rem;
+  padding: 0.56rem 0.72rem;
+}
+
+.choice-chip strong {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.choice-chip span {
+  font-size: 0.71rem;
+  font-weight: 400;
+  opacity: 0.78;
+  line-height: 1.2;
+}
+
+/* Reserve Amber Strictly for Caution/Pending (Latest Rules Dates -> Neutral Mono) */
+.latest-row__date {
+  color: var(--ink-muted);
+}
+
+/* 2. WCAG 2.4.7 Focus-Visible for Range Sliders & Windows High Contrast Safety */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.range-slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* 3. WCAG 2.5.8 Mobile Touch Targets (>= 44px height on <= 640px) */
+@media (max-width: 640px) {
+  .theme-toggle,
+  .nav-toggle {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .disclosure--compact > summary {
+    min-height: 44px;
+    padding: 0.5rem 0.65rem 0.5rem 0;
+  }
+
+  .chapter-tabs--swipe .chapter-tab {
+    min-height: 44px;
+    padding: 0.55rem 0.9rem;
+  }
+
+  .ltv-chip,
+  .preset-btn,
+  .btn--sm {
+    min-height: 44px;
+  }
+
+  .signal-bar__select {
+    min-height: 36px;
+  }
+}
+
+/* 4. Native Zero-Library Data Visualizations (Monochrome + Semantic Signal) */
+.viz-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.viz-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.viz-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.viz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Appraisal-Gap Sensitivity Strip (4-Column Matrix) */
+.sens-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.sens-cell {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  color: var(--ink-primary);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  background: var(--bg-subtle);
+  display: grid;
+  gap: 0.22rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sens-cell:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-inset);
+}
+
+.sens-cell[aria-pressed='true'],
+.sens-cell[data-active='true'] {
+  border-color: var(--ink-primary);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--ink-primary);
+}
+
+.sens-cell__k,
+.sens-cell__head {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sens-cell__v,
+.sens-cell__cash {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.sens-cell[data-state='ok'] .sens-cell__v { color: var(--status-ok-fg); }
+.sens-cell[data-state='warn'] .sens-cell__v { color: var(--status-warn-fg); }
+.sens-cell[data-state='risk'] .sens-cell__v { color: var(--status-risk-fg); }
+
+.sens-cell__sub,
+.sens-cell__dsti {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.sens-cell__dsti[data-tone='ok'] { color: var(--status-ok-fg); }
+.sens-cell__dsti[data-tone='warn'] { color: var(--status-warn-fg); }
+.sens-cell__dsti[data-tone='risk'] { color: var(--status-risk-fg); }
+
+@media (max-width: 640px) {
+  .sens-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Readiness Lead-Time Gantt Breakdown */
+.gantt-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.gantt-row {
+  display: grid;
+  grid-template-columns: minmax(112px, 148px) minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+}
+
+.gantt-row__label {
+  color: var(--ink-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gantt-row__track,
+.gantt-track {
+  position: relative;
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.gantt-bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+
+.gantt-bar--base { background: var(--ink-muted); }
+.gantt-bar--ok,
+.gantt-bar[data-state='ok'] { background: var(--status-ok-fg); }
+.gantt-bar--warn,
+.gantt-bar[data-state='warn'] { background: var(--status-warn-fg); }
+.gantt-bar--risk,
+.gantt-bar[data-state='risk'] { background: var(--status-risk-fg); }
+
+.gantt-row__val {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .gantt-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 0.5rem;
+  }
+  .gantt-row__track,
+  .gantt-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+/* 5. Visa-First Runway Panel & Cross-Page Journey Next-Step Strip */
+.visa-banner {
+  border: 1px solid var(--status-info-border);
+  background: var(--status-info-bg);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.visa-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.visa-metric {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  display: grid;
+  gap: 0.18rem;
+}
+
+.visa-metric__k {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.visa-metric__v {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 720px) {
+  .visa-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.journey-strip {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+/* Status Dot Info Tone (No Green-Washing Info/Pending Signals) */
+.status-dot--info { color: var(--status-info-fg); }
+.status-dot--info::before { background: var(--status-info-fg); }
+
+
 
 
 

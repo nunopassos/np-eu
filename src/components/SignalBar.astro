@@ -19,6 +19,7 @@ function getVal(id: string, fallback: string): string {
 
 function getStatus(id: string, fallback: string): string {
   const s = byId.get(id)?.status ?? fallback;
+  if (s.includes('Promulgated')) return '1 Jan 2027';
   return s.includes('Pending') ? 'Pending' : s;
 }
 
@@ -264,36 +265,37 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
             role="list"
           >
             {preset.items.map((item) => (
-              <a
-                href={item.href}
-                class="signal-pill"
-                role="listitem"
-                aria-label={item.ariaLabel}
-              >
-                <span class="signal-pill__name">{item.label}</span>
-                <span class="signal-pill__val tabular">{item.value}</span>
-                <span class={`signal-pill__delta signal-pill__delta--${item.tone}`}>
-                  {item.dir === 'up' && (
-                    <svg class="signal-pill__arrow" viewBox="0 0 10 8" width="9" height="7" aria-hidden="true">
-                      <polygon points="5,0 10,8 0,8" fill="currentColor" />
-                    </svg>
-                  )}
-                  {item.dir === 'down' && (
-                    <svg class="signal-pill__arrow" viewBox="0 0 10 8" width="9" height="7" aria-hidden="true">
-                      <polygon points="0,0 10,0 5,8" fill="currentColor" />
-                    </svg>
-                  )}
-                  {item.dir === 'flat' && <span class="signal-pill__dot" aria-hidden="true" />}
-                  <span>{item.trend}</span>
-                </span>
-              </a>
+              <div role="listitem" style="display: contents;">
+                <a
+                  href={item.href}
+                  class="signal-pill"
+                  aria-label={item.ariaLabel}
+                >
+                  <span class="signal-pill__name">{item.label}</span>
+                  <span class="signal-pill__val tabular">{item.value}</span>
+                  <span class={`signal-pill__delta signal-pill__delta--${item.tone}`}>
+                    {item.dir === 'up' && (
+                      <svg class="signal-pill__arrow" viewBox="0 0 10 8" width="9" height="7" aria-hidden="true">
+                        <polygon points="5,0 10,8 0,8" fill="currentColor" />
+                      </svg>
+                    )}
+                    {item.dir === 'down' && (
+                      <svg class="signal-pill__arrow" viewBox="0 0 10 8" width="9" height="7" aria-hidden="true">
+                        <polygon points="0,0 10,0 5,8" fill="currentColor" />
+                      </svg>
+                    )}
+                    {item.dir === 'flat' && <span class="signal-pill__dot" aria-hidden="true" />}
+                    <span>{item.trend}</span>
+                  </span>
+                </a>
+              </div>
             ))}
           </div>
         ))
       }
     </div>
 
-    <div class="signal-bar__controls" aria-hidden="false">
+    <div class="signal-bar__controls">
       <button
         id="signal-prev"
         type="button"
@@ -323,6 +325,8 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
     const nextBtn = document.getElementById('signal-next');
     if (!select || tracks.length === 0) return;
 
+    const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function getActiveTrack() {
       return tracks.find((t) => !t.hidden) || tracks[0];
     }
@@ -350,13 +354,13 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         const track = getActiveTrack();
-        if (track) track.scrollBy({ left: -280, behavior: 'smooth' });
+        if (track) track.scrollBy({ left: -280, behavior: prefersReduced() ? 'auto' : 'smooth' });
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         const track = getActiveTrack();
-        if (track) track.scrollBy({ left: 280, behavior: 'smooth' });
+        if (track) track.scrollBy({ left: 280, behavior: prefersReduced() ? 'auto' : 'smooth' });
       });
     }
 

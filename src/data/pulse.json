@@ -1,7 +1,7 @@
 {
-  "snapshotDate": "2026-12-21",
+  "snapshotDate": "2026-12-25",
   "jurisdiction": "Portugal (Primary Hub) · European Union Context",
-  "summary": "Verified statutory, regulatory, and market indicators governing cross-border relocation, mortgage underwriting, Day-Zero NIF/banking onboarding, property taxes, and lifecycle ownership rules in Portugal as of 21 December 2026.",
+  "summary": "Verified statutory, regulatory, and market indicators governing cross-border relocation, mortgage underwriting, Day-Zero NIF/banking onboarding, property taxes, and lifecycle ownership rules in Portugal as of 25 December 2026.",
   "groups": [
     {
       "id": "rates-macro",
@@ -16,7 +16,7 @@
     {
       "id": "taxes-licensing",
       "title": "Property Taxes & Urban Licensing",
-      "description": "Active 2026 tax and licensing statutes alongside OE 2027 measures approved by Parliament and awaiting Presidential promulgation."
+      "description": "Active 2026 tax and licensing statutes alongside OE 2027 measures promulgated 23 Dec 2026 (in force 1 Jan 2027)."
     },
     {
       "id": "day-zero-mobility",
@@ -35,13 +35,13 @@
       "group": "rates-macro",
       "label": "ECB Deposit Facility Rate",
       "value": "2.75%",
-      "takeaway": "Hiked +25 bps on 17 Dec 2026 (effective 23 Dec); next decision on 4 Feb 2027.",
-      "detail": "The ECB Governing Council raised all three key interest rates by 25 bps on 17 December 2026 (third hike of 2026, +75 bps total) as energy-driven inflation kept projections above 2%. Next policy meeting: 3–4 February 2027.",
+      "takeaway": "In force since 23 Dec 2026 (+25 bps hike on 17 Dec); next decision on 4 Feb 2027.",
+      "detail": "The ECB Governing Council raised all three key interest rates by 25 bps on 17 December 2026 (effective 23 December 2026; third hike of 2026, +75 bps total) as energy-driven inflation kept projections above 2%. Next policy meeting: 3–4 February 2027.",
       "authority": "European Central Bank",
-      "citation": "ECB Monetary Policy Decisions (17 Dec 2026)",
+      "citation": "ECB Monetary Policy Decisions (17 Dec 2026, effective 23 Dec)",
       "category": "Regulator",
-      "status": "Effective 23 Dec 2026",
-      "verifiedDate": "2026-12-21",
+      "status": "In Force",
+      "verifiedDate": "2026-12-25",
       "highlightHome": true
     },
     {
@@ -132,14 +132,14 @@
       "id": "early-repayment",
       "group": "mortgage-macroprudential",
       "label": "Early Repayment Fee Caps",
-      "value": "0.5% Var. (2026) → 0% (OE 2027) · 2.0% Fixed",
-      "takeaway": "Variable-rate prepayment waiver is slated to return in 2027; fixed stays up to 2.0%.",
-      "detail": "The 2022–2025 variable-rate waiver expired at end-2025 (0.5% cap applied in 2026). OE 2027 reinstates 0% variable-rate early repayment for 2027 pending promulgation; fixed/mixed-fixed periods stay capped at 2.0% (+4% Stamp Duty on fees).",
+      "value": "0.5% Var. (2026) → 0% (2027) · 2.0% Fixed",
+      "takeaway": "0% variable-rate prepayment waiver promulgated in OE 2027 (in force 1 Jan 2027); fixed stays up to 2.0%.",
+      "detail": "The 2022–2025 variable-rate waiver expired at end-2025 (0.5% cap applied in 2026). OE 2027 (promulgated 23 Dec 2026, in force 1 Jan 2027) reinstates 0% variable-rate early repayment for 2027; fixed/mixed-fixed periods stay capped at 2.0% (+4% Stamp Duty on fees).",
       "authority": "Assembly of the Republic / DL 74-A/2017",
-      "citation": "DL 74-A/2017 Art. 23.º · OE 2027 Final Text",
+      "citation": "DL 74-A/2017 Art. 23.º · OE 2027 (Promulgated 23 Dec 2026)",
       "category": "Law",
-      "status": "Approved · Pending Promulgation",
-      "verifiedDate": "2026-12-21",
+      "status": "Promulgated · 1 Jan 2027",
+      "verifiedDate": "2026-12-25",
       "highlightHome": false
     },
     {
@@ -153,7 +153,7 @@
       "citation": "DL 97/2026 · CIMT Art. 17.º n.º 10–12 & Art. 36.º · Ofício-Circulado 40131/2026",
       "category": "Law",
       "status": "In Force",
-      "verifiedDate": "2026-12-21",
+      "verifiedDate": "2026-12-25",
       "highlightHome": true
     },
     {
@@ -161,13 +161,13 @@
       "group": "taxes-licensing",
       "label": "OE 2027 Resident IMT Brackets",
       "value": "+2.3% · HPP €108,792 · Jovem €338,141",
-      "takeaway": "Raises resident 2027 thresholds by 2.3% while keeping the 7.5% non-resident rule.",
-      "detail": "Final OE 2027 decree published in Diário da Assembleia da República on 11 Dec 2026 and sent to the President for promulgation; applies to deeds from 1 Jan 2027 once published in Diário da República.",
-      "authority": "Assembly of the Republic",
-      "citation": "OE 2027 Art. 65.º (Final Text 11 Dec 2026)",
+      "takeaway": "Promulgated 23 Dec 2026 (in force 1 Jan 2027); keeps the 7.5% non-resident rule.",
+      "detail": "OE 2027 was promulgated by the President of the Republic on 23 Dec 2026 and enters force on 1 Jan 2027 (note: 3 separate norms—including the 2nd-home mais-valias exemption—were referred to the Constitutional Court for successive review, without delaying the IMT brackets).",
+      "authority": "Assembly of the Republic / Presidência",
+      "citation": "OE 2027 Art. 65.º (Promulgated 23 Dec 2026)",
       "category": "Law",
-      "status": "Approved · Pending Promulgation",
-      "verifiedDate": "2026-12-21",
+      "status": "Promulgated · 1 Jan 2027",
+      "verifiedDate": "2026-12-25",
       "highlightHome": false
     },
     {
@@ -181,7 +181,7 @@
       "citation": "CIS Verbas 1.1 & 17.1 · Art. 7.º-A (DL 48-A/2024)",
       "category": "Law",
       "status": "In Force",
-      "verifiedDate": "2026-12-21",
+      "verifiedDate": "2026-12-25",
       "highlightHome": false
     },
     {
@@ -195,7 +195,7 @@
       "citation": "DL 10/2024 & DL 108/2026 (effective 1 Oct 2026 via DL 155-B/2026)",
       "category": "Law",
       "status": "In Force",
-      "verifiedDate": "2026-12-21",
+      "verifiedDate": "2026-12-25",
       "highlightHome": false
     },
     {
@@ -203,13 +203,13 @@
       "group": "taxes-licensing",
       "label": "AIMI Wealth Tax & Rental IRS",
       "value": "€600k Indiv. (0.4% Co.) · 25% Rental",
-      "takeaway": "AIMI and 25% rental IRS are in force; OE 2027 moves to revoke the 10% moderate-rent concession.",
-      "detail": "Individuals get a €600k VPT AIMI allowance (€1.2M joint couples); companies pay 0.4% from €0. Standard residential rental IRS is 25% (15%/10%/5% on 5+/10+/20+y leases); OE 2027 revokes DL 97/2026's 10% moderate-rent rate from 2027 pending promulgation.",
+      "takeaway": "AIMI and 25% rental IRS are in force; OE 2027 revokes the 10% moderate-rent rate from 1 Jan 2027.",
+      "detail": "Individuals get a €600k VPT AIMI allowance (€1.2M joint couples); companies pay 0.4% from €0. Standard residential rental IRS is 25% (15%/10%/5% on 5+/10+/20+y leases); OE 2027 (promulgated 23 Dec 2026) revokes DL 97/2026's 10% moderate-rent rate for new contracts from 1 Jan 2027.",
       "authority": "Autoridade Tributária / Assembly",
-      "citation": "CIMI Art. 135.º-A+ · CIRS Art. 72.º · OE 2027",
+      "citation": "CIMI Art. 135.º-A+ · CIRS Art. 72.º · OE 2027 (Promulgated 23 Dec 2026)",
       "category": "Law",
-      "status": "In Force (OE 2027 Pending on 10%)",
-      "verifiedDate": "2026-12-21",
+      "status": "In Force",
+      "verifiedDate": "2026-12-25",
       "highlightHome": false
     },
     {
@@ -351,16 +351,16 @@
       "summary": "Entered into force on 1 Oct 2026 (postponed from 3 Aug via DL 155-B/2026): closing deeds must record urban-title status, though notaries still do not verify physical legality."
     },
     {
-      "date": "2026-12-15",
-      "status": "Pending Promulgation",
-      "title": "OE 2027 IMT Bracket Indexation (+2.3%) Awaiting Promulgation",
-      "summary": "Parliament approved 2027 IMT bracket updates (+2.3%), IMT Jovem ceilings, and 0% variable early-repayment waiver; modeled separately in the Planner until Presidential promulgation."
-    },
-    {
       "date": "2026-12-18",
       "status": "Upcoming",
       "title": "DL 234/2026 — Implementing Nationality Regulation (Effective 1 Jan 2027)",
       "summary": "Published 18 Dec 2026 to operationalize Lei Orgânica n.º 1/2026 (7-year EU/CPLP and 10-year general naturalization residence periods) from 1 Jan 2027."
+    },
+    {
+      "date": "2026-12-23",
+      "status": "Promulgated · 1 Jan 2027",
+      "title": "OE 2027 Promulgated (IMT +2.3%, 0% Var. Prepayment · In Force 1 Jan 2027)",
+      "summary": "President António José Seguro promulgated OE 2027 on 23 Dec 2026 for 1 Jan 2027 entry into force, while referring the 2nd-home mais-valias exemption to the Constitutional Court for successive review."
     },
     {
       "date": "2027-07-10",

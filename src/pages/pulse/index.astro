@@ -7,9 +7,12 @@ const grouped = pulseData.groups.map((group) => ({
   items: pulseData.items.filter((item) => item.group === group.id),
 }));
 
-type DotTone = 'ok' | 'warn' | 'risk' | 'neutral';
+type DotTone = 'ok' | 'warn' | 'risk' | 'info' | 'neutral';
 
 function getTone(status: string): DotTone {
+  if (status.includes('Promulgated')) {
+    return 'info';
+  }
   if (status.includes('Pending') || status.includes('Proposed') || status.includes('Upcoming') || status.includes('Deferred')) {
     return 'warn';
   }
@@ -18,6 +21,25 @@ function getTone(status: string): DotTone {
   }
   return 'neutral';
 }
+
+const rateStackBars = [
+  { label: 'ECB Deposit Facility (In Force)', value: 2.75, text: '2.75%', fill: 'var(--ink-secondary)' },
+  { label: 'Euribor 3M Fixing (18 Dec)', value: 2.931, text: '2.931%', fill: 'var(--ink-secondary)' },
+  { label: 'Euribor 6M Fixing (PT Anchor)', value: 3.171, text: '3.171%', fill: 'var(--accent)' },
+  { label: 'Euribor 12M Fixing (18 Dec)', value: 3.348, text: '3.348%', fill: 'var(--ink-secondary)' },
+  { label: 'Euribor 6M + Typical 0.85% Spread', value: 4.021, text: '4.02%', fill: 'var(--status-ok-fg)' },
+  { label: 'BdP Rec. 1/2026 Stress (+1.50 pp)', value: 5.521, text: '5.52%', fill: 'var(--status-warn-fg)' },
+];
+
+const horizonNodes = [
+  { label: 'DL 97/2026', sub: 'May 2026', x: 56, tone: 'ok' },
+  { label: 'BdP 1/2026', sub: 'Aug 2026', x: 146, tone: 'ok' },
+  { label: 'Circ. 40131', sub: 'Sep 2026', x: 236, tone: 'ok' },
+  { label: 'DL 108/2026', sub: 'Oct 2026', x: 326, tone: 'ok' },
+  { label: 'OE 2027 + DL 234', sub: '1 Jan 2027', x: 472, tone: 'info' },
+  { label: 'EU AMLR', sub: 'Jul 2027', x: 604, tone: 'warn' },
+  { label: 'EU AI Act', sub: 'Dec 2027', x: 724, tone: 'warn' },
+];
 ---
 
 <BaseLayout
@@ -73,7 +95,8 @@ function getTone(status: string): DotTone {
           />
           <div class="pulse-toolbar__legend" aria-label="Status key">
             <span class="status-dot status-dot--ok">Active</span>
-            <span class="status-dot status-dot--warn">Pending</span>
+            <span class="status-dot status-dot--info">Promulgated</span>
+            <span class="status-dot status-dot--warn">Upcoming</span>
           </div>
         </div>
       </div>
@@ -95,6 +118,74 @@ function getTone(status: string): DotTone {
                 <h2 id={`heading-${section.id}`} style="font-size: 1.5rem;">{section.title}</h2>
                 <p style="font-size: 0.91rem;">{section.description}</p>
               </div>
+
+              {
+                section.id === 'rates-macro' && (
+                  <div class="viz-card">
+                    <div class="viz-card__head">
+                      <span class="eyebrow">Eurozone Rate-to-Underwriting Stack (Dec 2026)</span>
+                      <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
+                        Illustrative transmission from ECB DFR to BdP stress rate
+                      </span>
+                    </div>
+                    <svg
+                      viewBox="0 0 720 196"
+                      width="100%"
+                      role="img"
+                      aria-label="Horizontal bar chart comparing ECB Deposit Facility 2.75 percent, Euribor 3M 2.931 percent, 6M 3.171 percent, 12M 3.348 percent, illustrative 4.02 percent spread rate, and 5.52 percent Banco de Portugal stress rate"
+                      style="display: block; height: auto;"
+                    >
+                      {rateStackBars.map((bar, idx) => {
+                        const y = 10 + idx * 30;
+                        const maxVal = 6.2;
+                        const barX = 246;
+                        const maxBarW = 408;
+                        const w = Math.max(8, (bar.value / maxVal) * maxBarW);
+                        return (
+                          <g>
+                            <text
+                              x="0"
+                              y={y + 15}
+                              font-family="Inter, sans-serif"
+                              font-size="11.5"
+                              font-weight={idx === 2 || idx === 5 ? '600' : '400'}
+                              fill="var(--ink-primary)"
+                            >
+                              {bar.label}
+                            </text>
+                            <rect
+                              x={barX}
+                              y={y + 3}
+                              width={maxBarW}
+                              height="16"
+                              rx="4"
+                              fill="var(--bg-subtle)"
+                            />
+                            <rect
+                              x={barX}
+                              y={y + 3}
+                              width={w.toFixed(1)}
+                              height="16"
+                              rx="4"
+                              fill={bar.fill}
+                            />
+                            <text
+                              x={barX + w + 8}
+                              y={y + 15}
+                              font-family="JetBrains Mono, monospace"
+                              font-size="11"
+                              font-weight="600"
+                              fill="var(--ink-primary)"
+                            >
+                              {bar.text}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  </div>
+                )
+              }
 
               <div class="pulse-list">
                 {section.items.map((item) => {
@@ -136,6 +227,66 @@ function getTone(status: string): DotTone {
           <h2 id="heading-changelog" style="font-size: 1.5rem;">Statutory Changelog &amp; Upcoming Effective Dates</h2>
         </div>
 
+        <!-- DATA VIZ #4: 2026-2027 STATUTORY HORIZON TIMELINE SVG -->
+        <div class="viz-card">
+          <div class="viz-card__head">
+            <span class="eyebrow">2026–2027 Statutory Horizon</span>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">Active 2026 Laws vs. 2027 Effective Dates</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <svg
+              viewBox="0 0 780 112"
+              width="780"
+              height="112"
+              role="img"
+              aria-label="Timeline of 2026 active Portuguese laws on the left of Today Dec 2026, and 2027 milestones OE 2027, DL 234/2026, EU AMLR, and EU AI Act on the right"
+              style="width: 100%; min-width: 640px; height: auto; display: block;"
+            >
+              <line x1="24" y1="56" x2="756" y2="56" stroke="var(--border-strong)" stroke-width="2" />
+              <!-- Today Hairline -->
+              <line x1="404" y1="16" x2="404" y2="96" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <rect x="352" y="2" width="104" height="18" rx="9" fill="var(--status-info-bg)" stroke="var(--status-info-border)" />
+              <text x="404" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="var(--status-info-fg)">
+                TODAY · DEC 2026
+              </text>
+              {horizonNodes.map((n) => {
+                const fill =
+                  n.tone === 'ok'
+                    ? 'var(--status-ok-fg)'
+                    : n.tone === 'info'
+                      ? 'var(--status-info-fg)'
+                      : 'var(--status-warn-fg)';
+                return (
+                  <g>
+                    <circle cx={n.x} cy="56" r="6" fill="var(--bg-surface)" stroke={fill} stroke-width="2.5" />
+                    <text
+                      x={n.x}
+                      y="38"
+                      text-anchor="middle"
+                      font-family="Inter, sans-serif"
+                      font-size="10.5"
+                      font-weight="600"
+                      fill="var(--ink-primary)"
+                    >
+                      {n.label}
+                    </text>
+                    <text
+                      x={n.x}
+                      y="78"
+                      text-anchor="middle"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="9.5"
+                      fill="var(--ink-muted)"
+                    >
+                      {n.sub}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </div>
+
         <div class="changelog-list" style="box-shadow: none; border-radius: 0; border-left: none; border-right: none; background: transparent;">
           {
             pulseData.changelog.map((entry) => {
@@ -156,6 +307,19 @@ function getTone(status: string): DotTone {
           }
         </div>
       </section>
+
+      <aside class="journey-strip" aria-label="Apply these benchmarks">
+        <div>
+          <span class="eyebrow" style="color: var(--accent);">Put These Figures to Work</span>
+          <p style="font-size: 0.88rem; margin-top: 0.25rem;">
+            Test how 2026/2027 IMT brackets, Euribor rates, and the 45% BdP stress ceiling affect your exact budget.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a href="/planner/" class="btn btn--primary btn--sm">Open Interactive Planner &rarr;</a>
+          <a href="/framework/" class="btn btn--secondary btn--sm">Execution Framework &rarr;</a>
+        </div>
+      </aside>
     </div>
   </section>
 

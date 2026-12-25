@@ -58,6 +58,15 @@ const personSchema = {
           </div>
           <ul class="hero-latest__list">
             <li>
+              <a href="/pulse/#heading-taxes-licensing" class="latest-row">
+                <span class="latest-row__date">23 Dec</span>
+                <span class="latest-row__title">
+                  OE 2027 (+2.3% IMT brackets) promulgated
+                  <span class="latest-row__sub">Enters force 1 Jan 2027 · Constitutional review on 2nd-home gains</span>
+                </span>
+              </a>
+            </li>
+            <li>
               <a href="/pulse/#heading-rates-macro" class="latest-row">
                 <span class="latest-row__date">18 Dec</span>
                 <span class="latest-row__title">
@@ -70,17 +79,8 @@ const personSchema = {
               <a href="/pulse/#heading-rates-macro" class="latest-row">
                 <span class="latest-row__date">17 Dec</span>
                 <span class="latest-row__title">
-                  ECB raises Deposit Facility Rate +25 bps to 2.75%
+                  ECB Deposit Facility Rate at 2.75% (In Force)
                   <span class="latest-row__sub">Effective 23 Dec · third hike of 2026 (+75 bps)</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href="/pulse/#heading-taxes-licensing" class="latest-row">
-                <span class="latest-row__date">15 Dec</span>
-                <span class="latest-row__title">
-                  OE 2027 (+2.3% IMT brackets) delivered to Belém
-                  <span class="latest-row__sub">Awaiting Presidential decision before Christmas</span>
                 </span>
               </a>
             </li>
@@ -444,14 +444,23 @@ const personSchema = {
           }),
         );
 
-        const ltv = mode === 'cash' || mode === 'visa' ? '0' : '70';
-        const fin = mode === 'cash' || mode === 'visa' ? 'cash-buyer' : 'online-sim-only';
         const corridor = origin === 'eu' ? 'eu-eea' : 'uk-us-other';
-        const hash = timeline === 'urgent' ? '#readiness' : '#cash';
-        ctaEl.setAttribute(
-          'href',
-          `/planner/?profile=${encodeURIComponent(tax)}&ltv=${ltv}&corridor=${corridor}&fin=${fin}${hash}`,
-        );
+        if (mode === 'visa') {
+          ctaEl.setAttribute(
+            'href',
+            `/planner/?mode=visa&profile=${encodeURIComponent(tax)}&corridor=${corridor}&fin=cash-buyer#readiness`,
+          );
+          ctaEl.innerHTML = 'Open Visa-First Runway &amp; Readiness &rarr;';
+        } else {
+          const ltv = mode === 'cash' ? '0' : '70';
+          const fin = mode === 'cash' ? 'cash-buyer' : 'online-sim-only';
+          const hash = timeline === 'urgent' ? '#readiness' : '#cash';
+          ctaEl.setAttribute(
+            'href',
+            `/planner/?profile=${encodeURIComponent(tax)}&ltv=${ltv}&corridor=${corridor}&fin=${fin}${hash}`,
+          );
+          ctaEl.innerHTML = 'Open Pre-Filled Planner &rarr;';
+        }
       }
 
       renderRoute();

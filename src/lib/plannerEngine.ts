@@ -419,6 +419,8 @@ export interface ReadinessBlocker {
   gate: string;
   issue: string;
   action: string;
+  briefingHref?: string;
+  briefingLabel?: string;
 }
 
 export type GateState = 'ok' | 'warn' | 'risk';
@@ -435,13 +437,27 @@ export interface ReadinessResult {
     g3: GateState;
     g4: GateState;
   };
+  gateWeeks: {
+    base: [number, number];
+    g1: [number, number];
+    g2: [number, number];
+    g3: [number, number];
+    g4: [number, number];
+  };
   blockers: ReadinessBlocker[];
 }
 
 export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
   const blockers: ReadinessBlocker[] = [];
-  let minWeeks = 4;
-  let maxWeeks = 6;
+  const baseWeeks: [number, number] = [4, 6];
+  let g1Min = 0;
+  let g1Max = 0;
+  let g2Min = 0;
+  let g2Max = 0;
+  let g3Min = 0;
+  let g3Max = 0;
+  let g4Min = 0;
+  let g4Max = 0;
   let riskCount = 0;
   let warnCount = 0;
 
@@ -452,8 +468,8 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
   // Gate 01: Financing Readiness
   let g1: GateState = 'ok';
   if (unbackedFinancing) {
-    minWeeks += 3;
-    maxWeeks += 6;
+    g1Min += 3;
+    g1Max += 6;
     if (input.cpcvStatus === 'draft-no-financing-clause' || input.cpcvStatus === 'already-signed') {
       g1 = 'risk';
       riskCount++;
@@ -464,6 +480,8 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
           'Online rate simulations carry zero underwriting commitment while you are at or near binding sinal risk.',
         action:
           'Pause unconditional CPCV execution immediately until a bank completes full underwritten pre-approval and property valuation risk is scoped.',
+        briefingHref: '/briefings/02-pre-approval-vs-binding-fine/',
+        briefingLabel: 'Briefing 02 · Pre-Approval vs. FINE',
       });
     } else {
       g1 = 'warn';
@@ -474,19 +492,23 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
         issue: 'Relying on generic online calculators rather than bank credit-desk underwriting.',
         action:
           'Submit a clean cross-border KYC & income dossier for underwritten pre-approval before signing any non-refundable deposit.',
+        briefingHref: '/briefings/02-pre-approval-vs-binding-fine/',
+        briefingLabel: 'Briefing 02 · Pre-Approval vs. FINE',
       });
     }
   } else if (input.financingStage === 'underwritten-pre-approval') {
     g1 = 'warn';
     warnCount++;
-    minWeeks += 2;
-    maxWeeks += 4;
+    g1Min += 2;
+    g1Max += 4;
     blockers.push({
       severity: 'warn',
       gate: 'Gate 01 · Valuation & Binding Approval FINE Pending',
       issue: 'Pre-approval covers borrower risk, but NOT bank property appraisal, urban licensing, or 7-day FINE reflection.',
       action:
         'Include an explicit financing + bank valuation + licensing resolutive clause in the CPCV and factor 7-day statutory FINE reflection (DL 74-A/2017 Art. 13.º).',
+      briefingHref: '/briefings/02-pre-approval-vs-binding-fine/',
+      briefingLabel: 'Briefing 02 · Pre-Approval vs. FINE',
     });
   }
 
@@ -495,26 +517,30 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
   if (input.nifStatus === 'none') {
     g2 = 'risk';
     warnCount++;
-    minWeeks += 1;
-    maxWeeks += 2;
+    g2Min += 1;
+    g2Max += 2;
     blockers.push({
       severity: 'warn',
       gate: 'Gate 02 · Day-Zero Tax ID (NIF)',
       issue: 'No Portuguese NIF issued for all buyers / spouses / guarantors yet.',
       action:
         'Obtain NIFs upfront via a Portuguese lawyer (Advogado), licensed conveyancing practitioner (Solicitador), or Finanças counter before bank onboarding or CPCV.',
+      briefingHref: '/briefings/01-day-zero-nif-and-portuguese-bank-account/',
+      briefingLabel: 'Briefing 01 · Day-Zero NIF & Banking',
     });
   } else if (input.nifStatus === 'nif-only') {
     g2 = 'warn';
     warnCount++;
-    minWeeks += 1;
-    maxWeeks += 1;
+    g2Min += 1;
+    g2Max += 1;
     blockers.push({
       severity: 'warn',
       gate: 'Gate 02 · Portal das Finanças Access',
       issue: 'NIF exists without active Portal das Finanças senha or confirmed electronic notifications.',
       action:
         'Confirm Portal access & morada fiscal before closing so IMT/Stamp Duty DUCs can be pulled without postal delays.',
+      briefingHref: '/briefings/01-day-zero-nif-and-portuguese-bank-account/',
+      briefingLabel: 'Briefing 01 · Day-Zero NIF & Banking',
     });
   }
 
@@ -522,8 +548,8 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
     g2 = 'risk';
     if (isCash) {
       warnCount++;
-      minWeeks += 2;
-      maxWeeks += 4;
+      g2Min += 2;
+      g2Max += 4;
       blockers.push({
         severity: 'warn',
         gate: 'Gate 02 · Portuguese Settlement Account',
@@ -533,24 +559,28 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
             : 'No Portuguese bank account or scheduled branch onboarding.',
         action:
           'Arrange an in-person branch appointment (or lawyer-assisted onboarding where accepted) and allow 1–4 weeks for central AML clearance.',
+        briefingHref: '/briefings/01-day-zero-nif-and-portuguese-bank-account/',
+        briefingLabel: 'Briefing 01 · Day-Zero NIF & Banking',
       });
     } else {
       warnCount++;
-      minWeeks += 2;
-      maxWeeks += 5;
+      g2Min += 2;
+      g2Max += 5;
       blockers.push({
         severity: 'warn',
         gate: 'Gate 02 · Lender-Aligned Banking',
         issue: 'Portuguese lending bank onboarding not yet sequenced with mortgage pre-underwriting.',
         action:
           'Avoid opening an unrelated PT bank account early; shortlist lending banks first, then book an in-person branch visit at your chosen lender(s).',
+        briefingHref: '/briefings/01-day-zero-nif-and-portuguese-bank-account/',
+        briefingLabel: 'Briefing 01 · Day-Zero NIF & Banking',
       });
     }
   } else if (input.bankStatus === 'non-lender-pt-bank') {
     if (g2 === 'ok') g2 = 'warn';
     warnCount++;
-    minWeeks += 1;
-    maxWeeks += isCash ? 2 : 3;
+    g2Min += 1;
+    g2Max += isCash ? 2 : 3;
     blockers.push({
       severity: 'warn',
       gate: isCash ? 'Gate 02 · Large-Wire & AML Limits' : 'Gate 02 · Double-KYC Friction',
@@ -560,6 +590,8 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
       action: isCash
         ? 'Pre-notify your branch with source-of-funds evidence and confirm cheque bancário issuance lead times before deed.'
         : 'Budget time for secondary onboarding because the chosen mortgage lender will almost always mandate its own current account and direct debit.',
+      briefingHref: '/briefings/01-day-zero-nif-and-portuguese-bank-account/',
+      briefingLabel: 'Briefing 01 · Day-Zero NIF & Banking',
     });
   } else if (input.bankStatus === 'lender-branch-planned') {
     if (g2 === 'ok') g2 = 'warn';
@@ -570,8 +602,8 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
   if (input.paperworkStatus === 'not-started') {
     g3 = 'risk';
     riskCount++;
-    minWeeks += input.originCorridor === 'eu-eea' ? 2 : 4;
-    maxWeeks += input.originCorridor === 'eu-eea' ? 4 : 8;
+    g3Min += input.originCorridor === 'eu-eea' ? 2 : 4;
+    g3Max += input.originCorridor === 'eu-eea' ? 4 : 8;
     blockers.push({
       severity: 'risk',
       gate: 'Gate 03 · Dual-Jurisdiction KYC & Income Dossier',
@@ -580,18 +612,22 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
         input.originCorridor === 'eu-eea'
           ? 'Assemble multi-year tax returns, payslips, bank statements, and civil docs (EU Reg. 2016/1191 reduces apostille need on core civil acts).'
           : 'Assemble foreign tax returns, CPA/employer letters, 6-month source-of-funds trail, and budget Hague Apostilles from the origin country before Portuguese certified translation.',
+      briefingHref: '/briefings/03-dual-jurisdiction-paperwork-apostille-translations/',
+      briefingLabel: 'Briefing 03 · Apostille & Translations',
     });
   } else if (input.paperworkStatus === 'origin-gathered') {
     g3 = 'warn';
     warnCount++;
-    minWeeks += input.originCorridor === 'eu-eea' ? 1 : 2;
-    maxWeeks += input.originCorridor === 'eu-eea' ? 2 : 5;
+    g3Min += input.originCorridor === 'eu-eea' ? 1 : 2;
+    g3Max += input.originCorridor === 'eu-eea' ? 2 : 5;
     blockers.push({
       severity: 'warn',
       gate: 'Gate 03 · Legalization & Certified Translation',
       issue: 'Origin documents gathered, but origin-country Apostilles and Portuguese traduções certificadas are pending.',
       action:
         'Sequence origin Hague Apostille BEFORE Portuguese lawyer/notary translation certification; check bank validity windows (typically ≤ 60–90 days for income statements).',
+      briefingHref: '/briefings/03-dual-jurisdiction-paperwork-apostille-translations/',
+      briefingLabel: 'Briefing 03 · Apostille & Translations',
     });
   }
 
@@ -600,26 +636,30 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
   if (input.urbanLicensingCheck === 'unverified') {
     g4 = 'risk';
     riskCount++;
-    minWeeks += 2;
-    maxWeeks += 4;
+    g4Min += 2;
+    g4Max += 4;
     blockers.push({
       severity: 'risk',
       gate: 'Gate 04 · Post-Simplex Licensing Audit (DL 108/2026)',
       issue: 'Caderneta Predial, Registo Predial, and municipal título urbanístico alignment unverified.',
       action:
         'Have an independent Portuguese lawyer verify area alignment and valid licensing before CPCV; post-Simplex deeds only record status disclosure without guaranteeing legality.',
+      briefingHref: '/briefings/05-post-simplex-licensing-and-escrow-reality/',
+      briefingLabel: 'Briefing 05 · Licensing & Escrow',
     });
   } else if (input.urbanLicensingCheck === 'pending-review') {
     g4 = 'warn';
     warnCount++;
-    minWeeks += 1;
-    maxWeeks += 2;
+    g4Min += 1;
+    g4Max += 2;
     blockers.push({
       severity: 'warn',
       gate: 'Gate 04 · Legal Due Diligence In Progress',
       issue: 'Independent lawyer review of Registo Predial, caderneta, and urban title is still open.',
       action:
         'Hold CPCV signature or keep deposit held strictly under written legal clearance.',
+      briefingHref: '/briefings/05-post-simplex-licensing-and-escrow-reality/',
+      briefingLabel: 'Briefing 05 · Licensing & Escrow',
     });
   }
 
@@ -633,6 +673,8 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
         issue: 'A standard Portuguese CPCV without a financing/valuation/licensing resolutive clause puts 10%–20% sinal at forfeiture risk (Art. 442.º CC).',
         action:
           'Have your lawyer draft a conditional CPCV tying refund of sinal to objective bank valuation, Approval FINE issuance, and licensing clearance deadlines.',
+        briefingHref: '/briefings/05-post-simplex-licensing-and-escrow-reality/',
+        briefingLabel: 'Briefing 05 · Licensing & Escrow',
       });
     } else if (input.urbanLicensingCheck !== 'verified-aligned') {
       if (g4 === 'ok') g4 = 'warn';
@@ -643,6 +685,8 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
         issue: 'Cash buyers do not need a mortgage clause, but signing without verified licensing leaves your deposit exposed if defects surface.',
         action:
           'Complete lawyer title & municipal licensing checks before signing, or include an explicit licensing-clearance condition.',
+        briefingHref: '/briefings/05-post-simplex-licensing-and-escrow-reality/',
+        briefingLabel: 'Briefing 05 · Licensing & Escrow',
       });
     }
   } else if (input.cpcvStatus === 'already-signed') {
@@ -655,6 +699,8 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
         issue: 'CPCV already signed without formal underwriting in place.',
         action:
           'Treat this as an urgent underwriting sprint: freeze non-essential credit lines (CRC cleanup), expedite certified translations, and verify appraisal & FINE timing immediately.',
+        briefingHref: '/briefings/02-pre-approval-vs-binding-fine/',
+        briefingLabel: 'Briefing 02 · Pre-Approval vs. FINE',
       });
     } else if (input.financingStage === 'underwritten-pre-approval' || input.urbanLicensingCheck !== 'verified-aligned') {
       if (g4 === 'ok') g4 = 'warn';
@@ -669,8 +715,13 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
       issue: 'Day-Zero rails, legalized paperwork, legal/urban due diligence, and financing/deed safeguards are aligned.',
       action:
         'Verify DUC IMT/Stamp Duty payment timing (30-day DUC window under DL 97/2026; proof required before deed), SEPA VoP / SPIN payee match, and 7-day FINE reflection completion prior to deed.',
+      briefingHref: '/briefings/04-non-resident-imt-and-real-cash-to-close/',
+      briefingLabel: 'Briefing 04 · Cash-to-Close & IMT',
     });
   }
+
+  const minWeeks = baseWeeks[0] + g1Min + g2Min + g3Min + g4Min;
+  const maxWeeks = baseWeeks[1] + g1Max + g2Max + g3Max + g4Max;
 
   let verdict: ReadinessResult['verdict'] = 'Ready to Sequence Deed / CPCV';
   let verdictLevel: GateState = 'ok';
@@ -692,6 +743,13 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
     maxWeeksToDeed: maxWeeks,
     readyScorePct,
     gateStates: { g1, g2, g3, g4 },
+    gateWeeks: {
+      base: baseWeeks,
+      g1: [g1Min, g1Max],
+      g2: [g2Min, g2Max],
+      g3: [g3Min, g3Max],
+      g4: [g4Min, g4Max],
+    },
     blockers,
   };
 }

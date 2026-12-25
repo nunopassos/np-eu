@@ -55,7 +55,7 @@ export const siteConfig: SiteConfig = {
     scope: 'Portugal & European Union',
     locale: 'en',
   },
-  dataSnapshotDate: '2026-12-21',
+  dataSnapshotDate: '2026-12-25',
   contact: {
     email: 'contact@nunopassos.eu',
     bookingUrl: '',

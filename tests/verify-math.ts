@@ -242,4 +242,21 @@ const cashNoFinClause = evaluateReadiness({
 });
 assert.equal(cashNoFinClause.verdictLevel, 'ok', 'Cash buyer with verified licensing should not get a financing-clause blocker');
 
+// 6. Verify gateWeeks sums match min/max lead time and blockers carry briefing links
+const gw = riskyCase.gateWeeks;
+assert.equal(
+  gw.base[0] + gw.g1[0] + gw.g2[0] + gw.g3[0] + gw.g4[0],
+  riskyCase.minWeeksToDeed,
+  'gateWeeks min sum equals minWeeksToDeed',
+);
+assert.equal(
+  gw.base[1] + gw.g1[1] + gw.g2[1] + gw.g3[1] + gw.g4[1],
+  riskyCase.maxWeeksToDeed,
+  'gateWeeks max sum equals maxWeeksToDeed',
+);
+assert.ok(
+  riskyCase.blockers.every((b) => typeof b.briefingHref === 'string' && b.briefingHref.startsWith('/briefings/')),
+  'Every readiness blocker includes a deep-link briefingHref',
+);
+
 console.log('All deterministic tax, BdP stress-test, and readiness assertions passed.');

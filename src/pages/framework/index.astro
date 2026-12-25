@@ -26,6 +26,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <strong style="font-size: 0.86rem;">Cross-Border Critical-Path Swimlane <span style="font-weight: 400; color: var(--ink-muted);">· Click any stage to jump</span></strong>
           <div style="display: flex; flex-wrap: wrap; gap: 0.9rem;">
             <span class="status-dot">Origin Track</span>
+            <span class="status-dot status-dot--info">Legalization</span>
             <span class="status-dot status-dot--warn">Deposit Gate (CPCV)</span>
             <span class="status-dot status-dot--ok">Closing Deed</span>
           </div>
@@ -36,7 +37,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             viewBox="0 -14 920 226"
             width="920"
             height="210"
-            role="img"
+            role="group"
             aria-label="Dual-track cross-border timeline showing Origin Country and Portugal tasks converging at the Deposit Risk Gate (CPCV) and Closing Deed"
             style="width: 100%; min-width: 720px; height: auto;"
           >
@@ -322,6 +323,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             </table>
           </div>
 
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+            <a href="/briefings/02-pre-approval-vs-binding-fine/" style="font-size: 0.87rem; font-weight: 500;">
+              Read Briefing 02 (Pre-Approval vs. Binding Approval FINE) &rarr;
+            </a>
+            <a href="/planner/#readiness" style="font-size: 0.85rem; color: var(--ink-muted);">
+              Test your financing stage in Gate 01 &rarr;
+            </a>
+          </div>
+
           <details class="disclosure">
             <summary>Five Things Pre-Approval Never Guarantees + Credit-Score Myth</summary>
             <div class="disclosure__body">
@@ -331,9 +341,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 Registry (<em>CRC</em>), or (5) fast life-insurance medical underwriting. Note Portugal has <strong>no
                 US-style hard-inquiry score penalty</strong> for comparing lenders in parallel.
               </p>
-              <a href="/briefings/02-pre-approval-vs-binding-fine/" style="font-size: 0.86rem;">
-                Read Briefing 02 (Pre-Approval vs. Binding Loan Offer) &rarr;
-              </a>
             </div>
           </details>
         </section>
@@ -528,6 +535,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 Read Briefing 06 (Lifecycle Tax &amp; Succession) &rarr;
               </a>
             </article>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.25rem;">
+            <a href="/briefings/04-non-resident-imt-and-real-cash-to-close/" style="font-size: 0.87rem; font-weight: 500;">
+              Read Briefing 04 (7.5% Non-Resident IMT &amp; Real Cash-to-Close) &rarr;
+            </a>
+            <a href="/planner/#cash" style="font-size: 0.85rem; color: var(--ink-muted);">
+              Model your Cash-to-Close &rarr;
+            </a>
           </div>
         </section>
 
@@ -776,6 +792,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               </tbody>
             </table>
           </div>
+
+          <aside class="journey-strip" aria-label="Next execution steps" style="margin-top: 0.75rem;">
+            <div>
+              <span class="eyebrow" style="color: var(--accent);">Ready to Apply the Sequence?</span>
+              <p style="font-size: 0.88rem; margin-top: 0.25rem;">
+                Run your exact 2026/2027 cash-to-close numbers or check your 4-gate pre-deposit readiness privately in your browser.
+              </p>
+            </div>
+            <div class="btn-row">
+              <a href="/planner/" class="btn btn--primary btn--sm">Open Interactive Planner &rarr;</a>
+              <a href="/contact/" class="btn btn--secondary btn--sm">Share Your Situation &rarr;</a>
+            </div>
+          </aside>
         </section>
       </div>
     </div>
@@ -785,6 +814,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     (function () {
       const tabs = document.querySelectorAll('.chapter-tab');
       const panels = document.querySelectorAll('.chapter-panel');
+      const chapterDefaultHash = {
+        '1': '#stage-zero',
+        '2': '#ladder',
+        '3': '#lifecycle',
+        '4': '#eu-vs-pt',
+      };
       const hashToChapter = {
         '#stage-zero': '1',
         '#paperwork': '1',
@@ -798,7 +833,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         '#glossary': '4',
       };
 
-      function activate(chapter, scrollTarget) {
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function activate(chapter, scrollTarget, syncHash) {
         tabs.forEach((t) => {
           const active = t.getAttribute('data-chapter') === chapter;
           t.setAttribute('aria-selected', String(active));
@@ -807,9 +845,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         panels.forEach((p) => {
           p.hidden = p.id !== `fpanel-${chapter}`;
         });
+        if (syncHash && chapterDefaultHash[chapter]) {
+          history.replaceState(null, '', chapterDefaultHash[chapter]);
+        }
         if (scrollTarget) {
           const el = document.querySelector(scrollTarget);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
         }
       }
 
@@ -818,7 +859,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         t.tabIndex = idx === 0 ? 0 : -1;
         t.addEventListener('click', () => {
           const ch = t.getAttribute('data-chapter');
-          if (ch) activate(ch);
+          if (ch) activate(ch, null, true);
         });
         t.addEventListener('keydown', (e) => {
           let nextIdx = -1;
@@ -830,7 +871,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             e.preventDefault();
             const nextTab = tabArr[nextIdx];
             const ch = nextTab.getAttribute('data-chapter');
-            if (ch) activate(ch);
+            if (ch) activate(ch, null, true);
             nextTab.focus();
           }
         });
@@ -840,8 +881,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         btn.addEventListener('click', () => {
           const ch = btn.getAttribute('data-next-chapter');
           if (ch) {
-            activate(ch);
-            document.querySelector('.chapter-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            activate(ch, null, true);
+            document
+              .querySelector('.chapter-tabs')
+              ?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
           }
         });
       });
@@ -850,8 +893,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         const jump = () => {
           const ch = node.getAttribute('data-jump-chapter');
           if (ch) {
-            activate(ch);
-            document.querySelector('.chapter-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            activate(ch, null, true);
+            document
+              .querySelector('.chapter-tabs')
+              ?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
           }
         };
         node.addEventListener('click', jump);
@@ -866,7 +911,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       function syncFromHash() {
         const h = window.location.hash;
         if (h && hashToChapter[h]) {
-          activate(hashToChapter[h], h);
+          activate(hashToChapter[h], h, false);
         }
       }
 

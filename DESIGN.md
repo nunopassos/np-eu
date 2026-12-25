@@ -36,18 +36,18 @@ Chrome, navigation, primary buttons, and editorial prose are **pure monochrome**
 | Strong Structural Border | `--border-strong` | `#CBD2DC` | `#373E4A` |
 | Primary Ink | `--ink-primary` | `#0F1419` | `#F7F9F9` |
 | Secondary Ink (Body / Decks) | `--ink-secondary` | `#4B5563` | `#9BA3AB` |
-| Muted Ink (Metadata / Citations) | `--ink-muted` | `#6B7280` | `#71767B` |
+| Muted Ink (Metadata / Citations) | `--ink-muted` | `#596270` (WCAG AA 6.0:1) | `#8E96A0` (WCAG AA 6.8:1) |
 | Primary Action Fill / Ink | `--btn-primary-bg` / `--btn-primary-ink` | `#0F1419` / `#FFFFFF` | `#FFFFFF` / `#0F1419` |
-| Interactive Link & Focus Accent | `--accent` | `#0075EB` | `#1D9BF0` |
+| Interactive Link & Focus Accent | `--accent` | `#0062CC` (WCAG AA 5.9:1) | `#1D9BF0` |
 
-### Semantic Status Tokens (Strictly Reserved for Meaning)
+### Semantic Status Tokens (Strictly Reserved for Meaning — WCAG 2.1 AA)
 
 | Meaning | Light FG / BG | Dark FG / BG | Typical Usage |
 | :--- | :--- | :--- | :--- |
-| **OK / In Force / Pass** | `#00875A` / `#E6F7F0` | `#00BA7C` / `rgba(0,186,124,0.14)` | Active laws, `<35%` DSTI pass, cleared readiness gates |
+| **OK / In Force / Pass** | `#006E49` / `#E6F7F0` | `#00BA7C` / `rgba(0,186,124,0.14)` | Active laws, `<35%` DSTI pass, cleared readiness gates |
 | **Warn / Tightened / Watch** | `#B45309` / `#FEF3C7` | `#F59E0B` / `rgba(245,158,11,0.15)` | Tightened caps (`45%` DSTI), `35%–45%` watch zone, `DEPOSIT GATE (CPCV)` |
-| **Risk / Exceeded / Alert** | `#DC2626` / `#FEE2E2` | `#F4212E` / `rgba(244,33,46,0.15)` | `>45%` DSTI breach, unguarded deposit exposure |
-| **Info / Pending / Statutory** | `#0075EB` / `#EBF5FF` | `#1D9BF0` / `rgba(29,155,240,0.14)` | Pending legislation (`OE 2027`), EU jurisdictional context |
+| **Risk / Exceeded / Alert** | `#B91C1C` / `#FEE2E2` | `#FF5C67` / `rgba(255,92,103,0.16)` | `>45%` DSTI breach, unguarded deposit exposure |
+| **Info / Promulgated / Legalization** | `#0062CC` / `#EBF5FF` | `#1D9BF0` / `rgba(29,155,240,0.14)` | Promulgated legislation (`OE 2027`), Hague Apostilles, EU context |
 
 ### Page-Level Band Rhythm
 

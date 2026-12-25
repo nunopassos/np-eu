@@ -41,10 +41,10 @@ export const YEAR_METADATA: Record<TaxYear, YearMetadata> = {
   },
   '2027': {
     year: '2027',
-    label: '2027 OE Approved (+2.3% Brackets, Pending Promulgation)',
+    label: '2027 OE Promulgated (+2.3% Brackets · In Force 1 Jan 2027)',
     legalBasis:
-      'Orçamento do Estado para 2027 (Art. 65.º final text published 11 Dec 2026, awaiting Presidential promulgation) & Decreto-Lei n.º 97/2026',
-    statusLabel: 'Approved · Pending Promulgation',
+      'Orçamento do Estado para 2027 (Art. 65.º promulgated 23 Dec 2026, in force 1 Jan 2027) & Decreto-Lei n.º 97/2026',
+    statusLabel: 'Promulgated · 1 Jan 2027',
     jovemExemptionCredit: {
       mainland: 338141,
       islands: 422676,

@@ -95,7 +95,7 @@ const BRIEFING_SIGNALS: Record<
   ],
   '04-non-resident-imt-and-real-cash-to-close': [
     { label: 'Non-Res IMT', value: '7.5%', delta: '• DL 97/2026', tone: 'warn', href: '/pulse/#heading-taxes-licensing' },
-    { label: 'OE 2027 IMT', value: '+2.3%', delta: '▲ Pending', tone: 'info', href: '/pulse/#heading-taxes-licensing' },
+    { label: 'OE 2027 IMT', value: '+2.3%', delta: '• 1 Jan 2027', tone: 'info', href: '/pulse/#heading-taxes-licensing' },
     { label: 'Purchase Stamp', value: '0.8%', delta: '• IS 1.1', tone: 'neutral', href: '/pulse/#heading-taxes-licensing' },
   ],
   '05-post-simplex-licensing-and-escrow-reality': [
@@ -115,7 +115,18 @@ const BRIEFING_SIGNALS: Record<
   ],
 };
 
+const BRIEFING_FRAMEWORK_CHAPTER: Record<string, { href: string; label: string }> = {
+  '01-day-zero-nif-and-portuguese-bank-account': { href: '/framework/#stage-zero', label: 'Ch 1 · Day-Zero & Legalization' },
+  '02-pre-approval-vs-binding-fine': { href: '/framework/#ladder', label: 'Ch 2 · Financing & Insurance Ladder' },
+  '03-dual-jurisdiction-paperwork-apostille-translations': { href: '/framework/#stage-zero', label: 'Ch 1 · Day-Zero & Legalization' },
+  '04-non-resident-imt-and-real-cash-to-close': { href: '/framework/#lifecycle', label: 'Ch 3 · Post-Closing Lifecycle' },
+  '05-post-simplex-licensing-and-escrow-reality': { href: '/framework/#ladder', label: 'Ch 2 · Financing & Escrow Gate' },
+  '06-lifecycle-mais-valias-aimi-rental-succession': { href: '/framework/#lifecycle', label: 'Ch 3 · Post-Closing Lifecycle' },
+  '07-insurance-health-property-and-mortgage-life': { href: '/framework/#ladder', label: 'Ch 2 · Insurance & Financing Ladder' },
+};
+
 const governingSignals = BRIEFING_SIGNALS[entry.id] ?? [];
+const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framework/', label: 'Execution Framework' };
 ---
 
 <BaseLayout
@@ -144,7 +155,7 @@ const governingSignals = BRIEFING_SIGNALS[entry.id] ?? [];
               <a href={sig.href} class="kv-strip__item">
                 <span class="kv-strip__label">{sig.label}</span>
                 <span class="kv-strip__val">{sig.value}</span>
-                <span class={`status-dot status-dot--${sig.tone === 'info' ? 'ok' : sig.tone === 'neutral' ? 'ok' : sig.tone}`}>{sig.delta.replace(/^[•▲▼]\s*/, '')}</span>
+                <span class={`status-dot${sig.tone === 'neutral' ? '' : ` status-dot--${sig.tone}`}`}>{sig.delta.replace(/^[•▲▼]\s*/, '')}</span>
               </a>
             ))}
           </div>
@@ -210,9 +221,22 @@ const governingSignals = BRIEFING_SIGNALS[entry.id] ?? [];
           </div>
         </section>
 
+        <aside class="journey-strip" aria-label="Related execution steps" style="margin-top: 1.75rem;">
+          <div>
+            <span class="eyebrow" style="color: var(--accent);">Execution Context</span>
+            <p style="font-size: 0.88rem; margin-top: 0.25rem;">
+              See how this briefing fits into the end-to-end sequence or test the numbers in your browser.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a href={frameworkLink.href} class="btn btn--secondary btn--sm">{frameworkLink.label} &rarr;</a>
+            <a href="/planner/" class="btn btn--primary btn--sm">Open Planner &rarr;</a>
+          </div>
+        </aside>
+
         <nav
           aria-label="Briefing sequence navigation"
-          style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;"
+          style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;"
         >
           {
             prevEntry ? (

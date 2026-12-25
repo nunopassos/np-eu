@@ -33,6 +33,46 @@ import { siteConfig } from '../../config/site';
 
   <section class="section">
     <div class="container" style="display: grid; gap: 1.5rem;">
+      <!-- VISA-FIRST RUNWAY BANNER (Activated via ?mode=visa) -->
+      <aside id="visa-runway-banner" class="visa-banner" style="display: none;" aria-label="Visa-First relocation runway parameters">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <span class="eyebrow" style="color: var(--accent);">Visa-First Runway Mode · D7 / D8 / D2</span>
+            <h2 style="font-size: 1.2rem; margin-top: 0.2rem;">Relocation benchmarks before you commit to buying property</h2>
+          </div>
+          <div class="btn-row no-print">
+            <button id="btn-carry-visa-contact" type="button" class="btn btn--primary btn--sm">
+              Carry Visa Brief to Contact &rarr;
+            </button>
+            <button id="btn-dismiss-visa" type="button" class="btn btn--secondary btn--sm">
+              Hide Visa Panel
+            </button>
+          </div>
+        </div>
+        <div class="visa-metrics tabular">
+          <div class="visa-metric">
+            <span class="visa-metric__k">D7 Passive Income (1× RMMG)</span>
+            <strong class="visa-metric__v">€920 &rarr; €970/mo</strong>
+            <span class="field-hint">2026 &rarr; 2027 · 12m PT bank deposit: €11,040 &rarr; €11,640</span>
+          </div>
+          <div class="visa-metric">
+            <span class="visa-metric__k">D8 Remote Work (4× RMMG)</span>
+            <strong class="visa-metric__v">€3,680 &rarr; €3,880/mo</strong>
+            <span class="field-hint">Mainland Portugal · avg. last 3 months net/gross proof</span>
+          </div>
+          <div class="visa-metric">
+            <span class="visa-metric__k">Schengen Health &amp; Criminal Record</span>
+            <strong class="visa-metric__v">€30k cover · 90d validity</strong>
+            <span class="field-hint">Pull apostilled criminal records only when consulate slot is locked</span>
+          </div>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--ink-secondary);">
+          <strong>Tax-residency advantage:</strong> Securing Portuguese tax residency before buying property avoids the
+          7.5% flat non-resident IMT (DL 97/2026) and unlocks progressive primary-home brackets. Use Tab 2 below to check
+          Day-Zero NIF, traditional PT bank onboarding, and origin apostille lead times.
+        </p>
+      </aside>
+
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
         <div class="tabs" role="tablist" aria-label="Planner views">
           <button
@@ -40,6 +80,7 @@ import { siteConfig } from '../../config/site';
             class="tab-btn"
             type="button"
             role="tab"
+            tabindex="0"
             aria-selected="true"
             aria-controls="panel-cash"
           >
@@ -50,6 +91,7 @@ import { siteConfig } from '../../config/site';
             class="tab-btn"
             type="button"
             role="tab"
+            tabindex="-1"
             aria-selected="false"
             aria-controls="panel-readiness"
           >
@@ -134,7 +176,7 @@ import { siteConfig } from '../../config/site';
                   <label class="field-label" for="inp-year">Tax Year Schedule</label>
                   <select id="inp-year" name="taxYear">
                     <option value="2026" selected>2026 · In Force</option>
-                    <option value="2027">2027 · OE Approved (+2.3% Pending Promulgation)</option>
+                    <option value="2027">2027 · OE Promulgated (+2.3% · 1 Jan 2027)</option>
                   </select>
                 </div>
                 <div class="field-group">
@@ -202,9 +244,9 @@ import { siteConfig } from '../../config/site';
           </details>
         </form>
 
-        <div style="display: grid; gap: 1.25rem;" aria-live="polite">
+        <div style="display: grid; gap: 1.25rem;">
           <!-- Headline Metrics -->
-          <div id="kpi-grid" class="grid grid--3">
+          <div id="kpi-grid" class="grid grid--3" aria-live="polite" aria-atomic="false">
             <article class="card kpi-primary">
               <span class="eyebrow">Total Cash-to-Close</span>
               <div id="out-total-cash" class="card__value tabular">€157,880</div>
@@ -337,6 +379,40 @@ import { siteConfig } from '../../config/site';
               </div>
             </div>
 
+            <!-- DATA VIZ #1: INTERACTIVE IMT EFFECTIVE-RATE CURVE SVG -->
+            <div class="viz-card" style="margin-top: 0.45rem;">
+              <div class="viz-card__head">
+                <span class="eyebrow">Effective IMT Rate Curve (€100k–€1.5M)</span>
+                <span id="viz-imt-readout" class="mono tabular" style="font-size: 0.74rem; color: var(--ink-muted);">At €400k: 7.50% vs 4.56% HPP</span>
+              </div>
+              <svg
+                id="viz-imt-svg"
+                viewBox="0 0 600 175"
+                width="100%"
+                role="img"
+                aria-label="Effective IMT rate comparison curve from 100,000 to 1,500,000 euros"
+                style="display: block; height: auto; overflow: visible;"
+              ></svg>
+              <div class="stack-legend" style="font-size: 0.72rem;">
+                <span class="stack-legend__item">
+                  <span class="stack-legend__dot" style="background: var(--status-warn-fg);"></span>
+                  Non-Res 7.5% Flat
+                </span>
+                <span class="stack-legend__item">
+                  <span class="stack-legend__dot" style="background: var(--ink-secondary);"></span>
+                  Secondary / Exempt
+                </span>
+                <span class="stack-legend__item">
+                  <span class="stack-legend__dot" style="background: var(--status-ok-fg);"></span>
+                  Resident HPP
+                </span>
+                <span class="stack-legend__item">
+                  <span class="stack-legend__dot" style="background: var(--accent);"></span>
+                  IMT Jovem (≤35)
+                </span>
+              </div>
+            </div>
+
             <aside id="callout-refund" class="callout" style="margin-top: 0.35rem;">
               <span class="callout__title">2-Year Relocation Refund Window (DL 97/2026)</span>
               <p id="out-refund-text" style="font-size: 0.84rem;"></p>
@@ -373,6 +449,15 @@ import { siteConfig } from '../../config/site';
                   Stressed (+Shock)
                 </span>
               </div>
+            </div>
+
+            <!-- DATA VIZ #2: APPRAISAL-GAP SENSITIVITY STRIP -->
+            <div class="viz-card" style="margin-top: 0.25rem;">
+              <div class="viz-card__head">
+                <span class="eyebrow">Appraisal-Gap Cash Sensitivity (Tap to Test)</span>
+                <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">Bank Valuation vs. Price</span>
+              </div>
+              <div id="viz-appraisal-sens" class="sens-grid tabular" role="group" aria-label="Appraisal valuation sensitivity scenarios"></div>
             </div>
 
             <div class="kv-list" style="margin-top: 0.3rem;">
@@ -486,7 +571,7 @@ import { siteConfig } from '../../config/site';
           </div>
         </form>
 
-        <div style="display: grid; gap: 1.25rem;" aria-live="polite">
+        <div style="display: grid; gap: 1.25rem;">
           <!-- 4-Gate Traffic-Light Readiness Scoreboard -->
           <div id="gate-board" class="gate-board" aria-label="4-Gate readiness traffic-light scoreboard">
             <div id="gate-tile-1" class="gate-tile" data-state="risk">
@@ -511,7 +596,7 @@ import { siteConfig } from '../../config/site';
             </div>
           </div>
 
-          <div class="grid grid--2">
+          <div class="grid grid--2" aria-live="polite" aria-atomic="false">
             <article class="card surface--priority">
               <span class="eyebrow">Verdict</span>
               <div id="rd-verdict" class="card__value" style="font-size: 1.22rem;">High Deposit &amp; Timeline Exposure</div>
@@ -524,6 +609,31 @@ import { siteConfig } from '../../config/site';
               <div id="rd-weeks" class="card__value tabular">13–25 weeks</div>
               <span id="rd-score" class="field-hint tabular">Readiness Index: 34%</span>
             </article>
+          </div>
+
+          <!-- Tab 2 Outbound Results Action Bar -->
+          <div class="results-action-bar no-print">
+            <button id="btn-carry-contact-rd" type="button" class="btn btn--primary btn--sm">
+              Carry to Contact Brief &rarr;
+            </button>
+            <button id="btn-copy-link-rd" type="button" class="btn btn--secondary btn--sm">
+              Copy Scenario Link
+            </button>
+            <button id="btn-print-brief-rd" type="button" class="btn btn--secondary btn--sm">
+              Print / PDF Brief
+            </button>
+            <button id="btn-jump-cash" type="button" class="btn btn--secondary btn--sm">
+              View Cash-to-Close Numbers &rarr;
+            </button>
+          </div>
+
+          <!-- DATA VIZ #5: READINESS LEAD-TIME GANTT BREAKDOWN -->
+          <div class="viz-card">
+            <div class="viz-card__head">
+              <span class="eyebrow">Critical-Path Lead-Time Breakdown</span>
+              <span id="rd-gantt-total" class="mono tabular" style="font-size: 0.74rem; color: var(--ink-muted);">13–25 wks total</span>
+            </div>
+            <div id="rd-gantt" class="gantt-list tabular" aria-label="Estimated weeks added by each readiness gate"></div>
           </div>
 
           <article class="card">
@@ -551,7 +661,14 @@ import { siteConfig } from '../../config/site';
   </section>
 
   <script>
-    import { calculateScenario, evaluateReadiness, type ReadinessInput, type ScenarioInput } from '../../lib/plannerEngine';
+    import {
+      calculateIMT,
+      calculateScenario,
+      evaluateReadiness,
+      type ReadinessInput,
+      type ReadinessResult,
+      type ScenarioInput,
+    } from '../../lib/plannerEngine';
     import { YEAR_METADATA } from '../../data/taxRules';
 
     const eur = new Intl.NumberFormat('en-IE', {
@@ -691,6 +808,13 @@ import { siteConfig } from '../../config/site';
         const val = chip.getAttribute('data-ltv');
         if (val !== null) {
           g('inp-ltv').value = val;
+          if (val === '0') {
+            g('rd-financing').value = 'cash-buyer';
+            renderReadiness();
+          } else if (g('rd-financing').value === 'cash-buyer') {
+            g('rd-financing').value = 'online-sim-only';
+            renderReadiness();
+          }
           setActivePreset(null);
           renderCash();
         }
@@ -917,14 +1041,195 @@ import { siteConfig } from '../../config/site';
         }
       }
 
+      // Render Data Viz #1 (IMT Effective-Rate Curve SVG) and Data Viz #2 (Appraisal-Gap Sensitivity Strip)
+      renderImtCurve(inp);
+      if (!isCash) {
+        renderAppraisalSensitivity(inp);
+      }
+
+      const profileLabel =
+        inp.profile === 'non-resident'
+          ? 'Non-Resident (7.5% Flat)'
+          : inp.profile === 'non-resident-exempt'
+            ? 'Non-Resident Exempt (Circ. 40131/2026)'
+            : inp.profile === 'resident-hpp'
+              ? 'Resident HPP'
+              : inp.profile === 'resident-jovem'
+                ? 'IMT Jovem (<=35)'
+                : 'Secondary / Rental';
+
       latestCashSummary =
-        `[Planner · Cash-to-Close (${inp.taxYear} ${inp.region}, ${inp.profile})]\n` +
+        `[Planner · Cash-to-Close (${inp.taxYear} ${inp.region})]\n` +
+        `• Profile: ${profileLabel}\n` +
         `• Price: ${eurRound.format(inp.purchasePrice)} | Effective Loan: ${eurRound.format(res.effectiveMaxLoan)} (${res.effectiveLtvOnPricePct.toFixed(1)}% LTV)\n` +
         `• IMT: ${eur.format(res.imt.imtAmount)} | Stamp Duties: ${eur.format(res.purchaseStampDuty + res.loanStampDuty)} | Total Cash-to-Close: ${eurRound.format(res.totalCashToClose)}` +
         (isCash
           ? ''
           : `\n• Term: ${res.effectiveTermYears}y | Base Pmt: ${eur.format(res.baseMonthlyPayment)} | BdP Stressed DSTI: ${res.incomeMissing ? 'N/A (no income)' : `${res.stressedDstiPct.toFixed(1)}% (${res.dstiPass ? 'PASS' : 'EXCEEDS 45%'})`}`) +
         `\n(Illustrative pre-registration simulation only — not binding credit, tax, or legal advice.)`;
+    }
+
+    // DATA VIZ #1: Interactive IMT Effective-Rate Curve (€100k–€1.5M)
+    function renderImtCurve(inp: ScenarioInput) {
+      const svg = document.getElementById('viz-imt-svg');
+      const readout = document.getElementById('viz-imt-readout');
+      if (!svg) return;
+
+      const minP = 100000;
+      const maxP = 1500000;
+      const maxRate = 8.5;
+      const padL = 38;
+      const padR = 14;
+      const padT = 14;
+      const padB = 26;
+      const w = 600 - padL - padR;
+      const h = 175 - padT - padB;
+
+      const xOf = (p: number) => padL + ((Math.min(maxP, Math.max(minP, p)) - minP) / (maxP - minP)) * w;
+      const yOf = (r: number) => padT + h - (Math.min(maxRate, Math.max(0, r)) / maxRate) * h;
+
+      const samples: number[] = [];
+      for (let p = minP; p <= maxP; p += 25000) samples.push(p);
+
+      const pathFor = (profile: ScenarioInput['profile']) =>
+        samples
+          .map((p, idx) => {
+            const r = calculateIMT({ taxYear: inp.taxYear, region: inp.region, profile, taxableBase: p }).effectiveRatePct;
+            return `${idx === 0 ? 'M' : 'L'}${xOf(p).toFixed(1)},${yOf(r).toFixed(1)}`;
+          })
+          .join(' ');
+
+      const curP = Math.max(inp.purchasePrice, inp.vpt ?? 0);
+      const cx = xOf(curP);
+      const curSelected = calculateIMT({ taxYear: inp.taxYear, region: inp.region, profile: inp.profile, taxableBase: curP });
+      const curHpp = calculateIMT({ taxYear: inp.taxYear, region: inp.region, profile: 'resident-hpp', taxableBase: curP });
+      const cySelected = yOf(curSelected.effectiveRatePct);
+
+      if (readout) {
+        readout.textContent = `At ${eurRound.format(curP)}: ${curSelected.effectiveRatePct.toFixed(2)}% selected vs ${curHpp.effectiveRatePct.toFixed(2)}% HPP`;
+      }
+
+      const gridY = [0, 2.5, 5, 7.5]
+        .map(
+          (r) =>
+            `<line x1="${padL}" y1="${yOf(r).toFixed(1)}" x2="${padL + w}" y2="${yOf(r).toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${r === 0 ? 'none' : '2 3'}" />` +
+            `<text x="${padL - 6}" y="${(yOf(r) + 3.5).toFixed(1)}" text-anchor="end" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">${r}%</text>`,
+        )
+        .join('');
+
+      const gridX = [100000, 400000, 750000, 1100000, 1500000]
+        .map(
+          (p) =>
+            `<text x="${xOf(p).toFixed(1)}" y="${175 - 6}" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">${p >= 1000000 ? `€${(p / 1000000).toFixed(1)}M` : `€${p / 1000}k`}</text>`,
+        )
+        .join('');
+
+      svg.innerHTML =
+        gridY +
+        gridX +
+        `<path d="${pathFor('non-resident')}" fill="none" stroke="var(--status-warn-fg)" stroke-width="${inp.profile === 'non-resident' ? '2.5' : '1.6'}" stroke-dasharray="5 3" />` +
+        `<path d="${pathFor('resident-secondary')}" fill="none" stroke="var(--ink-secondary)" stroke-width="${inp.profile === 'resident-secondary' || inp.profile === 'non-resident-exempt' ? '2.4' : '1.4'}" opacity="0.85" />` +
+        `<path d="${pathFor('resident-hpp')}" fill="none" stroke="var(--status-ok-fg)" stroke-width="${inp.profile === 'resident-hpp' ? '2.5' : '1.6'}" />` +
+        `<path d="${pathFor('resident-jovem')}" fill="none" stroke="var(--accent)" stroke-width="${inp.profile === 'resident-jovem' ? '2.5' : '1.4'}" opacity="0.9" />` +
+        `<line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${padT + h}" stroke="var(--ink)" stroke-width="1.25" stroke-dasharray="3 3" opacity="0.7" />` +
+        `<circle cx="${cx.toFixed(1)}" cy="${cySelected.toFixed(1)}" r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2" />`;
+    }
+
+    // DATA VIZ #2: Appraisal-Gap Sensitivity Strip (100% / 95% / 90% / 85%)
+    function renderAppraisalSensitivity(inp: ScenarioInput) {
+      const wrap = document.getElementById('viz-appraisal-sens');
+      if (!wrap) return;
+      const pcts = [100, 95, 90, 85];
+      const activePct = Math.round(inp.bankValuationPct ?? 100);
+
+      wrap.replaceChildren(
+        ...pcts.map((pct) => {
+          const sim = calculateScenario({ ...inp, bankValuationPct: pct });
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sens-cell';
+          btn.setAttribute('aria-pressed', String(activePct === pct));
+          btn.dataset.state =
+            sim.appraisalShortfallCash === 0 ? 'ok' : pct >= 90 ? 'warn' : 'risk';
+
+          const top = document.createElement('span');
+          top.className = 'sens-cell__k';
+          top.textContent = `${pct}% Appraisal`;
+
+          const val = document.createElement('strong');
+          val.className = 'sens-cell__v';
+          val.textContent =
+            sim.appraisalShortfallCash > 0 ? `+${eurRound.format(sim.appraisalShortfallCash)}` : '€0 extra';
+
+          const sub = document.createElement('span');
+          sub.className = 'sens-cell__sub';
+          sub.textContent = sim.incomeMissing
+            ? `Loan ${eurRound.format(sim.effectiveMaxLoan)}`
+            : `DSTI ${sim.stressedDstiPct.toFixed(1)}%`;
+
+          btn.append(top, val, sub);
+          btn.addEventListener('click', () => {
+            g('inp-valuation-pct').value = String(pct);
+            const adv = document.getElementById('advanced-assumptions') as HTMLDetailsElement | null;
+            if (adv && pct < 100) adv.open = true;
+            setActivePreset(null);
+            renderCash();
+          });
+          return btn;
+        }),
+      );
+    }
+
+    // DATA VIZ #5: Readiness Lead-Time Gantt Breakdown
+    function renderGantt(res: ReadinessResult) {
+      const wrap = document.getElementById('rd-gantt');
+      const totalEl = document.getElementById('rd-gantt-total');
+      if (!wrap) return;
+      if (totalEl) {
+        totalEl.textContent = `${res.minWeeksToDeed}–${res.maxWeeksToDeed} wks total`;
+      }
+
+      const rows: Array<{ label: string; range: [number, number]; state: 'ok' | 'warn' | 'risk' | 'base' }> = [
+        { label: 'Deed & Notary Baseline', range: res.gateWeeks.base, state: 'base' },
+        { label: 'Gate 01 · Financing', range: res.gateWeeks.g1, state: res.gateStates.g1 },
+        { label: 'Gate 02 · Tax ID & Bank', range: res.gateWeeks.g2, state: res.gateStates.g2 },
+        { label: 'Gate 03 · Paperwork', range: res.gateWeeks.g3, state: res.gateStates.g3 },
+        { label: 'Gate 04 · Title & CPCV', range: res.gateWeeks.g4, state: res.gateStates.g4 },
+      ];
+
+      const maxGateMax = Math.max(8, ...rows.map((r) => r.range[1]));
+
+      wrap.replaceChildren(
+        ...rows.map((row) => {
+          const el = document.createElement('div');
+          el.className = 'gantt-row';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'gantt-row__label';
+          lbl.textContent = row.label;
+
+          const track = document.createElement('div');
+          track.className = 'gantt-row__track';
+
+          const bar = document.createElement('div');
+          bar.className = `gantt-bar gantt-bar--${row.state}`;
+          const pct = row.range[1] > 0 ? Math.max(8, (row.range[1] / maxGateMax) * 100) : 0;
+          bar.style.width = `${pct.toFixed(1)}%`;
+          track.append(bar);
+
+          const val = document.createElement('span');
+          val.className = 'gantt-row__val';
+          val.textContent =
+            row.range[1] === 0
+              ? '0 wks'
+              : row.range[0] === row.range[1]
+                ? `+${row.range[0]} wk`
+                : `${row.state === 'base' ? '' : '+'}${row.range[0]}–${row.range[1]} wks`;
+
+          el.append(lbl, track, val);
+          return el;
+        }),
+      );
     }
 
     function getReadinessInput(): ReadinessInput {
@@ -945,6 +1250,8 @@ import { siteConfig } from '../../config/site';
       tile.setAttribute('data-state', state);
       status.textContent = state === 'ok' ? 'Clear' : state === 'warn' ? 'Watch' : 'Blocker';
     }
+
+    let isVisaFirstMode = false;
 
     function renderReadiness() {
       const inp = getReadinessInput();
@@ -983,6 +1290,8 @@ import { siteConfig } from '../../config/site';
       (document.getElementById('rd-weeks') as HTMLElement).textContent = `${res.minWeeksToDeed}–${res.maxWeeksToDeed} weeks`;
       (document.getElementById('rd-score') as HTMLElement).textContent = `Readiness Index: ${res.readyScorePct}%`;
 
+      renderGantt(res);
+
       const container = document.getElementById('rd-blockers') as HTMLElement;
       container.replaceChildren(
         ...res.blockers.map((b) => {
@@ -1010,12 +1319,39 @@ import { siteConfig } from '../../config/site';
           actP.append(actStrong, document.createTextNode(b.action));
 
           item.append(head, issueP, actP);
+
+          if (b.briefingHref) {
+            const link = document.createElement('a');
+            link.href = b.briefingHref;
+            link.style.fontSize = '0.82rem';
+            link.style.fontWeight = '600';
+            link.style.marginTop = '0.2rem';
+            link.style.display = 'inline-block';
+            link.textContent = `Read ${b.briefingLabel ?? 'Statutory Briefing'} →`;
+            item.append(link);
+          }
+
           return item;
         }),
       );
 
+      const corridorLabel =
+        inp.originCorridor === 'eu-eea'
+          ? 'EU / EEA'
+          : inp.originCorridor === 'self-employed-or-mixed'
+            ? 'Non-EU / Multi-Currency'
+            : 'UK / US / Non-EU';
+      const dayZeroLabel =
+        inp.nifStatus === 'nif-and-portal' && inp.bankStatus === 'pt-lender-active'
+          ? 'NIF + PT Bank ready'
+          : inp.nifStatus !== 'none'
+            ? 'NIF ready, PT Bank pending'
+            : 'Neither NIF nor PT Bank ready';
+
       latestReadySummary =
         `[Planner · Readiness Diagnostic]\n` +
+        (isVisaFirstMode ? `• Mode: Visa-First Relocation (D7 / D8 / D2)\n` : '') +
+        `• Corridor: ${corridorLabel} | Day-Zero: ${dayZeroLabel}\n` +
         `• Verdict: ${res.verdict} (${res.readyScorePct}% index) | Est. Lead Time: ${res.minWeeksToDeed}–${res.maxWeeksToDeed} weeks\n` +
         `• Blockers:\n` +
         res.blockers.map((b) => `  - ${b.gate}: ${b.issue}`).join('\n');
@@ -1067,6 +1403,9 @@ import { siteConfig } from '../../config/site';
     function buildShareUrl(): string {
       const url = new URL(window.location.href);
       url.search = '';
+      if (isVisaFirstMode) {
+        url.searchParams.set('mode', 'visa');
+      }
       for (const [param, id] of shareParamMap) {
         const el = g(id);
         if (el && el.value !== '') {
@@ -1077,28 +1416,30 @@ import { siteConfig } from '../../config/site';
       return url.toString();
     }
 
-    const copyBtn = document.getElementById('btn-copy-link') as HTMLButtonElement | null;
-    copyBtn?.addEventListener('click', async () => {
+    async function handleCopyLink(btn: HTMLButtonElement) {
       const shareUrl = buildShareUrl();
       history.replaceState(null, '', shareUrl);
       try {
         await navigator.clipboard.writeText(shareUrl);
-        copyBtn.textContent = 'Scenario Link Copied ✓';
+        btn.textContent = 'Scenario Link Copied ✓';
       } catch {
-        copyBtn.textContent = 'URL Updated in Address Bar';
+        btn.textContent = 'URL Updated in Address Bar';
       }
       window.setTimeout(() => {
-        copyBtn.textContent = 'Copy Scenario Link';
+        btn.textContent = 'Copy Scenario Link';
       }, 2400);
-    });
+    }
 
-    document.getElementById('btn-print-brief')?.addEventListener('click', () => window.print());
-    document.getElementById('btn-carry-contact')?.addEventListener('click', () => {
+    function carryToContact(forceVisa = false) {
       renderCash();
       renderReadiness();
+      const visaHeader =
+        forceVisa || isVisaFirstMode
+          ? `[Visa-First Relocation Runway · D7 / D8 / D2]\n• Mode: Visa-First Relocation\n• D7 Anchor: €920/mo (2026) → €970/mo (2027) | D8 Anchor: €3,680 → €3,880/mo\n• Focus: Day-Zero NIF, funded PT bank account, €30k Schengen health cover, and 90-day criminal record sequencing.\n\n`
+          : '';
       const combined =
-        activeTab === 'readiness'
-          ? `${latestReadySummary}\n\n${latestCashSummary}`
+        activeTab === 'readiness' || forceVisa
+          ? `${visaHeader}${latestReadySummary}\n\n${latestCashSummary}`
           : `${latestCashSummary}\n\n${latestReadySummary}`;
       try {
         sessionStorage.setItem('np_planner_brief', combined);
@@ -1106,10 +1447,37 @@ import { siteConfig } from '../../config/site';
         // Ignore restricted contexts
       }
       window.location.href = '/contact/#inquiry';
+    }
+
+    const copyBtn = document.getElementById('btn-copy-link') as HTMLButtonElement | null;
+    const copyBtnRd = document.getElementById('btn-copy-link-rd') as HTMLButtonElement | null;
+    copyBtn?.addEventListener('click', () => handleCopyLink(copyBtn));
+    copyBtnRd?.addEventListener('click', () => handleCopyLink(copyBtnRd));
+
+    document.getElementById('btn-print-brief')?.addEventListener('click', () => window.print());
+    document.getElementById('btn-print-brief-rd')?.addEventListener('click', () => window.print());
+    document.getElementById('btn-carry-contact')?.addEventListener('click', () => carryToContact(false));
+    document.getElementById('btn-carry-contact-rd')?.addEventListener('click', () => carryToContact(false));
+    document.getElementById('btn-carry-visa-contact')?.addEventListener('click', () => carryToContact(true));
+    document.getElementById('btn-jump-cash')?.addEventListener('click', () => {
+      switchTab('cash');
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+
+    const visaBanner = document.getElementById('visa-runway-banner') as HTMLElement | null;
+    document.getElementById('btn-dismiss-visa')?.addEventListener('click', () => {
+      isVisaFirstMode = false;
+      if (visaBanner) visaBanner.style.display = 'none';
+      renderReadiness();
     });
 
     // Apply URL preset, then any explicit share/route-finder query overrides, then hash
     const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'visa') {
+      isVisaFirstMode = true;
+      if (visaBanner) visaBanner.style.display = 'grid';
+    }
+
     const urlPreset = params.get('preset');
     if (urlPreset) {
       applyPreset(urlPreset);
@@ -1125,6 +1493,10 @@ import { siteConfig } from '../../config/site';
           hydrated = true;
         }
       }
+    }
+
+    if (hydrated && !urlPreset) {
+      setActivePreset(null);
     }
 
     if (!urlPreset || hydrated) {
