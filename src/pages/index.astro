@@ -332,8 +332,14 @@ const personSchema = {
 
         if (origin === 'non-eu') {
           steps.push({
-            t: 'Start origin Hague Apostilles immediately (3–8 week lead time)',
-            n: 'Legalize civil/corporate documents in the issuing country first, then certify Portuguese translations inside Portugal.',
+            t:
+              mode === 'visa'
+                ? 'Start origin Hague Apostilles for public/consular records (3–8 wks)'
+                : 'Separate public-act Apostilles from bank-specific translation rules',
+            n:
+              mode === 'visa'
+                ? 'Consulates/AIMA strictly require origin Hague Apostilles + certified PT translations on non-EU civil and criminal records.'
+                : 'Notaries require origin Apostilles on non-EU POAs/marriage certs, but bank income-doc rules vary by lender and branch (some accept English directly or certified translation only—confirm before paying).',
           });
         } else {
           steps.push({

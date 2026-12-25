@@ -610,8 +610,8 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
       issue: 'Foreign origin tax, income, and civil records not yet assembled.',
       action:
         input.originCorridor === 'eu-eea'
-          ? 'Assemble multi-year tax returns, payslips, bank statements, and civil docs (EU Reg. 2016/1191 reduces apostille need on core civil acts).'
-          : 'Assemble foreign tax returns, CPA/employer letters, 6-month source-of-funds trail, and budget Hague Apostilles from the origin country before Portuguese certified translation.',
+          ? 'Assemble multi-year tax returns, payslips, bank statements, and civil docs (EU Reg. 2016/1191 waives apostilles on core EU civil acts; confirm your lender/branch language policy for income files).'
+          : 'Assemble foreign tax returns, CPA/employer letters, and a 6-month source-of-funds trail. Budget origin Hague Apostilles for non-EU public/notarial/visa records (POAs, marriage certs), but confirm your shortlisted lender and branch policy before paying for apostilles or translations on English income/tax files.',
       briefingHref: '/briefings/03-dual-jurisdiction-paperwork-apostille-translations/',
       briefingLabel: 'Briefing 03 · Apostille & Translations',
     });
@@ -623,9 +623,9 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
     blockers.push({
       severity: 'warn',
       gate: 'Gate 03 · Legalization & Certified Translation',
-      issue: 'Origin documents gathered, but origin-country Apostilles and Portuguese traduções certificadas are pending.',
+      issue: 'Origin documents gathered, but lender/branch translation or notarial Apostille requirements are not yet cleared.',
       action:
-        'Sequence origin Hague Apostille BEFORE Portuguese lawyer/notary translation certification; check bank validity windows (typically ≤ 60–90 days for income statements).',
+        'Confirm your shortlisted lender and branch acceptance rules first (some accept English directly, others require tradução certificada only without apostille). For non-EU public/notarial acts where an Apostille is required, sequence origin Apostille BEFORE Portuguese certification and watch 60–90 day statement validity.',
       briefingHref: '/briefings/03-dual-jurisdiction-paperwork-apostille-translations/',
       briefingLabel: 'Briefing 03 · Apostille & Translations',
     });
