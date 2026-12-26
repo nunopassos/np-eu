@@ -12,9 +12,17 @@ const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: siteConfig.brand.name,
-  url: siteConfig.brand.siteUrl,
+  url: `${siteConfig.brand.siteUrl}/`,
   description: siteConfig.brand.tagline,
 };
+
+const pulseById = new Map(pulseData.items.map((item) => [item.id, item]));
+const euriborParts = (pulseById.get('euribor-benchmarks')?.value ?? '2.948% / 3.156% / 3.368%')
+  .split('/')
+  .map((s) => s.trim());
+const euribor6m = euriborParts[1] ?? '3.156%';
+const euribor12m = euriborParts[2] ?? '3.368%';
+const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\((\d+\s+\w+)/)?.[1]) ?? '23 Dec';
 ---
 
 <BaseLayout
@@ -41,7 +49,7 @@ const personSchema = {
           <div style="display: grid; gap: 0.55rem; padding-top: 0.25rem;">
             <div class="btn-row">
               <a href="/planner/" class="btn btn--primary">Open Interactive Planner &rarr;</a>
-              <a href="/framework/" class="btn btn--secondary">Explore Execution Framework</a>
+              <a href="/framework/" class="btn btn--secondary">Explore Preparation Framework</a>
             </div>
             <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
               45 sec · No login · 100% browser-local deterministic math
@@ -62,16 +70,16 @@ const personSchema = {
                 <span class="latest-row__date">23 Dec</span>
                 <span class="latest-row__title">
                   OE 2027 (+2.3% IMT brackets) promulgated
-                  <span class="latest-row__sub">Enters force 1 Jan 2027 · Constitutional review on 2nd-home gains</span>
+                  <span class="latest-row__sub">In force 1 Jan 2027 · TC review on 2nd-home gains &amp; 10% rental IRS</span>
                 </span>
               </a>
             </li>
             <li>
               <a href="/pulse/#heading-rates-macro" class="latest-row">
-                <span class="latest-row__date">18 Dec</span>
+                <span class="latest-row__date">{euriborDateShort}</span>
                 <span class="latest-row__title">
-                  Euribor 6M climbs to 3.171% (12M: 3.348%)
-                  <span class="latest-row__sub">EMMI fixings post-ECB hike · lifts mortgage stress tests</span>
+                  Euribor 6M at {euribor6m} (12M: {euribor12m})
+                  <span class="latest-row__sub">EMMI pre-Christmas fixings · directly lifts mortgage stress tests</span>
                 </span>
               </a>
             </li>
@@ -135,8 +143,8 @@ const personSchema = {
                   <span class="choice-chip__sub">7.5% flat IMT</span>
                 </button>
                 <button type="button" class="choice-chip" data-rf-key="tax" data-rf-val="non-resident-exempt" aria-pressed="false">
-                  Exempt Couple / Former
-                  <span class="choice-chip__sub">Circ. 40131/2026</span>
+                  Former PT / Mixed Couple
+                  <span class="choice-chip__sub">≥1 spouse PT res.</span>
                 </button>
                 <button type="button" class="choice-chip" data-rf-key="tax" data-rf-val="resident-hpp" aria-pressed="false">
                   PT Resident
@@ -178,13 +186,13 @@ const personSchema = {
             </div>
 
             <div class="rf-summary-box" aria-live="polite">
-              <div class="rf-summary-box__row">
-                <span class="rf-summary-box__k">Est. Critical Path</span>
-                <strong id="rf-leadtime" class="rf-summary-box__v tabular">8–14 weeks</strong>
+              <div class="rf-summary-box__item">
+                <span class="rf-summary-box__label">Est. Critical Path</span>
+                <strong id="rf-leadtime" class="rf-summary-box__val tabular">8–14 weeks</strong>
               </div>
-              <div class="rf-summary-box__row">
-                <span class="rf-summary-box__k">Primary Risk Gate</span>
-                <strong id="rf-riskgate" class="rf-summary-box__v">Deposit protection before CPCV</strong>
+              <div class="rf-summary-box__item">
+                <span class="rf-summary-box__label">Primary Risk Gate</span>
+                <strong id="rf-riskgate" class="rf-summary-box__val">Deposit protection before CPCV</strong>
               </div>
             </div>
           </div>
@@ -304,7 +312,7 @@ const personSchema = {
           else leadEl.textContent = '8–14 weeks';
         }
         if (gateEl) {
-          if (mode === 'visa') gateEl.textContent = 'Funded PT bank account + €30k health cover';
+          if (mode === 'visa') gateEl.textContent = 'PT bank planning + visa health cover';
           else if (mode === 'cash') gateEl.textContent = 'Municipal permit audit + PT settlement rail';
           else if (timeline === 'urgent') gateEl.textContent = 'Financing & permit clause before CPCV';
           else if (origin === 'non-eu') gateEl.textContent = 'Origin Hague Apostille lead time';
@@ -315,18 +323,18 @@ const personSchema = {
 
         if (mode === 'visa') {
           steps.push({
-            t: 'Obtain your Portuguese tax ID (NIF) & open a funded bank account early',
-            n: 'Consulates require a funded traditional PT bank account upfront (Revolut PT50 requires PT tax residency).',
+            t: 'Obtain your Portuguese tax ID (NIF) & plan a funded PT bank account early',
+            n: 'Many consulates expect a funded traditional PT bank account for D7 (D8 requirements vary by post; Revolut PT50 requires PT tax residency).',
           });
         } else if (mode === 'mortgage') {
           steps.push({
             t: 'Get your tax ID (NIF) now, but wait to open a bank account until you shortlist lenders',
-            n: 'Your mortgage lender mandates its own account—opening prematurely forces duplicate in-person branch visits.',
+            n: 'Your mortgage lender normally mandates its own current account—opening prematurely forces duplicate in-person branch visits.',
           });
         } else {
           steps.push({
             t: 'Get your tax ID (NIF), tax portal password & Portuguese settlement account',
-            n: 'Required before signing a deposit contract for property transfer-tax payment slips and a Portuguese bank draft at closing.',
+            n: 'Required before signing a deposit contract for property transfer-tax payment slips and a Portuguese bank draft (cheque bancário) at closing.',
           });
         }
 
@@ -335,11 +343,11 @@ const personSchema = {
             t:
               mode === 'visa'
                 ? 'Start origin Hague Apostilles for public/consular records (3–8 wks)'
-                : 'Separate public-act Apostilles from bank-specific translation rules',
+                : 'Separate notarial Apostilles from bank-specific translation rules',
             n:
               mode === 'visa'
-                ? 'Consulates/AIMA strictly require origin Hague Apostilles + certified PT translations on non-EU civil and criminal records.'
-                : 'Notaries require origin Apostilles on non-EU POAs/marriage certs, but bank income-doc rules vary by lender and branch (some accept English directly or certified translation only—confirm before paying).',
+                ? 'Consulates/AIMA strictly require origin Hague Apostilles (or consular legalization for non-Hague states) + certified PT translations on non-EU civil and criminal records.'
+                : 'Most PT notaries require origin Apostilles (or consular legalization) on non-EU POAs/marriage certs by default (Art. 44.º CN); bank income-doc rules vary by lender and branch (some accept English directly or certified translation only—confirm first).',
           });
         } else {
           steps.push({
@@ -351,12 +359,12 @@ const personSchema = {
         if (mode === 'visa') {
           steps.push({
             t: 'Verify D7 / D8 wage anchors & plan tax-residency timing before buying',
-            n: 'D7 anchors at 1× mainland RMMG (€920/mo in 2026 → €970 in 2027) and D8 at 4× (€3,680 → €3,880); becoming PT tax-resident first avoids the 7.5% flat non-resident IMT.',
+            n: 'D7 anchors at 1× mainland RMMG (€920/mo in 2026 → €970 in 2027, 16 Dec Cabinet decree) and D8 at 4× (€3,680 → €3,880); becoming PT tax-resident first avoids the 7.5% flat non-resident IMT.',
           });
         } else if (tax === 'non-resident-exempt') {
           steps.push({
             t: 'Document your progressive transfer-tax exemption (Ofício-Circulado 40131/2026)',
-            n: 'Gather prior PT tax-residency proof or joint-property marriage certificate to avoid the 7.5% flat non-resident rate.',
+            n: 'Gather prior PT tax-residency proof or community-property marriage certificate (where at least one spouse is or was PT tax-resident) to avoid the 7.5% flat rate.',
           });
         } else if (tax === 'non-resident') {
           steps.push({
@@ -371,7 +379,7 @@ const personSchema = {
         } else {
           steps.push({
             t: 'Model progressive primary-home transfer tax & 45% stress-tested debt limit',
-            n: 'Verify marginal brackets (plus IMT Jovem if ≤35) and Banco de Portugal age-capped loan maturity (40y ≤35 / 35y >35).',
+            n: 'Verify marginal brackets (plus IMT Jovem if ≤35) and Banco de Portugal statutory maturity tiers (40y ≤35 / 35y >35; retail banks also typically cap payoff at age 75).',
           });
         }
 
@@ -387,8 +395,8 @@ const personSchema = {
           });
         } else {
           steps.push({
-            t: 'Secure €30k Schengen health cover, registered lease & public health (SNS / S1) plan',
-            n: 'Consulates require private health/repatriation cover upfront; register for Portugal’s public SNS (or Form S1 for EU/UK pensioners) after residency.',
+            t: 'Secure visa health cover (€30k Schengen floor / 12m private practice) & SNS / S1 plan',
+            n: 'Reg. (EC) 810/2009 sets €30k short-stay cover while several Type D (D7/D8) posts request 12-month private health cover; register for SNS (or Form S1) after residency.',
           });
         }
 
@@ -424,7 +432,7 @@ const personSchema = {
         } else {
           steps.push({
             t: 'Sequence independent bank appraisal, Approval FINE & 7-day cooling-off',
-            n: '3–9 months gives clean headroom for comparing banks in parallel (no US-style credit score penalty), insurance quotes & tax setup.',
+            n: '3–9 months gives clean headroom for comparing different banks in parallel (no US-style CRC score penalty; avoid duplicate filings to the same bank), insurance quotes & tax setup.',
           });
           badgeEl.className = 'status-dot status-dot--ok';
           badgeEl.textContent = 'Optimal Sequencing Window';

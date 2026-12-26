@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { currentPath } = Astro.props;
+const isPreReg = siteConfig.mode === 'pre-registration';
 
 function isActive(href: string): boolean {
   if (href === '/') return currentPath === '/';
@@ -18,7 +19,7 @@ function isActive(href: string): boolean {
     <a href="/" class="brand-wordmark" aria-label="Nuno Passos home">
       <span class="brand-wordmark__name">{siteConfig.brand.name}</span>
       <span class="brand-wordmark__rule" aria-hidden="true"></span>
-      <span class="brand-wordmark__sub">PT / EU Advisory</span>
+      <span class="brand-wordmark__sub">{isPreReg ? 'PT / EU Reference' : 'PT / EU Advisory'}</span>
     </a>
 
     <nav class="site-nav" aria-label="Primary navigation">

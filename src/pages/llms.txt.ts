@@ -8,7 +8,9 @@ export const GET: APIRoute = async () => {
     (a, b) => a.data.order - b.data.order,
   );
 
-  const origin = siteConfig.brand.siteUrl;
+  const origin = siteConfig.brand.siteUrl.replace(/\/$/, '');
+  const tierLabel = (tier?: string) =>
+    tier === 'market-practice' ? 'Market Practice' : 'Law / Regulator';
 
   const lines: string[] = [
     `# ${siteConfig.brand.name} — ${siteConfig.brand.domain}`,
@@ -20,20 +22,21 @@ export const GET: APIRoute = async () => {
     `Language: English (en)`,
     `Compliance Status: ${
       siteConfig.mode === 'pre-registration'
-        ? 'PRE-REGISTRATION MODE — Regulatory registrations in progress. Educational intelligence & browser-local tools only; no credit intermediation (DL 81-C/2017), licensed real estate brokerage (Lei 15/2013), insurance distribution (Lei 7/2019), or legal acts (Lei 10/2024).'
+        ? 'PRE-REGISTRATION MODE — Regulatory registrations in progress. Educational reference & browser-local tools only; no credit intermediation (DL 81-C/2017), licensed real estate brokerage (Lei 15/2013), insurance distribution (Lei 7/2019), or legal acts (Lei 10/2024).'
         : `REGISTERED ACTIVE — BdP ${siteConfig.regulatory.creditCategory} Reg. ${siteConfig.regulatory.bdpRegistrationNumber}`
     }`,
     `Verified Snapshot Date: ${pulseData.snapshotDate}`,
+    `Epistemic Standard: Every indicator separates Law / Regulator (primary statute or supervisory measure) from Market Practice (observed Portuguese bank/branch norms).`,
     '',
     '## Core Routes',
-    `- [Home](${origin}/): Live statutory benchmarks, 45-second interactive Route Finder, curated briefings, and alignment standards`,
-    `- [Portugal Cross-Border Pulse](${origin}/pulse/): 21 live statutory indicators (ECB/Euribor, 45% DSTI, DL 97/2026 & Circular 40131/2026 IMT, 2027 budget status, insurance rules, EU horizon) + dated statutory changelog`,
-    `- [Execution Framework](${origin}/framework/): Dual-Track Origin-to-Portugal Swimlane + 4 chapters (Day-Zero & Paperwork, Financing & Insurance, Closing & Ownership, EU Context & 14-Term Portugal-to-International Translation Key)`,
-    `- [Cash & Readiness Planner](${origin}/planner/): Deterministic 100% browser-local 2026/2027 IMT, appraisal-gap, calibrated 45% DSTI gauge, shareable scenario URLs, and 4-gate pre-deposit readiness check`,
-    `- [Briefings Archive](${origin}/briefings/): 7 statute-cited guides covering Day-Zero banking, mortgages, apostilles, IMT, licensing & deposits, lifecycle tax, and health/property/life insurance`,
-    `- [About](${origin}/about/): Client standards, zero lead resale, and regulated boundaries`,
-    `- [Contact](${origin}/contact/): Direct private inquiry (never upload sensitive documents)`,
-    `- [Legal, AML & RGPD Charter](${origin}/legal/): Statutory disclosures, RGPD + Lei 58/2019 + Lei 83/2017 AML retention, EU AI Act (Reg. 2026/1744), and official supervisory source links`,
+    `- [Home](${origin}/): Live statutory benchmarks, interactive Route Finder, curated briefings, and alignment standards`,
+    `- [Portugal Cross-Border Pulse](${origin}/pulse/): ${pulseData.items.length} verified indicators (ECB/Euribor, BdP Rec. 1/2026 DSTI, DL 97/2026 & Circular 40131/2026 IMT, OE 2027 promulgated rules, insurance statutes, EU horizon) + dated legislative changelog`,
+    `- [Preparation Framework](${origin}/framework/): Dual-Track Origin-to-Portugal Swimlane + 4 chapters (Day-Zero & Paperwork, Financing & Insurance, Closing & Ownership, EU Context & 14-Term Portugal-to-International Translation Key)`,
+    `- [Cash & Readiness Planner](${origin}/planner/): Deterministic 100% browser-local 2026/2027 IMT, appraisal-gap, calibrated 45% DSTI stress-test gauge, shareable scenario URLs, and 4-gate pre-deposit readiness check`,
+    `- [Briefings Archive](${origin}/briefings/): ${briefings.length} primary-source guides covering Day-Zero banking, mortgages, apostilles, IMT, licensing & deposits, lifecycle tax, and health/property/life insurance`,
+    `- [About](${origin}/about/): Editorial & operating standards, zero lead resale, and regulated boundaries`,
+    `- [Contact](${origin}/contact/): Direct private email inquiry (zero third-party form processors; never send sensitive documents)`,
+    `- [Legal, AML & RGPD Charter](${origin}/legal/): Statutory disclosures, RGPD + Lei 58/2019 + Lei 83/2017 AML retention, EU AI Act (Reg. (EU) 2024/1689), and official supervisory source links`,
     '',
     '## Machine-Readable Feeds',
     `- [Structured Pulse JSON](${origin}/pulse.json)`,
@@ -41,14 +44,19 @@ export const GET: APIRoute = async () => {
     `- [XML Sitemap](${origin}/sitemap-index.xml)`,
     '',
     '## Briefings Index',
-    ...briefings.map(
-      (b) =>
-        `- [${b.data.title}](${origin}/briefings/${b.id}/) (${b.data.category} · ${b.data.statusBadge}): ${b.data.summary}`,
-    ),
+    ...briefings.map((b) => {
+      const updatedIso = b.data.updatedDate.toISOString().slice(0, 10);
+      const scope =
+        b.data.authorityScope === 'statute-regulator'
+          ? 'Law / Regulator'
+          : 'Law + Market Practice';
+      return `- [${b.data.title}](${origin}/briefings/${b.id}/) (${b.data.category} · ${b.data.statusBadge} · ${scope} · Updated ${updatedIso}): ${b.data.summary}`;
+    }),
     '',
     '## Live Verified Snapshot Highlights',
     ...pulseData.items.map(
-      (item) => `- **${item.label}**: ${item.value} [${item.status} · ${item.citation}]`,
+      (item) =>
+        `- **${item.label}**: ${item.value} [${tierLabel(item.authorityTier)} · ${item.status} · Verified ${item.verifiedDate} · ${item.citation}] (${item.sourceUrl})`,
     ),
     '',
   ];

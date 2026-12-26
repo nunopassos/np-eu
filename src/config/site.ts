@@ -31,10 +31,13 @@ export interface SiteConfig {
     creditCategory: CreditCategory;
     bdpRegistrationNumber: string;
     bdpVerificationUrl: string;
+    exclusivityRegime: string;
+    authorizedServices: string[];
     lenderPanel: string[];
     feeScheduleNote: string;
     professionalIndemnityInsurer: string;
     professionalIndemnityPolicy: string;
+    professionalIndemnityScope: string;
     amiLicense: string;
     impicVerificationUrl: string;
     ralEntity: string;
@@ -50,7 +53,7 @@ export const siteConfig: SiteConfig = {
     name: 'Nuno Passos',
     domain: 'nunopassos.eu',
     siteUrl: 'https://nunopassos.eu',
-    tagline: 'Cross-Border Execution for Portugal & EU Relocation, Financing & Real Estate',
+    tagline: 'Cross-Border Reference for Portugal & EU Relocation, Property & Credit Preparation',
     primaryHub: 'Portugal',
     scope: 'Portugal & European Union',
     locale: 'en',
@@ -62,17 +65,20 @@ export const siteConfig: SiteConfig = {
     whatsappUrl: '',
     linkedinUrl: '',
     formEndpoint: '',
-    responseWindow: 'Within 1–2 business days (Lisbon / CET business hours)',
-    jurisdictionBase: 'Portugal (Primary Hub) · EU Cross-Border Desk',
+    responseWindow: 'Within 1–2 business days (Lisbon / WET–WEST business hours)',
+    jurisdictionBase: 'Portugal (Primary Hub) · EU Cross-Border Reference',
   },
   regulatory: {
     creditCategory: null,
     bdpRegistrationNumber: '',
     bdpVerificationUrl: 'https://www.bportugal.pt/intermediarios-credito',
+    exclusivityRegime: '',
+    authorizedServices: [],
     lenderPanel: [],
     feeScheduleNote: '',
     professionalIndemnityInsurer: '',
     professionalIndemnityPolicy: '',
+    professionalIndemnityScope: '',
     amiLicense: '',
     impicVerificationUrl: 'https://www.impic.pt',
     ralEntity: '',

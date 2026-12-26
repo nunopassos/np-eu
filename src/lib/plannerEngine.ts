@@ -62,9 +62,12 @@ export interface ScenarioResult {
   totalStatutoryTaxes: number;
   closingFeesEstimate: number;
   totalCashToClose: number;
+  statutoryMaxTermByAge: number;
+  bankAge75Cap: number;
   maxTermAllowedByAge: number;
   effectiveTermYears: number;
   termCappedByAge: boolean;
+  termCappedByBankAge75: boolean;
   finalAgeAtMaturity: number;
   exceeds75AtMaturity: boolean;
   post70IncomeReductionPct: number;
@@ -82,6 +85,11 @@ export interface ScenarioResult {
   dstiBufferPct: number;
 }
 
+function safeNum(value: unknown, fallback = 0): number {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
 function roundCents(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
@@ -92,7 +100,9 @@ export function calculateIMT(params: {
   profile: BuyerProfile;
   taxableBase: number;
 }): ImtCalculationResult {
-  const base = Math.max(0, params.taxableBase);
+  const base = Math.max(0, safeNum(params.taxableBase, 0));
+  const safeYear: TaxYear = params.taxYear in IMT_TABLES ? params.taxYear : '2026';
+  const safeRegion: Region = params.region === 'islands' ? 'islands' : 'mainland';
   if (base === 0) {
     return {
       taxableBase: 0,
@@ -123,7 +133,7 @@ export function calculateIMT(params: {
         ? 'jovem'
         : 'secondary';
 
-  const brackets: ImtBracket[] = IMT_TABLES[params.taxYear][params.region][tableKey];
+  const brackets: ImtBracket[] = IMT_TABLES[safeYear][safeRegion][tableKey];
   const matched =
     brackets.find((b) => base <= b.upTo) ?? brackets[brackets.length - 1];
 
@@ -154,7 +164,9 @@ export function calculatePurchaseStampDuty(params: {
   profile: BuyerProfile;
   taxableBase: number;
 }): { stampDuty: number; creditApplied: number } {
-  const base = Math.max(0, params.taxableBase);
+  const base = Math.max(0, safeNum(params.taxableBase, 0));
+  const safeYear: TaxYear = params.taxYear in YEAR_METADATA ? params.taxYear : '2026';
+  const safeRegion: Region = params.region === 'islands' ? 'islands' : 'mainland';
   const gross = roundCents(base * STAMP_DUTY_PURCHASE_RATE);
 
   if (params.profile !== 'resident-jovem') {
@@ -162,34 +174,43 @@ export function calculatePurchaseStampDuty(params: {
   }
 
   // CIS Art. 7.º-A (DL 48-A/2024): Above the upper IMT Jovem ceiling, both IMT and Stamp Duty exemptions drop to €0.
-  const maxEligibleBase = YEAR_METADATA[params.taxYear].jovemMaxTaxableLimit[params.region];
+  const maxEligibleBase = YEAR_METADATA[safeYear].jovemMaxTaxableLimit[safeRegion];
   if (base > maxEligibleBase) {
     return { stampDuty: gross, creditApplied: 0 };
   }
 
-  const maxCredit = STAMP_DUTY_JOVEM_CREDIT_CAP[params.taxYear][params.region];
+  const maxCredit = STAMP_DUTY_JOVEM_CREDIT_CAP[safeYear][safeRegion];
   const creditApplied = roundCents(Math.min(gross, maxCredit));
   const stampDuty = roundCents(Math.max(0, gross - creditApplied));
   return { stampDuty, creditApplied };
 }
 
 export function calculateLoanStampDuty(loanAmount: number, termYears: number): number {
-  const principal = Math.max(0, loanAmount);
-  if (principal === 0 || termYears <= 0) return 0;
-  if (termYears >= 5) return roundCents(principal * STAMP_DUTY_LOAN_5PLUS_RATE);
-  if (termYears >= 1) return roundCents(principal * STAMP_DUTY_LOAN_1_TO_5_RATE);
-  const months = Math.max(1, Math.round(termYears * 12));
+  const principal = Math.max(0, safeNum(loanAmount, 0));
+  const years = safeNum(termYears, 0);
+  if (principal === 0 || years <= 0) return 0;
+  if (years >= 5) return roundCents(principal * STAMP_DUTY_LOAN_5PLUS_RATE);
+  if (years >= 1) return roundCents(principal * STAMP_DUTY_LOAN_1_TO_5_RATE);
+  const months = Math.max(1, Math.round(years * 12));
   return roundCents(principal * 0.0004 * months);
 }
 
 /**
- * Banco de Portugal Recomendação Macroprudencial n.º 1/2026 (effective 1 Aug 2026):
+ * Statutory Banco de Portugal Recomendação Macroprudencial n.º 1/2026 (effective 1 Aug 2026):
  * Two statutory maturity tiers: <= 35 years old -> 40y max; > 35 years old -> 35y max.
- * Most retail lenders also cap final maturity around age 75.
+ */
+export function calculateStatutoryAgeTermCap(age: number): number {
+  const cleanAge = Math.max(18, Math.min(85, Math.round(safeNum(age, 38))));
+  return cleanAge <= 35 ? 40 : 35;
+}
+
+/**
+ * Effective retail-bank term ceiling: combines statutory BdP Rec. 1/2026 tier (40y / 35y)
+ * with typical Portuguese retail bank age-75 maturity policy (commercial policy, not statute).
  */
 export function calculateAgeTermCap(age: number): number {
-  const cleanAge = Math.max(18, Math.min(85, Math.round(age)));
-  const statutoryCap = cleanAge <= 35 ? 40 : 35;
+  const cleanAge = Math.max(18, Math.min(85, Math.round(safeNum(age, 38))));
+  const statutoryCap = calculateStatutoryAgeTermCap(cleanAge);
   const age75Window = Math.max(5, 75 - cleanAge);
   return Math.min(statutoryCap, age75Window);
 }
@@ -202,8 +223,9 @@ export function calculateAgeTermCap(age: number): number {
  */
 export function getBdpRateShockPct(structure: RateStructure, termYears = 30): number {
   if (structure === 'fixed') return 0;
-  if (termYears <= 5) return 0.5;
-  if (termYears <= 10) return 1.0;
+  const years = safeNum(termYears, 30);
+  if (years <= 5) return 0.5;
+  if (years <= 10) return 1.0;
   return 1.5;
 }
 
@@ -212,25 +234,27 @@ export function calculateMonthlyPayment(
   annualRatePct: number,
   termYears: number,
 ): number {
-  if (principal <= 0 || termYears <= 0) return 0;
-  const totalMonths = Math.round(termYears * 12);
-  const monthlyRate = Math.max(0, annualRatePct) / 100 / 12;
+  const cleanPrincipal = Math.max(0, safeNum(principal, 0));
+  const cleanTerm = safeNum(termYears, 0);
+  if (cleanPrincipal <= 0 || cleanTerm <= 0) return 0;
+  const totalMonths = Math.max(1, Math.round(cleanTerm * 12));
+  const monthlyRate = Math.max(0, safeNum(annualRatePct, 0)) / 100 / 12;
   if (monthlyRate === 0) {
-    return roundCents(principal / totalMonths);
+    return roundCents(cleanPrincipal / totalMonths);
   }
   const factor = Math.pow(1 + monthlyRate, totalMonths);
-  return roundCents((principal * (monthlyRate * factor)) / (factor - 1));
+  return roundCents((cleanPrincipal * (monthlyRate * factor)) / (factor - 1));
 }
 
 export function calculateScenario(input: ScenarioInput): ScenarioResult {
-  const purchasePrice = Math.max(0, input.purchasePrice);
-  const vpt = Math.max(0, input.vpt ?? 0);
+  const purchasePrice = Math.max(0, safeNum(input.purchasePrice, 0));
+  const vpt = Math.max(0, safeNum(input.vpt, 0));
   const taxableBase = Math.max(purchasePrice, vpt);
 
-  const valuationPct = Math.max(30, Math.min(130, input.bankValuationPct ?? 100));
+  const valuationPct = Math.max(30, Math.min(130, safeNum(input.bankValuationPct, 100)));
   const bankValuationEur = roundCents(purchasePrice * (valuationPct / 100));
 
-  const ltvPct = Math.max(0, Math.min(100, input.requestedLtvPct));
+  const ltvPct = Math.max(0, Math.min(100, safeNum(input.requestedLtvPct, 0)));
   const requestedLoanNominal = roundCents(purchasePrice * (ltvPct / 100));
   const ltvCapBasis = Math.min(purchasePrice, bankValuationEur);
   const effectiveMaxLoan = roundCents(ltvCapBasis * (ltvPct / 100));
@@ -279,11 +303,15 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
     taxableBase,
   });
 
-  const cleanAge = Math.round(input.borrowerAge);
-  const maxTermAllowedByAge = calculateAgeTermCap(cleanAge);
-  const requestedTerm = Math.max(5, Math.min(40, Math.round(input.requestedTermYears)));
+  const cleanAge = Math.max(18, Math.min(85, Math.round(safeNum(input.borrowerAge, 38))));
+  const statutoryMaxTermByAge = calculateStatutoryAgeTermCap(cleanAge);
+  const bankAge75Cap = Math.max(5, 75 - cleanAge);
+  const maxTermAllowedByAge = Math.min(statutoryMaxTermByAge, bankAge75Cap);
+  const requestedTerm = Math.max(5, Math.min(40, Math.round(safeNum(input.requestedTermYears, 30))));
   const effectiveTermYears = effectiveMaxLoan > 0 ? Math.min(requestedTerm, maxTermAllowedByAge) : 0;
   const termCappedByAge = effectiveMaxLoan > 0 && requestedTerm > maxTermAllowedByAge;
+  const termCappedByBankAge75 =
+    effectiveMaxLoan > 0 && requestedTerm > bankAge75Cap && bankAge75Cap < statutoryMaxTermByAge;
   const finalAgeAtMaturity = cleanAge + effectiveTermYears;
   const exceeds75AtMaturity = effectiveMaxLoan > 0 && finalAgeAtMaturity > 75;
 
@@ -291,14 +319,14 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
   const totalStatutoryTaxes = roundCents(
     imt.imtAmount + purchaseStamp.stampDuty + loanStampDuty,
   );
-  const closingFeesEstimate = Math.max(0, input.closingFeesEstimate ?? 0);
+  const closingFeesEstimate = Math.max(0, safeNum(input.closingFeesEstimate, 0));
   const totalCashToClose = roundCents(
     totalDownPaymentCash + totalStatutoryTaxes + closingFeesEstimate,
   );
 
   const stressRateShockPct =
     effectiveMaxLoan > 0 ? getBdpRateShockPct(input.rateStructure, effectiveTermYears) : 0;
-  const baseRate = Math.max(0, input.interestRatePct);
+  const baseRate = Math.max(0, safeNum(input.interestRatePct, 0));
   const stressedInterestRatePct = roundCents(baseRate + stressRateShockPct);
 
   const baseMonthlyPayment = calculateMonthlyPayment(
@@ -312,15 +340,16 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
     effectiveTermYears,
   );
 
-  const haircutPct = Math.max(0, Math.min(60, input.foreignIncomeHaircutPct ?? 0));
+  const haircutPct = Math.max(0, Math.min(60, safeNum(input.foreignIncomeHaircutPct, 0)));
   const adjustedMonthlyNetIncome = roundCents(
-    Math.max(0, input.monthlyNetIncome) * (1 - haircutPct / 100),
+    Math.max(0, safeNum(input.monthlyNetIncome, 0)) * (1 - haircutPct / 100),
   );
 
-  // BdP Rec. 1/2026: When maturity extends past age 70, model >=20% income reduction pro-rated over years past 70.
+  // BdP Rec. 1/2026: When maturity extends past age 70, model >=20% income reduction pro-rated over loan years past 70
+  // (continuous for borrowers aged >=70 as well: full term runs past 70 unless verified retirement/pension income).
   const yearsOver70 =
-    effectiveMaxLoan > 0 && effectiveTermYears > 0 && cleanAge < 70
-      ? Math.max(0, finalAgeAtMaturity - 70)
+    effectiveMaxLoan > 0 && effectiveTermYears > 0
+      ? Math.min(effectiveTermYears, Math.max(0, finalAgeAtMaturity - 70))
       : 0;
   const post70IncomeReductionPct =
     yearsOver70 > 0 && effectiveTermYears > 0
@@ -330,7 +359,7 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
     adjustedMonthlyNetIncome * (1 - post70IncomeReductionPct / 100),
   );
 
-  const existingDebt = Math.max(0, input.existingMonthlyDebt ?? 0);
+  const existingDebt = Math.max(0, safeNum(input.existingMonthlyDebt, 0));
   const incomeMissing = effectiveMaxLoan > 0 && adjustedMonthlyNetIncome <= 0;
 
   const baseDstiPct =
@@ -369,9 +398,12 @@ export function calculateScenario(input: ScenarioInput): ScenarioResult {
     totalStatutoryTaxes,
     closingFeesEstimate,
     totalCashToClose,
+    statutoryMaxTermByAge,
+    bankAge75Cap,
     maxTermAllowedByAge,
     effectiveTermYears,
     termCappedByAge,
+    termCappedByBankAge75,
     finalAgeAtMaturity,
     exceeds75AtMaturity,
     post70IncomeReductionPct,
@@ -430,6 +462,7 @@ export interface ReadinessResult {
   verdictLevel: GateState;
   minWeeksToDeed: number;
   maxWeeksToDeed: number;
+  parallelOverlapWeeks: [number, number];
   readyScorePct: number;
   gateStates: {
     g1: GateState;
@@ -464,13 +497,15 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
   const isCash = input.financingStage === 'cash-buyer';
   const unbackedFinancing =
     input.financingStage === 'no-bank-contact' || input.financingStage === 'online-sim-only';
+  const cpcvUrgent =
+    input.cpcvStatus === 'draft-no-financing-clause' || input.cpcvStatus === 'already-signed';
 
   // Gate 01: Financing Readiness
   let g1: GateState = 'ok';
   if (unbackedFinancing) {
     g1Min += 3;
     g1Max += 6;
-    if (input.cpcvStatus === 'draft-no-financing-clause' || input.cpcvStatus === 'already-signed') {
+    if (cpcvUrgent) {
       g1 = 'risk';
       riskCount++;
       blockers.push({
@@ -506,21 +541,24 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
       gate: 'Gate 01 · Valuation & Binding Approval FINE Pending',
       issue: 'Pre-approval covers borrower risk, but NOT bank property appraisal, urban licensing, or 7-day FINE reflection.',
       action:
-        'Include an explicit financing + bank valuation + licensing resolutive clause in the CPCV and factor 7-day statutory FINE reflection (DL 74-A/2017 Art. 13.º).',
+        'Include an explicit financing + bank valuation + licensing resolutive clause in the CPCV and factor 7-day statutory FINE reflection (DL 74-A/2017 Art. 13.º n.º 5).',
       briefingHref: '/briefings/02-pre-approval-vs-binding-fine/',
       briefingLabel: 'Briefing 02 · Pre-Approval vs. FINE',
     });
   }
 
   // Gate 02: Day-Zero Tax ID (NIF) & Banking
+  // Severity aligns 1-to-1 between Gate 02 tile, blocker card, and global verdict.
   let g2: GateState = 'ok';
   if (input.nifStatus === 'none') {
-    g2 = 'risk';
-    warnCount++;
+    const nifSev: 'risk' | 'warn' = cpcvUrgent ? 'risk' : 'warn';
+    g2 = nifSev === 'risk' ? 'risk' : g2 === 'ok' ? 'warn' : g2;
+    if (nifSev === 'risk') riskCount++;
+    else warnCount++;
     g2Min += 1;
     g2Max += 2;
     blockers.push({
-      severity: 'warn',
+      severity: nifSev,
       gate: 'Gate 02 · Day-Zero Tax ID (NIF)',
       issue: 'No Portuguese NIF issued for all buyers / spouses / guarantors yet.',
       action:
@@ -545,13 +583,19 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
   }
 
   if (input.bankStatus === 'none' || input.bankStatus === 'revolut-wise-only') {
-    g2 = 'risk';
-    if (isCash) {
+    const bankSev: 'risk' | 'warn' = cpcvUrgent ? 'risk' : 'warn';
+    if (bankSev === 'risk') {
+      g2 = 'risk';
+      riskCount++;
+    } else {
+      if (g2 === 'ok') g2 = 'warn';
       warnCount++;
+    }
+    if (isCash) {
       g2Min += 2;
       g2Max += 4;
       blockers.push({
-        severity: 'warn',
+        severity: bankSev,
         gate: 'Gate 02 · Portuguese Settlement Account',
         issue:
           input.bankStatus === 'revolut-wise-only'
@@ -563,11 +607,10 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
         briefingLabel: 'Briefing 01 · Day-Zero NIF & Banking',
       });
     } else {
-      warnCount++;
       g2Min += 2;
       g2Max += 5;
       blockers.push({
-        severity: 'warn',
+        severity: bankSev,
         gate: 'Gate 02 · Lender-Aligned Banking',
         issue: 'Portuguese lending bank onboarding not yet sequenced with mortgage pre-underwriting.',
         action:
@@ -595,6 +638,18 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
     });
   } else if (input.bankStatus === 'lender-branch-planned') {
     if (g2 === 'ok') g2 = 'warn';
+    warnCount++;
+    g2Min += 1;
+    g2Max += 2;
+    blockers.push({
+      severity: 'warn',
+      gate: 'Gate 02 · Branch Onboarding & AML Clearance Open',
+      issue: 'Branch appointment is scheduled, but central AML compliance clearance and active PT50 IBAN funding are not yet complete.',
+      action:
+        'Bring original passports, proof of address, and source-of-funds statements to the appointment and buffer 1–3 weeks for central AML sign-off before deed.',
+      briefingHref: '/briefings/01-day-zero-nif-and-portuguese-bank-account/',
+      briefingLabel: 'Briefing 01 · Day-Zero NIF & Banking',
+    });
   }
 
   // Gate 03: Origin Corridor & Apostille/Certified Translation
@@ -611,7 +666,7 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
       action:
         input.originCorridor === 'eu-eea'
           ? 'Assemble multi-year tax returns, payslips, bank statements, and civil docs (EU Reg. 2016/1191 waives apostilles on core EU civil acts; confirm your lender/branch language policy for income files).'
-          : 'Assemble foreign tax returns, CPA/employer letters, and a 6-month source-of-funds trail. Budget origin Hague Apostilles for non-EU public/notarial/visa records (POAs, marriage certs), but confirm your shortlisted lender and branch policy before paying for apostilles or translations on English income/tax files.',
+          : 'Assemble foreign tax returns, CPA/employer letters, and a 6-month source-of-funds trail. Budget origin Hague Apostilles (or consular legalization for non-Hague states) on non-EU public/notarial/visa records, and confirm your shortlisted lender and branch policy before paying for translations on English income/tax files.',
       briefingHref: '/briefings/03-dual-jurisdiction-paperwork-apostille-translations/',
       briefingLabel: 'Briefing 03 · Apostille & Translations',
     });
@@ -705,6 +760,16 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
     } else if (input.financingStage === 'underwritten-pre-approval' || input.urbanLicensingCheck !== 'verified-aligned') {
       if (g4 === 'ok') g4 = 'warn';
       warnCount++;
+      blockers.push({
+        severity: 'warn',
+        gate: 'Gate 04 · Signed CPCV Deadlines Active',
+        issue:
+          'CPCV is already signed while binding Approval FINE / bank appraisal or municipal licensing sign-off is still open.',
+        action:
+          'Track your contractual deed date against CMVM valuation turnaround, lawyer title clearance, and the mandatory 7-day FINE reflection period (DL 74-A/2017 Art. 13.º n.º 5).',
+        briefingHref: '/briefings/02-pre-approval-vs-binding-fine/',
+        briefingLabel: 'Briefing 02 · Pre-Approval vs. FINE',
+      });
     }
   }
 
@@ -714,14 +779,16 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
       gate: 'All 4 Sequencing Gates Cleared',
       issue: 'Day-Zero rails, legalized paperwork, legal/urban due diligence, and financing/deed safeguards are aligned.',
       action:
-        'Verify DUC IMT/Stamp Duty payment timing (30-day DUC window under DL 97/2026; proof required before deed), SEPA VoP / SPIN payee match, and 7-day FINE reflection completion prior to deed.',
+        'Verify DUC IMT/Stamp Duty payment timing (30-day DUC window under CIMT Art. 36.º / DL 97/2026; proof required before deed), SEPA VoP / SPIN payee match, and 7-day FINE reflection completion prior to deed.',
       briefingHref: '/briefings/04-non-resident-imt-and-real-cash-to-close/',
       briefingLabel: 'Briefing 04 · Cash-to-Close & IMT',
     });
   }
 
-  const minWeeks = baseWeeks[0] + g1Min + g2Min + g3Min + g4Min;
-  const maxWeeks = baseWeeks[1] + g1Max + g2Max + g3Max + g4Max;
+  // Gates 02 (Portugal NIF & Bank) and 03 (Origin Paperwork) can run concurrently across parallel tracks.
+  const parallelOverlapWeeks: [number, number] = [Math.min(g2Min, g3Min), Math.min(g2Max, g3Max)];
+  const minWeeks = baseWeeks[0] + g1Min + Math.max(g2Min, g3Min) + g4Min;
+  const maxWeeks = baseWeeks[1] + g1Max + Math.max(g2Max, g3Max) + g4Max;
 
   let verdict: ReadinessResult['verdict'] = 'Ready to Sequence Deed / CPCV';
   let verdictLevel: GateState = 'ok';
@@ -741,6 +808,7 @@ export function evaluateReadiness(input: ReadinessInput): ReadinessResult {
     verdictLevel,
     minWeeksToDeed: minWeeks,
     maxWeeksToDeed: maxWeeks,
+    parallelOverlapWeeks,
     readyScorePct,
     gateStates: { g1, g2, g3, g4 },
     gateWeeks: {

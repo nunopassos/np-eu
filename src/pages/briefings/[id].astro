@@ -26,24 +26,32 @@ const tocHeadings = headings.filter((h) => h.depth === 2);
 const canonicalPath = `/briefings/${entry.id}/`;
 const canonicalUrl = new URL(canonicalPath, siteConfig.brand.siteUrl).toString();
 
+const publishedIso = entry.data.publishedDate.toISOString().slice(0, 10);
+const updatedIso = entry.data.updatedDate.toISOString().slice(0, 10);
+const authorityScopeLabel =
+  entry.data.authorityScope === 'statute-regulator'
+    ? 'Law / Regulator Scope'
+    : 'Law + Observed Practice';
+
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: entry.data.title,
   description: entry.data.summary,
-  datePublished: entry.data.publishedDate.toISOString().slice(0, 10),
-  dateModified: entry.data.updatedDate.toISOString().slice(0, 10),
+  image: `${siteConfig.brand.siteUrl}/og-card.png`,
+  datePublished: publishedIso,
+  dateModified: updatedIso,
   inLanguage: 'en',
   mainEntityOfPage: canonicalUrl,
   author: {
     '@type': 'Person',
     name: siteConfig.brand.name,
-    url: siteConfig.brand.siteUrl,
+    url: `${siteConfig.brand.siteUrl}/`,
   },
   publisher: {
     '@type': 'Person',
     name: siteConfig.brand.name,
-    url: siteConfig.brand.siteUrl,
+    url: `${siteConfig.brand.siteUrl}/`,
   },
 };
 
@@ -64,7 +72,7 @@ const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.brand.siteUrl },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteConfig.brand.siteUrl}/` },
     {
       '@type': 'ListItem',
       position: 2,
@@ -79,14 +87,14 @@ const BRIEFING_SIGNALS: Record<
   Array<{ label: string; value: string; delta: string; tone: 'ok' | 'warn' | 'info' | 'neutral'; href: string }>
 > = {
   '01-day-zero-nif-and-portuguese-bank-account': [
-    { label: 'Bank Opening', value: 'In-Branch', delta: '• KYC', tone: 'warn', href: '/pulse/#heading-day-zero-mobility' },
+    { label: 'Bank Opening', value: 'In-Branch', delta: '• Bank Policy', tone: 'warn', href: '/pulse/#heading-day-zero-mobility' },
     { label: 'Payee Check', value: 'SPIN + VoP', delta: '• Active', tone: 'ok', href: '/pulse/#heading-eu-horizon' },
     { label: 'Revolut PT50', value: 'PT Residents', delta: '• Only', tone: 'neutral', href: '/pulse/#heading-day-zero-mobility' },
   ],
   '02-pre-approval-vs-binding-fine': [
     { label: 'BdP DSTI Cap', value: '45%', delta: '▼ −5 pp', tone: 'warn', href: '/pulse/#heading-mortgage-macroprudential' },
     { label: 'Rate Shock', value: '+1.5 pp', delta: '• Active', tone: 'warn', href: '/pulse/#heading-mortgage-macroprudential' },
-    { label: 'Approval FINE', value: '7 days', delta: '• Statutory', tone: 'ok', href: '/pulse/#heading-mortgage-macroprudential' },
+    { label: 'Approval FINE', value: '7 days', delta: '• Art. 13 n.º 5', tone: 'ok', href: '/pulse/#heading-mortgage-macroprudential' },
   ],
   '03-dual-jurisdiction-paperwork-apostille-translations': [
     { label: 'EU Civil Docs', value: 'Exempt', delta: '• Reg. 2016/1191', tone: 'ok', href: '/pulse/#heading-eu-horizon' },
@@ -101,32 +109,32 @@ const BRIEFING_SIGNALS: Record<
   '05-post-simplex-licensing-and-escrow-reality': [
     { label: 'Escrow in PT', value: 'Rare', delta: '▲ Guard', tone: 'warn', href: '/pulse/#heading-taxes-licensing' },
     { label: 'Deposit Law', value: 'Art. 410 n.º 3', delta: '• Civil Code', tone: 'neutral', href: '/pulse/#heading-taxes-licensing' },
-    { label: 'Appraisal', value: 'CMVM PAI', delta: '• Mandatory', tone: 'ok', href: '/pulse/#heading-mortgage-macroprudential' },
+    { label: 'Appraisal', value: 'CMVM PAI', delta: '• Mortgage Only', tone: 'ok', href: '/pulse/#heading-mortgage-macroprudential' },
   ],
   '06-lifecycle-mais-valias-aimi-rental-succession': [
-    { label: 'Capital Gains', value: '50% Base', delta: '• Residents/EU', tone: 'info', href: '/pulse/#heading-taxes-licensing' },
+    { label: 'Capital Gains', value: '50% Base', delta: '• All Non-Res', tone: 'info', href: '/pulse/#heading-taxes-licensing' },
     { label: 'AIMI Threshold', value: '€600k', delta: '• Annual', tone: 'neutral', href: '/pulse/#heading-taxes-licensing' },
     { label: 'Succession', value: 'EU 650/2012', delta: '• In Force', tone: 'ok', href: '/pulse/#heading-eu-horizon' },
   ],
   '07-insurance-health-property-and-mortgage-life': [
     { label: 'Condo Fire', value: 'Mandatory', delta: '• Art. 1429', tone: 'ok', href: '/pulse/#heading-taxes-licensing' },
     { label: 'Outside Insurer', value: 'Allowed', delta: '• DL 74-A Art. 11', tone: 'ok', href: '/pulse/#heading-mortgage-macroprudential' },
-    { label: 'Schengen Visa', value: '€30k Min', delta: '• Health', tone: 'info', href: '/pulse/#heading-day-zero-mobility' },
+    { label: 'Visa Health', value: '€30k / 12m', delta: '• Schengen / Type D', tone: 'info', href: '/pulse/#heading-day-zero-mobility' },
   ],
 };
 
 const BRIEFING_FRAMEWORK_CHAPTER: Record<string, { href: string; label: string }> = {
-  '01-day-zero-nif-and-portuguese-bank-account': { href: '/framework/#stage-zero', label: 'Ch 1 · Day-Zero & Legalization' },
-  '02-pre-approval-vs-binding-fine': { href: '/framework/#ladder', label: 'Ch 2 · Financing & Insurance Ladder' },
-  '03-dual-jurisdiction-paperwork-apostille-translations': { href: '/framework/#stage-zero', label: 'Ch 1 · Day-Zero & Legalization' },
-  '04-non-resident-imt-and-real-cash-to-close': { href: '/framework/#lifecycle', label: 'Ch 3 · Post-Closing Lifecycle' },
-  '05-post-simplex-licensing-and-escrow-reality': { href: '/framework/#ladder', label: 'Ch 2 · Financing & Escrow Gate' },
+  '01-day-zero-nif-and-portuguese-bank-account': { href: '/framework/#stage-zero', label: 'Ch 1 · Day-Zero NIF & Banking' },
+  '02-pre-approval-vs-binding-fine': { href: '/framework/#ladder', label: 'Ch 2 · Mortgage Ladder' },
+  '03-dual-jurisdiction-paperwork-apostille-translations': { href: '/framework/#paperwork', label: 'Ch 1 · Apostilles & Translations' },
+  '04-non-resident-imt-and-real-cash-to-close': { href: '/framework/#lifecycle', label: 'Ch 3 · Closing & Ownership' },
+  '05-post-simplex-licensing-and-escrow-reality': { href: '/framework/#lifecycle', label: 'Ch 3 · Deposit & Title Reality' },
   '06-lifecycle-mais-valias-aimi-rental-succession': { href: '/framework/#lifecycle', label: 'Ch 3 · Post-Closing Lifecycle' },
-  '07-insurance-health-property-and-mortgage-life': { href: '/framework/#ladder', label: 'Ch 2 · Insurance & Financing Ladder' },
+  '07-insurance-health-property-and-mortgage-life': { href: '/framework/#insurance', label: 'Ch 2 · Insurance Context' },
 };
 
 const governingSignals = BRIEFING_SIGNALS[entry.id] ?? [];
-const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framework/', label: 'Execution Framework' };
+const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framework/', label: 'Preparation Framework' };
 ---
 
 <BaseLayout
@@ -134,6 +142,8 @@ const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framewor
   description={entry.data.summary}
   canonicalPath={canonicalPath}
   ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={updatedIso}
   schemaData={[articleSchema, faqSchema, breadcrumbSchema]}
 >
   <section class="page-header">
@@ -146,7 +156,7 @@ const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framewor
       <h1 style="font-size: clamp(1.9rem, 3.2vw, 2.7rem);">{entry.data.title}</h1>
       <p class="lead">{entry.data.summary}</p>
       <p class="mono" style="font-size: 0.78rem; color: var(--ink-muted);">
-        Updated {entry.data.updatedDate.toISOString().slice(0, 10)} · {entry.data.readingTime} · Primary Hub: Portugal
+        Updated {updatedIso} · {entry.data.readingTime} · {authorityScopeLabel} · Review every {entry.data.reviewCadenceDays}d
       </p>
       {
         governingSignals.length > 0 && (
@@ -198,7 +208,17 @@ const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framewor
                   entry.data.sources.map((src) => (
                     <tr>
                       <td><strong>{src.label}</strong></td>
-                      <td class="mono" style="font-size: 0.82rem;">{src.citation}</td>
+                      <td class="mono" style="font-size: 0.82rem;">
+                        {src.citation}
+                        {src.url && (
+                          <>
+                            {' · '}
+                            <a href={src.url} target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">
+                              Primary Source &nearr;
+                            </a>
+                          </>
+                        )}
+                      </td>
                     </tr>
                   ))
                 }
@@ -221,9 +241,9 @@ const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framewor
           </div>
         </section>
 
-        <aside class="journey-strip" aria-label="Related execution steps" style="margin-top: 1.75rem;">
+        <aside class="journey-strip" aria-label="Related preparation steps" style="margin-top: 1.75rem;">
           <div>
-            <span class="eyebrow" style="color: var(--accent);">Execution Context</span>
+            <span class="eyebrow" style="color: var(--accent);">Preparation Context</span>
             <p style="font-size: 0.88rem; margin-top: 0.25rem;">
               See how this briefing fits into the end-to-end sequence or test the numbers in your browser.
             </p>

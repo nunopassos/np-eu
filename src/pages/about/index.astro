@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteConfig } from '../../config/site';
+
+const isPreReg = siteConfig.mode === 'pre-registration';
 ---
 
 <BaseLayout
@@ -11,11 +13,13 @@ import { siteConfig } from '../../config/site';
   <section class="page-header">
     <div class="container about-lead-grid">
       <div class="page-header__inner">
-        <p class="eyebrow" style="color: var(--accent);">About · Client Standards</p>
+        <p class="eyebrow" style="color: var(--accent);">
+          {isPreReg ? 'About · Editorial & Operating Standards' : 'About · Client Standards'}
+        </p>
         <h1>Clear preparation for cross-border decisions that cannot afford <em>guesswork</em>.</h1>
         <p class="lead">
-          {siteConfig.brand.domain} is built for international clients moving to Portugal or buying property here who
-          want accurate rules, clear sequencing, and honest boundaries before committing capital.
+          {siteConfig.brand.domain} is built for international buyers and relocators moving to Portugal or evaluating
+          property here who want verified rules, clear sequencing, and honest boundaries before committing capital.
         </p>
       </div>
 
@@ -31,7 +35,7 @@ import { siteConfig } from '../../config/site';
         </div>
 
         <p style="font-size: 0.87rem; color: var(--ink-invert-muted); line-height: 1.6;">
-          Focused on helping international buyers and relocators sequence banking, documentation, mortgage feasibility,
+          Focused on helping international buyers and relocators understand banking, documentation, financing mechanics,
           and due diligence in the right order—without sales pressure.
         </p>
 
@@ -39,7 +43,7 @@ import { siteConfig } from '../../config/site';
           <span>FOCUS: PORTUGAL · EU CONTEXT</span>
           <span>
             STATUS:{' '}
-            {siteConfig.mode === 'pre-registration' ? 'PRE-REGISTRATION (INFORMATIONAL)' : 'REGISTERED DISCLOSURE MODE'}
+            {isPreReg ? 'PRE-REGISTRATION (INFORMATIONAL)' : 'REGISTERED DISCLOSURE MODE'}
           </span>
           <span>PRIVACY: ZERO TRACKING COOKIES</span>
         </div>
@@ -56,7 +60,8 @@ import { siteConfig } from '../../config/site';
           <p style="font-size: 0.93rem;">
             Our focus is residential property, mortgage mechanics, and relocation preparation in{' '}
             <strong>Portugal</strong>, set clearly against European Union banking, SEPA payments, anti-money
-            laundering, and succession rules—serving clients arriving from Europe, North America, the UK, and abroad.
+            laundering, and succession rules—built for buyers and relocators arriving from Europe, North America, the UK,
+            and abroad.
           </p>
         </article>
 
@@ -65,8 +70,9 @@ import { siteConfig } from '../../config/site';
           <h2 style="font-size: 1.42rem;">Current Portuguese rules, not outdated summaries</h2>
           <p style="font-size: 0.93rem;">
             Online forums and AI summaries routinely repeat outdated 50% debt-ratio rules, repealed transfer-tax
-            brackets, or remote banking shortcuts that fail at a Portuguese branch desk. Every figure on this site is
-            dated, tied to primary legislation, and testable privately in your browser.
+            brackets, or remote banking shortcuts that fail at a Portuguese branch desk. Statutory thresholds and rates
+            on this site are dated, tied to primary legislation, separated from observed market practice, and testable
+            privately in your browser.
           </p>
         </article>
       </div>
@@ -74,7 +80,9 @@ import { siteConfig } from '../../config/site';
       <!-- Open Architectural Hairline Standards Grid -->
       <section aria-labelledby="principles-heading" style="display: grid; gap: 1.4rem;">
         <div style="display: grid; gap: 0.35rem;">
-          <p class="eyebrow" style="color: var(--accent);">Client Standards</p>
+          <p class="eyebrow" style="color: var(--accent);">
+            {isPreReg ? 'Operating Standards' : 'Client Standards'}
+          </p>
           <h2 id="principles-heading">What you can expect from this resource</h2>
         </div>
 
@@ -101,7 +109,7 @@ import { siteConfig } from '../../config/site';
             <span class="folio-num">03</span>
             <h3 class="card__title">Strict respect for regulated boundaries</h3>
             <p style="font-size: 0.91rem;">
-              {siteConfig.mode === 'pre-registration'
+              {isPreReg
                 ? 'Registrations are currently in progress. '
                 : 'Active regulatory disclosures are published on the Legal page. '}
               Legal drafting belongs to <em>Advogados</em> and <em>Solicitadores</em> (<code>Lei 10/2024</code>), real
@@ -113,7 +121,7 @@ import { siteConfig } from '../../config/site';
       </section>
 
       <div class="btn-row">
-        <a href="/framework/" class="btn btn--primary">Explore the Execution Framework</a>
+        <a href="/framework/" class="btn btn--primary">Explore the Preparation Framework</a>
         <a href="/contact/" class="btn btn--secondary">Send a Situation Brief</a>
       </div>
     </div>

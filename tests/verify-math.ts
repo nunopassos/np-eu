@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import {
   calculateAgeTermCap,
   calculateIMT,
+  calculateLoanStampDuty,
   calculatePurchaseStampDuty,
   calculateScenario,
+  calculateStatutoryAgeTermCap,
   evaluateReadiness,
   getBdpRateShockPct,
 } from '../src/lib/plannerEngine.ts';
@@ -242,21 +244,112 @@ const cashNoFinClause = evaluateReadiness({
 });
 assert.equal(cashNoFinClause.verdictLevel, 'ok', 'Cash buyer with verified licensing should not get a financing-clause blocker');
 
-// 6. Verify gateWeeks sums match min/max lead time and blockers carry briefing links
+// 6. Verify parallel Gate 02 || Gate 03 lead-time formula and briefing deep links
 const gw = riskyCase.gateWeeks;
 assert.equal(
-  gw.base[0] + gw.g1[0] + gw.g2[0] + gw.g3[0] + gw.g4[0],
+  gw.base[0] + gw.g1[0] + Math.max(gw.g2[0], gw.g3[0]) + gw.g4[0],
   riskyCase.minWeeksToDeed,
-  'gateWeeks min sum equals minWeeksToDeed',
+  'parallel gateWeeks min formula equals minWeeksToDeed',
 );
 assert.equal(
-  gw.base[1] + gw.g1[1] + gw.g2[1] + gw.g3[1] + gw.g4[1],
+  gw.base[1] + gw.g1[1] + Math.max(gw.g2[1], gw.g3[1]) + gw.g4[1],
   riskyCase.maxWeeksToDeed,
-  'gateWeeks max sum equals maxWeeksToDeed',
+  'parallel gateWeeks max formula equals maxWeeksToDeed',
 );
 assert.ok(
   riskyCase.blockers.every((b) => typeof b.briefingHref === 'string' && b.briefingHref.startsWith('/briefings/')),
   'Every readiness blocker includes a deep-link briefingHref',
 );
 
-console.log('All deterministic tax, BdP stress-test, and readiness assertions passed.');
+// 7. Statutory vs. Commercial Age Cap & Post-70 Continuity (Age 69 -> Age 70 must not drop haircut to 0%)
+assert.equal(calculateStatutoryAgeTermCap(35), 40, 'Statutory BdP cap age 35 = 40y');
+assert.equal(calculateStatutoryAgeTermCap(50), 35, 'Statutory BdP cap age 50 = 35y (not 25y)');
+assert.equal(calculateAgeTermCap(50), 25, 'Effective bank age-75 ceiling at age 50 = 25y');
+assert.equal(tightDsti.termCappedByBankAge75, true, 'Age 46 requesting 35y is capped by retail age-75 policy');
+
+const age69 = calculateScenario({
+  taxYear: '2026',
+  region: 'mainland',
+  profile: 'non-resident',
+  purchasePrice: 300000,
+  requestedLtvPct: 60,
+  rateStructure: 'variable',
+  interestRatePct: 4.15,
+  borrowerAge: 69,
+  requestedTermYears: 10,
+  monthlyNetIncome: 6000,
+});
+const age70 = calculateScenario({
+  taxYear: '2026',
+  region: 'mainland',
+  profile: 'non-resident',
+  purchasePrice: 300000,
+  requestedLtvPct: 60,
+  rateStructure: 'variable',
+  interestRatePct: 4.15,
+  borrowerAge: 70,
+  requestedTermYears: 10,
+  monthlyNetIncome: 6000,
+});
+assertClose(age69.post70IncomeReductionPct, 16.67, 'Age 69 + 6y term -> 5/6 * 20% = 16.67%');
+assertClose(age70.post70IncomeReductionPct, 20.0, 'Age 70 + 5y term -> 5/5 * 20% = 20.00% (no cliff drop)');
+assert.ok(age70.stressedDstiPct >= age69.stressedDstiPct, 'Age 70 stressed DSTI must not be lower than age 69');
+
+// 8. Short-Term Loan Stamp Duty (<5y) & NaN/Invalid Input Resilience
+assertClose(calculateLoanStampDuty(100000, 3), 500, '1-to-5y loan stamp duty = 0.5%');
+assertClose(calculateLoanStampDuty(100000, 0.5), 240, '<1y loan stamp duty = 0.04% per month (6m)');
+const nanScenario = calculateScenario({
+  taxYear: 'invalid' as '2026',
+  region: 'azores' as 'mainland',
+  profile: 'non-resident',
+  purchasePrice: Number.NaN,
+  requestedLtvPct: Number.NaN,
+  rateStructure: 'variable',
+  interestRatePct: Number.NaN,
+  borrowerAge: Number.NaN,
+  requestedTermYears: Number.NaN,
+  monthlyNetIncome: Number.NaN,
+});
+assert.equal(Number.isFinite(nanScenario.totalCashToClose), true, 'NaN inputs never propagate to totalCashToClose');
+assert.equal(nanScenario.totalCashToClose, 0, 'NaN purchasePrice resolves cleanly to €0');
+
+// 9. Readiness Scoreboard vs. Verdict Consistency Checks
+const searchingNoNifNoBank = evaluateReadiness({
+  nifStatus: 'none',
+  bankStatus: 'none',
+  originCorridor: 'eu-eea',
+  paperworkStatus: 'apostilled-translated',
+  financingStage: 'cash-buyer',
+  urbanLicensingCheck: 'verified-aligned',
+  cpcvStatus: 'searching',
+});
+assert.equal(searchingNoNifNoBank.gateStates.g2, 'warn', 'Searching buyer without NIF/Bank shows Watch (not Blocker) aligned with Conditional verdict');
+assert.equal(searchingNoNifNoBank.verdictLevel, 'warn');
+
+const branchPlanned = evaluateReadiness({
+  nifStatus: 'nif-and-portal',
+  bankStatus: 'lender-branch-planned',
+  originCorridor: 'eu-eea',
+  paperworkStatus: 'apostilled-translated',
+  financingStage: 'binding-fine',
+  urbanLicensingCheck: 'verified-aligned',
+  cpcvStatus: 'searching',
+});
+assert.equal(branchPlanned.gateStates.g2, 'warn');
+assert.equal(branchPlanned.verdictLevel, 'warn', 'Watch gate must produce Conditional verdict, not 100% Ready');
+assert.ok(branchPlanned.readyScorePct < 100, 'Planned branch onboarding deducts from 100% score');
+assert.ok(branchPlanned.blockers.some((b) => b.gate.includes('Gate 02')), 'Planned branch onboarding emits a Gate 02 action card');
+
+const signedPreApproval = evaluateReadiness({
+  nifStatus: 'nif-and-portal',
+  bankStatus: 'pt-lender-active',
+  originCorridor: 'eu-eea',
+  paperworkStatus: 'apostilled-translated',
+  financingStage: 'underwritten-pre-approval',
+  urbanLicensingCheck: 'verified-aligned',
+  cpcvStatus: 'already-signed',
+});
+assert.equal(signedPreApproval.gateStates.g4, 'warn');
+assert.ok(signedPreApproval.blockers.some((b) => b.gate.includes('Gate 04')), 'Signed CPCV with pre-approval emits a Gate 04 action card');
+
+console.log('All deterministic tax, BdP stress-test, edge-case, and readiness assertions passed.');

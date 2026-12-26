@@ -23,13 +23,13 @@ function getStatus(id: string, fallback: string): string {
   return s.includes('Pending') ? 'Pending' : s;
 }
 
-// Parse live Euribor "2.931% / 3.171% / 3.348%" directly from pulse.json
-const euriborParts = getVal('euribor-benchmarks', '2.931% / 3.171% / 3.348%')
+// Parse live Euribor "2.948% / 3.156% / 3.368%" directly from pulse.json
+const euriborParts = getVal('euribor-benchmarks', '2.948% / 3.156% / 3.368%')
   .split('/')
   .map((s) => s.trim());
-const euribor3m = euriborParts[0] || '2.931%';
-const euribor6m = euriborParts[1] || '3.171%';
-const euribor12m = euriborParts[2] || '3.348%';
+const euribor3m = euriborParts[0] || '2.948%';
+const euribor6m = euriborParts[1] || '3.156%';
+const euribor12m = euriborParts[2] || '3.368%';
 
 const ecbRate = getVal('ecb-dfr', '2.75%');
 const euroHicp = getVal('euro-inflation', '3.7% y/y').replace(/\s*y\/y$/i, '');
@@ -37,7 +37,8 @@ const dstiCap = getVal('bdp-dsti-cap', '45%').match(/\d+%/)?.[0] ?? '45%';
 const nonResImt = getVal('non-resident-imt', '7.5%').match(/[\d.]+%/)?.[0] ?? '7.5%';
 const nonResImtStatus = getStatus('non-resident-imt', 'In Force');
 const oe2027Pct = getVal('oe2027-imt-brackets', '+2.3%').match(/[+-]?[\d.]+%/)?.[0] ?? '+2.3%';
-const oe2027Status = getStatus('oe2027-imt-brackets', 'Pending');
+const oe2027Status = getStatus('oe2027-imt-brackets', '1 Jan 2027');
+const oe2027Tone: SignalItem['tone'] = oe2027Status === 'In Force' ? 'ok' : 'info';
 const nonResLtv = getVal('ltv-limits', '60%–75%').match(/\d+%[–-]\d+%/)?.[0] ?? '60–75%';
 const fineCooling = getVal('fine-reflection', '7 days').match(/\d+-Day/i)?.[0]?.toLowerCase().replace('-day', ' days') ?? '7 days';
 
@@ -81,7 +82,7 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
         value: nonResImt,
         trend: nonResImtStatus,
         dir: 'flat',
-        tone: 'ok',
+        tone: 'warn',
         href: '/pulse/#heading-taxes-licensing',
         ariaLabel: `Non-Resident Residential IMT ${nonResImt} flat rate, ${nonResImtStatus}`,
       },
@@ -90,7 +91,7 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
         value: oe2027Pct,
         trend: oe2027Status,
         dir: 'up',
-        tone: oe2027Status === 'Pending' ? 'info' : 'ok',
+        tone: oe2027Tone,
         href: '/pulse/#heading-taxes-licensing',
         ariaLabel: `2027 State Budget IMT brackets ${oe2027Pct}, ${oe2027Status}`,
       },
@@ -199,7 +200,7 @@ const PRESETS: Record<string, { label: string; items: SignalItem[] }> = {
         value: oe2027Pct,
         trend: oe2027Status,
         dir: 'up',
-        tone: oe2027Status === 'Pending' ? 'info' : 'ok',
+        tone: oe2027Tone,
         href: '/pulse/#heading-taxes-licensing',
         ariaLabel: `OE 2027 IMT bracket indexation ${oe2027Pct}, ${oe2027Status}`,
       },

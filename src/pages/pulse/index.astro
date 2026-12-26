@@ -22,13 +22,32 @@ function getTone(status: string): DotTone {
   return 'neutral';
 }
 
+const byId = new Map(pulseData.items.map((item) => [item.id, item]));
+const parsePct = (raw: string | undefined, fallback: number): number => {
+  const m = raw?.match(/[\d.]+/);
+  return m ? Number(m[0]) : fallback;
+};
+const ecbNum = parsePct(byId.get('ecb-dfr')?.value, 2.75);
+const euriborRaw = (byId.get('euribor-benchmarks')?.value ?? '2.948% / 3.156% / 3.368%').split('/');
+const eur3m = parsePct(euriborRaw[0], 2.948);
+const eur6m = parsePct(euriborRaw[1], 3.156);
+const eur12m = parsePct(euriborRaw[2], 3.368);
+const eurCitationDate = byId.get('euribor-benchmarks')?.citation.match(/\(([^)]+)\)/)?.[1] ?? '23 Dec 2026';
+const typicalSpreadRate = +(eur6m + 0.85).toFixed(3);
+const bdpStressRate = +(typicalSpreadRate + 1.5).toFixed(3);
+
+const snapDateObj = new Date(`${pulseData.snapshotDate}T00:00:00Z`);
+const todayMonthYear = snapDateObj
+  .toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+  .toUpperCase();
+
 const rateStackBars = [
-  { label: 'ECB Deposit Facility (In Force)', value: 2.75, text: '2.75%', fill: 'var(--ink-secondary)' },
-  { label: 'Euribor 3M Fixing (18 Dec)', value: 2.931, text: '2.931%', fill: 'var(--ink-secondary)' },
-  { label: 'Euribor 6M Fixing (PT Anchor)', value: 3.171, text: '3.171%', fill: 'var(--accent)' },
-  { label: 'Euribor 12M Fixing (18 Dec)', value: 3.348, text: '3.348%', fill: 'var(--ink-secondary)' },
-  { label: 'Euribor 6M + Typical 0.85% Spread', value: 4.021, text: '4.02%', fill: 'var(--status-ok-fg)' },
-  { label: 'BdP Rec. 1/2026 Stress (+1.50 pp)', value: 5.521, text: '5.52%', fill: 'var(--status-warn-fg)' },
+  { label: 'ECB Deposit Facility (In Force)', value: ecbNum, text: `${ecbNum.toFixed(2)}%`, fill: 'var(--ink-secondary)' },
+  { label: `Euribor 3M (${eurCitationDate})`, value: eur3m, text: `${eur3m.toFixed(3)}%`, fill: 'var(--ink-secondary)' },
+  { label: 'Euribor 6M Fixing (PT Anchor)', value: eur6m, text: `${eur6m.toFixed(3)}%`, fill: 'var(--accent)' },
+  { label: `Euribor 12M (${eurCitationDate})`, value: eur12m, text: `${eur12m.toFixed(3)}%`, fill: 'var(--ink-secondary)' },
+  { label: 'Euribor 6M + Typical 0.85% Spread', value: typicalSpreadRate, text: `${typicalSpreadRate.toFixed(2)}%`, fill: 'var(--status-ok-fg)' },
+  { label: 'BdP Rec. 1/2026 Stress (+1.50 pp)', value: bdpStressRate, text: `${bdpStressRate.toFixed(2)}%`, fill: 'var(--status-warn-fg)' },
 ];
 
 const horizonNodes = [
@@ -132,7 +151,7 @@ const horizonNodes = [
                       viewBox="0 0 720 196"
                       width="100%"
                       role="img"
-                      aria-label="Horizontal bar chart comparing ECB Deposit Facility 2.75 percent, Euribor 3M 2.931 percent, 6M 3.171 percent, 12M 3.348 percent, illustrative 4.02 percent spread rate, and 5.52 percent Banco de Portugal stress rate"
+                      aria-label={`Horizontal bar chart comparing ECB Deposit Facility ${ecbNum.toFixed(2)} percent, Euribor 3M ${eur3m.toFixed(3)} percent, 6M ${eur6m.toFixed(3)} percent, 12M ${eur12m.toFixed(3)} percent, illustrative ${typicalSpreadRate.toFixed(2)} percent spread rate, and ${bdpStressRate.toFixed(2)} percent Banco de Portugal stress rate`}
                       style="display: block; height: auto;"
                     >
                       {rateStackBars.map((bar, idx) => {
@@ -146,7 +165,7 @@ const horizonNodes = [
                             <text
                               x="0"
                               y={y + 15}
-                              font-family="Inter, sans-serif"
+                              font-family="var(--font-sans)"
                               font-size="11.5"
                               font-weight={idx === 2 || idx === 5 ? '600' : '400'}
                               fill="var(--ink-primary)"
@@ -172,7 +191,7 @@ const horizonNodes = [
                             <text
                               x={barX + w + 8}
                               y={y + 15}
-                              font-family="JetBrains Mono, monospace"
+                              font-family="var(--font-mono)"
                               font-size="11"
                               font-weight="600"
                               fill="var(--ink-primary)"
@@ -256,15 +275,15 @@ const horizonNodes = [
               width="780"
               height="112"
               role="img"
-              aria-label="Timeline of 2026 active Portuguese laws on the left of Today Dec 2026, and 2027 milestones OE 2027, DL 234/2026, EU AMLR, and EU AI Act on the right"
+              aria-label={`Timeline of 2026 active Portuguese laws on the left of Snapshot ${todayMonthYear}, and 2027 milestones OE 2027, DL 234/2026, EU AMLR, and EU AI Act on the right`}
               style="width: 100%; min-width: 640px; height: auto; display: block;"
             >
               <line x1="24" y1="56" x2="756" y2="56" stroke="var(--border-strong)" stroke-width="2" />
-              <!-- Today Hairline -->
+              <!-- Snapshot Hairline -->
               <line x1="404" y1="16" x2="404" y2="96" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" />
-              <rect x="352" y="2" width="104" height="18" rx="9" fill="var(--status-info-bg)" stroke="var(--status-info-border)" />
-              <text x="404" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="var(--status-info-fg)">
-                TODAY · DEC 2026
+              <rect x="348" y="2" width="112" height="18" rx="9" fill="var(--status-info-bg)" stroke="var(--status-info-border)" />
+              <text x="404" y="14" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--status-info-fg)">
+                TODAY · {todayMonthYear}
               </text>
               {horizonNodes.map((n) => {
                 const fill =
@@ -280,7 +299,7 @@ const horizonNodes = [
                       x={n.x}
                       y="38"
                       text-anchor="middle"
-                      font-family="Inter, sans-serif"
+                      font-family="var(--font-sans)"
                       font-size="10.5"
                       font-weight="600"
                       fill="var(--ink-primary)"
@@ -291,7 +310,7 @@ const horizonNodes = [
                       x={n.x}
                       y="78"
                       text-anchor="middle"
-                      font-family="JetBrains Mono, monospace"
+                      font-family="var(--font-mono)"
                       font-size="9.5"
                       fill="var(--ink-muted)"
                     >
@@ -334,7 +353,7 @@ const horizonNodes = [
         </div>
         <div class="btn-row">
           <a href="/planner/" class="btn btn--primary btn--sm">Open Interactive Planner &rarr;</a>
-          <a href="/framework/" class="btn btn--secondary btn--sm">Execution Framework &rarr;</a>
+          <a href="/framework/" class="btn btn--secondary btn--sm">Preparation Framework &rarr;</a>
         </div>
       </aside>
     </div>

@@ -7,7 +7,7 @@
 ## 1. Brand Identity & Non-Negotiable Guardrails
 
 - **Positioning:** Independent Portugal (primary hub) & EU cross-border preparation for international buyers and relocators—mortgages, property due diligence, taxes, relocation sequencing, and insurance orientation.
-- **Wordmark Only (No Logo Mark for Now):** Tracked uppercase geometric sans wordmark (`NUNO PASSOS` + subtle hairline divider + `PT / EU Advisory` in the header; `PT / EU` in the footer). Favicon is plain typographic `NP` (`public/favicon.svg`).
+- **Wordmark Only (No Logo Mark for Now):** Tracked uppercase geometric sans wordmark (`NUNO PASSOS` + subtle hairline divider + dynamic `PT / EU Reference` in pre-registration mode or `PT / EU Advisory` in registered mode; `PT / EU` in the footer). Favicon is plain typographic `NP` (`public/favicon.svg`); Open Graph social card (`public/og-card.png`, `1200×630`) follows the same monochrome Jet-Black masthead + hairline metric grammar.
 - **Voice & Copy Rules:**
   - Plain English first; Portuguese statutory terms appear in parentheses only where helpful (e.g., *deposit contract (CPCV)*, *binding loan offer (FINE)*).
   - Calm, direct, verifiable, and client-focused. Never sensationalize or use fear-first clickbait.
@@ -15,7 +15,7 @@
 - **Compliance & Privacy Guardrails (`src/config/site.ts`):**
   - Controlled via `mode: 'pre-registration' | 'registered'`.
   - Preserve all four statutory boundaries: Credit (`DL 81-C/2017`), Real Estate (`Lei 15/2013`), Insurance (`Lei 7/2019`), and Legal Acts (`Lei 10/2024`).
-  - Zero tracking cookies, zero third-party analytics, zero embedded AI chatbot. Theme preference (`np-theme`) uses browser-local `localStorage` only.
+  - Zero tracking cookies, zero third-party analytics, zero external font CDNs, zero embedded AI chatbot, and `<meta name="referrer" content="no-referrer" />`. Theme preference (`np-theme`) uses browser-local `localStorage`; optional Planner-to-Contact brief handoff uses ephemeral `sessionStorage` (`np_planner_brief`) cleared immediately upon load.
 
 ---
 
@@ -45,7 +45,7 @@ Chrome, navigation, primary buttons, and editorial prose are **pure monochrome**
 | Meaning | Light FG / BG | Dark FG / BG | Typical Usage |
 | :--- | :--- | :--- | :--- |
 | **OK / In Force / Pass** | `#006E49` / `#E6F7F0` | `#00BA7C` / `rgba(0,186,124,0.14)` | Active laws, `<35%` DSTI pass, cleared readiness gates |
-| **Warn / Tightened / Watch** | `#B45309` / `#FEF3C7` | `#F59E0B` / `rgba(245,158,11,0.15)` | Tightened caps (`45%` DSTI), `35%–45%` watch zone, `DEPOSIT GATE (CPCV)` |
+| **Warn / Tightened / Watch** | `#B45309` / `#FEF3C7` | `#F59E0B` / `rgba(245,158,11,0.15)` | Tightened caps (`45%` DSTI), `35%–45%` watch zone, `DEPOSIT GATE (CPCV)`, `7.5% Non-Res IMT` |
 | **Risk / Exceeded / Alert** | `#B91C1C` / `#FEE2E2` | `#FF5C67` / `rgba(255,92,103,0.16)` | `>45%` DSTI breach, unguarded deposit exposure |
 | **Info / Promulgated / Legalization** | `#0062CC` / `#EBF5FF` | `#1D9BF0` / `rgba(29,155,240,0.14)` | Promulgated legislation (`OE 2027`), Hague Apostilles, EU context |
 
@@ -58,12 +58,12 @@ Chrome, navigation, primary buttons, and editorial prose are **pure monochrome**
 
 ## 3. Typography & Alignment Rails
 
-- **Families:** Pure geometric sans everywhere — `Inter` (`--font-display`, `--font-sans`) + `JetBrains Mono` (`--font-mono`) for dates, statutory codes, and technical metadata. **No serif fonts.**
+- **Families (100% Self-Hosted):** Pure geometric sans everywhere — **`Inter Variable`** (`@fontsource-variable/inter` for `--font-display`, `--font-sans`) + **`JetBrains Mono`** (`@fontsource/jetbrains-mono` for `--font-mono`) bundled locally via Vite/Astro with **zero external Google Fonts CDN requests**. **No serif fonts.**
 - **Scale & Weight:**
   - `h1`: `clamp(2.2rem, 4.2vw, 3.35rem)`, weight `700`, line-height `1.09–1.12`, tracking `-0.032em`.
   - `h2`: `clamp(1.55rem, 2.6vw, 2.15rem)`, weight `700`, tracking `-0.026em`.
   - `h3`: `1.1rem`, weight `600`, tracking `-0.014em`.
-  - Micro-labels (`.eyebrow`, table headers, footer headings): `0.72–0.74rem`, `Inter`, weight `600–700`, uppercase, tracking `0.06–0.08em`.
+  - Micro-labels (`.eyebrow`, table headers, footer headings): `0.72–0.74rem`, `Inter Variable`, weight `600–700`, uppercase, tracking `0.06–0.08em`.
   - All financial figures, rates, and percentages use `font-variant-numeric: tabular-nums` (`.tabular`).
 - **Alignment Rail:**
   - Global container max-width: `1160px` (`--container-max`).
@@ -83,7 +83,7 @@ Chrome, navigation, primary buttons, and editorial prose are **pure monochrome**
    - Includes a left preset `<select>` (`Key Signals`, `Rates & Credit`, `Taxes & Rules`), right-edge fade mask (`::after` gradient), and desktop `< ›` scroll buttons (hidden on mobile in favor of touch swipe).
 3. **Asymmetric 68:32 Homepage Hero (`.hero-split` in `src/pages/index.astro`):**
    - Left (`1.55fr`): Primary headline, deck, and pill CTAs.
-   - Right (`0.85fr`, separated by a `1px` vertical hairline): Compact `Latest Rules` rail with left-aligned dated timestamps (`11 Dec`, `1 Aug`, `25 May`) linking directly to `/pulse/`.
+   - Right (`0.85fr`, separated by a `1px` vertical hairline): Compact `Latest Rules` rail with left-aligned dated timestamps linking directly to `/pulse/`.
 4. **Hairline Key-Value Context Strips (`.kv-strip`):**
    - Used in Briefings (`[id].astro`) and Framework chapters (`framework/index.astro`) to anchor governing rules and lead times using `1px` horizontal rules + `7px` semantic status dots—never competing with the global dark `SignalBar`.
 5. **Planner Hierarchy (`src/pages/planner/index.astro`):**
@@ -94,14 +94,15 @@ Chrome, navigation, primary buttons, and editorial prose are **pure monochrome**
    - **All `<select>` controls globally** use `appearance: none` with a unified custom inline SVG chevron (`#0F1419` Light / `#F7F9F9` Dark) and generous right padding (`2.35rem` standard / `1.9rem` SignalBar).
    - Native `<details class="disclosure">` accordions use neutral monochrome surfaces and `var(--ink-primary)` summary text—no legacy blue-tinted boxes.
 7. **Diagrams & Print:**
-   - All inline SVGs (e.g., Framework Dual-Track Swimlane) MUST use CSS custom properties (`var(--bg-surface)`, `var(--ink-primary)`, `var(--status-*)`) so Light and Dark modes stay equally legible.
-   - `src/styles/print.css` hides navigation, `SignalBar`, forms, and controls for clean 1-page A4 PDF scenario briefs.
+   - All inline SVGs (e.g., Framework Dual-Track Swimlane, Planner IMT Curve, Pulse Rate Stack) MUST use CSS custom properties (`var(--bg-surface)`, `var(--ink-primary)`, `var(--status-*)`, `var(--font-sans)`, `var(--font-mono)`) so Light and Dark modes stay equally legible.
+   - `src/styles/print.css` resets `html[data-theme='dark']` tokens to light print values, hides navigation, `SignalBar`, `.pulse-toolbar`, `.mobile-kpi-bar`, forms, and controls, and protects data-viz cards with `break-inside: avoid` for clean A4 PDF scenario briefs even when printed from Dark Mode.
 
 ---
 
 ## 5. Quality & Verification Checklist (Run Before Every Deploy)
 
-1. `npm run test:math` — All deterministic Portuguese tax (2026/2027 IMT, Stamp Duty), BdP 45% DSTI stress-test, and readiness assertions pass.
-2. `npx astro check` — `0 errors, 0 warnings, 0 hints`.
-3. `npm run build` — All static routes, `/llms.txt`, `/pulse.json`, `/rss.xml`, and sitemap build cleanly.
-4. **Visual & A11y QA:** Verify Desktop (`1440×900`) in **both Light and Dark mode**, Mobile (`390×844`) with `0px` horizontal overflow, flush-left header alignment, valid ARIA roles (`aria-pressed` on filter buttons, `aria-selected` + arrow-key nav on `tablist`), and zero console errors.
+1. `npm run audit:content -- --strict` — Zero schema errors, zero missed legislative rollovers, and all Pulse items + Briefings within their verification cadences.
+2. `npm run test:math` — All deterministic Portuguese tax (2026/2027 IMT, Stamp Duty), BdP 45% DSTI stress-test, edge-case, and readiness assertions pass.
+3. `npm run check` (`npx astro check`) — `0 errors, 0 warnings, 0 hints`.
+4. `npm run build` — All static routes, `/llms.txt`, `/pulse.json`, `/rss.xml`, and sitemap build cleanly.
+5. **Visual, Privacy & A11y QA:** Verify Desktop (`1440×900`) in **both Light and Dark mode**, Dark-Mode Print preview, Mobile (`390×844`) with `0px` horizontal overflow, zero third-party font/tracker requests, flush-left header alignment, valid ARIA roles, and zero console errors.

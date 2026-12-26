@@ -50,9 +50,9 @@ const { regulatory, brand } = siteConfig;
               <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.89rem;">
                 <li>This website publishes general educational information, statutory summaries, and browser-local deterministic simulations only.</li>
                 <li>It does <strong>not</strong> perform credit intermediation, personalized credit advisory (<em>serviços de consultoria relativamente a contratos de crédito</em>), bank loan submissions, or bank fee/commission collection under Decreto-Lei n.º 81-C/2017.</li>
-                <li>It does <strong>not</strong> act as a licensed real estate agency (<em>mediação imobiliária</em>, Art. 15.º Lei n.º 15/2013).</li>
+                <li>It does <strong>not</strong> act as a licensed real estate agency (<em>mediação imobiliária</em>, Art. 2.º &amp; Art. 5.º Lei n.º 15/2013).</li>
                 <li>It does <strong>not</strong> act as an ASF-registered insurance intermediary or broker individual life, property, or health policies (<strong>Lei n.º 7/2019</strong>).</li>
-                <li>It strictly prohibits holding or handling client credit or closing funds (reaffirmed by Banco de Portugal supervision notices).</li>
+                <li>It strictly prohibits holding or handling client credit or closing funds (<code>Art. 46.º DL 81-C/2017</code>).</li>
               </ul>
             </div>
           ) : (
@@ -75,6 +75,18 @@ const { regulatory, brand } = siteConfig;
                     </a>
                   </span>
                 </div>
+                {regulatory.exclusivityRegime && (
+                  <div class="kv-row">
+                    <span>Exclusivity Regime</span>
+                    <span class="kv-row__val">{regulatory.exclusivityRegime}</span>
+                  </div>
+                )}
+                {regulatory.authorizedServices.length > 0 && (
+                  <div class="kv-row">
+                    <span>Authorized Credit Services</span>
+                    <span class="kv-row__val">{regulatory.authorizedServices.join(' · ')}</span>
+                  </div>
+                )}
                 {regulatory.creditCategory === 'ICV' && regulatory.lenderPanel.length > 0 && (
                   <div class="kv-row">
                     <span>Contracted Lender Panel</span>
@@ -87,11 +99,19 @@ const { regulatory, brand } = siteConfig;
                     <span class="kv-row__val">{regulatory.feeScheduleNote}</span>
                   </div>
                 )}
+                <div class="kv-row">
+                  <span>Client Funds Prohibition (Art. 46.º)</span>
+                  <span class="kv-row__val">
+                    Strictly prohibited from receiving or delivering any amounts related to credit contract formation,
+                    execution, or early repayment.
+                  </span>
+                </div>
                 {regulatory.professionalIndemnityInsurer && (
                   <div class="kv-row">
                     <span>Professional Indemnity Insurance</span>
                     <span class="kv-row__val">
                       {regulatory.professionalIndemnityInsurer} ({regulatory.professionalIndemnityPolicy})
+                      {regulatory.professionalIndemnityScope ? ` · ${regulatory.professionalIndemnityScope}` : ''}
                     </span>
                   </div>
                 )}
@@ -111,7 +131,13 @@ const { regulatory, brand } = siteConfig;
                   <div class="kv-row">
                     <span>Consumer ADR / RAL Entity (Lei 144/2015)</span>
                     <span class="kv-row__val">
-                      {regulatory.ralEntity}
+                      {regulatory.ralUrl ? (
+                        <a href={regulatory.ralUrl} target="_blank" rel="noopener noreferrer">
+                          {regulatory.ralEntity} &rarr;
+                        </a>
+                      ) : (
+                        regulatory.ralEntity
+                      )}
                     </span>
                   </div>
                 )}
@@ -144,21 +170,40 @@ const { regulatory, brand } = siteConfig;
 
       <!-- 3. DATA PRIVACY, GDPR & AML -->
       <section aria-labelledby="privacy-heading" style="display: grid; gap: 0.85rem;">
-        <h2 id="privacy-heading">3. Data Privacy, RGPD (Lei n.º 58/2019) &amp; AML Retention Collision</h2>
+        <h2 id="privacy-heading">3. Data Privacy, RGPD Art. 13 (Lei n.º 58/2019) &amp; AML Retention</h2>
         <div class="card card--subtle" style="gap: 0.75rem;">
           <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.55rem; font-size: 0.91rem; color: var(--ink-secondary);">
             <li>
-              <strong>Zero Cookies &amp; Browser-Local Planner:</strong> {brand.domain} uses zero advertising, behavioral
-              profiling, or third-party analytics cookies. All scenarios computed inside <code>/planner/</code> run
-              exclusively inside your local browser memory and are never transmitted to any server unless you explicitly
-              copy or submit a non-sensitive summary through <code>/contact/</code>.
+              <strong>Data Controller &amp; Contact (<code>RGPD Art. 13(1)(a)</code> &amp; <code>DL 7/2004</code>):</strong>{' '}
+              {brand.name} ({brand.domain}), Portugal. Direct privacy &amp; data-subject requests:{' '}
+              <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.
             </li>
             <li>
-              <strong>GDPR &amp; Portuguese Implementation (<code>Reg. (EU) 2016/679</code> + <code>Lei n.º 58/2019</code>):</strong>{' '}
-              Supervisory authority in Portugal is the <strong>CNPD</strong> (<em>Comissão Nacional de Proteção de Dados</em>).
-              Voluntary orientation inquiries are processed strictly to respond to your request, with zero resale or sharing
-              to lead aggregators. You retain full rights of access, rectification, portability, and deletion where
-              statutory retention duties do not override them.
+              <strong>Zero Tracking Cookies, Self-Hosted Fonts &amp; Strict Referrer Policy:</strong> {brand.domain} uses
+              zero advertising, behavioral profiling, or third-party analytics cookies. All fonts (Inter &amp; JetBrains
+              Mono) are self-hosted directly from this domain (zero requests to third-party font CDNs), and{' '}
+              <code>referrer=no-referrer</code> is set globally to prevent URL leakage.
+            </li>
+            <li>
+              <strong>Browser-Local Planner &amp; Storage Keys:</strong> All calculations inside <code>/planner/</code> run
+              solely inside your browser. Two strictly functional browser storage entries are used locally:
+              <code>localStorage["np-theme"]</code> (remembers light/dark mode) and transient{' '}
+              <code>sessionStorage["np_planner_brief"]</code> (temporarily carries a Planner summary when you click
+              <em>Carry to Contact Brief</em>, and is cleared immediately once hydrated on <code>/contact/</code>). If you
+              use <em>Copy Scenario Link</em>, numeric inputs are placed in the URL query string inside your own browser
+              only—avoid sharing that link publicly if you consider those estimates sensitive.
+            </li>
+            <li>
+              <strong>Legal Basis, Retention &amp; Data-Subject Rights (<code>Reg. (EU) 2016/679</code> + <code>Lei n.º 58/2019</code>):</strong>{' '}
+              Voluntary messages sent to <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a> are
+              processed under <code>Art. 6(1)(b)</code> / <code>Art. 6(1)(f)</code> strictly to answer your inquiry—with
+              zero resale to lead aggregators. Pre-registration informational correspondence is deleted upon request or
+              within <strong>12 months</strong> of the last exchange if no formal relationship starts. You retain full
+              rights of access, rectification, restriction, portability, objection, erasure, and the right to lodge a
+              complaint with Portugal's supervisory authority, the{' '}
+              <a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer">
+                CNPD (Comissão Nacional de Proteção de Dados) &rarr;
+              </a>.
             </li>
             <li>
               <strong>Statutory 7-Year AML Retention Override (<code>Lei n.º 83/2017 Art. 51.º</code>):</strong> When future
@@ -194,10 +239,12 @@ const { regulatory, brand } = siteConfig;
 
       <!-- 5. PUBLIC HOSTING NOTE -->
       <section aria-labelledby="hosting-heading" style="display: grid; gap: 0.55rem;">
-        <h2 id="hosting-heading">5. Static Architecture &amp; Public Hosting</h2>
+        <h2 id="hosting-heading">5. Static Architecture, Sub-Processors &amp; Public Hosting</h2>
         <p style="font-size: 0.9rem;">
-          {brand.domain} is served statically over HTTPS via GitHub Pages. No client personal data, user databases, API
-          credentials, or private inquiries are stored inside the website repository or static build artifacts.
+          {brand.domain} is served statically over HTTPS via <strong>GitHub Pages</strong> (GitHub, Inc., which processes
+          standard network transport/IP access logs for DDoS mitigation and delivery security). No personal data, user
+          databases, API credentials, or private inquiries are stored inside the website repository or static build artifacts.
+          Voluntary emails sent directly by visitors are handled exclusively by the visitor's and recipient's email providers.
         </p>
       </section>
 
@@ -220,7 +267,7 @@ const { regulatory, brand } = siteConfig;
             <tbody>
               <tr>
                 <td><strong>Banco de Portugal (BdP)</strong></td>
-                <td>Credit intermediaries (<code>DL 81-C/2017</code>), 45% DSTI rules, CRC &amp; SPIN</td>
+                <td>Credit intermediaries (<code>DL 81-C/2017</code>), 45% DSTI rules, CRC, SPIN &amp; <code>Aviso 1/2022</code></td>
                 <td><a href="https://www.bportugal.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">bportugal.pt &rarr;</a></td>
               </tr>
               <tr>
@@ -230,7 +277,7 @@ const { regulatory, brand } = siteConfig;
               </tr>
               <tr>
                 <td><strong>Diário da República</strong></td>
-                <td>Official Portuguese legislation (DL 97/2026, DL 74-A/2017, Lei 10/2024)</td>
+                <td>Official Portuguese legislation (DL 97/2026, DL 74-A/2017, DL 79/2026, Lei 10/2024)</td>
                 <td><a href="https://diariodarepublica.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">diariodarepublica.pt &rarr;</a></td>
               </tr>
               <tr>
@@ -240,13 +287,40 @@ const { regulatory, brand } = siteConfig;
               </tr>
               <tr>
                 <td><strong>ASF</strong></td>
-                <td>Insurance supervision, life/property distribution (<code>Lei 7/2019</code>) &amp; Right to Be Forgotten</td>
+                <td>Insurance supervision (<code>Lei 7/2019</code>) &amp; Right to Be Forgotten (<code>DL 79/2026</code> / <code>Lei 14/2026</code>)</td>
                 <td><a href="https://www.asf.com.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">asf.com.pt &rarr;</a></td>
               </tr>
               <tr>
-                <td><strong>Ordem dos Advogados (OA) &amp; OSAE</strong></td>
-                <td>Enrolled lawyers (<em>Advogados</em>) &amp; conveyancing practitioners (<em>Solicitadores</em>)</td>
-                <td><a href="https://portal.oa.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">portal.oa.pt &rarr;</a></td>
+                <td><strong>CMVM</strong></td>
+                <td>Registered independent property valuers (PAI, <code>Lei 153/2015</code>)</td>
+                <td><a href="https://www.cmvm.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">cmvm.pt &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>CNPD</strong></td>
+                <td>Portuguese data protection supervisory authority (<code>RGPD</code> &amp; <code>Lei 58/2019</code>)</td>
+                <td><a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">cnpd.pt &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>AIMA</strong></td>
+                <td>Residency permits, D7/D8/D2 renewals &amp; immigration framework (<code>Lei 23/2007</code>)</td>
+                <td><a href="https://aima.gov.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">aima.gov.pt &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ordem dos Advogados (OA), OSAE &amp; OCC</strong></td>
+                <td>Enrolled <em>Advogados</em>, <em>Solicitadores</em> (OSAE) &amp; Certified Accountants (OCC)</td>
+                <td>
+                  <a href="https://portal.oa.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">portal.oa.pt</a> ·{' '}
+                  <a href="https://osae.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">osae.pt</a> ·{' '}
+                  <a href="https://www.occ.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">occ.pt</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>ECB, EMMI &amp; Eurostat</strong></td>
+                <td>Monetary policy rates, Euribor benchmarks &amp; Euro-area HICP inflation</td>
+                <td>
+                  <a href="https://www.ecb.europa.eu" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">ecb.europa.eu</a> ·{' '}
+                  <a href="https://www.emmi-benchmarks.eu" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">emmi-benchmarks.eu</a>
+                </td>
               </tr>
               <tr>
                 <td><strong>EUR-Lex</strong></td>

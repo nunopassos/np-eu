@@ -28,7 +28,7 @@ export const YEAR_METADATA: Record<TaxYear, YearMetadata> = {
     year: '2026',
     label: '2026 In Force (OE 2026 + DL 97/2026)',
     legalBasis:
-      'Lei n.º 73-A/2025, Ofício-Circulado n.º 40129/2026, Decreto-Lei n.º 48-A/2024 & Decreto-Lei n.º 97/2026, de 20 de maio (in force 25 May 2026)',
+      'Lei n.º 73-A/2025, Ofício-Circulado n.º 40129/2026, Decreto-Lei n.º 48-A/2024, Decreto-Lei n.º 97/2026, de 20 de maio (in force 25 May 2026) & Ofício-Circulado n.º 40131/2026',
     statusLabel: 'In Force',
     jovemExemptionCredit: {
       mainland: 330539,
@@ -43,7 +43,7 @@ export const YEAR_METADATA: Record<TaxYear, YearMetadata> = {
     year: '2027',
     label: '2027 OE Promulgated (+2.3% Brackets · In Force 1 Jan 2027)',
     legalBasis:
-      'Orçamento do Estado para 2027 (Art. 65.º promulgated 23 Dec 2026, in force 1 Jan 2027) & Decreto-Lei n.º 97/2026',
+      'Orçamento do Estado para 2027 (Art. 65.º promulgated 23 Dec 2026, in force 1 Jan 2027), Decreto-Lei n.º 97/2026 & Ofício-Circulado n.º 40131/2026',
     statusLabel: 'Promulgated · 1 Jan 2027',
     jovemExemptionCredit: {
       mainland: 338141,
@@ -58,6 +58,7 @@ export const YEAR_METADATA: Record<TaxYear, YearMetadata> = {
 
 export const NON_RESIDENT_FLAT_IMT_RATE = 0.075;
 export const NON_RESIDENT_MODERATE_RENT_CEILING_2026 = 2300;
+export const NON_RESIDENT_MODERATE_RENT_CEILING_2027 = 2425;
 export const STAMP_DUTY_PURCHASE_RATE = 0.008;
 export const STAMP_DUTY_LOAN_5PLUS_RATE = 0.006;
 export const STAMP_DUTY_LOAN_1_TO_5_RATE = 0.005;

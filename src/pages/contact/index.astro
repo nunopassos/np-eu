@@ -103,18 +103,31 @@ const isPreReg = siteConfig.mode === 'pre-registration';
               placeholder="Outline target city/region, employment/income structure, or specific friction points (no passport numbers or sensitive IDs)."
             ></textarea>
             <span id="ct-carried-hint" class="field-hint" style="display: none; color: var(--status-ok-fg);">
-              Scenario summary carried over from your Planner session—review or edit freely above.
+              {isPreReg
+                ? 'Scenario summary carried from your Planner session (and cleared from browser storage). While registrations are in progress, replies provide general informational orientation only—not lender matching or solvency assessment. Edit or trim any figures freely above.'
+                : 'Scenario summary carried over from your Planner session (and cleared from browser storage)—review or edit freely above.'}
             </span>
           </div>
 
           <div style="display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.84rem; color: var(--ink-secondary);">
             <input id="ct-consent" type="checkbox" required style="margin-top: 0.2rem; width: auto;" />
             <label for="ct-consent">
-              I understand {siteConfig.brand.domain} operates in{' '}
-              <strong>{siteConfig.mode === 'pre-registration' ? 'pre-registration informational mode' : 'regulated disclosure mode'}</strong>,
-              is not providing credit intermediation/advisory (DL 81-C/2017), real estate brokerage (Lei 15/2013),
-              insurance distribution (Lei 7/2019), or legal advice (Lei 10/2024), and I have excluded sensitive KYC or
-              health documents. (<a href="/legal/">RGPD &amp; Privacy Notice</a>)
+              {isPreReg ? (
+                <>
+                  I understand {siteConfig.brand.domain} currently operates in{' '}
+                  <strong>pre-registration informational mode</strong>, does not provide credit intermediation or
+                  advisory (DL 81-C/2017), real estate brokerage (Lei 15/2013), insurance distribution (Lei 7/2019), or
+                  legal advice (Lei 10/2024), and I have excluded sensitive KYC or health documents. (
+                  <a href="/legal/">RGPD &amp; Privacy Notice</a>)
+                </>
+              ) : (
+                <>
+                  I understand this initial contact brief is for preliminary orientation only—not a binding credit offer,
+                  formal solvency assessment, or legal advice (Lei 10/2024)—I have reviewed the{' '}
+                  <a href="/legal/">statutory disclosures &amp; RGPD notice</a>, and I have excluded sensitive KYC or
+                  health documents.
+                </>
+              )}
             </label>
           </div>
 
@@ -222,6 +235,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
         const carried = sessionStorage.getItem('np_planner_brief');
         if (carried && notesEl && !notesEl.value.trim()) {
           notesEl.value = carried;
+          sessionStorage.removeItem('np_planner_brief');
           if (hintEl) hintEl.style.display = 'block';
           if (objectiveEl) {
             if (/Mode:\s*Visa-First|Visa-First Relocation/i.test(carried)) {
@@ -327,14 +341,24 @@ const isPreReg = siteConfig.mode === 'pre-registration';
         const subject = encodeURIComponent(
           `[nunopassos.eu Brief] ${document.getElementById('ct-objective').value}`,
         );
-        const maxMailtoLen = 1500;
-        const truncated = payloadText.length > maxMailtoLen;
-        const mailtoBody = truncated
-          ? `${payloadText.slice(0, maxMailtoLen)}\n\n[Truncated for email client URL limit — use "Copy Structured Brief" for full text.]`
-          : payloadText;
-        const body = encodeURIComponent(mailtoBody);
+        const prefix = `mailto:${targetEmail}?subject=${subject}&body=`;
+        const maxEncodedUrlLen = 1850;
+        const suffix = '\n\n[Truncated for email client URL limit — use "Copy Structured Brief" for full text.]';
+        let body = encodeURIComponent(payloadText);
+        let truncated = false;
+
+        if (prefix.length + body.length > maxEncodedUrlLen) {
+          truncated = true;
+          const budget = Math.max(200, maxEncodedUrlLen - prefix.length - encodeURIComponent(suffix).length);
+          let end = Math.min(payloadText.length, budget);
+          while (end > 80 && encodeURIComponent(payloadText.slice(0, end)).length > budget) {
+            end -= 24;
+          }
+          body = encodeURIComponent(payloadText.slice(0, Math.max(80, end)) + suffix);
+        }
+
         try { sessionStorage.removeItem('np_planner_brief'); } catch {}
-        window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+        window.location.href = `${prefix}${body}`;
         showStatus(
           truncated
             ? `Opened your email client addressed to ${targetEmail} (summary shortened for mailto URL limits — click "Copy Structured Brief" to paste the full text).`

@@ -7,20 +7,26 @@ category: "Documentation & Compliance"
 order: 3
 readingTime: "7 min read"
 statusBadge: "In Force"
+authorityScope: "mixed"
+reviewCadenceDays: 60
 keyTakeaways:
-  - "Portugal has no statutory 'sworn translator' guild; certified translations (tradução certificada) are executed or certified by a Portuguese lawyer (Advogado), licensed conveyancing practitioner (Solicitador, OSAE), notary, or chamber under DL 76-A/2006 Art. 38.º and Código do Notariado Art. 44.º(3)."
-  - "Separate public acts from bank underwriting: Notaries, Conservatórias, Consulates, and AIMA strictly enforce origin Hague Apostilles + certified Portuguese translations on non-EU public records (POAs, marriage/birth certs, criminal records), whereas retail bank requirements for income/tax files vary widely by lender and even by branch—there is no single rule across all banks."
-  - "Sequence rule when an apostille IS required: The Hague Apostille ALWAYS comes from the country that issued the original document BEFORE translation in Portugal. Portuguese authorities (PGR, and from 2027 Portuguese notaries) can only apostille Portuguese documents going abroad."
+  - "Portugal has no statutory 'sworn translator' guild; certified translations (tradução certificada) are executed or certified by a Portuguese lawyer (Advogado), licensed conveyancing practitioner (Solicitador, OSAE), notary, or chamber under DL 76-A/2006 Art. 38.º and Código do Notariado Art. 44.º(3) & Art. 172.º."
+  - "Separate public acts from bank underwriting: Under Código do Notariado Art. 44.º n.º 1–3, Portuguese translation is statutory while most Notaries, Conservatórias, Consulates, and AIMA enforce origin Hague Apostilles (or consular legalization for non-Hague countries) on non-EU public records. By contrast, retail bank requirements for income/tax files vary widely by lender and even by branch."
+  - "Sequence rule when an apostille IS required: The Hague Apostille ALWAYS comes from the country that issued the original document BEFORE translation in Portugal. For outgoing Portuguese acts, from 1 Jan 2027 (Portaria n.º 452/2026/1), Portuguese Notaries coexist alongside PGR (Ministério Público) rather than replacing it."
   - "Confirm your shortlisted lender's and specific branch's language/legalization policy before paying for apostilles or translations on English income/tax files—some lenders accept English directly, others ask only for a tradução certificada without apostille, and bank statements expire after 60–90 days."
 sources:
-  - label: "Certification of Translations & Signatures in Portugal"
-    citation: "Decreto-Lei n.º 76-A/2006, Artigo 38.º & Código do Notariado, Artigo 44.º, n.º 3"
+  - label: "Certification of Translations & Foreign Documents in Portugal"
+    citation: "Decreto-Lei n.º 76-A/2006 Art. 38.º & Código do Notariado Artigos 44.º & 172.º"
+    url: "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1995-34538875"
   - label: "EU Public Documents Regulation"
     citation: "Regulation (EU) 2016/1191 (Civil Status & Multilingual Standard Forms)"
-  - label: "Hague Convention of 5 October 1961 (Apostille)"
-    citation: "HCCH Art. 3.º & PGR / Portuguese Notarial Apostille Competence Transfer (2027)"
+    url: "https://eur-lex.europa.eu/eli/reg/2016/1191/oj"
+  - label: "Hague Convention of 5 October 1961 & Portuguese Dual-Track Apostilles"
+    citation: "HCCH Art. 3.º · DL 86/2009 (PGR €10.20) & Portaria n.º 452/2026/1 (Notaries from 1 Jan 2027)"
+    url: "https://www.hcch.net/en/instruments/conventions/specialised-sections/apostille"
   - label: "French Notarial Apostille Overhaul"
-    citation: "Décret n.º 2021-1205 / Arrêtés 2025 (15 Regional Notarial Centres active May–Sep 2025)"
+    citation: "Décret n.º 2021-1205 & Décret n.º 2024-1200 (15 Regional Notarial Centres active May–Sep 2025)"
+    url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050821121"
 faqs:
   - q: "Do all Portuguese banks require Hague Apostilles and certified translations for English income and tax documents?"
     a: "No—there is no uniform rule across Portuguese banks, and requirements often vary even from branch to branch. Some international-focused lenders accept English income, tax, and bank statements without translation or apostille; some retail banks accept English documents with a Portuguese tradução certificada only (no apostille); and stricter branches or central AML desks may request full legalization on non-Portuguese or corporate files. Always verify your shortlisted lender's and branch's written checklist before paying for legalization on income paperwork."
@@ -43,7 +49,7 @@ Mastering the distinction between **mandatory statutory public acts** and **vari
 In jurisdictions like Spain (*traductor jurado*), Germany (*vereidigter Übersetzer*), or Brazil (*tradutor juramentado*), certified translation is licensed to individual translators via state appointment. **Portugal uses a completely different model:**
 
 - There is no national register of "sworn translators."
-- Under **Article 38 of Decreto-Lei n.º 76-A/2006** and **Article 44(3) of the *Código do Notariado***, a legally valid **`tradução certificada`** requires **legal certification** by a Portuguese **lawyer (*Advogado*)**, **licensed conveyancing legal practitioner (*Solicitador*, registered with OSAE)**, **notary (*Notário*)**, or Portuguese consulate/chamber of commerce—confirming the translator's declaration or certifying fidelity of the translation into Portuguese.
+- Under **Article 38 of Decreto-Lei n.º 76-A/2006** and **Articles 44(3) and 172 of the *Código do Notariado***, a legally valid **`tradução certificada`** requires **legal certification** by a Portuguese **lawyer (*Advogado*)**, **licensed conveyancing legal practitioner (*Solicitador*, registered with OSAE)**, **notary (*Notário*)**, or Portuguese consulate/chamber of commerce—confirming the translator's declaration or certifying fidelity of the translation into Portuguese.
 - Foreign translations notarized abroad are routinely rejected at Portuguese deeds, notaries, or AIMA appointments unless re-certified inside the Portuguese legal chain.
 
 ---
@@ -55,8 +61,8 @@ One of the most costly mistakes international buyers make is conflating **hard s
 | Recipient | **Law / Authority-Verified** | **Observed Market Practice (Not Law)** |
 | :--- | :--- | :--- |
 | **Portuguese Mortgage Lenders & Retail Bank Branches** | **`Lei n.º 83/2017`** (AML/CFT) and **`Aviso BdP n.º 1/2022`** require banks to verify identity, residence, income, and source of funds on a **risk-based approach** (*abordagem baseada no risco*). Neither imposes a blanket Hague Apostille or translation mandate on English income/tax files. | **No uniform rule across banks—and practice varies even by branch:** (1) some specialized international lenders accept raw English income/tax PDFs directly; (2) several retail banks/branches accept English files with Portuguese *tradução certificada* only (no apostille); (3) stricter branches or central AML desks require full legalization for non-English, self-employed, or corporate files. **Always confirm your shortlisted lender's and branch's written checklist first.** |
-| **Notaries & Land Registry (*Escritura / DPA*)** | **`Código do Notariado Art. 44.º n.º 1–2`** (*DL 207/95*) admits foreign documents issued per local law **without prior legalization**, permitting legalization only where there are *"fundadas dúvidas"* on authenticity. By contrast, **`Art. 44.º n.º 3`** **strictly mandates Portuguese translation**. | **In practice**, most Portuguese notaries and *Conservatórias* routinely require an origin Hague Apostille on non-EU Powers of Attorney, marriage certificates, and foreign corporate extracts (EU civil docs remain apostille-exempt under `Reg. (EU) 2016/1191`). Confirm with the closing notary before skipping an apostille. |
-| **Consulates / VFS / AIMA (Visas & Residency)** | **`Lei n.º 23/2007`**, **`DR n.º 84/2007`**, and consular instructions strictly require **origin Hague Apostille + Portuguese certified translation** on non-EU criminal records and civil status certificates. | Rigidly enforced with minimal discretion; 90-day criminal record validity is strictly checked. |
+| **Notaries & Land Registry (*Escritura / DPA*)** | **`Código do Notariado Art. 44.º n.º 1–2`** (*DL 207/95*) admits foreign documents issued per local law **without prior legalization**, permitting legalization only where there are *"fundadas dúvidas"* on authenticity. By contrast, **`Art. 44.º n.º 3`** **strictly mandates Portuguese translation**. | **In practice**, most Portuguese notaries and *Conservatórias* routinely require an origin Hague Apostille (or diplomatic/consular legalization for non-Hague countries) on non-EU Powers of Attorney, marriage certificates, and foreign corporate extracts (EU civil docs remain apostille-exempt under `Reg. (EU) 2016/1191`). Confirm with the closing notary before skipping an apostille. |
+| **Consulates / VFS / AIMA (Visas & Residency)** | **`Lei n.º 23/2007`**, **`DR n.º 84/2007`**, and consular instructions strictly require **origin Hague Apostille (or consular legalization for non-Hague states) + Portuguese certified translation** on non-EU criminal records and civil status certificates. | Rigidly enforced with minimal discretion; 90-day criminal record validity is strictly checked. |
 
 ---
 
@@ -71,7 +77,7 @@ Foreign Issuing Authority (e.g., US State Dept, UK FCDO, Brazilian Cartório)
                  └─► 3. Certify via Portuguese Advogado / Solicitador (OSAE) / Notary (DL 76-A/2006)
 ```
 
-- **Portuguese authorities (PGR — *Procuradoria-Geral da República*, with competence transitioning to Portuguese notaries from 2027) CANNOT apostille US, UK, or Canadian documents.** They can only apostille *Portuguese* documents being sent abroad.
+- **Portuguese authorities CANNOT apostille US, UK, or Canadian documents**—they can only apostille *Portuguese* documents going abroad. For outgoing Portuguese public documents, **`Portaria n.º 452/2026/1, de 12 de outubro`** (effective **1 January 2027**) creates a **dual-track system** without revoking `DL 86/2009`: the **PGR (*Ministério Público*)** retains general competence (and exclusive competence for judicial and Public Prosecutor acts, at the €10.20 statutory fee), while **Portuguese Notaries** (`www.notarios.pt`) gain parallel competence to apostille non-judicial public acts at freely set notary fees.
 - Always request the origin Apostille **before** mailing or transmitting documents for Portuguese *tradução certificada*, because the translator needs to include the Apostille details cleanly with the underlying certificate.
 
 ---
@@ -82,12 +88,12 @@ Your passport does not decide your legalization friction—**where your document
 
 | Corridor | Public Civil Status, POAs & Consular Records | Bank Financial, Tax & Income Dossier | Practical Execution Nuance |
 | :--- | :--- | :--- | :--- |
-| **EU Member States** | **Apostille waived** under **`Reg. (EU) 2016/1191`** for core public docs (birth, marriage, EU residence, clean criminal record); Multilingual Standard Forms reduce translation costs | Varies by lender and branch: many PT banks accept **English** (and some Spanish/French) income files directly; other branches request a Portuguese *tradução certificada* (normally without apostille) | **Watch France:** France overhauled Apostille issuance in May–September 2025, shifting issuance from *Cours d'Appel* to **15 Regional Notarial Centres** (relevant mainly for non-exempt acts/POAs). |
-| **UK (Post-Brexit), US, Canada, Brazil & Rest of World** | **Outside EU Reg. 2016/1191** — Full **Hague Apostille** required for birth/marriage certs, POAs, and FBI/ACRO criminal checks for Notaries, Consulates, and AIMA | **No uniform rule across banks/branches:** some international lenders accept English income/tax files untranslated; several retail banks require *tradução certificada* only (no apostille); others require full legalization on corporate or non-English files | **US FBI Federal vs. State split:** State vital records go to the State Secretary of State; FBI background checks require US Dept. of State (federal) apostille, which often takes 4–10+ weeks unless expedited through a compliant courier. |
+| **EU Member States** | **Apostille waived** under **`Reg. (EU) 2016/1191`** for core public docs (birth, marriage, EU residence, clean criminal record); Multilingual Standard Forms reduce translation costs | Varies by lender and branch: many PT banks accept **English** (and some Spanish/French) income files directly; other branches request a Portuguese *tradução certificada* (normally without apostille) | **Watch France:** Under `Décret n.º 2021-1205` and `Décret n.º 2024-1200`, France shifted Apostille issuance in May–September 2025 from *Cours d'Appel* to **15 Regional Notarial Centres** (relevant mainly for non-exempt acts/POAs). |
+| **UK (Post-Brexit), US, Canada, Brazil & Rest of World** | **Outside EU Reg. 2016/1191** — Origin **Hague Apostille** (or consular legalization for non-Hague countries) expected by most Notaries, Consulates, and AIMA on birth/marriage certs, POAs, and criminal checks | **No uniform rule across banks/branches:** some international lenders accept English income/tax files untranslated; several retail banks require *tradução certificada* only (no apostille); others require full legalization on corporate or non-English files | **US FBI Federal vs. State split:** State vital records go to the State Secretary of State; FBI background checks require US Dept. of State (federal) apostille, which often takes 4–10+ weeks unless expedited through a compliant courier. |
 
 ---
 
-## 4. Document Freshness & Expiry Synchronization (Why Sequential Gathering Fails)
+## 5. Document Freshness & Expiry Synchronization (Why Sequential Gathering Fails)
 
 Cross-border clients routinely gather everything "once," then hit a wall when half their dossier turns stale before underwriting finishes:
 

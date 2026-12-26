@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ['main']
+  pull_request:
+    branches: ['main']
   workflow_dispatch:
 
 permissions:
@@ -33,18 +35,27 @@ jobs:
       - name: Verify deterministic math suite
         run: npm run test:math
 
+      - name: Run Astro & TypeScript diagnostics
+        run: npm run check
+
+      - name: Verify content schema & provenance
+        run: npm run audit:content
+
       - name: Build Astro static site
         run: npm run build
 
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload static site artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

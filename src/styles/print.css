@@ -4,11 +4,56 @@
     margin: 12mm;
   }
 
+  /* Force high-contrast light print tokens even when the user prints from Dark Mode */
+  :root,
+  html[data-theme='dark'] {
+    --bg-canvas: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f4f6f8;
+    --bg-inset: #eaecef;
+    --bg-invert: #0f1419;
+    --ink-invert: #ffffff;
+    --ink-invert-muted: #596270;
+    --border: #d1d5db;
+    --border-strong: #9ca3af;
+    --ink-primary: #0f1419;
+    --ink-secondary: #374151;
+    --ink-muted: #596270;
+    --btn-primary-bg: #0f1419;
+    --btn-primary-ink: #ffffff;
+    --accent: #0062cc;
+    --accent-hover: #004fa6;
+    --accent-wash: #ebf5ff;
+    --brass: #0f1419;
+    --brass-bright: #ffffff;
+    --brass-strong: #0f1419;
+    --brass-wash: #eef1f5;
+    --brass-border: #cbd2dc;
+    --status-ok-fg: #006e49;
+    --status-ok-bg: #e6f7f0;
+    --status-ok-border: #a7e3ca;
+    --status-warn-fg: #b45309;
+    --status-warn-bg: #fef3c7;
+    --status-warn-border: #f5d08a;
+    --status-risk-fg: #b91c1c;
+    --status-risk-bg: #fee2e2;
+    --status-risk-border: #fca5a5;
+    --status-info-fg: #0062cc;
+    --status-info-bg: #ebf5ff;
+    --status-info-border: #bfdbfe;
+    --status-neutral-fg: #374151;
+    --status-neutral-bg: #eef1f5;
+    --status-neutral-border: #cbd2dc;
+    --shadow-card: none;
+    --shadow-elevated: none;
+  }
+
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
+  html,
   body {
     background: #ffffff !important;
     color: #0f1419 !important;
@@ -18,6 +63,12 @@
 
   .site-header,
   .site-footer,
+  .signal-bar,
+  .mobile-kpi-bar,
+  .pulse-toolbar,
+  .chapter-tabs,
+  .journey-strip,
+  .skip-link,
   .no-print,
   .nav-toggle,
   .theme-toggle,
@@ -32,29 +83,36 @@
 
   .print-only-header {
     display: flex !important;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
+    gap: 0.45rem 1rem;
     border-bottom: 2px solid #0f1419;
     padding-bottom: 0.5rem;
     margin-bottom: 0.85rem;
+    color: #0f1419 !important;
   }
 
   .page-header {
     border-bottom: none;
     padding-block: 0 0.5rem;
     background: #ffffff !important;
+    color: #0f1419 !important;
   }
 
   .page-header h1 {
     font-size: 18pt;
+    color: #0f1419 !important;
   }
 
   .page-header .lead {
     font-size: 9.5pt;
+    color: #374151 !important;
   }
 
   .section {
     padding-block: 0.4rem;
+    background: #ffffff !important;
   }
 
   .workbench-grid {
@@ -65,10 +123,27 @@
   .card,
   .callout,
   .table-wrap,
-  .gate-tile {
+  .gate-tile,
+  .viz-card,
+  .gantt-list,
+  .visa-banner,
+  .gate-board,
+  .sens-grid,
+  .kpi-band,
+  .pulse-row {
     box-shadow: none !important;
     break-inside: avoid;
+    page-break-inside: avoid;
     padding: 0.75rem 0.9rem !important;
+  }
+
+  .card,
+  .viz-card,
+  .table-wrap,
+  .pulse-list {
+    background: #ffffff !important;
+    color: #0f1419 !important;
+    border-color: #d1d5db !important;
   }
 
   .card__value {
@@ -76,7 +151,7 @@
   }
 
   a {
-    color: #121e2e !important;
+    color: #0f1419 !important;
     text-decoration: none;
   }
 }
