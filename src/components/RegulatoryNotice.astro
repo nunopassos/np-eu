@@ -13,10 +13,10 @@ const isPreReg = siteConfig.mode === 'pre-registration';
 <aside class={`callout ${isPreReg ? 'callout--warn' : 'callout--ok'}`} aria-label="Regulatory compliance status">
   <div class="card__meta">
     <span class="callout__title">
-      {isPreReg ? 'Pre-Registration Compliance Notice' : 'Regulated Intermediary Disclosure (Art. 53.º DL 81-C/2017)'}
+      {isPreReg ? 'Regulatory Scope · Registrations in Progress' : 'Regulated Intermediary Disclosure (Art. 53.º DL 81-C/2017)'}
     </span>
     <StatusBadge
-      label={isPreReg ? 'Registrations In Progress' : `Active · ${siteConfig.regulatory.creditCategory ?? 'Verified'}`}
+      label={isPreReg ? 'Reference Mode' : `Active · ${siteConfig.regulatory.creditCategory ?? 'Verified'}`}
       tone={isPreReg ? 'warn' : 'ok'}
     />
   </div>
@@ -24,10 +24,10 @@ const isPreReg = siteConfig.mode === 'pre-registration';
     isPreReg ? (
       <p style="font-size: 0.86rem; line-height: 1.55;">
         {compact
-          ? 'Registrations in progress: general educational frameworks and deterministic simulations only—not personalized credit intermediation, individualized financial advice, AMI brokerage, or legal representation.'
-          : 'Registrations with Portuguese regulatory bodies are currently in progress. Accordingly, nunopassos.eu publishes general educational frameworks, statutory timelines, and browser-local calculations only. It does not offer credit intermediation or advisory (DL 81-C/2017), licensed real estate brokerage (Lei 15/2013), insurance distribution (Lei 7/2019), or legal acts reserved to Advogados and Solicitadores (Lei 10/2024).'}
+          ? 'Portuguese registrations are in progress: general reference guides and private on-device calculations only—not personalized credit intermediation, financial advice, AMI brokerage, or legal representation.'
+          : 'Registrations with Portuguese supervisory bodies (Banco de Portugal & IMPIC) are in progress. Until published here, nunopassos.eu provides general reference frameworks, statutory timelines, and private on-device calculations only—no credit intermediation or advisory (DL 81-C/2017), licensed real estate brokerage (Lei 15/2013), insurance distribution (Lei 7/2019), or legal acts reserved to Advogados and Solicitadores (Lei 10/2024).'}
         {' '}
-        <a href="/legal/">Read full compliance charter &rarr;</a>
+        <a href="/legal/">Read full regulatory charter &rarr;</a>
       </p>
     ) : (
       <p style="font-size: 0.86rem; line-height: 1.55;">

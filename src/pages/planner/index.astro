@@ -6,23 +6,55 @@ import { siteConfig } from '../../config/site';
 
 <BaseLayout
   title="Cash-to-Close & Pre-CPCV Readiness Planner"
-  description="100% browser-local simulator for Portugal 2026/2027 IMT (including DL 97/2026 & Circular 40131/2026 exemptions), appraisal shortfalls, 45% DSTI stress checks, and pre-CPCV readiness."
+  description="Private on-device model for Portugal 2026/2027 IMT (including DL 97/2026 & Circular 40131/2026 exemptions), appraisal shortfalls, 45% DSTI stress checks, and pre-deposit readiness."
   canonicalPath="/planner/"
+  ogImage="/og/planner.png"
 >
   <section class="page-header">
     <div class="container page-header__inner">
       <div class="print-only-header">
-        <strong>{siteConfig.brand.name} ({siteConfig.brand.domain})</strong>
-        <span class="mono" style="font-size: 0.85rem;">Executive Scenario Brief · Snapshot {siteConfig.dataSnapshotDate}</span>
-        <span style="display: block; font-size: 0.76rem; color: var(--ink-muted); margin-top: 0.2rem;">
-          Illustrative simulation only — pre-registration informational tool; not binding credit, tax, or legal advice.
-        </span>
+        <div class="memo-brand">
+          <span class="memo-seal" aria-hidden="true">N|P</span>
+          <div>
+            <strong style="display: block; font-size: 10.5pt; letter-spacing: 0.1em; text-transform: uppercase;">
+              {siteConfig.brand.name} · Scenario Memorandum
+            </strong>
+            <span class="mono" style="font-size: 7.6pt; color: #586270;">
+              {siteConfig.brand.domain} · Portugal Cross-Border Desk
+            </span>
+          </div>
+        </div>
+        <div class="memo-meta">
+          <div>REF: <strong id="memo-ref-id">NP-2026-400K</strong></div>
+          <div>SNAPSHOT: {siteConfig.dataSnapshotDate}</div>
+          <div>STATUS: {siteConfig.mode === 'pre-registration' ? 'REFERENCE (PRE-REG)' : 'REGISTERED'}</div>
+        </div>
       </div>
+
+      <div class="print-only-block memo-params" aria-label="Scenario input parameters">
+        <div class="memo-param">
+          <span class="memo-param__k">Property &amp; Region</span>
+          <span id="memo-p-price" class="memo-param__v">€400,000 · Mainland</span>
+        </div>
+        <div class="memo-param">
+          <span class="memo-param__k">Tax Profile &amp; Year</span>
+          <span id="memo-p-profile" class="memo-param__v">Non-Res (7.5%) · 2026</span>
+        </div>
+        <div class="memo-param">
+          <span class="memo-param__k">Financing &amp; Valuation</span>
+          <span id="memo-p-ltv" class="memo-param__v">70% LTV · 100% Val.</span>
+        </div>
+        <div class="memo-param">
+          <span class="memo-param__k">Income &amp; Rate Model</span>
+          <span id="memo-p-rate" class="memo-param__v">€6,500/mo · 4.15% Var</span>
+        </div>
+      </div>
+
       <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
-        <span class="eyebrow">100% Browser-Local · Deterministic Math</span>
+        <span class="eyebrow">Private On-Device Model · Official 2026/2027 Formulas</span>
         <StatusBadge label="Zero Data Uploaded" tone="ok" />
       </div>
-      <h1>Cash-to-Close &amp; Readiness Planner</h1>
+      <h1>Cash-to-Close &amp; Readiness <em>Planner</em></h1>
       <p class="lead">
         Estimate your real upfront liquidity, 2026/2027 property transfer tax (IMT), and 45% debt-service capacity—or
         run a 60-second readiness check before paying a binding deposit.{' '}
@@ -37,7 +69,7 @@ import { siteConfig } from '../../config/site';
       <aside id="visa-runway-banner" class="visa-banner" style="display: none;" aria-label="Visa-First relocation runway parameters">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
           <div>
-            <span class="eyebrow" style="color: var(--accent);">Visa-First Runway Mode · D7 / D8 / D2</span>
+            <span class="eyebrow">Visa-First Runway Mode · D7 / D8 / D2</span>
             <h2 style="font-size: 1.2rem; margin-top: 0.2rem;">Relocation benchmarks before you commit to buying property</h2>
           </div>
           <div class="btn-row no-print">
@@ -385,10 +417,13 @@ import { siteConfig } from '../../config/site';
             </div>
 
             <!-- DATA VIZ #1: INTERACTIVE IMT EFFECTIVE-RATE CURVE SVG -->
-            <div class="viz-card" style="margin-top: 0.45rem;">
-              <div class="viz-card__head">
-                <span class="eyebrow">Effective IMT Rate Curve (€100k–€1.5M)</span>
-                <span id="viz-imt-readout" class="mono tabular" style="font-size: 0.74rem; color: var(--ink-muted);">At €400k: 7.50% vs 4.56% HPP</span>
+            <figure class="viz-card" style="margin: 0.45rem 0 0;">
+              <div class="fig-head">
+                <div class="fig-title">
+                  <span class="fig-num">FIG. 01</span>
+                  <span class="eyebrow">Effective IMT Rate Curve (€100k–€1.5M)</span>
+                </div>
+                <span id="viz-imt-readout" class="mono tabular" style="font-size: 0.72rem; color: var(--ink-muted);">At €400k: 7.50% vs 4.56% HPP</span>
               </div>
               <svg
                 id="viz-imt-svg"
@@ -416,7 +451,11 @@ import { siteConfig } from '../../config/site';
                   IMT Jovem (≤35)
                 </span>
               </div>
-            </div>
+              <figcaption class="fig-source">
+                <span>Basis: CIMT Art. 17.º · DL 97/2026 · Ofício-Circulado 40131/2026 · OE 2027</span>
+                <span>Snapshot {siteConfig.dataSnapshotDate}</span>
+              </figcaption>
+            </figure>
 
             <aside id="callout-refund" class="callout" style="margin-top: 0.35rem;">
               <span class="callout__title">2-Year Relocation Refund Window (DL 97/2026)</span>
@@ -457,13 +496,20 @@ import { siteConfig } from '../../config/site';
             </div>
 
             <!-- DATA VIZ #2: APPRAISAL-GAP SENSITIVITY STRIP -->
-            <div class="viz-card" style="margin-top: 0.25rem;">
-              <div class="viz-card__head">
-                <span class="eyebrow">Appraisal-Gap Cash Sensitivity (Tap to Test)</span>
-                <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">Bank Valuation vs. Price</span>
+            <figure class="viz-card" style="margin: 0.25rem 0 0;">
+              <div class="fig-head">
+                <div class="fig-title">
+                  <span class="fig-num">FIG. 02</span>
+                  <span class="eyebrow">Appraisal-Gap Cash Sensitivity (Tap to Test)</span>
+                </div>
+                <span class="mono" style="font-size: 0.71rem; color: var(--ink-muted);">Bank Valuation vs. Price</span>
               </div>
               <div id="viz-appraisal-sens" class="sens-grid tabular" role="group" aria-label="Appraisal valuation sensitivity scenarios"></div>
-            </div>
+              <figcaption class="fig-source">
+                <span>Basis: LTV cap on min(Price, Appraisal) · BdP Rec. 1/2026</span>
+                <span>Interactive Matrix</span>
+              </figcaption>
+            </figure>
 
             <div class="kv-list" style="margin-top: 0.3rem;">
               <div class="kv-row">
@@ -491,12 +537,17 @@ import { siteConfig } from '../../config/site';
             <p id="out-age-warning" class="field-hint" style="color: var(--status-warn-fg); display: none;"></p>
           </article>
 
-          <p class="field-hint" style="padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-subtle); font-size: 0.78rem;">
-            <strong>Informational simulation only ({siteConfig.mode === 'pre-registration' ? 'Pre-Registration Mode' : 'Reference Tool'}):</strong>{' '}
+          <p class="field-hint no-print" style="padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-subtle); font-size: 0.78rem;">
+            <strong>Informational simulation only ({siteConfig.mode === 'pre-registration' ? 'Reference Mode · Registrations in Progress' : 'Reference Tool'}):</strong>{' '}
             Outputs model published statutory tax brackets and Banco de Portugal stress formulas alongside typical retail bank
             age-75 / LTV practices. This tool does not provide credit intermediation or advisory (<code>DL 81-C/2017</code>),
             tax advice, or legal services (<code>Lei 10/2024</code>). <a href="/legal/">Regulatory &amp; Privacy Notice &rarr;</a>
           </p>
+
+          <footer class="print-only-block memo-footer">
+            <div><strong>STATUTORY BASIS:</strong> CIMT Art. 17.º · Decreto-Lei n.º 97/2026 · Ofício-Circulado n.º 40131/2026 · OE 2027 · CIS Verbas 1.1 &amp; 17.1 · Recomendação Macroprudencial BdP n.º 1/2026.</div>
+            <div><strong>SCOPE &amp; DISCLAIMER:</strong> Generated privately via {siteConfig.brand.domain}/planner/ (Snapshot {siteConfig.dataSnapshotDate}). Illustrative orientation only—not a binding mortgage offer (FINE), credit intermediation (DL 81-C/2017), AMI brokerage (Lei 15/2013), or legal/tax advice (Lei 10/2024). Confirm all figures with an enrolled Advogado, OCC accountant, and lending institution.</div>
+          </footer>
         </div>
       </div>
 
@@ -645,13 +696,20 @@ import { siteConfig } from '../../config/site';
           </div>
 
           <!-- DATA VIZ #5: READINESS LEAD-TIME GANTT BREAKDOWN -->
-          <div class="viz-card">
-            <div class="viz-card__head">
-              <span class="eyebrow">Critical-Path Lead-Time Breakdown (Gates 02 &amp; 03 in Parallel)</span>
-              <span id="rd-gantt-total" class="mono tabular" style="font-size: 0.74rem; color: var(--ink-muted);">11–21 wks critical path</span>
+          <figure class="viz-card" style="margin: 0;">
+            <div class="fig-head">
+              <div class="fig-title">
+                <span class="fig-num">FIG. 03</span>
+                <span class="eyebrow">Critical-Path Lead-Time Breakdown (Gates 02 &amp; 03 in Parallel)</span>
+              </div>
+              <span id="rd-gantt-total" class="mono tabular" style="font-size: 0.72rem; color: var(--ink-muted);">11–21 wks critical path</span>
             </div>
             <div id="rd-gantt" class="gantt-list tabular" aria-label="Estimated weeks added by each readiness gate"></div>
-          </div>
+            <figcaption class="fig-source">
+              <span>Basis: Aviso BdP 1/2022 · DL 74-A/2017 Art. 13.º · Hague 1961 / Reg. (EU) 2016/1191 · Observed PT branch timelines</span>
+              <span>Parallel Track Model</span>
+            </figcaption>
+          </figure>
 
           <article class="card">
             <h3 class="card__title">Priority Actions Before Signing</h3>
@@ -995,6 +1053,45 @@ import { siteConfig } from '../../config/site';
       const yearStatusEl = document.getElementById('out-year-status') as HTMLElement;
       yearStatusEl.textContent = `${inp.taxYear} · ${yearMeta.statusLabel}`;
       yearStatusEl.className = `badge ${inp.taxYear === '2026' ? 'badge--ok' : 'badge--info'}`;
+
+      // Sync Executive A4 PDF Scenario Memorandum header & input recap strip
+      const profileShortMap: Record<string, string> = {
+        'non-resident': 'Non-Res (7.5%)',
+        'non-resident-exempt': 'Exempt Non-Res',
+        'resident-hpp': 'Resident HPP',
+        'resident-jovem': 'IMT Jovem (≤35)',
+        'resident-secondary': 'Secondary Home',
+      };
+      const rateShortMap: Record<string, string> = {
+        fixed: 'Fixed',
+        'mixed-10': 'Mix ≥10y',
+        'mixed-5': 'Mix 5–9y',
+        variable: 'Var',
+      };
+      const memoRefEl = document.getElementById('memo-ref-id');
+      const memoPriceEl = document.getElementById('memo-p-price');
+      const memoProfileEl = document.getElementById('memo-p-profile');
+      const memoLtvEl = document.getElementById('memo-p-ltv');
+      const memoRateEl = document.getElementById('memo-p-rate');
+      const priceTag = `${Math.round(inp.purchasePrice / 1000)}K`;
+      const regCode = inp.region === 'islands' ? 'IS' : 'ML';
+      const ltvTag = isCash ? 'CASH' : `${Math.round(inp.requestedLtvPct)}LTV`;
+      if (memoRefEl) memoRefEl.textContent = `NP-${inp.taxYear}-${regCode}-${priceTag}-${ltvTag}`;
+      if (memoPriceEl) {
+        memoPriceEl.textContent = `${eurRound.format(inp.purchasePrice)} · ${inp.region === 'islands' ? 'Azores / Madeira' : 'Mainland PT'}`;
+      }
+      if (memoProfileEl) memoProfileEl.textContent = `${profileShortMap[inp.profile] ?? inp.profile} · ${inp.taxYear}`;
+      if (memoLtvEl) {
+        memoLtvEl.textContent = isCash
+          ? '100% Cash · No Mortgage'
+          : `${inp.requestedLtvPct}% LTV · ${inp.bankValuationPct}% Val.`;
+      }
+      if (memoRateEl) {
+        const rateLbl = rateShortMap[inp.rateStructure] ?? 'Var';
+        memoRateEl.textContent = isCash
+          ? 'N/A (Unlevered)'
+          : `${eurRound.format(inp.monthlyNetIncome)}/mo · ${inp.interestRatePct.toFixed(2)}% ${rateLbl}`;
+      }
 
       const tot = Math.max(1, res.totalCashToClose);
       const stamps = res.purchaseStampDuty + res.loanStampDuty;

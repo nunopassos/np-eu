@@ -16,17 +16,17 @@ const isPreReg = siteConfig.mode === 'pre-registration';
           <span class="brand-wordmark__sub">PT / EU</span>
         </a>
         <p style="font-size: 0.88rem; max-width: 42ch;">
-          Clear cross-border preparation, verified Portuguese statutory rules, and browser-local planning tools
-          for international buyers and relocators in Portugal and the European Union.
+          Independent Portugal and EU cross-border reference, primary-source rules, and private planning tools
+          for international buyers and relocators.
         </p>
-        <p class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">
-          {siteConfig.brand.domain} · Snapshot {siteConfig.dataSnapshotDate} · Zero tracking cookies
+        <p class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
+          {siteConfig.brand.domain} · Verified {siteConfig.dataSnapshotDate} · Zero tracking cookies
         </p>
       </div>
 
       <div style="display: grid; gap: 0.75rem; align-content: start;">
-        <h3 style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-primary); font-family: var(--font-sans);">
-          Navigation &amp; Endpoints
+        <h3 style="font-size: 0.71rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.085em; color: var(--ink-primary); font-family: var(--font-mono);">
+          Navigation
         </h3>
         <ul class="footer-links">
           {
@@ -36,30 +36,27 @@ const isPreReg = siteConfig.mode === 'pre-registration';
               </li>
             ))
           }
-          <li><a href="/legal/">Regulatory &amp; Privacy Charter</a></li>
-          <li><a href="/llms.txt">llms.txt (Machine Index)</a></li>
-          <li><a href="/pulse.json">pulse.json (Data Feed)</a></li>
-          <li><a href="/rss.xml">RSS Feed</a></li>
+          <li><a href="/legal/">Legal, AML &amp; Privacy Charter</a></li>
         </ul>
       </div>
 
       <div style="display: grid; gap: 0.75rem; align-content: start;">
-        <h3 style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-primary); font-family: var(--font-sans);">
-          Regulatory Disclosure
+        <h3 style="font-size: 0.71rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.085em; color: var(--ink-primary); font-family: var(--font-mono);">
+          Regulatory Status
         </h3>
         <div>
           <StatusBadge
-            label={isPreReg ? 'Pre-Registration Mode' : `Registered · ${siteConfig.regulatory.creditCategory ?? 'Active'}`}
-            tone={isPreReg ? 'warn' : 'ok'}
+            label={isPreReg ? 'Independent Reference · Registrations in Progress' : `Registered · ${siteConfig.regulatory.creditCategory ?? 'Active'}`}
+            tone={isPreReg ? 'neutral' : 'ok'}
           />
         </div>
         {
           isPreReg ? (
             <p style="font-size: 0.83rem; line-height: 1.6;">
-              Registrations with Portuguese supervisory authorities (Banco de Portugal / IMPIC) are currently in
-              progress. Until finalized and published here, this site provides general informational guidance and
-              planning tools only—no credit intermediation or advisory (DL 81-C/2017), real estate brokerage
-              (Lei 15/2013), insurance distribution (Lei 7/2019), or legal acts (Lei 10/2024).
+              Portuguese supervisory registrations (Banco de Portugal &amp; IMPIC) are in progress. Until published
+              here, this desk provides general reference material and private planning tools only—no credit
+              intermediation (DL 81-C/2017), real estate brokerage (Lei 15/2013), insurance distribution
+              (Lei 7/2019), or legal acts (Lei 10/2024).
             </p>
           ) : (
             <p style="font-size: 0.83rem; line-height: 1.6;">
@@ -74,8 +71,16 @@ const isPreReg = siteConfig.mode === 'pre-registration';
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; {currentYear} {siteConfig.brand.name} ({siteConfig.brand.domain}). Built for informational orientation, not individual legal, tax, or regulated credit advice.</span>
-      <span><a href="/legal/">Legal, AML &amp; RGPD Notice</a></span>
+      <span>&copy; {currentYear} {siteConfig.brand.name} ({siteConfig.brand.domain}). Informational reference, not individual legal, tax, or regulated credit advice.</span>
+      <div class="footer-colophon-links" aria-label="Legal and machine-readable feeds">
+        <a href="/legal/">Legal &amp; RGPD</a>
+        <span aria-hidden="true">·</span>
+        <a href="/pulse.json">JSON</a>
+        <span aria-hidden="true">·</span>
+        <a href="/rss.xml">RSS</a>
+        <span aria-hidden="true">·</span>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
     </div>
   </div>
 </footer>

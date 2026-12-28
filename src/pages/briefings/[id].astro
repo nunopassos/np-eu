@@ -38,7 +38,7 @@ const articleSchema = {
   '@type': 'Article',
   headline: entry.data.title,
   description: entry.data.summary,
-  image: `${siteConfig.brand.siteUrl}/og-card.png`,
+  image: `${siteConfig.brand.siteUrl}/og/${entry.id}.png`,
   datePublished: publishedIso,
   dateModified: updatedIso,
   inLanguage: 'en',
@@ -142,6 +142,7 @@ const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framewor
   description={entry.data.summary}
   canonicalPath={canonicalPath}
   ogType="article"
+  ogImage={`/og/${entry.id}.png`}
   publishedTime={publishedIso}
   modifiedTime={updatedIso}
   schemaData={[articleSchema, faqSchema, breadcrumbSchema]}
@@ -155,8 +156,8 @@ const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framewor
       </div>
       <h1 style="font-size: clamp(1.9rem, 3.2vw, 2.7rem);">{entry.data.title}</h1>
       <p class="lead">{entry.data.summary}</p>
-      <p class="mono" style="font-size: 0.78rem; color: var(--ink-muted);">
-        Updated {updatedIso} · {entry.data.readingTime} · {authorityScopeLabel} · Review every {entry.data.reviewCadenceDays}d
+      <p class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">
+        Reviewed by {siteConfig.brand.name} · Updated {updatedIso} · {entry.data.readingTime} · {authorityScopeLabel} · Review every {entry.data.reviewCadenceDays}d
       </p>
       {
         governingSignals.length > 0 && (
@@ -178,7 +179,7 @@ const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framewor
     <div class="container article-layout">
       <article class="prose">
         <aside class="briefing-tldr" aria-label="In 30 Seconds Summary">
-          <span class="eyebrow" style="color: var(--accent);">In 30 Seconds · Key Takeaways</span>
+          <span class="eyebrow">In 30 Seconds · Key Takeaways</span>
           <ol class="briefing-tldr__list">
             {
               entry.data.keyTakeaways.map((point, idx) => (
@@ -241,11 +242,28 @@ const frameworkLink = BRIEFING_FRAMEWORK_CHAPTER[entry.id] ?? { href: '/framewor
           </div>
         </section>
 
-        <aside class="journey-strip" aria-label="Related preparation steps" style="margin-top: 1.75rem;">
+        <aside class="briefing-signoff" aria-label="Author and verification colophon">
+          <div class="briefing-signoff__author">
+            <span class="briefing-signoff__mark" aria-hidden="true">N|P</span>
+            <div>
+              <div style="font-size: 0.86rem; font-weight: 600; color: var(--ink-primary);">
+                Compiled &amp; verified by {siteConfig.brand.name}
+              </div>
+              <div class="mono" style="font-size: 0.71rem; color: var(--ink-muted); margin-top: 0.12rem;">
+                Portugal Desk · {authorityScopeLabel} · Snapshot {updatedIso}
+              </div>
+            </div>
+          </div>
+          <a href="/about/" style="font-size: 0.8rem; font-weight: 600; text-decoration: none;">
+            Principal &amp; Standards &rarr;
+          </a>
+        </aside>
+
+        <aside class="journey-strip" aria-label="Related preparation steps" style="margin-top: 1.5rem;">
           <div>
-            <span class="eyebrow" style="color: var(--accent);">Preparation Context</span>
+            <span class="eyebrow">Preparation Context</span>
             <p style="font-size: 0.88rem; margin-top: 0.25rem;">
-              See how this briefing fits into the end-to-end sequence or test the numbers in your browser.
+              See how this briefing fits into the end-to-end sequence or test the numbers privately on your device.
             </p>
           </div>
           <div class="btn-row">

@@ -517,6 +517,8 @@ textarea:focus {
 
 .prose {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 1.1rem;
 }
 
@@ -578,6 +580,25 @@ textarea:focus {
 .prose pre code {
   background: transparent;
   padding: 0;
+}
+
+.prose > table {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .prose > table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 /* Footer */
@@ -2012,7 +2033,7 @@ html[data-theme='dark'] textarea {
   color: var(--ink-primary);
   background: var(--bg-subtle);
   border: 1px solid var(--border-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -2049,7 +2070,7 @@ html[data-theme='dark'] textarea {
   gap: 0.48rem;
   height: 30px;
   padding: 0 0.7rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: #14171A;
   border: 1px solid #24292E;
   color: #FFFFFF;
@@ -2137,7 +2158,7 @@ html[data-theme='dark'] .signal-pill:hover {
   justify-content: center;
   width: 26px;
   height: 30px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--bg-surface);
   color: var(--ink-primary);
@@ -3346,6 +3367,252 @@ textarea:focus-visible {
 /* Status Dot Info Tone (No Green-Washing Info/Pending Signals) */
 .status-dot--info { color: var(--status-info-fg); }
 .status-dot--info::before { background: var(--status-info-fg); }
+
+/* ==========================================================================
+   V10 Architectural Monolith + Principal Desk Brand Identity Layer
+   ========================================================================== */
+
+/* 1. Unified Sharp Architectural Geometry */
+.signal-pill {
+  border-radius: 3px;
+  background: #111419;
+  border-color: #232833;
+}
+
+.signal-bar__select {
+  border-radius: 3px;
+}
+
+.site-nav__link {
+  border-radius: 3px;
+}
+
+.site-nav__link[aria-current='page'] {
+  background-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 -2px 0 #FFFFFF;
+}
+
+.colophon-card {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #090B0E;
+}
+
+html[data-theme='dark'] .colophon-card {
+  background: #12161E;
+  border-color: var(--border-strong);
+}
+
+/* 2. Principal Desk Dossier Card (/about/) & Architectural NP Seal */
+.principal-card {
+  background: #090B0E;
+  color: #F7F9FB;
+  border: 1px solid #232936;
+  border-radius: var(--radius-md);
+  padding: 1.55rem 1.65rem;
+  display: grid;
+  gap: 1.15rem;
+}
+
+html[data-theme='dark'] .principal-card {
+  background: #12161E;
+  border-color: var(--border-strong);
+}
+
+.principal-card__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.principal-seal {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: #11151C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  position: relative;
+}
+
+.principal-seal::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  bottom: 11px;
+  left: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.principal-seal span {
+  flex: 1;
+  text-align: center;
+}
+
+.principal-card__name {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.principal-card__role {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9CA5B1;
+  margin-top: 0.22rem;
+}
+
+.principal-card__bio {
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: #C3CBD6;
+}
+
+.principal-card__ledger {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 0.9rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.principal-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+}
+
+.principal-card__row span:first-child {
+  color: #8E98A6;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.principal-card__row strong {
+  color: #F7F9FB;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* 3. Signed Briefing Colophon */
+.briefing-signoff {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.briefing-signoff__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.briefing-signoff__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+/* 4. Editorial Figure Grammar (FIG. 01 + Source Attribution) */
+.fig-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.fig-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.fig-num {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg-subtle);
+}
+
+.fig-source {
+  margin-top: 0.2rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+/* 5. Discreet Footer Machine-Feed Colophon */
+.footer-colophon-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.footer-colophon-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.footer-colophon-links a:hover {
+  color: var(--ink-primary);
+  text-decoration: underline;
+}
+
+/* 6. Screen-Hidden Executive Memorandum Blocks (Activated in print.css) */
+.print-only-block {
+  display: none;
+}
 
 
 

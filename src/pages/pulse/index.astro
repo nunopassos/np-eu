@@ -65,16 +65,17 @@ const horizonNodes = [
   title="Portugal Cross-Border Pulse — Live Statutory & Market Metrics"
   description="Scannable December 2026 Portugal benchmarks: ECB/Euribor rates, 45% debt limits, DL 97/2026 & Circular 40131/2026 transfer-tax exemptions, 2027 budget status, and EU regulations."
   canonicalPath="/pulse/"
+  ogImage="/og/pulse.png"
 >
   <section class="page-header">
     <div class="container page-header__inner">
-      <p class="eyebrow" style="color: var(--accent);">
-        Snapshot {pulseData.snapshotDate} · Portugal &amp; EU ·{' '}
-        <a href="/pulse.json" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">
+      <p class="eyebrow">
+        Verified {pulseData.snapshotDate} · Portugal &amp; EU ·{' '}
+        <a href="/pulse.json" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;">
           JSON Feed &nearr;
         </a>
       </p>
-      <h1>Portugal Cross-Border Pulse</h1>
+      <h1>Portugal Cross-Border <em>Pulse</em></h1>
       <p class="lead">
         Current rates, credit caps, transfer-tax thresholds, and onboarding rules in one quiet reference. Expand any
         row to inspect the exact statutory citation.
@@ -140,11 +141,14 @@ const horizonNodes = [
 
               {
                 section.id === 'rates-macro' && (
-                  <div class="viz-card">
-                    <div class="viz-card__head">
-                      <span class="eyebrow">Eurozone Rate-to-Underwriting Stack (Dec 2026)</span>
-                      <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
-                        Illustrative transmission from ECB DFR to BdP stress rate
+                  <figure class="viz-card" style="margin: 0;">
+                    <div class="fig-head">
+                      <div class="fig-title">
+                        <span class="fig-num">FIG. 01</span>
+                        <span class="eyebrow">Eurozone Rate-to-Underwriting Stack ({todayMonthYear})</span>
+                      </div>
+                      <span class="mono" style="font-size: 0.71rem; color: var(--ink-muted);">
+                        Transmission from ECB DFR to BdP +1.50 pp stress rate
                       </span>
                     </div>
                     <svg
@@ -177,7 +181,7 @@ const horizonNodes = [
                               y={y + 3}
                               width={maxBarW}
                               height="16"
-                              rx="4"
+                              rx="2"
                               fill="var(--bg-subtle)"
                             />
                             <rect
@@ -185,7 +189,7 @@ const horizonNodes = [
                               y={y + 3}
                               width={w.toFixed(1)}
                               height="16"
-                              rx="4"
+                              rx="2"
                               fill={bar.fill}
                             />
                             <text
@@ -202,7 +206,11 @@ const horizonNodes = [
                         );
                       })}
                     </svg>
-                  </div>
+                    <figcaption class="fig-source">
+                      <span>Sources: ECB (17 Dec 2026) · EMMI Euribor ({eurCitationDate}) · BdP Rec. 1/2026</span>
+                      <span>Verified {pulseData.snapshotDate}</span>
+                    </figcaption>
+                  </figure>
                 )
               }
 
@@ -258,16 +266,21 @@ const horizonNodes = [
 
       <!-- DATED REGULATORY CHANGELOG -->
       <section id="changelog" aria-labelledby="heading-changelog" style="display: grid; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--border-strong);">
-        <div style="display: grid; gap: 0.25rem; max-width: 64ch;">
-          <p class="eyebrow" style="color: var(--accent);">Regulatory Timeline</p>
-          <h2 id="heading-changelog" style="font-size: 1.5rem;">Statutory Changelog &amp; Upcoming Effective Dates</h2>
+        <div class="section-head" style="margin-bottom: 0;">
+          <div class="section-head__main">
+            <p class="eyebrow">Regulatory Timeline</p>
+            <h2 id="heading-changelog" style="font-size: 1.5rem;">Statutory Changelog &amp; Upcoming Effective Dates</h2>
+          </div>
         </div>
 
         <!-- DATA VIZ #4: 2026-2027 STATUTORY HORIZON TIMELINE SVG -->
-        <div class="viz-card">
-          <div class="viz-card__head">
-            <span class="eyebrow">2026–2027 Statutory Horizon</span>
-            <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">Active 2026 Laws vs. 2027 Effective Dates</span>
+        <figure class="viz-card" style="margin: 0;">
+          <div class="fig-head">
+            <div class="fig-title">
+              <span class="fig-num">FIG. 02</span>
+              <span class="eyebrow">2026–2027 Statutory Horizon</span>
+            </div>
+            <span class="mono" style="font-size: 0.71rem; color: var(--ink-muted);">Active 2026 Laws vs. 2027 Effective Dates</span>
           </div>
           <div style="overflow-x: auto;">
             <svg
@@ -281,7 +294,7 @@ const horizonNodes = [
               <line x1="24" y1="56" x2="756" y2="56" stroke="var(--border-strong)" stroke-width="2" />
               <!-- Snapshot Hairline -->
               <line x1="404" y1="16" x2="404" y2="96" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" />
-              <rect x="348" y="2" width="112" height="18" rx="9" fill="var(--status-info-bg)" stroke="var(--status-info-border)" />
+              <rect x="348" y="2" width="112" height="18" rx="2" fill="var(--status-info-bg)" stroke="var(--status-info-border)" />
               <text x="404" y="14" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--status-info-fg)">
                 TODAY · {todayMonthYear}
               </text>
@@ -294,7 +307,7 @@ const horizonNodes = [
                       : 'var(--status-warn-fg)';
                 return (
                   <g>
-                    <circle cx={n.x} cy="56" r="6" fill="var(--bg-surface)" stroke={fill} stroke-width="2.5" />
+                    <circle cx={n.x} cy="56" r="5.5" fill="var(--bg-surface)" stroke={fill} stroke-width="2.5" />
                     <text
                       x={n.x}
                       y="38"
@@ -321,7 +334,11 @@ const horizonNodes = [
               })}
             </svg>
           </div>
-        </div>
+          <figcaption class="fig-source">
+            <span>Sources: Diário da República · Assembleia da República · Official Journal of the EU (EUR-Lex)</span>
+            <span>Snapshot {pulseData.snapshotDate}</span>
+          </figcaption>
+        </figure>
 
         <div class="changelog-list" style="box-shadow: none; border-radius: 0; border-left: none; border-right: none; background: transparent;">
           {

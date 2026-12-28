@@ -6,46 +6,61 @@ const isPreReg = siteConfig.mode === 'pre-registration';
 ---
 
 <BaseLayout
-  title="About — Nuno Passos"
-  description="Clear cross-border preparation for moving to Portugal or buying property: transparent regulatory boundaries, zero lead resale, and zero undisclosed referral fees."
+  title="Principal & Standards — Nuno Passos"
+  description="Why Nuno Passos built nunopassos.eu: direct accountability, primary-source Portuguese and EU rules, zero lead resale, and strict respect for regulated boundaries."
   canonicalPath="/about/"
+  ogImage="/og/about.png"
 >
   <section class="page-header">
     <div class="container about-lead-grid">
       <div class="page-header__inner">
-        <p class="eyebrow" style="color: var(--accent);">
-          {isPreReg ? 'About · Editorial & Operating Standards' : 'About · Client Standards'}
+        <p class="eyebrow">
+          {isPreReg ? 'Principal & Operating Standards' : 'Principal & Client Standards'}
         </p>
         <h1>Clear preparation for cross-border decisions that cannot afford <em>guesswork</em>.</h1>
         <p class="lead">
-          {siteConfig.brand.domain} is built for international buyers and relocators moving to Portugal or evaluating
-          property here who want verified rules, clear sequencing, and honest boundaries before committing capital.
+          I built {siteConfig.brand.domain} for international buyers and relocators navigating Portugal and the wider EU
+          who want verified rules, honest local friction points, and clear order of execution before committing capital.
         </p>
       </div>
 
-      <!-- Principal Reference Summary -->
-      <aside class="colophon-card" aria-label="Platform summary">
-        <div>
-          <div style="font-family: var(--font-sans); font-size: 0.96rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-invert);">
-            {siteConfig.brand.name}
+      <!-- Principal Desk Dossier -->
+      <aside class="principal-card" aria-label="Principal dossier">
+        <div class="principal-card__head">
+          <div class="principal-seal" aria-hidden="true">
+            <span>N</span>
+            <span>P</span>
           </div>
-          <div class="mono" style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-invert-muted); margin-top: 0.3rem;">
-            Portugal Hub · EU Cross-Border Context
+          <div>
+            <div class="principal-card__name">{siteConfig.brand.name}</div>
+            <div class="principal-card__role">
+              {isPreReg ? 'Principal · PT / EU Reference Desk' : 'Principal · PT / EU Cross-Border Advisory'}
+            </div>
           </div>
         </div>
 
-        <p style="font-size: 0.87rem; color: var(--ink-invert-muted); line-height: 1.6;">
-          Focused on helping international buyers and relocators understand banking, documentation, financing mechanics,
-          and due diligence in the right order—without sales pressure.
+        <p class="principal-card__bio">
+          Based in Portugal, working directly with cross-border buyers and relocators on the real mechanics of
+          Portuguese banking, documentation, mortgage underwriting, and property due diligence—without sales pressure.
         </p>
 
-        <div class="colophon-card__meta">
-          <span>FOCUS: PORTUGAL · EU CONTEXT</span>
-          <span>
-            STATUS:{' '}
-            {isPreReg ? 'PRE-REGISTRATION (INFORMATIONAL)' : 'REGISTERED DISCLOSURE MODE'}
-          </span>
-          <span>PRIVACY: ZERO TRACKING COOKIES</span>
+        <div class="principal-card__ledger">
+          <div class="principal-card__row">
+            <span>Base</span>
+            <strong>Portugal (WET / WEST)</strong>
+          </div>
+          <div class="principal-card__row">
+            <span>Corridors</span>
+            <strong>PT Flagship · EU Context</strong>
+          </div>
+          <div class="principal-card__row">
+            <span>Status</span>
+            <strong>{isPreReg ? 'Registrations in Progress' : `Active · BdP ${siteConfig.regulatory.creditCategory ?? 'Verified'}`}</strong>
+          </div>
+          <div class="principal-card__row">
+            <span>Standard</span>
+            <strong>Law vs. Market Practice</strong>
+          </div>
         </div>
       </aside>
     </div>
@@ -55,35 +70,35 @@ const isPreReg = siteConfig.mode === 'pre-registration';
     <div class="container" style="display: grid; gap: 3.25rem;">
       <div class="grid grid--2">
         <article class="card">
-          <span class="eyebrow">Scope</span>
-          <h2 style="font-size: 1.42rem;">Portugal at the center, within the EU framework</h2>
+          <span class="eyebrow">01 · Market Thesis</span>
+          <h2 style="font-size: 1.42rem;">Why generic online advice fails at a Portuguese desk</h2>
           <p style="font-size: 0.93rem;">
-            Our focus is residential property, mortgage mechanics, and relocation preparation in{' '}
-            <strong>Portugal</strong>, set clearly against European Union banking, SEPA payments, anti-money
-            laundering, and succession rules—built for buyers and relocators arriving from Europe, North America, the UK,
-            and abroad.
+            Online forums and AI summaries routinely recycle outdated 50% debt-ratio rules, repealed transfer-tax
+            brackets, or remote banking shortcuts that collapse at an actual branch or notary table. Every threshold on
+            this desk is dated, traced to primary Portuguese or EU legislation, and explicitly separated from observed
+            bank-branch practice.
           </p>
         </article>
 
         <article class="card">
-          <span class="eyebrow">Why This Resource Exists</span>
-          <h2 style="font-size: 1.42rem;">Current Portuguese rules, not outdated summaries</h2>
+          <span class="eyebrow">02 · Geographic Scope</span>
+          <h2 style="font-size: 1.42rem;">Portugal at the center, framed by EU law</h2>
           <p style="font-size: 0.93rem;">
-            Online forums and AI summaries routinely repeat outdated 50% debt-ratio rules, repealed transfer-tax
-            brackets, or remote banking shortcuts that fail at a Portuguese branch desk. Statutory thresholds and rates
-            on this site are dated, tied to primary legislation, separated from observed market practice, and testable
-            privately in your browser.
+            My focus is residential property, mortgage underwriting mechanics, and relocation sequencing in{' '}
+            <strong>Portugal</strong>, situated clearly inside European Union banking, SEPA payment verification,
+            anti-money-laundering, and cross-border succession law—built for clients arriving from North America, the
+            UK, Europe, and abroad.
           </p>
         </article>
       </div>
 
-      <!-- Open Architectural Hairline Standards Grid -->
+      <!-- Signed Principal Charter -->
       <section aria-labelledby="principles-heading" style="display: grid; gap: 1.4rem;">
-        <div style="display: grid; gap: 0.35rem;">
-          <p class="eyebrow" style="color: var(--accent);">
-            {isPreReg ? 'Operating Standards' : 'Client Standards'}
-          </p>
-          <h2 id="principles-heading">What you can expect from this resource</h2>
+        <div class="section-head" style="margin-bottom: 0;">
+          <div class="section-head__main">
+            <p class="eyebrow">Principal Charter · What I Refuse to Do</p>
+            <h2 id="principles-heading">Operating commitments behind <em>every</em> note</h2>
+          </div>
         </div>
 
         <div class="editorial-grid">
@@ -91,27 +106,27 @@ const isPreReg = siteConfig.mode === 'pre-registration';
             <span class="folio-num">01</span>
             <h3 class="card__title">Your details are never resold</h3>
             <p style="font-size: 0.91rem;">
-              Any situation summary you share stays private. It is never packaged, auctioned, or passed to third-party
-              lead aggregators or call centers.
+              Any situation summary you send stays directly between us. It is never packaged, auctioned, or forwarded to
+              third-party lead aggregators, call centers, or agency pools.
             </p>
           </article>
 
           <article class="editorial-col">
             <span class="folio-num">02</span>
-            <h3 class="card__title">No hidden legal or inspection kickbacks</h3>
+            <h3 class="card__title">Zero undisclosed legal or inspection kickbacks</h3>
             <p style="font-size: 0.91rem;">
               Independent Portuguese lawyers (<em>Advogados</em>), certified accountants (<em>OCC</em>), and technical
-              surveyors should work solely for you—never on undisclosed referral commissions.
+              surveyors must answer solely to you—never to hidden referral splits.
             </p>
           </article>
 
           <article class="editorial-col">
             <span class="folio-num">03</span>
-            <h3 class="card__title">Strict respect for regulated boundaries</h3>
+            <h3 class="card__title">Hard respect for regulated boundaries</h3>
             <p style="font-size: 0.91rem;">
               {isPreReg
-                ? 'Registrations are currently in progress. '
-                : 'Active regulatory disclosures are published on the Legal page. '}
+                ? 'Portuguese credit and real estate registrations are currently in progress. '
+                : 'Active regulatory disclosures are published on the Legal Charter. '}
               Legal drafting belongs to <em>Advogados</em> and <em>Solicitadores</em> (<code>Lei 10/2024</code>), real
               estate brokerage to IMPIC AMI entities, credit intermediation to Banco de Portugal-registered entities,
               and insurance placement to ASF-registered intermediaries (<code>Lei 7/2019</code>).
@@ -121,8 +136,8 @@ const isPreReg = siteConfig.mode === 'pre-registration';
       </section>
 
       <div class="btn-row">
-        <a href="/framework/" class="btn btn--primary">Explore the Preparation Framework</a>
-        <a href="/contact/" class="btn btn--secondary">Send a Situation Brief</a>
+        <a href="/framework/" class="btn btn--primary">Explore the Preparation Framework &rarr;</a>
+        <a href="/contact/" class="btn btn--secondary">Write Directly to Nuno</a>
       </div>
     </div>
   </section>
