@@ -51,7 +51,13 @@ const isPreReg = siteConfig.mode === 'pre-registration';
           </div>
           <div class="principal-card__row">
             <span>Status</span>
-            <strong>{isPreReg ? 'Registrations in Progress' : `Active · BdP ${siteConfig.regulatory.creditCategory ?? 'Verified'}`}</strong>
+            <strong>
+              {isPreReg
+                ? 'BdP Registration in Progress'
+                : siteConfig.regulatory.creditCategory === 'ICV'
+                  ? 'Active · Multi-Bank ICV (BdP)'
+                  : `Active · BdP ${siteConfig.regulatory.creditCategory ?? 'Verified'}`}
+            </strong>
           </div>
           <div class="principal-card__row">
             <span>Standard</span>
@@ -121,11 +127,13 @@ const isPreReg = siteConfig.mode === 'pre-registration';
             <h3 class="card__title">Hard respect for regulated boundaries</h3>
             <p style="font-size: 0.91rem;">
               {isPreReg
-                ? 'Portuguese credit and real estate registrations are currently in progress. '
-                : 'Active regulatory disclosures are published on the Legal Charter. '}
-              Legal drafting belongs to <em>Advogados</em> and <em>Solicitadores</em> (<code>Lei 10/2024</code>), real
-              estate brokerage to IMPIC AMI entities, credit intermediation to Banco de Portugal-registered entities,
-              and insurance placement to ASF-registered intermediaries (<code>Lei 7/2019</code>).
+                ? 'Banco de Portugal credit intermediation registration (DL 81-C/2017) is currently in progress. '
+                : siteConfig.regulatory.creditCategory === 'ICV'
+                  ? 'Registered with Banco de Portugal as a non-exclusive multi-bank ICV (remunerated by contracted lenders, €0 borrower fee; full Art. 53.º–54.º disclosures on the Legal Charter). '
+                  : 'Active regulatory disclosures are published on the Legal Charter. '}
+              Real estate brokerage is handled strictly via independent IMPIC-licensed AMI partners (<code>Lei 15/2013</code>),
+              legal drafting belongs to <em>Advogados</em> and <em>Solicitadores</em> (<code>Lei 10/2024</code>), and
+              insurance placement to ASF-registered intermediaries (<code>Lei 7/2019</code>).
             </p>
           </article>
         </div>

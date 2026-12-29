@@ -27,6 +27,10 @@ export interface SiteConfig {
     responseWindow: string;
     jurisdictionBase: string;
   };
+  verification: {
+    google: string;
+    bing: string;
+  };
   regulatory: {
     creditCategory: CreditCategory;
     bdpRegistrationNumber: string;
@@ -34,6 +38,7 @@ export interface SiteConfig {
     exclusivityRegime: string;
     authorizedServices: string[];
     lenderPanel: string[];
+    remunerationNote: string;
     feeScheduleNote: string;
     professionalIndemnityInsurer: string;
     professionalIndemnityPolicy: string;
@@ -68,13 +73,22 @@ export const siteConfig: SiteConfig = {
     responseWindow: 'Within 1–2 business days (Lisbon / WET–WEST business hours)',
     jurisdictionBase: 'Portugal (Primary Hub) · EU Cross-Border Reference',
   },
+  verification: {
+    // Zero-script ownership verification tokens (optional — DNS TXT on Namecheap also works without meta tags)
+    google: '',
+    bing: '',
+  },
   regulatory: {
+    // Target registered profile: non-exclusive multi-bank ICV (DL 81-C/2017 Art. 53.º–54.º:
+    // remunerated solely by contracted lenders, €0 fee to borrowers, never marketed as "independent").
+    // Real estate brokerage (Lei 15/2013 / AMI) is handled via independent IMPIC-licensed partner agencies.
     creditCategory: null,
     bdpRegistrationNumber: '',
     bdpVerificationUrl: 'https://www.bportugal.pt/intermediarios-credito',
     exclusivityRegime: '',
     authorizedServices: [],
     lenderPanel: [],
+    remunerationNote: '',
     feeScheduleNote: '',
     professionalIndemnityInsurer: '',
     professionalIndemnityPolicy: '',

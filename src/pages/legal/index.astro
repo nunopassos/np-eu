@@ -39,17 +39,19 @@ const { regulatory, brand } = siteConfig;
         {
           isPreReg ? (
             <div class="callout callout--warn">
-              <span class="callout__title">Pre-Registration Notice (Registrations Currently in Progress)</span>
+              <span class="callout__title">Pre-Registration Notice (Banco de Portugal Credit Registration in Progress)</span>
               <p style="font-size: 0.92rem;">
-                Professional registrations with Portuguese supervisory authorities (Banco de Portugal for credit
-                intermediation under <strong>Decreto-Lei n.º 81-C/2017</strong> and/or IMPIC for real estate mediation
-                under <strong>Lei n.º 15/2013</strong>) are currently <strong>in progress</strong>.
+                Registration with <strong>Banco de Portugal</strong> for credit intermediation under{' '}
+                <strong>Decreto-Lei n.º 81-C/2017</strong> (target category: non-exclusive multi-bank{' '}
+                <em>Intermediário de Crédito Vinculado — ICV</em>) is currently <strong>in progress</strong>.
+                Licensed real estate brokerage (<strong>Lei n.º 15/2013</strong> / IMPIC AMI) is strictly separate and
+                handled via independent IMPIC-licensed AMI partner agencies.
               </p>
               <p style="font-size: 0.92rem;">
-                Until formal authorization numbers are issued and published on this page:
+                Until formal Banco de Portugal authorization numbers are issued and published on this page:
               </p>
               <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.89rem;">
-                <li>This website publishes general educational information, statutory summaries, and browser-local deterministic simulations only.</li>
+                <li>This website publishes general educational reference material, statutory summaries, and private on-device simulations only.</li>
                 <li>It does <strong>not</strong> perform credit intermediation, personalized credit advisory (<em>serviços de consultoria relativamente a contratos de crédito</em>), bank loan submissions, or bank fee/commission collection under Decreto-Lei n.º 81-C/2017.</li>
                 <li>It does <strong>not</strong> act as a licensed real estate agency (<em>mediação imobiliária</em>, Art. 2.º &amp; Art. 5.º Lei n.º 15/2013).</li>
                 <li>It does <strong>not</strong> act as an ASF-registered insurance intermediary or broker individual life, property, or health policies (<strong>Lei n.º 7/2019</strong>).</li>
@@ -58,11 +60,15 @@ const { regulatory, brand } = siteConfig;
             </div>
           ) : (
             <div class="card">
-              <span class="callout__title">Active Statutory Disclosures (Art. 53.º DL 81-C/2017)</span>
+              <span class="callout__title">Active Statutory Disclosures (Art. 53.º–54.º DL 81-C/2017)</span>
               <div class="kv-list">
                 <div class="kv-row">
                   <span>Credit Intermediary Category</span>
-                  <span class="kv-row__val">{regulatory.creditCategory}</span>
+                  <span class="kv-row__val">
+                    {regulatory.creditCategory === 'ICV'
+                      ? 'ICV — Tied Multi-Bank Credit Intermediary (Non-Exclusive)'
+                      : regulatory.creditCategory}
+                  </span>
                 </div>
                 <div class="kv-row">
                   <span>Banco de Portugal Reg. No.</span>
@@ -92,6 +98,15 @@ const { regulatory, brand } = siteConfig;
                   <div class="kv-row">
                     <span>Contracted Lender Panel</span>
                     <span class="kv-row__val">{regulatory.lenderPanel.join(' · ')}</span>
+                  </div>
+                )}
+                {regulatory.creditCategory === 'ICV' && (
+                  <div class="kv-row">
+                    <span>Remuneration &amp; Art. 54.º Scope</span>
+                    <span class="kv-row__val">
+                      {regulatory.remunerationNote ||
+                        'Remunerated solely by contracted lending institutions (€0 fee charged to credit applicants). Under DL 81-C/2017 Art. 54.º, ICV credit intermediation is not marketed as fee-only "independent" credit advisory.'}
+                    </span>
                   </div>
                 )}
                 {regulatory.creditCategory === 'ICNV' && regulatory.feeScheduleNote && (

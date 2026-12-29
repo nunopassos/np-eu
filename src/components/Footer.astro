@@ -16,7 +16,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
           <span class="brand-wordmark__sub">PT / EU</span>
         </a>
         <p style="font-size: 0.88rem; max-width: 42ch;">
-          Independent Portugal and EU cross-border reference, primary-source rules, and private planning tools
+          Primary-source Portugal and EU cross-border reference, statutory timelines, and private planning tools
           for international buyers and relocators.
         </p>
         <p class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
@@ -46,24 +46,31 @@ const isPreReg = siteConfig.mode === 'pre-registration';
         </h3>
         <div>
           <StatusBadge
-            label={isPreReg ? 'Independent Reference · Registrations in Progress' : `Registered · ${siteConfig.regulatory.creditCategory ?? 'Active'}`}
+            label={
+              isPreReg
+                ? 'Reference Desk · BdP Registration in Progress'
+                : siteConfig.regulatory.creditCategory === 'ICV'
+                  ? 'Registered · Multi-Bank ICV (BdP)'
+                  : `Registered · ${siteConfig.regulatory.creditCategory ?? 'Active'}`
+            }
             tone={isPreReg ? 'neutral' : 'ok'}
           />
         </div>
         {
           isPreReg ? (
             <p style="font-size: 0.83rem; line-height: 1.6;">
-              Portuguese supervisory registrations (Banco de Portugal &amp; IMPIC) are in progress. Until published
+              Banco de Portugal credit intermediation registration (DL 81-C/2017) is in progress. Until published
               here, this desk provides general reference material and private planning tools only—no credit
-              intermediation (DL 81-C/2017), real estate brokerage (Lei 15/2013), insurance distribution
-              (Lei 7/2019), or legal acts (Lei 10/2024).
+              intermediation (DL 81-C/2017), real estate brokerage (Lei 15/2013, handled via independent AMI
+              partners), insurance distribution (Lei 7/2019), or legal acts (Lei 10/2024).
             </p>
           ) : (
             <p style="font-size: 0.83rem; line-height: 1.6;">
-              Registered under Decreto-Lei n.º 81-C/2017 ({siteConfig.regulatory.creditCategory}, reg.{' '}
+              Registered with Banco de Portugal under Decreto-Lei n.º 81-C/2017 ({siteConfig.regulatory.creditCategory}
+              {siteConfig.regulatory.creditCategory === 'ICV' ? ', non-exclusive multi-bank, bank-remunerated · €0 borrower fee' : ''}, reg.{' '}
               {siteConfig.regulatory.bdpRegistrationNumber})
               {siteConfig.regulatory.amiLicense ? ` and IMPIC AMI ${siteConfig.regulatory.amiLicense}` : ''}.{' '}
-              <a href="/legal/">View mandatory statutory disclosures (Art. 53.º) &rarr;</a>
+              <a href="/legal/">View mandatory statutory disclosures (Art. 53.º–54.º) &rarr;</a>
             </p>
           )
         }

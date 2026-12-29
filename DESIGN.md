@@ -18,8 +18,10 @@
   - **No Portuguese visual clichés** and **no surname wordplay** (never play on "Passos").
 - **Compliance & Privacy Guardrails (`src/config/site.ts`):**
   - Controlled via `mode: 'pre-registration' | 'registered'`.
+  - Pre-registration reflects exact sequencing: **Banco de Portugal credit intermediation registration (`DL 81-C/2017`, target non-exclusive multi-bank `ICV`) in progress**; licensed real estate brokerage (`Lei 15/2013` / AMI) handled strictly via independent IMPIC-licensed partner agencies (or a later phase).
+  - Registered `ICV` mode obeys **`DL 81-C/2017 Art. 53.º–54.º`**: never market ICV credit intermediation as *"independent"*; display full contracted lender panel and upfront bank-remuneration disclosure (€0 borrower fee).
   - Preserve all four statutory boundaries: Credit (`DL 81-C/2017`), Real Estate (`Lei 15/2013`), Insurance (`Lei 7/2019`), and Legal Acts (`Lei 10/2024`).
-  - Zero tracking cookies, zero third-party analytics, zero external font CDNs, zero embedded AI chatbot, and `<meta name="referrer" content="no-referrer" />`. Theme preference (`np-theme`) uses browser-local `localStorage`; optional Planner-to-Contact brief handoff uses ephemeral `sessionStorage` (`np_planner_brief`) cleared immediately upon load.
+  - Zero tracking cookies, zero on-site analytics scripts (search visibility via zero-script Google Search Console / Bing Webmaster verification only), zero external font CDNs, zero embedded AI chatbot, and `<meta name="referrer" content="no-referrer" />`. Theme preference (`np-theme`) uses browser-local `localStorage`; optional Planner-to-Contact brief handoff uses ephemeral `sessionStorage` (`np_planner_brief`) cleared immediately upon load.
 
 ---
 

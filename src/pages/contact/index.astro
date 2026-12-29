@@ -29,7 +29,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
         <span class="callout__title">Before you write: Scope &amp; document privacy</span>
         <p style="font-size: 0.88rem;">
           {isPreReg
-            ? 'Regulatory registrations with Portuguese authorities are currently in progress, so replies cover general preparation and sequencing only—not personalized credit, brokerage, insurance, or legal advice.'
+            ? 'Banco de Portugal credit intermediation registration (DL 81-C/2017) is currently in progress, so replies cover general preparation and sequencing only—not personalized credit intermediation, AMI real estate brokerage, insurance distribution, or legal advice.'
             : 'Initial messages are for orientation only and do not constitute formal credit, brokerage, or legal advice.'}{' '}
           <strong>Please do not include passports, tax returns, bank statements, or health records</strong> in this form
           or unencrypted email.
@@ -105,7 +105,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
             ></textarea>
             <span id="ct-carried-hint" class="field-hint" style="display: none; color: var(--status-ok-fg);">
               {isPreReg
-                ? 'Scenario summary carried from your Planner session (and cleared from browser storage). While registrations are in progress, replies provide general informational orientation only—not lender matching or solvency assessment. Edit or trim any figures freely above.'
+                ? 'Scenario summary carried from your Planner session (and cleared from browser storage). While Banco de Portugal credit intermediation registration is in progress, replies provide general informational orientation only—not lender matching or solvency assessment. Edit or trim any figures freely above.'
                 : 'Scenario summary carried over from your Planner session (and cleared from browser storage)—review or edit freely above.'}
             </span>
           </div>
@@ -116,9 +116,10 @@ const isPreReg = siteConfig.mode === 'pre-registration';
               {isPreReg ? (
                 <>
                   I understand {siteConfig.brand.domain} currently operates in{' '}
-                  <strong>pre-registration informational mode</strong>, does not provide credit intermediation or
-                  advisory (DL 81-C/2017), real estate brokerage (Lei 15/2013), insurance distribution (Lei 7/2019), or
-                  legal advice (Lei 10/2024), and I have excluded sensitive KYC or health documents. (
+                  <strong>pre-registration informational mode</strong> (Banco de Portugal credit intermediation
+                  registration in progress), does not provide credit intermediation or advisory (DL 81-C/2017), real
+                  estate brokerage (Lei 15/2013), insurance distribution (Lei 7/2019), or legal advice (Lei 10/2024),
+                  and I have excluded sensitive KYC or health documents. (
                   <a href="/legal/">RGPD &amp; Privacy Notice</a>)
                 </>
               ) : (

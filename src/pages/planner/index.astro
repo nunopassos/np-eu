@@ -24,7 +24,7 @@ import { siteConfig } from '../../config/site';
           </div>
         </div>
         <div class="memo-meta">
-          <div>REF: <strong id="memo-ref-id">NP-2026-400K</strong></div>
+          <div>REF: <strong id="memo-ref-id">NP-2027-400K</strong></div>
           <div>SNAPSHOT: {siteConfig.dataSnapshotDate}</div>
           <div>STATUS: {siteConfig.mode === 'pre-registration' ? 'REFERENCE (PRE-REG)' : 'REGISTERED'}</div>
         </div>
@@ -37,7 +37,7 @@ import { siteConfig } from '../../config/site';
         </div>
         <div class="memo-param">
           <span class="memo-param__k">Tax Profile &amp; Year</span>
-          <span id="memo-p-profile" class="memo-param__v">Non-Res (7.5%) · 2026</span>
+          <span id="memo-p-profile" class="memo-param__v">Non-Res (7.5%) · 2027</span>
         </div>
         <div class="memo-param">
           <span class="memo-param__k">Financing &amp; Valuation</span>
@@ -200,14 +200,14 @@ import { siteConfig } from '../../config/site';
           </div>
 
           <details id="advanced-assumptions" class="disclosure">
-            <summary>Stress-Test &amp; Advanced Assumptions (2027, Islands, Appraisal Gap, FX Haircut)</summary>
+            <summary>Stress-Test &amp; Advanced Assumptions (2026/2027, Islands, Appraisal Gap, FX Haircut)</summary>
             <div class="disclosure__body">
               <div class="field-row">
                 <div class="field-group">
                   <label class="field-label" for="inp-year">Tax Year Schedule</label>
                   <select id="inp-year" name="taxYear">
-                    <option value="2026" selected>2026 · In Force</option>
-                    <option value="2027">2027 · OE Promulgated (+2.3% · 1 Jan 2027)</option>
+                    <option value="2027" selected>2027 · Effective 1 Jan 2027 (+2.3% OE Brackets)</option>
+                    <option value="2026">2026 · In Force (Prior-Year Comparison)</option>
                   </select>
                 </div>
                 <div class="field-group">
@@ -320,7 +320,7 @@ import { siteConfig } from '../../config/site';
           <article class="card">
             <div class="card__meta">
               <h3 class="card__title">Upfront Liquidity Breakdown</h3>
-              <span id="out-year-status" class="badge badge--ok">2026 · In Force</span>
+              <span id="out-year-status" class="badge badge--info">2027 · Promulgated · 1 Jan 2027</span>
             </div>
 
             <div class="stack-bar" role="img" aria-label="Upfront cash allocation bar">
@@ -835,7 +835,7 @@ import { siteConfig } from '../../config/site';
 
     function applyPreset(name: string) {
       // Reset shared advanced controls cleanly so previous custom values never bleed across presets
-      g('inp-year').value = '2026';
+      g('inp-year').value = '2027';
       g('inp-region').value = 'mainland';
       g('inp-vpt').value = '0';
       g('inp-valuation-pct').value = '100';
@@ -924,7 +924,7 @@ import { siteConfig } from '../../config/site';
       const rateTypeRaw = g('inp-rate-type').value;
 
       return {
-        taxYear: (yearRaw === '2027' ? '2027' : '2026') as ScenarioInput['taxYear'],
+        taxYear: (yearRaw === '2026' ? '2026' : '2027') as ScenarioInput['taxYear'],
         region: (regionRaw === 'islands' ? 'islands' : 'mainland') as ScenarioInput['region'],
         profile: (['non-resident', 'non-resident-exempt', 'resident-hpp', 'resident-jovem', 'resident-secondary'].includes(profileRaw)
           ? profileRaw

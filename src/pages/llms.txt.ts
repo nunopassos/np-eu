@@ -22,8 +22,8 @@ export const GET: APIRoute = async () => {
     `Language: English (en)`,
     `Compliance Status: ${
       siteConfig.mode === 'pre-registration'
-        ? 'PRE-REGISTRATION MODE — Regulatory registrations in progress. Educational reference & browser-local tools only; no credit intermediation (DL 81-C/2017), licensed real estate brokerage (Lei 15/2013), insurance distribution (Lei 7/2019), or legal acts (Lei 10/2024).'
-        : `REGISTERED ACTIVE — BdP ${siteConfig.regulatory.creditCategory} Reg. ${siteConfig.regulatory.bdpRegistrationNumber}`
+        ? 'PRE-REGISTRATION MODE — Banco de Portugal credit intermediation registration (DL 81-C/2017) in progress; real estate brokerage handled strictly via independent IMPIC-licensed AMI partners (Lei 15/2013). Educational reference & private on-device tools only; no credit intermediation (DL 81-C/2017), licensed real estate brokerage (Lei 15/2013), insurance distribution (Lei 7/2019), or legal acts (Lei 10/2024).'
+        : `REGISTERED ACTIVE — BdP ${siteConfig.regulatory.creditCategory}${siteConfig.regulatory.creditCategory === 'ICV' ? ' (non-exclusive multi-bank, bank-remunerated, €0 borrower fee)' : ''} Reg. ${siteConfig.regulatory.bdpRegistrationNumber}`
     }`,
     `Verified Snapshot Date: ${pulseData.snapshotDate}`,
     `Source Verification Standard: Every indicator explicitly separates Law / Regulator (primary statute or supervisory measure) from Market Practice (observed Portuguese bank and branch norms).`,

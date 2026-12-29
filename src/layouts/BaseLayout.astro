@@ -68,6 +68,8 @@ const schemas = Array.isArray(schemaData)
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {siteConfig.verification.google && <meta name="google-site-verification" content={siteConfig.verification.google} />}
+    {siteConfig.verification.bing && <meta name="msvalidate.01" content={siteConfig.verification.bing} />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />

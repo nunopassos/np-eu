@@ -4,6 +4,8 @@ on:
   schedule:
     # Runs every Monday at 08:00 UTC
     - cron: '0 8 * * 1'
+    # Runs every January 2 at 09:00 UTC (Lisbon WET) to catch Jan 1 statutory rollovers (OE / RMMG / IMT)
+    - cron: '0 9 2 1 *'
   workflow_dispatch:
 
 permissions:
