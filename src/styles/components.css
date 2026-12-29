@@ -3423,46 +3423,15 @@ html[data-theme='dark'] .principal-card {
   display: flex;
   align-items: center;
   gap: 1rem;
-}
-
-.principal-seal {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: #11151C;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #FFFFFF;
-  position: relative;
-}
-
-.principal-seal::after {
-  content: '';
-  position: absolute;
-  top: 11px;
-  bottom: 11px;
-  left: 50%;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.28);
-}
-
-.principal-seal span {
-  flex: 1;
-  text-align: center;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .principal-card__name {
   font-family: var(--font-sans);
-  font-size: 0.98rem;
+  font-size: 1.04rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: #FFFFFF;
 }
@@ -3473,7 +3442,7 @@ html[data-theme='dark'] .principal-card {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #9CA5B1;
-  margin-top: 0.22rem;
+  margin-top: 0.25rem;
 }
 
 .principal-card__bio {
@@ -3529,22 +3498,6 @@ html[data-theme='dark'] .principal-card {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-}
-
-.briefing-signoff__mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 3px;
-  background: var(--ink-primary);
-  color: var(--bg-canvas);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  flex-shrink: 0;
 }
 
 /* 4. Editorial Figure Grammar (FIG. 01 + Source Attribution) */

@@ -115,21 +115,6 @@ function buildHtml(spec: CardSpec): string {
     align-items: center;
     gap: 15px;
   }
-  .seal {
-    width: 34px;
-    height: 34px;
-    border-radius: 2px;
-    border: 1px solid rgba(255,255,255,0.28);
-    background: #12161E;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #FFFFFF;
-  }
   .wordmark-name {
     color: #FFFFFF;
     font-size: 19px;
@@ -251,7 +236,6 @@ function buildHtml(spec: CardSpec): string {
   <div class="canvas">
     <header class="masthead">
       <div class="wordmark">
-        <span class="seal">N|P</span>
         <span class="wordmark-name">${esc(siteConfig.brand.name)}</span>
         <span class="wordmark-rule"></span>
         <span class="wordmark-sub">${esc(mastheadSub)}</span>

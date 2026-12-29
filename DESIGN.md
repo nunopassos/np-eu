@@ -7,9 +7,10 @@
 ## 1. Brand Identity & Non-Negotiable Guardrails
 
 - **Archetype — *Architectural Monolith + Principal Desk*:** Unmistakably human-accountable principal leadership (`Nuno Passos`, Portugal Desk) backed by institutional-grade primary-source reference systems and private on-device planning tools.
-- **Wordmark & Architectural Monogram (`N|P`):**
-  - Header/Footer wordmark: Tracked uppercase geometric sans (`NUNO PASSOS` + subtle hairline divider + dynamic `PT / EU Reference` in pre-registration mode or `PT / EU Advisory` in registered mode; `PT / EU` in footer).
-  - Monogram seal (`public/favicon.svg`, Principal Dossier `.principal-seal`, Briefing signoffs, Executive PDF Memorandum, OG cards): Razor-sharp obsidian square (`rx="2"`) with thin inner perimeter frame and vertical hairline datum splitting `N | P`.
+- **Pure Wordmark Identity (`NUNO PASSOS`):**
+  - Wordmark-only everywhere — no monogram or standalone logo mark.
+  - Header/Footer/OG/Print wordmark: Tracked uppercase geometric sans (`NUNO PASSOS` + subtle hairline divider + dynamic `PT / EU Reference` in pre-registration mode or `PT / EU Advisory` in registered mode; `PT / EU` in footer).
+  - Browser icon (`public/favicon.svg`): Minimal non-logo obsidian square (`rx="2"`) with a single crisp white horizontal datum rule matching the site's eyebrow datum mark.
 - **Voice & Anti-Jargon Rules:**
   - Plain, executive English first; Portuguese statutory terms appear in parentheses only where helpful (e.g., *deposit contract (CPCV)*, *binding loan offer (FINE)*).
   - Accountable first-person Principal voice on `/about/`, `/contact/`, and Briefing verification signoffs; calm institutional clarity inside Planner, Pulse, and Framework.
@@ -88,11 +89,11 @@ Chrome, navigation, eyebrows, primary buttons, and editorial prose are **calibra
 3. **Editorial Figure Grammar (`FIG. 01` + `.fig-source`):**
    - Every data visualization (`/pulse/`, `/framework/`, `/planner/`) carries a mono bordered figure badge (`FIG. 01`, `FIG. 02`, `FIG. 03`), clean `2px`/`4px` architectural bar/node geometry, CSS-variable dark-mode safety, and a bottom hairline `.fig-source` attribution bar.
 4. **Principal Desk Colophons (`/about/` & Briefings):**
-   - `/about/` anchors human accountability with `.principal-card` (featuring the split `N|P` `.principal-seal`, Portugal base ledger, Market Thesis, and signed Principal Charter).
+   - `/about/` anchors human accountability with `.principal-card` (pure `NUNO PASSOS` wordmark header, Portugal base ledger, Market Thesis, and signed Principal Charter).
    - Every briefing concludes with `.briefing-signoff` (`Compiled & verified by Nuno Passos · Portugal Desk`).
    - Machine feeds (`JSON · RSS · llms.txt`) sit discreetly in the bottom `.footer-colophon-links` bar rather than the human navigation column.
 5. **Executive A4 PDF Scenario Memorandum (`src/styles/print.css` + `/planner/`):**
-   - Printing from `/planner/` (in either Light or Dark mode) forces crisp light-paper tokens and outputs an institutional A4 Scenario Memorandum with `N|P` masthead, dynamic scenario Reference ID (`NP-2026-ML-400K-70LTV`), 4-column input recap strip, outputs, and statutory basis colophon.
+   - Printing from `/planner/` (in either Light or Dark mode) forces crisp light-paper tokens and outputs an institutional A4 Scenario Memorandum with pure `NUNO PASSOS` wordmark masthead, dynamic scenario Reference ID (`NP-2026-ML-400K-70LTV`), 4-column input recap strip, outputs, and statutory basis colophon.
 6. **Per-Page & Per-Briefing Editorial OG Cards (`scripts/generate-og-cards.ts`):**
    - Run `npm run generate:og` whenever Pulse data or Briefing titles change to regenerate `public/og-card.png` and all `public/og/*.png` (`1200×630`) cards with self-hosted `Inter Variable` + `JetBrains Mono`.
 
