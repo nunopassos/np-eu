@@ -13,7 +13,7 @@
   - Browser icon (`public/favicon.svg`): Minimal non-logo obsidian square (`rx="2"`) with a single crisp white horizontal datum rule matching the site's eyebrow datum mark.
 - **Voice & Anti-Jargon Rules:**
   - Plain, executive English first; Portuguese statutory terms appear in parentheses only where helpful (e.g., *deposit contract (CPCV)*, *binding loan offer (FINE)*).
-  - Accountable first-person Principal voice on `/about/`, `/contact/`, and Briefing verification signoffs; calm institutional clarity inside Planner, Pulse, and Framework.
+  - Accountable first-person Principal voice on `/about/`, `/contact/`, and Briefing verification signoffs; calm institutional clarity inside Planner, Live Rules (`/pulse/`), and Playbook (`/framework/`).
   - **No engineering/AI-audit jargon** in client-facing copy (never write *"Epistemic Standard"*, *"deterministic browser-local"*, *"Ground-Truth"*, *"Swimlane"*, or *"Endpoints"* in primary UI; use *"Law vs. Market Practice"*, *"Private · Runs on your device"*, *"Cross-Border Briefings"*, *"Origin-to-Closing Sequence"*).
   - **No Portuguese visual clichés** and **no surname wordplay** (never play on "Passos").
 - **Compliance & Privacy Guardrails (`src/config/site.ts`):**
@@ -21,7 +21,7 @@
   - Pre-registration reflects exact sequencing: **Banco de Portugal credit intermediation registration (`DL 81-C/2017`, target non-exclusive multi-bank `ICV`) in progress**; licensed real estate brokerage (`Lei 15/2013` / AMI) handled strictly via independent IMPIC-licensed partner agencies (or a later phase).
   - Registered `ICV` mode obeys **`DL 81-C/2017 Art. 53.º–54.º`**: never market ICV credit intermediation as *"independent"*; display full contracted lender panel and upfront bank-remuneration disclosure (€0 borrower fee).
   - Preserve all four statutory boundaries: Credit (`DL 81-C/2017`), Real Estate (`Lei 15/2013`), Insurance (`Lei 7/2019`), and Legal Acts (`Lei 10/2024`).
-  - Zero tracking cookies, zero on-site analytics scripts (search visibility via zero-script Google Search Console / Bing Webmaster verification only), zero external font CDNs, zero embedded AI chatbot, and `<meta name="referrer" content="no-referrer" />`. Theme preference (`np-theme`) uses browser-local `localStorage`; optional Planner-to-Contact brief handoff uses ephemeral `sessionStorage` (`np_planner_brief`) cleared immediately upon load.
+  - Zero tracking cookies, zero on-site analytics scripts (search visibility via zero-script Google Search Console / Bing Webmaster verification only), zero external font CDNs, zero embedded AI chatbot, and `<meta name="referrer" content="no-referrer" />`. Theme preference (`np-theme`) uses browser-local `localStorage`; optional Planner-to-Contact brief handoff uses ephemeral `sessionStorage` (`np_planner_brief`) cleared upon copy/send or tab close.
 
 ---
 
@@ -87,17 +87,17 @@ Chrome, navigation, eyebrows, primary buttons, and editorial prose are **calibra
    - Solid Jet-Black (`#000000`) with white wordmark, `3px` active nav states with bottom `2px` white indicator rule, and `Dark`/`Light` theme toggle.
    - Footer wordmark remains theme-aware via `.site-footer .brand-wordmark*`.
 2. **Global SignalBar (`.signal-bar` in `SignalBar.astro`):**
-   - `48px` single-row strip directly below the masthead; sharp `3px` dark telemetry badges (`#111419`) reserved exclusively for this bar.
+   - `48px` single-row strip directly below the masthead; sharp `3px` dark telemetry badges (`#111419`) reserved exclusively for this bar; suppressed via `showSignalBar={false}` on calm editorial/trust routes (`/about/`, `/contact/`, `/legal/`).
 3. **Editorial Figure Grammar (`FIG. 01` + `.fig-source`):**
    - Every data visualization (`/pulse/`, `/framework/`, `/planner/`) carries a mono bordered figure badge (`FIG. 01`, `FIG. 02`, `FIG. 03`), clean `2px`/`4px` architectural bar/node geometry, CSS-variable dark-mode safety, and a bottom hairline `.fig-source` attribution bar.
 4. **Principal Desk Colophons (`/about/` & Briefings):**
-   - `/about/` anchors human accountability with `.principal-card` (pure `NUNO PASSOS` wordmark header, Portugal base ledger, Market Thesis, and signed Principal Charter).
+   - `/about/` anchors human accountability with `.principal-card` (pure `NUNO PASSOS` wordmark header, Portugal base ledger, Market Thesis, Today vs. Post-Registration scope matrix, plain-English multi-bank ICV model, and signed Principal Charter).
    - Every briefing concludes with `.briefing-signoff` (`Compiled & verified by Nuno Passos · Portugal Desk`).
    - Machine feeds (`JSON · RSS · llms.txt`) sit discreetly in the bottom `.footer-colophon-links` bar rather than the human navigation column.
 5. **Executive A4 PDF Scenario Memorandum (`src/styles/print.css` + `/planner/`):**
-   - Printing from `/planner/` (in either Light or Dark mode) forces crisp light-paper tokens and outputs an institutional A4 Scenario Memorandum with pure `NUNO PASSOS` wordmark masthead, dynamic scenario Reference ID (`NP-2026-ML-400K-70LTV`), 4-column input recap strip, outputs, and statutory basis colophon.
+   - Printing from `/planner/` on either Tab 1 (Cash-to-Close) or Tab 2 (Readiness Diagnostic / Visa-First), in Light or Dark mode, forces crisp light-paper tokens and outputs an institutional A4 Memorandum with pure `NUNO PASSOS` wordmark masthead, dynamic scenario Reference ID (`NP-2027-ML-400K-70LTV` / `NP-2027-READY-*`), 4-column input recap strip, outputs, and statutory basis colophon.
 6. **Per-Page & Per-Briefing Editorial OG Cards (`scripts/generate-og-cards.ts`):**
-   - Run `npm run generate:og` whenever Pulse data or Briefing titles change to regenerate `public/og-card.png` and all `public/og/*.png` (`1200×630`) cards with self-hosted `Inter Variable` + `JetBrains Mono`.
+   - Run `npm run generate:og` whenever Live Rules (`pulse.json`) or Briefing titles change to regenerate `public/og-card.png` and all `public/og/*.png` (`1200×630`) cards with self-hosted `Inter Variable` + `JetBrains Mono`.
 
 ---
 

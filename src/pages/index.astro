@@ -4,9 +4,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import pulseData from '../data/pulse.json';
 import { siteConfig } from '../config/site';
 
-const featuredBriefings = (await getCollection('briefings'))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 3);
+const allBriefings = (await getCollection('briefings')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const spotlightOrders = new Set([1, 4, 5]);
+const featuredBriefings = allBriefings.filter((b) => spotlightOrders.has(b.data.order));
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -23,11 +25,17 @@ const euriborParts = (pulseById.get('euribor-benchmarks')?.value ?? '2.948% / 3.
 const euribor6m = euriborParts[1] ?? '3.156%';
 const euribor12m = euriborParts[2] ?? '3.368%';
 const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\((\d+\s+\w+)/)?.[1]) ?? '23 Dec';
+const ecbRateVal = pulseById.get('ecb-dfr')?.value ?? '2.75%';
+const dstiCapVal = pulseById.get('bdp-dsti-cap')?.value.match(/\d+%/)?.[0] ?? '45%';
+const oeStatusShort = pulseById.get('oe2027-imt-brackets')?.status.includes('In Force')
+  ? 'In Force'
+  : 'Effective 1 Jan 2027';
+const isPreReg = siteConfig.mode === 'pre-registration';
 ---
 
 <BaseLayout
   title={`${siteConfig.brand.name} (${siteConfig.brand.domain}) — Portugal & EU Cross-Border Reference`}
-  description="Clear cross-border sequencing, live Portugal statutory metrics, and private cash & readiness modeling for international buyers and relocators."
+  description="Clear cross-border sequencing, live Portugal statutory rules, and private cash & readiness modeling for international buyers and relocators."
   canonicalPath="/"
   schemaData={personSchema}
 >
@@ -43,13 +51,13 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
             Move to Portugal or buy property with clarity—<em>before</em> capital is at risk.
           </h1>
           <p class="lead" style="max-width: 56ch; line-height: 1.62;">
-            International transactions rarely stall on headline rates. They stall on wrong-order banking, expired
-            apostilles, unverified municipal building permits, and outdated transfer-tax assumptions.
+            International transactions rarely stall on headline mortgage rates. They stall on unguarded deposits,
+            wrong-order banking, expired apostilles, unverified building permits, and outdated transfer-tax assumptions.
           </p>
           <div style="display: grid; gap: 0.55rem; padding-top: 0.25rem;">
             <div class="btn-row">
-              <a href="/planner/" class="btn btn--primary">Open Interactive Planner &rarr;</a>
-              <a href="/framework/" class="btn btn--secondary">Explore Preparation Framework</a>
+              <a href="#route-finder" class="btn btn--primary">Map Your Sequence (45s) &darr;</a>
+              <a href="/planner/" class="btn btn--secondary">Open Cash &amp; Readiness Planner</a>
             </div>
             <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">
               45 sec · No account required · Private on your device · Official 2026/2027 tax formulas
@@ -59,45 +67,45 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
 
         <aside class="hero-latest" aria-label="Latest statutory and market changes">
           <div class="hero-latest__head">
-            <span class="hero-latest__label">Latest Rules</span>
+            <span class="hero-latest__label">What Changed Recently</span>
             <a href="/pulse/" style="font-size: 0.76rem; font-weight: 600; text-decoration: none;">
-              All {pulseData.items.length} &rarr;
+              All {pulseData.items.length} Live Rules &rarr;
             </a>
           </div>
           <ul class="hero-latest__list">
             <li>
-              <a href="/pulse/#heading-taxes-licensing" class="latest-row">
-                <span class="latest-row__date">23 Dec</span>
+              <a href="/pulse/#oe2027-imt-brackets" class="latest-row">
+                <span class="latest-row__date">1 Jan</span>
                 <span class="latest-row__title">
-                  OE 2027 (+2.3% IMT brackets) promulgated
-                  <span class="latest-row__sub">In force 1 Jan 2027 · TC review on 2nd-home gains &amp; 10% rental IRS</span>
+                  2027 State Budget (+2.3% transfer-tax brackets)
+                  <span class="latest-row__sub">{oeStatusShort} · Constitutional Court reviewing 2nd-home gains &amp; 10% rental tax</span>
                 </span>
               </a>
             </li>
             <li>
-              <a href="/pulse/#heading-rates-macro" class="latest-row">
+              <a href="/pulse/#non-resident-imt" class="latest-row">
+                <span class="latest-row__date">In Force</span>
+                <span class="latest-row__title">
+                  7.5% flat non-resident property transfer tax (IMT)
+                  <span class="latest-row__sub">Exemptions for former PT residents &amp; community-property spouses · 2-year refund path</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="/pulse/#euribor-benchmarks" class="latest-row">
                 <span class="latest-row__date">{euriborDateShort}</span>
                 <span class="latest-row__title">
                   Euribor 6M at {euribor6m} (12M: {euribor12m})
-                  <span class="latest-row__sub">EMMI pre-Christmas fixings · directly lifts mortgage stress tests</span>
+                  <span class="latest-row__sub">ECB deposit rate at {ecbRateVal} · directly lifts Portuguese mortgage stress tests</span>
                 </span>
               </a>
             </li>
             <li>
-              <a href="/pulse/#heading-rates-macro" class="latest-row">
-                <span class="latest-row__date">17 Dec</span>
+              <a href="/pulse/#bdp-dsti-cap" class="latest-row">
+                <span class="latest-row__date">In Force</span>
                 <span class="latest-row__title">
-                  ECB Deposit Facility Rate at 2.75% (In Force)
-                  <span class="latest-row__sub">Effective 23 Dec · third hike of 2026 (+75 bps)</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a href="/pulse/#heading-mortgage-macroprudential" class="latest-row">
-                <span class="latest-row__date">1 Aug</span>
-                <span class="latest-row__title">
-                  Banco de Portugal tightens max stress DSTI to 45%
-                  <span class="latest-row__sub">Rec. n.º 1/2026 · +1.5 pp variable rate shock</span>
+                  Banco de Portugal tightens max stress debt ratio to {dstiCapVal}
+                  <span class="latest-row__sub">Includes +1.5 pp rate shock on &gt;10-year variable &amp; mixed loans</span>
                 </span>
               </a>
             </li>
@@ -114,7 +122,7 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
         <div class="section-head__main">
           <p class="eyebrow">Sequencing Diagnostic · Runs Privately on Your Device</p>
           <h2 id="route-finder-heading">See your exact order of steps in <em>45 seconds</em></h2>
-          <p>Select the four options that match your situation to map what comes first—and pre-fill the Planner.</p>
+          <p>Select the four options that match your situation to map what comes first—and pre-fill the Planner cleanly.</p>
         </div>
       </div>
 
@@ -126,11 +134,11 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
               <div class="chip-group" role="group" aria-label="Document and income origin">
                 <button type="button" class="choice-chip" data-rf-key="origin" data-rf-val="non-eu" aria-pressed="true">
                   US / UK / Non-EU
-                  <span class="choice-chip__sub">Hague Apostille</span>
+                  <span class="choice-chip__sub">Apostille + non-EUR</span>
                 </button>
                 <button type="button" class="choice-chip" data-rf-key="origin" data-rf-val="eu" aria-pressed="false">
                   EU / EEA
-                  <span class="choice-chip__sub">Reg. 2016/1191 exempt</span>
+                  <span class="choice-chip__sub">EU forms · EUR/EEA</span>
                 </button>
               </div>
             </div>
@@ -139,12 +147,12 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
               <span class="field-label">2. Portuguese Tax Residency</span>
               <div class="chip-group chip-group--3" role="group" aria-label="Portuguese tax residency">
                 <button type="button" class="choice-chip" data-rf-key="tax" data-rf-val="non-resident" aria-pressed="true">
-                  Non-Resident
+                  Never PT Resident
                   <span class="choice-chip__sub">7.5% flat IMT</span>
                 </button>
                 <button type="button" class="choice-chip" data-rf-key="tax" data-rf-val="non-resident-exempt" aria-pressed="false">
-                  Former PT / Mixed Couple
-                  <span class="choice-chip__sub">≥1 spouse PT res.</span>
+                  Former PT / Comunhão
+                  <span class="choice-chip__sub">Community property</span>
                 </button>
                 <button type="button" class="choice-chip" data-rf-key="tax" data-rf-val="resident-hpp" aria-pressed="false">
                   PT Resident
@@ -166,7 +174,7 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
                 </button>
                 <button type="button" class="choice-chip" data-rf-key="mode" data-rf-val="visa" aria-pressed="false">
                   Visa-First
-                  <span class="choice-chip__sub">D7 / D8 / Rent</span>
+                  <span class="choice-chip__sub">D7 / D8 / Rent first</span>
                 </button>
               </div>
             </div>
@@ -174,25 +182,25 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
             <div class="field-group">
               <span class="field-label">4. Target Timeline</span>
               <div class="chip-group" role="group" aria-label="Target timeline">
-                <button type="button" class="choice-chip" data-rf-key="timeline" data-rf-val="urgent" aria-pressed="true">
-                  Under 60 Days
-                  <span class="choice-chip__sub">Near deposit (CPCV)</span>
-                </button>
-                <button type="button" class="choice-chip" data-rf-key="timeline" data-rf-val="planned" aria-pressed="false">
+                <button type="button" class="choice-chip" data-rf-key="timeline" data-rf-val="planned" aria-pressed="true">
                   3–9 Months Out
                   <span class="choice-chip__sub">Planning ahead</span>
+                </button>
+                <button type="button" class="choice-chip" data-rf-key="timeline" data-rf-val="urgent" aria-pressed="false">
+                  Under 60 Days
+                  <span class="choice-chip__sub">Near deposit / CPCV</span>
                 </button>
               </div>
             </div>
 
             <div class="rf-summary-box" aria-live="polite">
               <div class="rf-summary-box__item">
-                <span class="rf-summary-box__label">Est. Critical Path</span>
-                <strong id="rf-leadtime" class="rf-summary-box__val tabular">8–14 weeks</strong>
+                <span class="rf-summary-box__label">Est. Total Runway</span>
+                <strong id="rf-leadtime" class="rf-summary-box__val tabular">10–18 weeks</strong>
               </div>
               <div class="rf-summary-box__item">
                 <span class="rf-summary-box__label">Primary Risk Gate</span>
-                <strong id="rf-riskgate" class="rf-summary-box__val">Deposit protection before CPCV</strong>
+                <strong id="rf-riskgate" class="rf-summary-box__val">Origin apostille + lawyer permit check</strong>
               </div>
             </div>
           </div>
@@ -200,17 +208,17 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
           <div class="route-finder__output surface--priority" aria-live="polite">
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
               <h3 style="font-size: 1.02rem;">Your Priority Sequence</h3>
-              <span id="rf-badge" class="status-dot status-dot--warn">Tight Timeline · Guard Deposit</span>
+              <span id="rf-badge" class="status-dot status-dot--ok">Optimal Sequencing Window</span>
             </div>
 
             <ol id="rf-steps" class="route-step-list"></ol>
 
             <div class="btn-row" style="padding-top: 0.4rem;">
-              <a id="rf-planner-cta" href="/planner/?profile=non-resident&ltv=70&corridor=uk-us-other&fin=online-sim-only#readiness" class="btn btn--primary btn--sm">
+              <a id="rf-planner-cta" href="/planner/?profile=non-resident&ltv=70&haircut=15&corridor=uk-us-other&fin=online-sim-only&cpcv=searching&timeline=planned#cash" class="btn btn--primary btn--sm">
                 Open Pre-Filled Planner &rarr;
               </a>
-              <a href="/framework/#glossary" class="btn btn--secondary btn--sm">
-                PT Terms Key
+              <a href="/framework/#glossary" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                Portuguese Terms Key &nearr;
               </a>
             </div>
           </div>
@@ -219,15 +227,15 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
     </div>
   </section>
 
-  <!-- CHAPTER 3: CURATED READING (QUIET EDITORIAL HAIRLINE ROWS) -->
+  <!-- CHAPTER 3: CURATED READING (HIGHEST-STAKES CROSS-BORDER BRIEFINGS) -->
   <section class="section">
     <div class="container">
       <div class="section-head">
         <div class="section-head__main">
-          <p class="eyebrow">Reference Briefings · Primary Sources</p>
-          <h2>Clear dossiers when you need the full <em>statutory</em> picture</h2>
+          <p class="eyebrow">Essential Briefings · Primary Sources</p>
+          <h2>Start with the three rules that catch international buyers <em>off guard</em></h2>
         </div>
-        <a href="/briefings/" class="btn btn--secondary btn--sm">All 7 Briefings &rarr;</a>
+        <a href="/briefings/" class="btn btn--secondary btn--sm">All {allBriefings.length} Briefings &rarr;</a>
       </div>
 
       <div class="editorial-rows">
@@ -259,8 +267,13 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
           Direct accountability, zero lead resale, and <em>complete privacy</em>.
         </h2>
         <p style="font-size: 0.94rem;">
-          Compiled and maintained directly by Nuno Passos—zero tracking cookies, zero undisclosed legal or inspection
-          kickbacks, and strict separation between Portuguese law and bank-branch practice.
+          Maintained directly by Nuno Passos—zero tracking cookies, zero undisclosed legal, inspection, or agency
+          referral splits, and strict separation between Portuguese statute and bank-branch practice.{' '}
+          {isPreReg && (
+            <span>
+              (Banco de Portugal credit intermediation registration is currently in progress; reference desk mode.)
+            </span>
+          )}
         </p>
       </div>
       <div class="btn-row">
@@ -284,7 +297,7 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
         origin: 'non-eu',
         tax: 'non-resident',
         mode: 'mortgage',
-        timeline: 'urgent',
+        timeline: 'planned',
       };
 
       const chips = Array.from(formEl.querySelectorAll('.choice-chip'));
@@ -305,36 +318,36 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
         const { origin, tax, mode, timeline } = state;
 
         if (leadEl) {
-          if (mode === 'cash' && origin === 'eu') leadEl.textContent = '4–7 weeks';
-          else if (mode === 'cash') leadEl.textContent = '6–10 weeks';
-          else if (mode === 'visa') leadEl.textContent = '10–16 weeks';
-          else if (origin === 'eu') leadEl.textContent = '6–10 weeks';
-          else leadEl.textContent = '8–14 weeks';
+          if (mode === 'cash' && origin === 'eu') leadEl.textContent = '5–9 weeks';
+          else if (mode === 'cash') leadEl.textContent = '7–13 weeks';
+          else if (mode === 'visa') leadEl.textContent = '10–18 weeks';
+          else if (origin === 'eu') leadEl.textContent = '8–14 weeks';
+          else leadEl.textContent = '10–18 weeks';
         }
         if (gateEl) {
-          if (mode === 'visa') gateEl.textContent = 'PT bank planning + visa health cover';
-          else if (mode === 'cash') gateEl.textContent = 'Municipal permit audit + PT settlement rail';
-          else if (timeline === 'urgent') gateEl.textContent = 'Financing & permit clause before CPCV';
-          else if (origin === 'non-eu') gateEl.textContent = 'Origin Hague Apostille lead time';
-          else gateEl.textContent = '45% BdP stress test + municipal permit check';
+          if (mode === 'visa') gateEl.textContent = 'PT bank account + 12m registered lease + health cover';
+          else if (mode === 'cash') gateEl.textContent = 'Independent lawyer permit/condo audit + PT settlement account';
+          else if (timeline === 'urgent') gateEl.textContent = 'Financing & permit exit clause before signing Reserva / CPCV';
+          else if (origin === 'non-eu') gateEl.textContent = 'Origin apostille lead time + independent lawyer before offers';
+          else gateEl.textContent = '45% stress debt test + independent lawyer permit audit';
         }
 
         const steps = [];
 
         if (mode === 'visa') {
           steps.push({
-            t: 'Obtain your Portuguese tax ID (NIF) & plan a funded PT bank account early',
-            n: 'Many consulates expect a funded traditional PT bank account for D7 (D8 requirements vary by post; Revolut PT50 requires PT tax residency).',
+            t: 'Get your Portuguese tax ID (NIF) & plan a funded PT bank account early',
+            n: 'Most D7 consulates expect a funded traditional Portuguese bank account (D8 varies by post; Revolut PT50 requires PT tax residency).',
           });
         } else if (mode === 'mortgage') {
           steps.push({
-            t: 'Get your tax ID (NIF) now, but wait to open a bank account until you shortlist lenders',
-            n: 'Your mortgage lender normally mandates its own current account—opening prematurely forces duplicate in-person branch visits.',
+            t: 'Retain an independent lawyer & get your tax ID (NIF) — wait on bank opening until shortlisting lenders',
+            n: 'Seller agents represent the seller; your mortgage lender normally mandates its own account, so opening prematurely causes duplicate branch visits.',
           });
         } else {
           steps.push({
-            t: 'Get your tax ID (NIF), tax portal password & Portuguese settlement account',
-            n: 'Required before signing a deposit contract for property transfer-tax payment slips and a Portuguese bank draft (cheque bancário) at closing.',
+            t: 'Retain an independent lawyer, get your tax ID (NIF), tax-portal password & PT settlement account',
+            n: 'Required before signing a deposit contract to issue transfer-tax payment slips and a Portuguese bank draft (cheque bancário) at closing.',
           });
         }
 
@@ -342,72 +355,72 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
           steps.push({
             t:
               mode === 'visa'
-                ? 'Start origin Hague Apostilles for public/consular records (3–8 wks)'
-                : 'Separate notarial Apostilles from bank-specific translation rules',
+                ? 'Start origin Hague Apostilles for public & consular records (3–8 weeks)'
+                : 'Separate notarial Apostilles from bank-specific translation policies',
             n:
               mode === 'visa'
-                ? 'Consulates/AIMA strictly require origin Hague Apostilles (or consular legalization for non-Hague states) + certified PT translations on non-EU civil and criminal records.'
-                : 'Most PT notaries require origin Apostilles (or consular legalization) on non-EU POAs/marriage certs by default (Art. 44.º CN); bank income-doc rules vary by lender and branch (some accept English directly or certified translation only—confirm first).',
+                ? 'Consulates and AIMA strictly require origin Hague Apostilles (or consular legalization for non-Hague states) plus certified Portuguese translations on non-EU civil and criminal records.'
+                : 'Most Portuguese notaries expect origin Apostilles on non-EU Powers of Attorney and marriage certificates; bank translation rules for English income files vary by lender and branch—confirm before paying.',
           });
         } else {
           steps.push({
-            t: 'Use EU multilingual civil forms where applicable (Reg. 2016/1191)',
-            n: 'EU civil records waive apostilles; align your 60–90 day bank statement freshness windows before underwriting or consular filing.',
+            t: 'Use EU multilingual civil forms where eligible (no apostille required)',
+            n: 'EU Reg. 2016/1191 waives apostilles on core EU civil records; keep bank statements and payslips inside 60–90 day freshness windows.',
           });
         }
 
         if (mode === 'visa') {
           steps.push({
-            t: 'Verify D7 / D8 wage anchors & plan tax-residency timing before buying',
-            n: 'D7 anchors at 1× mainland RMMG (€920/mo in 2026 → €970 in 2027, 16 Dec Cabinet decree) and D8 at 4× (€3,680 → €3,880); becoming PT tax-resident first avoids the 7.5% flat non-resident IMT.',
+            t: 'Verify D7 / D8 income anchors & plan tax-residency timing before buying property',
+            n: 'D7 anchors at 1× mainland minimum wage (€920/mo in 2026 → €970 Cabinet-approved for 2027) and D8 at 4× (€3,680 → €3,880); becoming PT tax-resident first avoids the 7.5% flat non-resident IMT.',
           });
         } else if (tax === 'non-resident-exempt') {
           steps.push({
-            t: 'Document your progressive transfer-tax exemption (Ofício-Circulado 40131/2026)',
-            n: 'Gather prior PT tax-residency proof or community-property marriage certificate (where at least one spouse is or was PT tax-resident) to avoid the 7.5% flat rate.',
+            t: 'Assemble official proof of your progressive transfer-tax exemption (Circular 40131/2026)',
+            n: 'Requires prior PT tax residency proof or a community-property marriage (comunhão de bens) where at least one spouse is or was PT tax-resident—separation of property does not waive the 7.5% rate on the non-resident share.',
           });
         } else if (tax === 'non-resident') {
           steps.push({
-            t: 'Budget 7.5% flat transfer tax (IMT) upfront + track 2-year refund clock',
-            n: 'If you become a PT tax resident within 2 years (vs. HPP rates) or lease under moderate-rent caps (vs. secondary rates), claim the difference via reclamação graciosa within 6 months.',
+            t: 'Budget 7.5% flat transfer tax (IMT) + legal/FX costs upfront and track the 2-year refund clock',
+            n: 'Budget ~1%–1.5% (+VAT) legal fees and currency transfer spreads alongside taxes. Relocating tax residency within 2 years (or starting a qualifying moderate-rent lease within 6 months) unlocks a tax refund filing.',
           });
         } else if (mode === 'cash') {
           steps.push({
-            t: 'Model progressive primary-home transfer tax & 0.8% purchase Stamp Duty',
-            n: 'Verify marginal brackets (plus IMT Jovem if ≤35 on a first HPP) and remember IMT is assessed on max(price, VPT).',
+            t: 'Model progressive primary-home transfer tax, 0.8% Stamp Duty & legal/notary costs',
+            n: 'Check progressive brackets (or IMT Jovem if ≤35 on a first primary home) and remember transfer tax applies to max(price, official tax value).',
           });
         } else {
           steps.push({
-            t: 'Model progressive primary-home transfer tax & 45% stress-tested debt limit',
-            n: 'Verify marginal brackets (plus IMT Jovem if ≤35) and Banco de Portugal statutory maturity tiers (40y ≤35 / 35y >35; retail banks also typically cap payoff at age 75).',
+            t: 'Model progressive transfer tax & Portugal’s 45% stress-tested debt limit',
+            n: 'Loans >10y are stressed at +1.5 pp (unless full-term fixed) with statutory maturity caps of 40y (≤35) / 35y (>35) and typical retail bank payoff by age 75.',
           });
         }
 
         if (mode === 'mortgage') {
           steps.push({
-            t: 'Clear underwritten Pre-Approval, permit audit & mortgage life-insurance check',
-            n: 'Never sign a binding deposit contract (CPCV) on an online estimate; compare external life/home policies early (DL 74-A/2017 Art. 11.º).',
+            t: 'Clear underwritten Pre-Approval, building-permit/condo audit & external insurance quotes',
+            n: 'Never sign a Reservation Agreement or CPCV on an online simulator; have your lawyer verify permits and condo arrears (Lei 8/2022), and compare external life/home policies (DL 74-A/2017 Art. 11.º).',
           });
         } else if (mode === 'cash') {
           steps.push({
-            t: 'Audit municipal building permits & arrange reconstruction-value home insurance',
-            n: 'Notaries no longer verify habitability licenses at closing; use notarized signatures (Art. 410.º n.º 3 CC) and check fire/seismic cover.',
+            t: 'Audit municipal building permits, condo minutes/debt & arrange reconstruction home cover',
+            n: 'Notaries do not verify building legality at closing; demand lawyer checks on permits, condo debt (Lei 8/2022), and statutory preemption before wiring a deposit.',
           });
         } else {
           steps.push({
-            t: 'Secure visa health cover (€30k Schengen floor / 12m private practice) & SNS / S1 plan',
-            n: 'Reg. (EC) 810/2009 sets €30k short-stay cover while several Type D (D7/D8) posts request 12-month private health cover; register for SNS (or Form S1) after residency.',
+            t: 'Secure 12-month registered lease, compliant visa health cover & post-arrival SNS / S1 plan',
+            n: 'EU Schengen floor is €30k while several Type D posts ask for 12-month private health policies plus a Finanças-registered lease; register for SNS (or Form S1) once resident.',
           });
         }
 
         if (mode === 'visa') {
           steps.push({
             t: timeline === 'urgent'
-              ? 'Align criminal-record 90-day expiry with your VFS / Consulate appointment'
-              : 'Sequence consulate dossier, AIMA arrival & 10-year / 7-year nationality clock',
+              ? 'Lock your VFS / Consulate appointment before pulling 90-day criminal records'
+              : 'Sequence consulate dossier, AIMA arrival & naturalization residency clock',
             n: timeline === 'urgent'
-              ? 'With <60 days, avoid pulling 90-day criminal records too early before your consulate slot is locked.'
-              : 'Remember the naturalization clock (10y general / 7y EU & CPLP under LO 1/2026 & DL 234/2026) starts at first residence permit issue.',
+              ? 'With under 60 days, criminal records older than 90 days are routinely rejected at consular appointments.'
+              : 'Note that Portugal’s naturalization clock (10y general / 7y EU & CPLP under 2026 reforms) starts when your first residence permit is issued.',
           });
           badgeEl.className = timeline === 'urgent' ? 'status-dot status-dot--warn' : 'status-dot status-dot--ok';
           badgeEl.textContent = timeline === 'urgent' ? 'Tight Consular Window' : 'Optimal Relocation Sequence';
@@ -415,24 +428,24 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
           steps.push({
             t: timeline === 'urgent'
               ? 'Hold your deposit until title/licensing clearance & branch AML pre-notification pass'
-              : 'Pre-notify your Portuguese branch on wire AML & prepare DUC tax slips before deed',
+              : 'Pre-notify your Portuguese branch on wire AML & plan FX transfer spreads early',
             n: timeline === 'urgent'
-              ? 'With <60 days, confirm source-of-funds clearance and cheque bancário lead time before signing an unconditional CPCV.'
-              : 'DL 97/2026 gives a 30-day DUC payment window (proof still required before deed) alongside free SEPA Verification of Payee.',
+              ? 'With under 60 days, confirm source-of-funds clearance, notarized CPCV signatures, and bank-draft lead time before committing.'
+              : 'Compare regulated FX transfer spreads vs. retail bank wire markups (often 2%–3.5%) and verify seller IBAN via SEPA Verification of Payee.',
           });
           badgeEl.className = timeline === 'urgent' ? 'status-dot status-dot--warn' : 'status-dot status-dot--ok';
           badgeEl.textContent = timeline === 'urgent' ? 'Tight Timeline · Verify Title First' : 'Optimal Cash Sequence';
         } else if (timeline === 'urgent') {
           steps.push({
-            t: 'Hold your deposit until the 4-Gate Readiness Check passes',
-            n: 'With <60 days, consider staged lawyer trust-account (conta-cliente) release and budget ≥7 days after your binding Approval FINE.',
+            t: 'Pause any deposit until your 4-Gate Readiness Check & financing exit clause are clear',
+            n: 'With under 60 days, demand written financing/valuation/permit exit clauses in the CPCV, ask your lawyer about client-trust-account staging, and leave ≥7 days after binding Approval FINE.',
           });
           badgeEl.className = 'status-dot status-dot--warn';
           badgeEl.textContent = 'Tight Timeline · Guard Deposit';
         } else {
           steps.push({
-            t: 'Sequence independent bank appraisal, Approval FINE & 7-day cooling-off',
-            n: '3–9 months gives clean headroom for comparing different banks in parallel (no US-style CRC score penalty; avoid duplicate filings to the same bank), insurance quotes & tax setup.',
+            t: 'Sequence independent bank appraisal, binding Approval FINE & 7-day mandatory wait',
+            n: '3–9 months gives clean headroom to compare 2–3 different banks cleanly (avoid duplicate filings to the same bank), shop external insurance, and align FX transfers.',
           });
           badgeEl.className = 'status-dot status-dot--ok';
           badgeEl.textContent = 'Optimal Sequencing Window';
@@ -459,10 +472,13 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
         );
 
         const corridor = origin === 'eu' ? 'eu-eea' : 'uk-us-other';
+        const haircut = origin === 'eu' ? '0' : '15';
+        const cpcvParam = timeline === 'urgent' ? 'draft-no-financing-clause' : 'searching';
+
         if (mode === 'visa') {
           ctaEl.setAttribute(
             'href',
-            `/planner/?mode=visa&profile=${encodeURIComponent(tax)}&corridor=${corridor}&fin=cash-buyer#readiness`,
+            `/planner/?mode=visa&profile=${encodeURIComponent(tax)}&ltv=0&haircut=${haircut}&corridor=${corridor}&fin=cash-buyer&cpcv=searching&timeline=${timeline}#readiness`,
           );
           ctaEl.innerHTML = 'Open Visa-First Runway &amp; Readiness &rarr;';
         } else {
@@ -471,9 +487,12 @@ const euriborDateShort = (pulseById.get('euribor-benchmarks')?.citation.match(/\
           const hash = timeline === 'urgent' ? '#readiness' : '#cash';
           ctaEl.setAttribute(
             'href',
-            `/planner/?profile=${encodeURIComponent(tax)}&ltv=${ltv}&corridor=${corridor}&fin=${fin}${hash}`,
+            `/planner/?profile=${encodeURIComponent(tax)}&ltv=${ltv}&haircut=${haircut}&corridor=${corridor}&fin=${fin}&cpcv=${cpcvParam}&timeline=${timeline}${hash}`,
           );
-          ctaEl.innerHTML = 'Open Pre-Filled Planner &rarr;';
+          ctaEl.innerHTML =
+            timeline === 'urgent'
+              ? 'Run Pre-Deposit Urgency Check &rarr;'
+              : 'Open Pre-Filled Planner &rarr;';
         }
       }
 

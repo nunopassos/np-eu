@@ -100,8 +100,8 @@ export const siteConfig: SiteConfig = {
     livroReclamacoesUrl: 'https://www.livroreclamacoes.pt/Inicio/',
   },
   navLinks: [
-    { label: 'Pulse', href: '/pulse/' },
-    { label: 'Framework', href: '/framework/' },
+    { label: 'Live Rules', href: '/pulse/' },
+    { label: 'Playbook', href: '/framework/' },
     { label: 'Planner', href: '/planner/' },
     { label: 'Briefings', href: '/briefings/' },
     { label: 'About', href: '/about/' },

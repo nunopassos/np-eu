@@ -46,24 +46,40 @@ const rateStackBars = [
   { label: `Euribor 3M (${eurCitationDate})`, value: eur3m, text: `${eur3m.toFixed(3)}%`, fill: 'var(--ink-secondary)' },
   { label: 'Euribor 6M Fixing (PT Anchor)', value: eur6m, text: `${eur6m.toFixed(3)}%`, fill: 'var(--accent)' },
   { label: `Euribor 12M (${eurCitationDate})`, value: eur12m, text: `${eur12m.toFixed(3)}%`, fill: 'var(--ink-secondary)' },
-  { label: 'Euribor 6M + Typical 0.85% Spread', value: typicalSpreadRate, text: `${typicalSpreadRate.toFixed(2)}%`, fill: 'var(--status-ok-fg)' },
+  { label: 'Euribor 6M + Illustrative 0.85% Spread', value: typicalSpreadRate, text: `${typicalSpreadRate.toFixed(2)}%`, fill: 'var(--status-ok-fg)' },
   { label: 'BdP Rec. 1/2026 Stress (+1.50 pp)', value: bdpStressRate, text: `${bdpStressRate.toFixed(2)}%`, fill: 'var(--status-warn-fg)' },
 ];
 
 const horizonNodes = [
-  { label: 'DL 97/2026', sub: 'May 2026', x: 56, tone: 'ok' },
-  { label: 'BdP 1/2026', sub: 'Aug 2026', x: 146, tone: 'ok' },
-  { label: 'Circ. 40131', sub: 'Sep 2026', x: 236, tone: 'ok' },
-  { label: 'DL 108/2026', sub: 'Oct 2026', x: 326, tone: 'ok' },
-  { label: 'OE 2027 + DL 234', sub: '1 Jan 2027', x: 472, tone: 'info' },
-  { label: 'EU AMLR', sub: 'Jul 2027', x: 604, tone: 'warn' },
-  { label: 'EU AI Act', sub: 'Dec 2027', x: 724, tone: 'warn' },
+  { date: '2026-05-25', label: 'DL 97/2026', impact: '7.5% Non-Res IMT', sub: 'May 2026', x: 74, tone: 'ok' },
+  { date: '2026-08-01', label: 'BdP 1/2026', impact: '45% Debt Cap', sub: 'Aug 2026', x: 196, tone: 'ok' },
+  { date: '2026-09-04', label: 'Circ. 40131', impact: 'IMT Exemptions', sub: 'Sep 2026', x: 318, tone: 'ok' },
+  { date: '2026-10-01', label: 'DL 108/2026', impact: 'Deed Disclosure', sub: 'Oct 2026', x: 440, tone: 'ok' },
+  { date: '2027-01-01', label: 'OE 2027 + DL 234', impact: '+2.3% IMT · 0% Var', sub: '1 Jan 2027', x: 582, tone: 'info' },
+  { date: '2027-07-10', label: 'EU AMLR', impact: 'Single AML Rules', sub: 'Jul 2027', x: 706, tone: 'warn' },
 ];
+
+// Dynamically interpolate Snapshot/TODAY hairline X from pulseData.snapshotDate across horizonNodes
+function computeTodayX(isoDate: string): number {
+  const t = Date.parse(`${isoDate}T00:00:00Z`);
+  const pts = horizonNodes.map((n) => ({ t: Date.parse(`${n.date}T00:00:00Z`), x: n.x }));
+  if (t <= pts[0].t) return Math.max(44, pts[0].x - 24);
+  if (t >= pts[pts.length - 1].t) return Math.min(736, pts[pts.length - 1].x + 24);
+  for (let i = 0; i < pts.length - 1; i++) {
+    if (t >= pts[i].t && t <= pts[i + 1].t) {
+      const ratio = (t - pts[i].t) / Math.max(1, pts[i + 1].t - pts[i].t);
+      return Math.round(pts[i].x + ratio * (pts[i + 1].x - pts[i].x));
+    }
+  }
+  return 510;
+}
+const todayX = computeTodayX(pulseData.snapshotDate);
+const todayBoxX = Math.max(12, Math.min(656, todayX - 58));
 ---
 
 <BaseLayout
-  title="Portugal Cross-Border Pulse — Live Statutory & Market Metrics"
-  description="Scannable December 2026 Portugal benchmarks: ECB/Euribor rates, 45% debt limits, DL 97/2026 & Circular 40131/2026 transfer-tax exemptions, 2027 budget status, and EU regulations."
+  title="Live Rules & Market Benchmarks — Portugal & EU | nunopassos.eu"
+  description={`Verified ${pulseData.snapshotDate} Portugal and EU benchmarks: ECB/Euribor rates, 45% debt limits, non-resident transfer-tax exemptions, 2027 budget rules, visa health cover, and onboarding timelines.`}
   canonicalPath="/pulse/"
   ogImage="/og/pulse.png"
 >
@@ -75,10 +91,10 @@ const horizonNodes = [
           JSON Feed &nearr;
         </a>
       </p>
-      <h1>Portugal Cross-Border <em>Pulse</em></h1>
+      <h1>Live Rules &amp; <em>Market Benchmarks</em></h1>
       <p class="lead">
         Current rates, credit caps, transfer-tax thresholds, and onboarding rules in one quiet reference. Expand any
-        row to inspect the exact statutory citation.
+        row to inspect the exact statutory citation and primary source.
       </p>
       <div class="btn-row" style="margin-top: 0.35rem;">
         <a href="/planner/" class="btn btn--primary btn--sm">Run Numbers in Planner</a>
@@ -110,13 +126,14 @@ const horizonNodes = [
             id="pulse-search"
             class="pulse-search"
             type="search"
-            placeholder="Filter indicators (e.g. IMT, Euribor, LTV)…"
-            aria-label="Filter Pulse indicators by keyword"
+            placeholder="Filter indicators (e.g. IMT, Euribor, LTV, Visa)…"
+            aria-label="Filter Live Rules indicators by keyword"
           />
           <div class="pulse-toolbar__legend" aria-label="Status key">
-            <span class="status-dot status-dot--ok">Active</span>
+            <span class="status-dot status-dot--ok">In Force</span>
             <span class="status-dot status-dot--info">Promulgated</span>
             <span class="status-dot status-dot--warn">Upcoming</span>
+            <span class="status-dot status-dot--neutral">Market Range</span>
           </div>
         </div>
       </div>
@@ -161,8 +178,8 @@ const horizonNodes = [
                       {rateStackBars.map((bar, idx) => {
                         const y = 10 + idx * 30;
                         const maxVal = 6.2;
-                        const barX = 246;
-                        const maxBarW = 408;
+                        const barX = 258;
+                        const maxBarW = 396;
                         const w = Math.max(8, (bar.value / maxVal) * maxBarW);
                         return (
                           <g>
@@ -219,7 +236,7 @@ const horizonNodes = [
                   const tone = getTone(item.status);
                   const isStatute = item.authorityTier === 'statute-regulator';
                   return (
-                    <article class="pulse-row">
+                    <article class="pulse-row" id={item.id} style="scroll-margin-top: 7.5rem;">
                       <div class="pulse-row__metric">
                         <span class="pulse-row__label">{item.label}</span>
                         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.65rem;">
@@ -265,7 +282,7 @@ const horizonNodes = [
       </div>
 
       <!-- DATED REGULATORY CHANGELOG -->
-      <section id="changelog" aria-labelledby="heading-changelog" style="display: grid; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--border-strong);">
+      <section id="changelog" aria-labelledby="heading-changelog" style="display: grid; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--border-strong); scroll-margin-top: 7.5rem;">
         <div class="section-head" style="margin-bottom: 0;">
           <div class="section-head__main">
             <p class="eyebrow">Regulatory Timeline</p>
@@ -284,19 +301,19 @@ const horizonNodes = [
           </div>
           <div style="overflow-x: auto;">
             <svg
-              viewBox="0 0 780 112"
+              viewBox="0 0 780 128"
               width="780"
-              height="112"
+              height="128"
               role="img"
-              aria-label={`Timeline of 2026 active Portuguese laws on the left of Snapshot ${todayMonthYear}, and 2027 milestones OE 2027, DL 234/2026, EU AMLR, and EU AI Act on the right`}
+              aria-label={`Timeline of active 2026 Portuguese laws on the left of Snapshot ${todayMonthYear} and upcoming 2027 milestones OE 2027, DL 234/2026, and EU AMLR on the right`}
               style="width: 100%; min-width: 640px; height: auto; display: block;"
             >
-              <line x1="24" y1="56" x2="756" y2="56" stroke="var(--border-strong)" stroke-width="2" />
-              <!-- Snapshot Hairline -->
-              <line x1="404" y1="16" x2="404" y2="96" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" />
-              <rect x="348" y="2" width="112" height="18" rx="2" fill="var(--status-info-bg)" stroke="var(--status-info-border)" />
-              <text x="404" y="14" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--status-info-fg)">
-                TODAY · {todayMonthYear}
+              <line x1="24" y1="64" x2="756" y2="64" stroke="var(--border-strong)" stroke-width="2" />
+              <!-- Dynamic Snapshot Hairline -->
+              <line x1={todayX} y1="20" x2={todayX} y2="112" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <rect x={todayBoxX} y="2" width="116" height="18" rx="2" fill="var(--status-info-bg)" stroke="var(--status-info-border)" />
+              <text x={todayBoxX + 58} y="14" text-anchor="middle" font-family="var(--font-mono)" font-size="9" font-weight="700" fill="var(--status-info-fg)">
+                SNAPSHOT · {todayMonthYear}
               </text>
               {horizonNodes.map((n) => {
                 const fill =
@@ -307,7 +324,7 @@ const horizonNodes = [
                       : 'var(--status-warn-fg)';
                 return (
                   <g>
-                    <circle cx={n.x} cy="56" r="5.5" fill="var(--bg-surface)" stroke={fill} stroke-width="2.5" />
+                    <circle cx={n.x} cy="64" r="5.5" fill="var(--bg-surface)" stroke={fill} stroke-width="2.5" />
                     <text
                       x={n.x}
                       y="38"
@@ -321,7 +338,17 @@ const horizonNodes = [
                     </text>
                     <text
                       x={n.x}
-                      y="78"
+                      y="51"
+                      text-anchor="middle"
+                      font-family="var(--font-sans)"
+                      font-size="9"
+                      fill="var(--ink-secondary)"
+                    >
+                      {n.impact}
+                    </text>
+                    <text
+                      x={n.x}
+                      y="86"
                       text-anchor="middle"
                       font-family="var(--font-mono)"
                       font-size="9.5"
@@ -370,7 +397,7 @@ const horizonNodes = [
         </div>
         <div class="btn-row">
           <a href="/planner/" class="btn btn--primary btn--sm">Open Interactive Planner &rarr;</a>
-          <a href="/framework/" class="btn btn--secondary btn--sm">Preparation Framework &rarr;</a>
+          <a href="/framework/" class="btn btn--secondary btn--sm">Step-by-Step Playbook &rarr;</a>
         </div>
       </aside>
     </div>
@@ -419,6 +446,23 @@ const horizonNodes = [
         }
       }
 
+      function revealHashTarget() {
+        const id = window.location.hash ? window.location.hash.slice(1) : '';
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (!target || !target.classList.contains('pulse-row')) return;
+
+        // Reset category/search filter so deep-linked SignalBar/Homepage rows are always visible
+        activeGroup = 'all';
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.getAttribute('data-filter') === 'all')));
+        if (searchInput && 'value' in searchInput) searchInput.value = '';
+        applyFilters();
+
+        const det = target.querySelector('details.disclosure--compact');
+        if (det) det.open = true;
+        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      }
+
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           activeGroup = tab.getAttribute('data-filter') || 'all';
@@ -429,6 +473,11 @@ const horizonNodes = [
 
       if (searchInput) {
         searchInput.addEventListener('input', applyFilters);
+      }
+
+      window.addEventListener('hashchange', revealHashTarget);
+      if (window.location.hash) {
+        window.setTimeout(revealHashTarget, 40);
       }
     })();
   </script>

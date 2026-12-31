@@ -10,10 +10,10 @@ statusBadge: "In Force"
 authorityScope: "mixed"
 reviewCadenceDays: 60
 keyTakeaways:
-  - "Portugal has no statutory 'sworn translator' guild; certified translations (tradução certificada) are executed or certified by a Portuguese lawyer (Advogado), licensed conveyancing practitioner (Solicitador, OSAE), notary, or chamber under DL 76-A/2006 Art. 38.º and Código do Notariado Art. 44.º(3) & Art. 172.º."
-  - "Separate public acts from bank underwriting: Under Código do Notariado Art. 44.º n.º 1–3, Portuguese translation is statutory while most Notaries, Conservatórias, Consulates, and AIMA enforce origin Hague Apostilles (or consular legalization for non-Hague countries) on non-EU public records. By contrast, retail bank requirements for income/tax files vary widely by lender and even by branch."
-  - "Sequence rule when an apostille IS required: The Hague Apostille ALWAYS comes from the country that issued the original document BEFORE translation in Portugal. For outgoing Portuguese acts, from 1 Jan 2027 (Portaria n.º 452/2026/1), Portuguese Notaries coexist alongside PGR (Ministério Público) rather than replacing it."
-  - "Confirm your shortlisted lender's and specific branch's language/legalization policy before paying for apostilles or translations on English income/tax files—some lenders accept English directly, others ask only for a tradução certificada without apostille, and bank statements expire after 60–90 days."
+  - "Portugal has no 'sworn translator' guild—certified translations (tradução certificada) are certified in Portugal by an Advogado, Solicitador (OSAE), or notary (DL 76-A/2006)."
+  - "Public records (POAs, marriage certs, criminal checks) usually require origin Hague Apostilles for non-EU issuers, whereas EU civil docs are exempt (Reg. 2016/1191)."
+  - "When an apostille applies, get it in the issuing country FIRST before translating in Portugal; from 1 Jan 2027, Portuguese Notaries coexist with PGR on outgoing PT acts."
+  - "Bank income/tax rules vary by lender and branch—confirm your bank's written checklist before paying for apostilles or translations on English statements."
 sources:
   - label: "Certification of Translations & Foreign Documents in Portugal"
     citation: "Decreto-Lei n.º 76-A/2006 Art. 38.º & Código do Notariado Artigos 44.º & 172.º"
@@ -62,7 +62,7 @@ One of the most costly mistakes international buyers make is conflating **hard s
 | :--- | :--- | :--- |
 | **Portuguese Mortgage Lenders & Retail Bank Branches** | **`Lei n.º 83/2017`** (AML/CFT) and **`Aviso BdP n.º 1/2022`** require banks to verify identity, residence, income, and source of funds on a **risk-based approach** (*abordagem baseada no risco*). Neither imposes a blanket Hague Apostille or translation mandate on English income/tax files. | **No uniform rule across banks—and practice varies even by branch:** (1) some specialized international lenders accept raw English income/tax PDFs directly; (2) several retail banks/branches accept English files with Portuguese *tradução certificada* only (no apostille); (3) stricter branches or central AML desks require full legalization for non-English, self-employed, or corporate files. **Always confirm your shortlisted lender's and branch's written checklist first.** |
 | **Notaries & Land Registry (*Escritura / DPA*)** | **`Código do Notariado Art. 44.º n.º 1–2`** (*DL 207/95*) admits foreign documents issued per local law **without prior legalization**, permitting legalization only where there are *"fundadas dúvidas"* on authenticity. By contrast, **`Art. 44.º n.º 3`** **strictly mandates Portuguese translation**. | **In practice**, most Portuguese notaries and *Conservatórias* routinely require an origin Hague Apostille (or diplomatic/consular legalization for non-Hague countries) on non-EU Powers of Attorney, marriage certificates, and foreign corporate extracts (EU civil docs remain apostille-exempt under `Reg. (EU) 2016/1191`). Confirm with the closing notary before skipping an apostille. |
-| **Consulates / VFS / AIMA (Visas & Residency)** | **`Lei n.º 23/2007`**, **`DR n.º 84/2007`**, and consular instructions strictly require **origin Hague Apostille (or consular legalization for non-Hague states) + Portuguese certified translation** on non-EU criminal records and civil status certificates. | Rigidly enforced with minimal discretion; 90-day criminal record validity is strictly checked. |
+| **Consulates / VFS / AIMA (Visas & Residency)** | **`Lei n.º 23/2007`**, **`Decreto Regulamentar n.º 84/2007`**, and consular instructions strictly require **origin Hague Apostille (or consular legalization for non-Hague states) + Portuguese certified translation** on non-EU criminal records and civil status certificates. | Rigidly enforced with minimal discretion; 90-day criminal record validity is strictly checked. |
 
 ---
 
@@ -104,10 +104,4 @@ Cross-border clients routinely gather everything "once," then hit a wall when ha
 | **Payslips, Bank Statements & Tax-Clearance / CPA Letters** | **30–90 days** at mortgage credit committee (last 3 payslips + 3–6 months statements + last 1–2 years tax returns) | Maintain digitally ready; refresh only the latest month's PDF right as the underwritten file enters final valuation / FINE |
 | **Foreign Powers of Attorney (*Procuração*)** | Depends on scope; specific POAs expire upon task or revocation | Drafted by a **Portuguese *Advogado* / *Solicitador*** (`Lei n.º 10/2024`) **first** in bilingual or Portuguese form before home-country notarization + Apostille |
 
-**Critical POA Trap:** Never ask a local notary in Texas, London, or Toronto to invent a generic "Power of Attorney for Real Estate in Portugal." Notaries in Portugal reject foreign templates that omit mandatory civil-code phrasing, marital regime wording, or mortgage-charge authority. Have the Portuguese lawyer draft the exact Portuguese or bilingual text first, then sign it in front of your home-country notary and apostille it.
-
----
-
-## Pre-Registration Compliance Note
-
-Translators and advisory desks cannot perform reserved legal acts under `Lei n.º 10/2024`. Legal drafting of Powers of Attorney and formal *tradução certificada* attestation must always pass through an enrolled Portuguese *Advogado*, *Solicitador*, or *Notário*.
+**Critical POA Trap:** Never ask a local notary in Texas, London, or Toronto to invent a generic "Power of Attorney for Real Estate in Portugal." Notaries in Portugal reject foreign templates that omit mandatory civil-code phrasing, marital regime wording, or mortgage-charge authority. Have an enrolled Portuguese *Advogado* or *Solicitador* (`Lei n.º 10/2024`) draft the exact Portuguese or bilingual text first, then sign it in front of your home-country notary and apostille it.

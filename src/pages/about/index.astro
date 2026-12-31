@@ -7,9 +7,10 @@ const isPreReg = siteConfig.mode === 'pre-registration';
 
 <BaseLayout
   title="Principal & Standards — Nuno Passos"
-  description="Why Nuno Passos built nunopassos.eu: direct accountability, primary-source Portuguese and EU rules, zero lead resale, and strict respect for regulated boundaries."
+  description="Why Nuno Passos built nunopassos.eu: direct accountability, primary-source Portuguese and EU rules, transparent multi-bank credit standards, zero lead resale, and strict respect for regulated boundaries."
   canonicalPath="/about/"
   ogImage="/og/about.png"
+  showSignalBar={false}
 >
   <section class="page-header">
     <div class="container about-lead-grid">
@@ -94,6 +95,63 @@ const isPreReg = siteConfig.mode === 'pre-registration';
         </article>
       </div>
 
+      <!-- Scope Clarity: Today vs. Post-Registration -->
+      <section aria-labelledby="scope-heading" style="display: grid; gap: 1.25rem;">
+        <div class="section-head" style="margin-bottom: 0;">
+          <div class="section-head__main">
+            <p class="eyebrow">Scope &amp; Business Model Transparency</p>
+            <h2 id="scope-heading">What this desk covers <em>today</em> vs. once registration completes</h2>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Available Today (Pre-Registration Mode)</th>
+                <th>Once Banco de Portugal ICV Completes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Preparation &amp; Sequencing</strong></td>
+                <td>Direct written replies on Tax ID (NIF), bank-opening friction, document apostilles/translations, IMT cash budgets, and deposit-contract risk order (€0).</td>
+                <td>Same direct written preparation, integrated with live underwriting file structuring.</td>
+              </tr>
+              <tr>
+                <td><strong>Portuguese Mortgage Submissions</strong></td>
+                <td><strong>Not yet offered.</strong> Public calculators and educational comparisons only—zero loan submissions, bank rate quotes, or solvency assessments.</td>
+                <td>Multi-bank loan packaging, simultaneous lender comparisons, binding offer (<code>FINE</code>) checks, and closing coordination under <code>DL 81-C/2017</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Fee Model (ICV)</strong></td>
+                <td>€0 charged for informational orientation replies or access to all tools and briefings.</td>
+                <td><strong>€0 fee to borrowers.</strong> Under Portugal's multi-bank <code>ICV</code> model (<code>Art. 53.º–54.º</code>), contracted banks pay the intermediary commission; lender panel and terms are disclosed upfront.</td>
+              </tr>
+              <tr>
+                <td><strong>Real Estate, Legal &amp; Insurance</strong></td>
+                <td colspan="2">
+                  Always separate regulated acts: property brokerage belongs to independent IMPIC-licensed <code>AMI</code> partners (<code>Lei 15/2013</code>), legal drafting &amp; title checks to enrolled <em>Advogados</em> / <em>Solicitadores</em> (<code>Lei 10/2024</code>), and insurance placement to ASF-registered entities (<code>Lei 7/2019</code>).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout callout--info">
+          <span class="callout__title">How Portugal’s Multi-Bank ICV Model Works (Plain English)</span>
+          <p style="font-size: 0.9rem;">
+            Most mortgage intermediaries in Portugal operate as a <strong>non-exclusive Tied Credit Intermediary</strong>
+            (<em>Intermediário de Crédito Vinculado — ICV</em>). Rather than working for one single branch, a non-exclusive
+            ICV holds contracts with multiple Portuguese lenders so your file can be compared side by side. Because lenders
+            pay the commission—keeping borrower fees at <strong>€0</strong>—Portuguese law (<code>DL 81-C/2017 Art. 54.º</code>)
+            forbids calling an ICV “independent” credit advice, and requires publishing the full panel of contracted banks
+            and remuneration terms on the <a href="/legal/">Legal Charter</a> once registered.
+          </p>
+        </aside>
+      </section>
+
       <!-- Signed Principal Charter -->
       <section aria-labelledby="principles-heading" style="display: grid; gap: 1.4rem;">
         <div class="section-head" style="margin-bottom: 0;">
@@ -115,10 +173,11 @@ const isPreReg = siteConfig.mode === 'pre-registration';
 
           <article class="editorial-col">
             <span class="folio-num">02</span>
-            <h3 class="card__title">Zero undisclosed legal or inspection kickbacks</h3>
+            <h3 class="card__title">Zero undisclosed legal, survey, or brokerage kickbacks</h3>
             <p style="font-size: 0.91rem;">
-              Independent Portuguese lawyers (<em>Advogados</em>), certified accountants (<em>OCC</em>), and technical
-              surveyors must answer solely to you—never to hidden referral splits.
+              Independent Portuguese lawyers (<em>Advogados</em>), certified accountants (<em>OCC</em>), technical
+              surveyors, and any IMPIC-licensed <code>AMI</code> real estate brokerage partners must operate with
+              upfront fee and representation transparency—never hidden referral splits.
             </p>
           </article>
 
@@ -140,7 +199,7 @@ const isPreReg = siteConfig.mode === 'pre-registration';
       </section>
 
       <div class="btn-row">
-        <a href="/framework/" class="btn btn--primary">Explore the Preparation Framework &rarr;</a>
+        <a href="/framework/" class="btn btn--primary">Read the Step-by-Step Playbook &rarr;</a>
         <a href="/contact/" class="btn btn--secondary">Write Directly to Nuno</a>
       </div>
     </div>

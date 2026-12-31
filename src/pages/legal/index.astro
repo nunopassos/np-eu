@@ -9,9 +9,10 @@ const { regulatory, brand } = siteConfig;
 
 <BaseLayout
   title="Legal, Regulatory, AML & Privacy Charter — nunopassos.eu"
-  description="Statutory disclosures (Pre-Registration vs. Registered DL 81-C/2017 Art. 53.º), IMPIC AMI & Lei 10/2024 boundaries, RGPD & Lei 58/2019 privacy notice, 7-year AML retention, and EU AI Act charter."
+  description="Statutory disclosures (Pre-Registration vs. Registered DL 81-C/2017 Art. 53.º), IMPIC AMI & Lei 10/2024 boundaries, GDPR (RGPD) & Lei 58/2019 privacy notice, 7-year AML retention, and EU AI Act charter."
   canonicalPath="/legal/"
   ogImage="/og/legal.png"
+  showSignalBar={false}
 >
   <section class="page-header">
     <div class="container page-header__inner">
@@ -186,11 +187,11 @@ const { regulatory, brand } = siteConfig;
 
       <!-- 3. DATA PRIVACY, GDPR & AML -->
       <section aria-labelledby="privacy-heading" style="display: grid; gap: 0.85rem;">
-        <h2 id="privacy-heading">3. Data Privacy, RGPD Art. 13 (Lei n.º 58/2019) &amp; AML Retention</h2>
+        <h2 id="privacy-heading">3. Data Privacy, GDPR (RGPD) Art. 13 (Lei n.º 58/2019) &amp; AML Retention</h2>
         <div class="card card--subtle" style="gap: 0.75rem;">
           <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.55rem; font-size: 0.91rem; color: var(--ink-secondary);">
             <li>
-              <strong>Data Controller &amp; Contact (<code>RGPD Art. 13(1)(a)</code> &amp; <code>DL 7/2004</code>):</strong>{' '}
+              <strong>Data Controller &amp; Contact (<code>GDPR / RGPD Art. 13(1)(a)</code> &amp; <code>DL 7/2004</code>):</strong>{' '}
               {brand.name} ({brand.domain}), Portugal. Direct privacy &amp; data-subject requests:{' '}
               <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.
             </li>
@@ -205,7 +206,7 @@ const { regulatory, brand } = siteConfig;
               solely inside your browser. Two strictly functional browser storage entries are used locally:
               <code>localStorage["np-theme"]</code> (remembers light/dark mode) and transient{' '}
               <code>sessionStorage["np_planner_brief"]</code> (temporarily carries a Planner summary when you click
-              <em>Carry to Contact Brief</em>, and is cleared immediately once hydrated on <code>/contact/</code>). If you
+              <em>Carry to Contact Brief</em>, and is cleared when you copy/send your brief or close the browser tab). If you
               use <em>Copy Scenario Link</em>, numeric inputs are placed in the URL query string inside your own browser
               only—avoid sharing that link publicly if you consider those estimates sensitive.
             </li>
@@ -313,7 +314,7 @@ const { regulatory, brand } = siteConfig;
               </tr>
               <tr>
                 <td><strong>CNPD</strong></td>
-                <td>Portuguese data protection supervisory authority (<code>RGPD</code> &amp; <code>Lei 58/2019</code>)</td>
+                <td>Portuguese data protection supervisory authority (<code>GDPR / RGPD</code> &amp; <code>Lei 58/2019</code>)</td>
                 <td><a href="https://www.cnpd.pt" target="_blank" rel="noopener noreferrer" style="white-space: nowrap;">cnpd.pt &rarr;</a></td>
               </tr>
               <tr>

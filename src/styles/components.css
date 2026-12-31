@@ -2463,6 +2463,8 @@ html[data-theme='dark'] .signal-bar__viewport::after {
     position: sticky;
     top: 5.25rem;
     align-self: start;
+    max-height: calc(100vh - 6.25rem);
+    overflow-y: auto;
   }
 }
 
@@ -2838,10 +2840,6 @@ html[data-theme='dark'] .preset-btn[aria-pressed='true'] {
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
   }
 
-  .mobile-kpi-bar[data-tab='readiness'] {
-    display: none;
-  }
-
   .mobile-kpi-bar__metrics {
     display: flex;
     align-items: center;
@@ -2873,7 +2871,7 @@ html[data-theme='dark'] .preset-btn[aria-pressed='true'] {
     flex-shrink: 0;
   }
 
-  body:has(.mobile-kpi-bar:not([data-tab='readiness'])) .site-footer {
+  body:has(.mobile-kpi-bar) .site-footer {
     padding-bottom: 5.75rem;
   }
 }

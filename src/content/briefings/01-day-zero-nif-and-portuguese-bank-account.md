@@ -10,10 +10,10 @@ statusBadge: "In Force"
 authorityScope: "mixed"
 reviewCadenceDays: 60
 keyTakeaways:
-  - "Although Aviso BdP n.º 1/2022 Art. 25.º legally permits remote video-KYC and EEA-transfer onboarding, most Portuguese retail banks restrict remote apps by internal AML policy to residents or EU eID holders—making an in-person branch visit (or POA where accepted) the standard non-resident path."
-  - "Mortgage buyers should NOT pay €500–€1,200 early to open an account at a random bank if they have not shortlisted lenders—most Portuguese mortgage lenders require an internal current account for direct debit and deed disbursement anyway."
-  - "Under Decreto-Lei n.º 44/2022, obtaining a dormant NIF no longer requires a fiscal representative; however, non-EU owners of Portuguese real estate must still either appoint one OR activate AT electronic notifications—and watch for the physical Portal password mail trap."
-  - "Revolut Portuguese IBANs (PT50, via Revolut Bank UAB Sucursal em Portugal) require Portuguese tax residency to activate and cannot issue a Portuguese cheque bancário or originate a domestic mortgage."
+  - "Law permits remote video-KYC (Aviso BdP 1/2022 Art. 25.º), but most Portuguese retail banks still require an in-person branch visit for non-residents by internal AML policy."
+  - "Mortgage buyers should shortlist lenders before opening a Portuguese bank account—lenders require their own current account anyway."
+  - "Dormant NIFs need no fiscal rep (DL 44/2022), but non-EU owners must enable AT electronic notifications and avoid the physical password mail trap."
+  - "Revolut PT50 IBANs require Portuguese tax residency and cannot issue closing bank drafts (cheques bancários) or originate domestic mortgages."
 sources:
   - label: "Banco de Portugal AML/CFT Notice (Remote & Video KYC)"
     citation: "Aviso do Banco de Portugal n.º 1/2022 (Art. 25.º & Anexo I) & Lei n.º 83/2017"
@@ -38,7 +38,7 @@ faqs:
 
 Every relocation or property acquisition in Portugal starts with two foundational credentials: a **NIF (*Número de Identificação Fiscal*)** and a **Portuguese bank account**. Because both sound routine on paper, international buyers routinely assume they are 48-hour online errands.
 
-In late 2026, that assumption is one of the highest-impact timing traps in the entire transaction. Getting the order wrong creates double compliance reviews, missed consulate deadlines, or—worse—discovering a week before a property deed (*escritura*) that an unverified or foreign e-money account cannot handle Portuguese closing mechanics.
+In practice, that assumption is one of the highest-impact timing traps in the entire transaction. Getting the order wrong creates double compliance reviews, missed consulate deadlines, or—worse—discovering a week before a property deed (*escritura*) that an unverified or foreign e-money account cannot handle Portuguese closing mechanics.
 
 ---
 
@@ -51,7 +51,7 @@ Buyers arriving from the United Kingdom, North America, or Northern Europe often
 3. **Closing Instruments — *Cheque Bancário* vs. Personal Checkbooks:** Keep two instruments legally distinct. Personal checkbook agreements (***convenção de cheque***, governed by `DL 454/91` and BdP rules) require strict identity verification and rarely matter for non-residents. At Portuguese property deeds (*escrituras*), sellers and mortgage lenders rely instead on a bank-issued ***cheque bancário*** (or ***cheque visado***) alongside SEPA instant/VoP or intra-day lender disbursements—which requires an active, AML-cleared account at a Portuguese retail bank willing to issue the draft on closing day.
 4. **Why E-Money Apps ("Just Use Revolut or Wise") Break Down:**
    - Revolut began issuing Portuguese **`PT50`** IBANs through *Revolut Bank UAB — Sucursal em Portugal* in July 2025, **but activating a `PT50` IBAN requires Portuguese tax residency**. Non-residents remain on foreign European IBANs.
-   - Foreign IBANs cannot originate a Portuguese mortgage, satisfy a lender's interest-rate spread discount bundle (direct debit / card / salary ties), issue a *cheque bancário*, or cleanly settle state **IMT and Stamp Duty DUCs** via *Multibanco* right before closing (cross-border wire settlement to IGCP `IGCPPTPL` carries multi-day settlement risk before a hard deed slot).
+   - Foreign IBANs cannot originate a Portuguese mortgage, satisfy a lender's interest-rate spread discount bundle (direct debit / card / salary ties), issue a *cheque bancário*, or cleanly settle state **IMT and Stamp Duty DUCs** via *Multibanco* right before closing (cross-border wires to Portugal's Treasury carry multi-day settlement risk before a hard deed slot).
    - Licensed Portuguese credit institutions protect up to **€100,000 per depositor** under the EU Deposit Guarantee Scheme Directive (`2014/49/EU`) regardless of residency, whereas payment and e-money institutions operate under client-fund safeguarding rather than state deposit insurance.
 
 > **Branch Visit Reality Check:** Sitting at a branch desk in Lisbon, Porto, or the Algarve completes physical identity verification—it rarely produces a fully unrestricted IBAN the same afternoon. Central AML teams still spend **1 to 4 weeks** reviewing Proof of Address, foreign Tax ID, income records, and Source of Funds. Before flying home, verify app login and SMS 2FA compatibility (many international mobile carriers drop short-code bank OTPs), confirm card/PIN custody, and notify the branch in advance before wiring CPCV deposits or closing equity.
@@ -94,8 +94,4 @@ Do **not** borrow a Portuguese friend's or real estate agent's address "just to 
 ### Trap 4 — Missing Co-Buyers, Spouses, and Guarantors
 Every individual who will appear on a CPCV, title deed, mortgage contract, or guarantee needs their **own individual NIF** before underwriting or bank account opening begins—a point commonly missed for non-working spouses under marital property regimes.
 
----
-
-## Pre-Registration Compliance Note
-
-Under `Decreto-Lei n.º 81-C/2017`, credit intermediaries cannot hold client funds or operate client bank accounts, and under `Lei n.º 10/2024`, formal legal representation and POAs belong exclusively to Portuguese lawyers (*Advogados*) and licensed conveyancing legal practitioners (*Solicitadores*). `nunopassos.eu` publishes general structural frameworks and preparation checklists in pre-registration mode, helping international buyers and relocators prepare cleanly before engaging independent legal counsel and licensed banking institutions.
+*Next step: Check how Day-Zero NIF and bank timing fit your target deed date in the [Readiness Planner](/planner/#readiness), or verify legal boundaries under `Lei n.º 10/2024` on the [Legal Charter](/legal/).*

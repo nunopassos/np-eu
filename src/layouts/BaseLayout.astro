@@ -20,6 +20,7 @@ interface Props {
   ogType?: 'website' | 'article';
   ogImage?: string;
   noindex?: boolean;
+  showSignalBar?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
   schemaData?: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -32,6 +33,7 @@ const {
   ogType = 'website',
   ogImage = '/og-card.png',
   noindex = false,
+  showSignalBar = true,
   publishedTime,
   modifiedTime,
   schemaData,
@@ -110,7 +112,7 @@ const schemas = Array.isArray(schemaData)
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <Header currentPath={Astro.url.pathname} />
-    <SignalBar />
+    {showSignalBar && <SignalBar />}
     <main id="main-content">
       <slot />
     </main>

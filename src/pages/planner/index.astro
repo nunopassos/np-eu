@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
+import RegulatoryNotice from '../../components/RegulatoryNotice.astro';
 import { siteConfig } from '../../config/site';
 ---
 
@@ -15,7 +16,7 @@ import { siteConfig } from '../../config/site';
       <div class="print-only-header">
         <div class="memo-brand">
           <div>
-            <strong style="display: block; font-size: 10.5pt; letter-spacing: 0.1em; text-transform: uppercase;">
+            <strong id="memo-title-heading" style="display: block; font-size: 10.5pt; letter-spacing: 0.1em; text-transform: uppercase;">
               {siteConfig.brand.name} · Scenario Memorandum
             </strong>
             <span class="mono" style="font-size: 7.6pt; color: #586270;">
@@ -32,20 +33,20 @@ import { siteConfig } from '../../config/site';
 
       <div class="print-only-block memo-params" aria-label="Scenario input parameters">
         <div class="memo-param">
-          <span class="memo-param__k">Property &amp; Region</span>
+          <span id="memo-k-1" class="memo-param__k">Property &amp; Region</span>
           <span id="memo-p-price" class="memo-param__v">€400,000 · Mainland</span>
         </div>
         <div class="memo-param">
-          <span class="memo-param__k">Tax Profile &amp; Year</span>
+          <span id="memo-k-2" class="memo-param__k">Tax Profile &amp; Year</span>
           <span id="memo-p-profile" class="memo-param__v">Non-Res (7.5%) · 2027</span>
         </div>
         <div class="memo-param">
-          <span class="memo-param__k">Financing &amp; Valuation</span>
+          <span id="memo-k-3" class="memo-param__k">Financing &amp; Valuation</span>
           <span id="memo-p-ltv" class="memo-param__v">70% LTV · 100% Val.</span>
         </div>
         <div class="memo-param">
-          <span class="memo-param__k">Income &amp; Rate Model</span>
-          <span id="memo-p-rate" class="memo-param__v">€6,500/mo · 4.15% Var</span>
+          <span id="memo-k-4" class="memo-param__k">Income &amp; Rate Model</span>
+          <span id="memo-p-rate" class="memo-param__v">€6,500/mo · 4.00% Var</span>
         </div>
       </div>
 
@@ -57,18 +58,20 @@ import { siteConfig } from '../../config/site';
       <p class="lead">
         Estimate your real upfront liquidity, 2026/2027 property transfer tax (IMT), and 45% debt-service capacity—or
         run a 60-second readiness check before paying a binding deposit.{' '}
-        <a href="/framework/#glossary" style="font-size: 0.92rem;">Need a quick key to Portuguese terms? &rarr;</a>
+        <a href="/framework/#glossary" target="_blank" rel="noopener noreferrer" style="font-size: 0.92rem;">
+          Open Portuguese Terms Key (new tab) &nearr;
+        </a>
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container" style="display: grid; gap: 1.5rem;">
-      <!-- VISA-FIRST RUNWAY BANNER (Activated via ?mode=visa) -->
+      <!-- VISA-FIRST RUNWAY BANNER (Reachable via top button OR ?mode=visa) -->
       <aside id="visa-runway-banner" class="visa-banner" style="display: none;" aria-label="Visa-First relocation runway parameters">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
           <div>
-            <span class="eyebrow">Visa-First Runway Mode · D7 / D8 / D2</span>
+            <span class="eyebrow">Visa-First Runway Mode · D7 Passive / D8 Remote Work</span>
             <h2 style="font-size: 1.2rem; margin-top: 0.2rem;">Relocation benchmarks before you commit to buying property</h2>
           </div>
           <div class="btn-row no-print">
@@ -76,35 +79,54 @@ import { siteConfig } from '../../config/site';
               Carry Visa Brief to Contact &rarr;
             </button>
             <button id="btn-dismiss-visa" type="button" class="btn btn--secondary btn--sm">
-              Hide Visa Panel
+              Exit Visa Mode
             </button>
           </div>
         </div>
+
+        <div class="field-row no-print" style="max-width: 540px;">
+          <div class="field-group">
+            <label class="field-label" for="visa-adults">Second Adult / Spouse (+50% D7 savings)</label>
+            <select id="visa-adults">
+              <option value="0" selected>Solo Applicant (1 adult)</option>
+              <option value="1">Couple (+1 spouse/partner, +50%)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="visa-children">Dependent Children (+30% D7 savings each)</label>
+            <select id="visa-children">
+              <option value="0" selected>0 children</option>
+              <option value="1">1 child (+30%)</option>
+              <option value="2">2 children (+60%)</option>
+              <option value="3">3 children (+90%)</option>
+            </select>
+          </div>
+        </div>
+
         <div class="visa-metrics tabular">
           <div class="visa-metric">
-            <span class="visa-metric__k">D7 Passive Income (1× RMMG)</span>
-            <strong class="visa-metric__v">€920 &rarr; €970/mo</strong>
-            <span class="field-hint">2026 &rarr; 2027 (16 Dec Cabinet decree) · 12m savings: €11,040 &rarr; €11,640</span>
+            <span class="visa-metric__k">D7 Passive Income (1× RMMG + household)</span>
+            <strong id="visa-d7-val" class="visa-metric__v">€920 &rarr; €970/mo</strong>
+            <span id="visa-d7-sub" class="field-hint">12m PT bank savings: €11,040 (2026) &rarr; €11,640 (2027 Cabinet €970 decree)</span>
           </div>
           <div class="visa-metric">
-            <span class="visa-metric__k">D8 Remote Work (4× RMMG)</span>
-            <strong class="visa-metric__v">€3,680 &rarr; €3,880/mo</strong>
-            <span class="field-hint">Mainland Portugal · avg. last 3 months income proof (consular bank proof varies by post)</span>
+            <span class="visa-metric__k">D8 Remote Work (4× RMMG main applicant)</span>
+            <strong id="visa-d8-val" class="visa-metric__v">€3,680 &rarr; €3,880/mo</strong>
+            <span id="visa-d8-sub" class="field-hint">Avg. last 3 months remote income; D8 accompanying family savings follow 50%/30% RMMG rules</span>
           </div>
           <div class="visa-metric">
-            <span class="visa-metric__k">Visa Health &amp; Criminal Record</span>
-            <strong class="visa-metric__v">€30k base · 12m policy practice</strong>
-            <span class="field-hint">€30k Schengen floor (Reg. 810/2009); many D7/D8 posts request 12m private cover; criminal record valid 90d</span>
+            <span class="visa-metric__k">Visa Health, Lease &amp; Criminal Record</span>
+            <strong class="visa-metric__v">€30k base · 12m policy &amp; lease</strong>
+            <span class="field-hint">Reg. 810/2009 €30k floor (many Type D posts ask 12m private cover + Finanças-registered lease); criminal record valid 90d</span>
           </div>
         </div>
         <p style="font-size: 0.84rem; color: var(--ink-secondary);">
-          <strong>Tax-residency advantage:</strong> Securing Portuguese tax residency before buying property avoids the
-          7.5% flat non-resident IMT (DL 97/2026) and unlocks progressive primary-home brackets. Use Tab 2 below to check
-          Day-Zero NIF, traditional PT bank onboarding, and origin apostille lead times.
+          <strong>Tax-residency advantage &amp; D2 note:</strong> Securing Portuguese tax residency before buying avoids the
+          7.5% flat non-resident IMT (DL 97/2026) — saving ~€11k–€12k on a €400k home. <em>(D2 Entrepreneur visas have no fixed RMMG multiple; they are assessed on business plan viability and financial means.)</em> Tab 2 below adapts automatically to visa-first NIF, banking, apostille, and lease gates.
         </p>
       </aside>
 
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1rem;">
         <div class="tabs" role="tablist" aria-label="Planner views">
           <button
             id="tab-btn-cash"
@@ -129,6 +151,10 @@ import { siteConfig } from '../../config/site';
             2. Pre-Deposit Readiness Check
           </button>
         </div>
+
+        <button id="btn-toggle-visa" type="button" class="btn btn--secondary btn--sm no-print" aria-pressed="false">
+          Visa-First Mode (D7 / D8)
+        </button>
       </div>
 
       <!-- TAB 1: CASH & DSTI SIMULATOR -->
@@ -144,7 +170,7 @@ import { siteConfig } from '../../config/site';
                 Non-Resident · €400k @ 70%
               </button>
               <button type="button" class="preset-btn" data-preset="relocating" aria-pressed="false">
-                Former PT / Mixed Couple · €450k
+                Former PT / Comunhão Couple · €450k
               </button>
               <button type="button" class="preset-btn" data-preset="cash" aria-pressed="false">
                 Cash Buyer · €350k
@@ -156,13 +182,13 @@ import { siteConfig } from '../../config/site';
             <label class="field-label" for="inp-profile">Buyer Tax Residency &amp; Property Purpose</label>
             <select id="inp-profile" name="profile">
               <option value="non-resident" selected>Never PT Tax-Resident — 7.5% Flat Transfer Tax (IMT)</option>
-              <option value="non-resident-exempt">Former PT Resident or Joint-Property Couple (≥1 spouse PT / former PT resident) — Progressive IMT (Circ. 40131/2026)</option>
+              <option value="non-resident-exempt">Former PT Tax-Resident or Community-Property Spouse (Comunhão de Bens · ≥1 spouse PT/former PT res.) — Progressive IMT (Circ. 40131/2026)</option>
               <option value="resident-hpp">PT Tax Resident — Primary Residence (HPP)</option>
               <option value="resident-jovem">PT Tax Resident ≤35 — Youth 1st-Home Exemption (IMT Jovem)</option>
               <option value="resident-secondary">PT Tax Resident — Secondary / Rental Property</option>
             </select>
             <span id="out-jovem-age-warn" class="field-hint" style="display: none; color: var(--status-warn-fg); font-weight: 600;">
-              Note: IMT Jovem requires buyer age ≤ 35 at deed; your current borrower age input exceeds 35.
+              Note: IMT Jovem requires buyer age ≤ 35 at deed (DL 48-A/2024). Modeling standard Resident HPP transfer tax &amp; full 0.8% Stamp Duty for age &gt; 35.
             </span>
           </div>
 
@@ -183,7 +209,7 @@ import { siteConfig } from '../../config/site';
               <button type="button" class="ltv-chip" data-ltv="70" aria-pressed="true">70%</button>
               <button type="button" class="ltv-chip" data-ltv="75" aria-pressed="false">75%</button>
             </div>
-            <input id="inp-ltv" name="requestedLtvPct" type="number" min="0" max="100" step="5" value="70" />
+            <input id="inp-ltv" name="requestedLtvPct" type="number" min="0" max="90" step="5" value="70" />
             <span class="field-hint">0% = Cash purchase · Non-residents typically 60%–75%.</span>
           </div>
 
@@ -192,22 +218,23 @@ import { siteConfig } from '../../config/site';
               <label class="field-label" for="inp-income">Household Net Monthly Income (€)</label>
               <input id="inp-income" name="monthlyNetIncome" type="number" min="0" max="200000" step="100" value="6500" />
               <input id="range-income" class="range-slider no-print" type="range" min="2000" max="20000" step="250" value="6500" aria-label="Adjust household net monthly income" />
+              <span class="field-hint">After-tax EUR equivalent (convert USD/GBP net monthly income).</span>
             </div>
             <div id="wrap-age" class="field-group">
               <label class="field-label" for="inp-age">Oldest Borrower / Buyer Age</label>
-              <input id="inp-age" name="borrowerAge" type="number" min="18" max="85" step="1" value="38" />
+              <input id="inp-age" name="borrowerAge" type="number" min="18" max="80" step="1" value="38" />
             </div>
           </div>
 
           <details id="advanced-assumptions" class="disclosure">
-            <summary>Stress-Test &amp; Advanced Assumptions (2026/2027, Islands, Appraisal Gap, FX Haircut)</summary>
+            <summary id="adv-summary">Adjust Assumptions (2027 · −15% FX · €350 Debt · €7.5k Fees · Appraisal)</summary>
             <div class="disclosure__body">
               <div class="field-row">
                 <div class="field-group">
                   <label class="field-label" for="inp-year">Tax Year Schedule</label>
                   <select id="inp-year" name="taxYear">
                     <option value="2027" selected>2027 · Effective 1 Jan 2027 (+2.3% OE Brackets)</option>
-                    <option value="2026">2026 · In Force (Prior-Year Comparison)</option>
+                    <option value="2026">2026 · Current Year Through 31 Dec 2026</option>
                   </select>
                 </div>
                 <div class="field-group">
@@ -226,8 +253,9 @@ import { siteConfig } from '../../config/site';
                   <span class="field-hint">Transfer tax applies to max(Price, Official Tax Value).</span>
                 </div>
                 <div class="field-group">
-                  <label class="field-label" for="inp-fees">Est. Deed, Registry &amp; Bank Fees (€)</label>
-                  <input id="inp-fees" name="closingFeesEstimate" type="number" min="0" max="50000" step="250" value="3000" />
+                  <label class="field-label" for="inp-fees">Est. Lawyer, Deed, Registry &amp; Bank Fees (€)</label>
+                  <input id="inp-fees" name="closingFeesEstimate" type="number" min="0" max="75000" step="250" value="7500" />
+                  <span class="field-hint">Baseline ~€4.5k lawyer (incl. VAT) + ~€1.5k deed/registry + ~€1.5k bank/valuation (excludes FX wire spreads &amp; insurance).</span>
                 </div>
               </div>
 
@@ -255,19 +283,21 @@ import { siteConfig } from '../../config/site';
                     </select>
                   </div>
                   <div class="field-group">
-                    <label class="field-label" for="inp-rate">Initial Annual Rate / TAN (%)</label>
-                    <input id="inp-rate" name="interestRatePct" type="number" min="0" max="15" step="0.05" value="4.15" />
+                    <label class="field-label" for="inp-rate">Initial Annual Interest Rate (%)</label>
+                    <input id="inp-rate" name="interestRatePct" type="number" min="0" max="15" step="0.05" value="4.00" />
                   </div>
                 </div>
 
                 <div class="field-row">
                   <div class="field-group">
-                    <label class="field-label" for="inp-haircut">Foreign Income / FX Haircut (%)</label>
+                    <label class="field-label" for="inp-haircut">Non-EUR Income Haircut (%)</label>
                     <input id="inp-haircut" name="foreignIncomeHaircutPct" type="number" min="0" max="50" step="5" value="15" />
+                    <span class="field-hint">Set 0% if earning in EUR; non-EUR typically 10%–25%.</span>
                   </div>
                   <div class="field-group">
                     <label class="field-label" for="inp-debt">Existing Monthly Debt (€)</label>
                     <input id="inp-debt" name="existingMonthlyDebt" type="number" min="0" max="100000" step="50" value="350" />
+                    <span class="field-hint">Home mortgages, car loans, credit card minimums.</span>
                   </div>
                 </div>
               </div>
@@ -280,8 +310,8 @@ import { siteConfig } from '../../config/site';
           <div id="kpi-grid" class="grid grid--3" aria-live="polite" aria-atomic="false">
             <article class="card kpi-primary">
               <span class="eyebrow">Total Cash-to-Close</span>
-              <div id="out-total-cash" class="card__value tabular">€157,880</div>
-              <span id="out-cash-pct-price" class="field-hint tabular">39.5% of price</span>
+              <div id="out-total-cash" class="card__value tabular">€162,380</div>
+              <span id="out-cash-pct-price" class="field-hint tabular">40.6% of price</span>
             </article>
             <article class="card">
               <span class="eyebrow">Effective Max Loan</span>
@@ -289,11 +319,11 @@ import { siteConfig } from '../../config/site';
               <span id="out-effective-ltv" class="field-hint tabular">70.0% of price</span>
             </article>
             <article id="card-dsti-kpi" class="card">
-              <span class="eyebrow">BdP Stressed DSTI</span>
-              <div id="out-dsti-stressed" class="card__value tabular">35.6%</div>
+              <span class="eyebrow">Stressed Debt Ratio (45% Cap)</span>
+              <div id="out-dsti-stressed" class="card__value tabular">35.1%</div>
               <div style="display: grid; gap: 0.25rem;">
                 <span id="out-dsti-badge" class="badge badge--warn">Passes (Watch Zone)</span>
-                <span id="out-dsti-buffer" class="field-hint tabular">+9.4% headroom vs 45%</span>
+                <span id="out-dsti-buffer" class="field-hint tabular">+9.9% headroom vs 45%</span>
               </div>
             </article>
           </div>
@@ -302,6 +332,9 @@ import { siteConfig } from '../../config/site';
           <div class="results-action-bar no-print">
             <button id="btn-carry-contact" type="button" class="btn btn--primary btn--sm">
               Carry to Contact Brief &rarr;
+            </button>
+            <button id="btn-jump-readiness" type="button" class="btn btn--secondary btn--sm">
+              Run Pre-Deposit Readiness Check &rarr;
             </button>
             <button
               id="btn-copy-link"
@@ -460,6 +493,18 @@ import { siteConfig } from '../../config/site';
               <span class="callout__title">2-Year Relocation Refund Window (DL 97/2026)</span>
               <p id="out-refund-text" style="font-size: 0.84rem;"></p>
             </aside>
+
+            <aside id="callout-exempt-evidence" class="callout callout--info" style="display: none; margin-top: 0.35rem;">
+              <span class="callout__title">Required AT Proof for Progressive IMT (Ofício-Circulado 40131/2026)</span>
+              <p style="font-size: 0.84rem;">
+                Notaries and Finanças require documentary proof before deed: either an AT historical{' '}
+                <em>Certidão de Domicílio Fiscal</em> (prior PT tax residency), or an apostilled marriage certificate plus
+                legal confirmation of a <strong>community-property marital regime (<em>comunhão de bens</em>)</strong> where
+                at least one spouse is or was PT tax-resident. Warning: couples married under{' '}
+                <strong>separation of property (<em>separação de bens</em> — common US/UK default)</strong> are assessed
+                separately on each half (7.5% on the never-resident spouse’s 50% share).
+              </p>
+            </aside>
           </article>
 
           <!-- Debt Service Card (hidden automatically when Cash Purchase) -->
@@ -494,6 +539,11 @@ import { siteConfig } from '../../config/site';
               </div>
             </div>
 
+            <aside id="callout-max-loan" class="callout callout--risk" style="display: none; margin-top: 0.25rem;">
+              <span class="callout__title">45% Debt Cap Exceeded — Qualifying Loan Limit</span>
+              <p id="out-max-loan-solver" style="font-size: 0.84rem;"></p>
+            </aside>
+
             <!-- DATA VIZ #2: APPRAISAL-GAP SENSITIVITY STRIP -->
             <figure class="viz-card" style="margin: 0.25rem 0 0;">
               <div class="fig-head">
@@ -516,37 +566,33 @@ import { siteConfig } from '../../config/site';
                 <span id="out-effective-term" class="kv-row__val tabular">30 yrs (BdP 35y · bank ≤age 75 · matures age 68)</span>
               </div>
               <div class="kv-row">
-                <span>Haircut-Adjusted Net Income</span>
-                <span id="out-adj-income" class="kv-row__val tabular">€5,525.00 / mo</span>
+                <span>Underwritten Net Income</span>
+                <span id="out-adj-income" class="kv-row__val tabular">€5,525.00 / mo (−15% FX haircut)</span>
+              </div>
+              <div id="row-existing-debt" class="kv-row">
+                <span>Existing Monthly Debt Counted</span>
+                <span id="out-existing-debt" class="kv-row__val tabular">€350.00 / mo</span>
               </div>
               <div class="kv-row">
                 <span>Base Monthly Payment</span>
-                <span id="out-base-pmt" class="kv-row__val tabular">€1,361.06</span>
+                <span id="out-base-pmt" class="kv-row__val tabular">€1,336.76</span>
               </div>
               <div class="kv-row">
-                <span>Stressed Payment (<span id="out-stress-rate">5.65%</span>)</span>
-                <span id="out-stress-pmt" class="kv-row__val tabular">€1,616.25</span>
+                <span>Stressed Payment (<span id="out-stress-rate">5.50%</span>)</span>
+                <span id="out-stress-pmt" class="kv-row__val tabular">€1,589.81</span>
               </div>
               <div class="kv-row">
                 <span>Base &rarr; Stressed DSTI</span>
-                <span id="out-dsti-pair" class="kv-row__val tabular">31.0% &rarr; 35.6%</span>
+                <span id="out-dsti-pair" class="kv-row__val tabular">30.5% &rarr; 35.1%</span>
               </div>
             </div>
 
             <p id="out-age-warning" class="field-hint" style="color: var(--status-warn-fg); display: none;"></p>
           </article>
 
-          <p class="field-hint no-print" style="padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-subtle); font-size: 0.78rem;">
-            <strong>Informational simulation only ({siteConfig.mode === 'pre-registration' ? 'Reference Mode · Registrations in Progress' : 'Reference Tool'}):</strong>{' '}
-            Outputs model published statutory tax brackets and Banco de Portugal stress formulas alongside typical retail bank
-            age-75 / LTV practices. This tool does not provide credit intermediation or advisory (<code>DL 81-C/2017</code>),
-            tax advice, or legal services (<code>Lei 10/2024</code>). <a href="/legal/">Regulatory &amp; Privacy Notice &rarr;</a>
-          </p>
-
-          <footer class="print-only-block memo-footer">
-            <div><strong>STATUTORY BASIS:</strong> CIMT Art. 17.º · Decreto-Lei n.º 97/2026 · Ofício-Circulado n.º 40131/2026 · OE 2027 · CIS Verbas 1.1 &amp; 17.1 · Recomendação Macroprudencial BdP n.º 1/2026.</div>
-            <div><strong>SCOPE &amp; DISCLAIMER:</strong> Generated privately via {siteConfig.brand.domain}/planner/ (Snapshot {siteConfig.dataSnapshotDate}). Illustrative orientation only—not a binding mortgage offer (FINE), credit intermediation (DL 81-C/2017), AMI brokerage (Lei 15/2013), or legal/tax advice (Lei 10/2024). Confirm all figures with an enrolled Advogado, OCC accountant, and lending institution.</div>
-          </footer>
+          <div class="no-print">
+            <RegulatoryNotice compact={true} />
+          </div>
         </div>
       </div>
 
@@ -710,27 +756,36 @@ import { siteConfig } from '../../config/site';
             </figcaption>
           </figure>
 
-          <article class="card">
+          <article id="rd-results-top" class="card">
             <h3 class="card__title">Priority Actions Before Signing</h3>
             <div id="rd-blockers" style="display: grid; gap: 0.8rem; margin-top: 0.25rem;"></div>
           </article>
+
+          <div class="no-print">
+            <RegulatoryNotice compact={true} />
+          </div>
         </div>
       </div>
+
+      <footer class="print-only-block memo-footer">
+        <div><strong>STATUTORY BASIS:</strong> CIMT Art. 17.º · Decreto-Lei n.º 97/2026 · Ofício-Circulado n.º 40131/2026 · OE 2027 · CIS Verbas 1.1 &amp; 17.1 · Recomendação Macroprudencial BdP n.º 1/2026 · DL 74-A/2017 · DL 108/2026 · Lei 8/2022.</div>
+        <div><strong>SCOPE &amp; DISCLAIMER:</strong> Generated privately via {siteConfig.brand.domain}/planner/ (Snapshot {siteConfig.dataSnapshotDate}). Illustrative orientation only—not a binding mortgage offer (FINE), credit intermediation (DL 81-C/2017), AMI brokerage (Lei 15/2013), or legal/tax advice (Lei 10/2024). Confirm all figures with an enrolled Advogado (portal.oa.pt), OCC accountant, and lending institution.</div>
+      </footer>
     </div>
 
-    <!-- Sticky Mobile Bottom Live KPI Bar (Visible on <= 860px) -->
+    <!-- Sticky Mobile Bottom Live KPI Bar (Visible on <= 860px for BOTH Tabs) -->
     <div id="mobile-kpi-bar" class="mobile-kpi-bar no-print" aria-live="polite">
       <div class="mobile-kpi-bar__metrics">
         <div>
-          <span class="mobile-kpi-bar__label">Cash-to-Close</span>
-          <strong id="mkpi-cash" class="mobile-kpi-bar__val tabular">€157,880</strong>
+          <span id="mkpi-lbl-1" class="mobile-kpi-bar__label">Cash-to-Close</span>
+          <strong id="mkpi-cash" class="mobile-kpi-bar__val tabular">€162,380</strong>
         </div>
         <div>
-          <span class="mobile-kpi-bar__label">BdP Stress</span>
-          <strong id="mkpi-dsti" class="mobile-kpi-bar__val tabular">35.6%</strong>
+          <span id="mkpi-lbl-2" class="mobile-kpi-bar__label">45% Debt Cap</span>
+          <strong id="mkpi-dsti" class="mobile-kpi-bar__val tabular">35.1%</strong>
         </div>
       </div>
-      <a href="#kpi-grid" class="btn btn--ink-primary btn--sm">Results &darr;</a>
+      <a id="mkpi-jump" href="#kpi-grid" class="btn btn--ink-primary btn--sm">Results &darr;</a>
     </div>
   </section>
 
@@ -765,6 +820,155 @@ import { siteConfig } from '../../config/site';
 
     const mobileKpiBar = document.getElementById('mobile-kpi-bar') as HTMLElement | null;
 
+    let latestCashRes: ReturnType<typeof calculateScenario> | null = null;
+    let latestCashInp: ScenarioInput | null = null;
+    let latestReadyRes: ReadinessResult | null = null;
+    let latestReadyInp: ReadinessInput | null = null;
+    let routeTimeline: 'urgent' | 'planned' | '' = '';
+
+    function syncMobileBar() {
+      const lbl1 = document.getElementById('mkpi-lbl-1');
+      const lbl2 = document.getElementById('mkpi-lbl-2');
+      const val1 = document.getElementById('mkpi-cash');
+      const val2 = document.getElementById('mkpi-dsti');
+      const jump = document.getElementById('mkpi-jump') as HTMLAnchorElement | null;
+      if (!val1 || !val2) return;
+
+      if (activeTab === 'readiness' && latestReadyRes) {
+        if (lbl1) lbl1.textContent = 'Readiness';
+        if (lbl2) lbl2.textContent = 'Lead Time';
+        val1.textContent =
+          latestReadyRes.verdictLevel === 'ok'
+            ? 'Aligned'
+            : latestReadyRes.verdictLevel === 'warn'
+              ? 'Action Needed'
+              : 'High Exposure';
+        val1.style.color =
+          latestReadyRes.verdictLevel === 'ok'
+            ? 'var(--status-ok-fg)'
+            : latestReadyRes.verdictLevel === 'warn'
+              ? 'var(--status-warn-fg)'
+              : 'var(--status-risk-fg)';
+        val2.textContent = `${latestReadyRes.minWeeksToDeed}–${latestReadyRes.maxWeeksToDeed} wks`;
+        val2.style.color = '';
+        if (jump) {
+          jump.href = '#rd-results-top';
+          jump.textContent = 'Actions ↓';
+        }
+        return;
+      }
+
+      if (latestCashRes) {
+        const isCash = latestCashRes.effectiveMaxLoan === 0;
+        if (lbl1) lbl1.textContent = 'Cash-to-Close';
+        if (lbl2) lbl2.textContent = isCash ? 'Financing' : '45% Debt Cap';
+        val1.textContent = eurRound.format(latestCashRes.totalCashToClose);
+        val1.style.color = '';
+        val2.textContent = isCash
+          ? '100% Cash'
+          : latestCashRes.incomeMissing
+            ? '—'
+            : `${latestCashRes.stressedDstiPct.toFixed(1)}%`;
+        val2.style.color = isCash
+          ? ''
+          : latestCashRes.incomeMissing || !latestCashRes.dstiPass
+            ? 'var(--status-risk-fg)'
+            : latestCashRes.stressedDstiPct > 35
+              ? 'var(--status-warn-fg)'
+              : 'var(--status-ok-fg)';
+        if (jump) {
+          jump.href = '#kpi-grid';
+          jump.textContent = 'Results ↓';
+        }
+      }
+    }
+
+    function syncPrintMemo() {
+      const headingEl = document.getElementById('memo-title-heading');
+      const k1 = document.getElementById('memo-k-1');
+      const k2 = document.getElementById('memo-k-2');
+      const k3 = document.getElementById('memo-k-3');
+      const k4 = document.getElementById('memo-k-4');
+      const memoRefEl = document.getElementById('memo-ref-id');
+      const memoPriceEl = document.getElementById('memo-p-price');
+      const memoProfileEl = document.getElementById('memo-p-profile');
+      const memoLtvEl = document.getElementById('memo-p-ltv');
+      const memoRateEl = document.getElementById('memo-p-rate');
+
+      if (activeTab === 'readiness' && latestReadyRes && latestReadyInp) {
+        if (headingEl) {
+          headingEl.textContent = isVisaFirstMode
+            ? 'Nuno Passos · Visa-First Readiness Memorandum'
+            : 'Nuno Passos · Pre-Deposit Readiness Memorandum';
+        }
+        if (k1) k1.textContent = 'Diagnostic Verdict';
+        if (k2) k2.textContent = 'Estimated Lead Time';
+        if (k3) k3.textContent = 'Origin Corridor';
+        if (k4) k4.textContent = 'Mode / Financing';
+        if (memoRefEl) memoRefEl.textContent = isVisaFirstMode ? 'NP-2027-VISA-READY' : `NP-2027-READY-${latestReadyRes.readyScorePct}`;
+        if (memoPriceEl) memoPriceEl.textContent = `${latestReadyRes.verdict} (${latestReadyRes.readyScorePct}%)`;
+        if (memoProfileEl) memoProfileEl.textContent = `${latestReadyRes.minWeeksToDeed}–${latestReadyRes.maxWeeksToDeed} weeks`;
+        if (memoLtvEl) {
+          memoLtvEl.textContent =
+            latestReadyInp.originCorridor === 'eu-eea'
+              ? 'EU / EEA Corridor'
+              : latestReadyInp.originCorridor === 'self-employed-or-mixed'
+                ? 'Self-Employed / Mixed'
+                : 'US / UK / Non-EU';
+        }
+        if (memoRateEl) {
+          memoRateEl.textContent = isVisaFirstMode
+            ? 'Visa-First (D7 / D8)'
+            : latestReadyInp.financingStage === 'cash-buyer'
+              ? '100% Cash Purchase'
+              : 'PT Mortgage Sequence';
+        }
+        return;
+      }
+
+      if (latestCashInp && latestCashRes) {
+        const inp = latestCashInp;
+        const isCash = latestCashRes.effectiveMaxLoan === 0;
+        const profileShortMap: Record<string, string> = {
+          'non-resident': 'Non-Res (7.5%)',
+          'non-resident-exempt': 'Exempt (Circ. 40131)',
+          'resident-hpp': 'Resident HPP',
+          'resident-jovem': latestCashRes.jovemIneligibleByAge ? 'Resident HPP (>35)' : 'IMT Jovem (≤35)',
+          'resident-secondary': 'Secondary Home',
+        };
+        const rateShortMap: Record<string, string> = {
+          fixed: 'Fixed',
+          'mixed-10': 'Mix ≥10y',
+          'mixed-5': 'Mix 5–9y',
+          variable: 'Var',
+        };
+        if (headingEl) headingEl.textContent = 'Nuno Passos · Cash-to-Close Scenario Memorandum';
+        if (k1) k1.textContent = 'Property & Region';
+        if (k2) k2.textContent = 'Tax Profile & Year';
+        if (k3) k3.textContent = 'Financing & Valuation';
+        if (k4) k4.textContent = 'Income & Rate Model';
+        const priceTag = `${Math.round(inp.purchasePrice / 1000)}K`;
+        const regCode = inp.region === 'islands' ? 'IS' : 'ML';
+        const ltvTag = isCash ? 'CASH' : `${Math.round(inp.requestedLtvPct)}LTV`;
+        if (memoRefEl) memoRefEl.textContent = `NP-${inp.taxYear}-${regCode}-${priceTag}-${ltvTag}`;
+        if (memoPriceEl) {
+          memoPriceEl.textContent = `${eurRound.format(inp.purchasePrice)} · ${inp.region === 'islands' ? 'Azores / Madeira' : 'Mainland PT'}`;
+        }
+        if (memoProfileEl) memoProfileEl.textContent = `${profileShortMap[inp.profile] ?? inp.profile} · ${inp.taxYear}`;
+        if (memoLtvEl) {
+          memoLtvEl.textContent = isCash
+            ? '100% Cash · No Mortgage'
+            : `${inp.requestedLtvPct}% LTV · ${inp.bankValuationPct}% Val.`;
+        }
+        if (memoRateEl) {
+          const rateLbl = rateShortMap[inp.rateStructure] ?? 'Var';
+          memoRateEl.textContent = isCash
+            ? 'N/A (Unlevered)'
+            : `${eurRound.format(inp.monthlyNetIncome)}/mo · ${inp.interestRatePct.toFixed(2)}% ${rateLbl}`;
+        }
+      }
+    }
+
     function switchTab(target: 'cash' | 'readiness', updateHash = true) {
       activeTab = target;
       const isCash = target === 'cash';
@@ -777,6 +981,8 @@ import { siteConfig } from '../../config/site';
       if (mobileKpiBar) {
         mobileKpiBar.dataset.tab = target;
       }
+      syncMobileBar();
+      syncPrintMemo();
       if (updateHash) {
         history.replaceState(null, '', `#${target}`);
       }
@@ -834,16 +1040,15 @@ import { siteConfig } from '../../config/site';
     }
 
     function applyPreset(name: string) {
-      // Reset shared advanced controls cleanly so previous custom values never bleed across presets
       g('inp-year').value = '2027';
       g('inp-region').value = 'mainland';
       g('inp-vpt').value = '0';
       g('inp-valuation-pct').value = '100';
       g('inp-term').value = '30';
       g('inp-rate-type').value = 'variable';
-      g('inp-rate').value = '4.15';
+      g('inp-rate').value = '4.00';
       g('inp-debt').value = '350';
-      g('inp-fees').value = '3000';
+      g('inp-fees').value = '7500';
 
       if (name === 'non-resident') {
         g('inp-profile').value = 'non-resident';
@@ -852,8 +1057,7 @@ import { siteConfig } from '../../config/site';
         g('inp-income').value = '6500';
         g('inp-age').value = '38';
         g('inp-haircut').value = '15';
-        g('rd-financing').value = 'online-sim-only';
-        g('rd-bank').value = 'non-lender-pt-bank';
+        syncLtvToReadiness(70);
       } else if (name === 'relocating') {
         g('inp-profile').value = 'non-resident-exempt';
         g('inp-price').value = '450000';
@@ -861,15 +1065,13 @@ import { siteConfig } from '../../config/site';
         g('inp-income').value = '7200';
         g('inp-age').value = '40';
         g('inp-haircut').value = '10';
-        g('rd-financing').value = 'online-sim-only';
-        g('rd-bank').value = 'non-lender-pt-bank';
+        syncLtvToReadiness(75);
       } else if (name === 'cash') {
         g('inp-profile').value = 'non-resident';
         g('inp-price').value = '350000';
         g('inp-ltv').value = '0';
-        g('inp-fees').value = '2500';
-        g('rd-financing').value = 'cash-buyer';
-        g('rd-bank').value = 'revolut-wise-only';
+        g('inp-fees').value = '6000';
+        syncLtvToReadiness(0);
       }
       setActivePreset(name);
       renderCash();
@@ -1030,67 +1232,24 @@ import { siteConfig } from '../../config/site';
         }
       }
 
-      // Sync sticky mobile bottom KPI bar
-      const mkpiCash = document.getElementById('mkpi-cash');
-      const mkpiDsti = document.getElementById('mkpi-dsti');
-      if (mkpiCash) mkpiCash.textContent = eurRound.format(res.totalCashToClose);
-      if (mkpiDsti) {
-        mkpiDsti.textContent = isCash
-          ? '0% LTV'
-          : res.incomeMissing
-            ? '—'
-            : `${res.stressedDstiPct.toFixed(1)}%`;
-        mkpiDsti.style.color = isCash
-          ? ''
-          : res.incomeMissing || !res.dstiPass
-            ? 'var(--status-risk-fg)'
-            : res.stressedDstiPct > 35
-              ? 'var(--status-warn-fg)'
-              : 'var(--status-ok-fg)';
+      latestCashInp = inp;
+      latestCashRes = res;
+
+      // Keep collapsed Advanced Assumptions summary transparent about active hidden deductions
+      const advSummaryEl = document.getElementById('adv-summary');
+      if (advSummaryEl) {
+        const feeK = `${(res.closingFeesEstimate / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+        advSummaryEl.textContent = isCash
+          ? `Adjust Assumptions (${inp.taxYear} · ${inp.region === 'islands' ? 'Islands' : 'Mainland'} · €${feeK} Fees)`
+          : `Adjust Assumptions (${inp.taxYear} · −${res.foreignIncomeHaircutPct}% FX · €${Math.round(res.existingMonthlyDebt)} Debt · €${feeK} Fees · ${inp.bankValuationPct}% Val.)`;
       }
+
+      syncMobileBar();
+      syncPrintMemo();
 
       const yearStatusEl = document.getElementById('out-year-status') as HTMLElement;
       yearStatusEl.textContent = `${inp.taxYear} · ${yearMeta.statusLabel}`;
       yearStatusEl.className = `badge ${inp.taxYear === '2026' ? 'badge--ok' : 'badge--info'}`;
-
-      // Sync Executive A4 PDF Scenario Memorandum header & input recap strip
-      const profileShortMap: Record<string, string> = {
-        'non-resident': 'Non-Res (7.5%)',
-        'non-resident-exempt': 'Exempt Non-Res',
-        'resident-hpp': 'Resident HPP',
-        'resident-jovem': 'IMT Jovem (≤35)',
-        'resident-secondary': 'Secondary Home',
-      };
-      const rateShortMap: Record<string, string> = {
-        fixed: 'Fixed',
-        'mixed-10': 'Mix ≥10y',
-        'mixed-5': 'Mix 5–9y',
-        variable: 'Var',
-      };
-      const memoRefEl = document.getElementById('memo-ref-id');
-      const memoPriceEl = document.getElementById('memo-p-price');
-      const memoProfileEl = document.getElementById('memo-p-profile');
-      const memoLtvEl = document.getElementById('memo-p-ltv');
-      const memoRateEl = document.getElementById('memo-p-rate');
-      const priceTag = `${Math.round(inp.purchasePrice / 1000)}K`;
-      const regCode = inp.region === 'islands' ? 'IS' : 'ML';
-      const ltvTag = isCash ? 'CASH' : `${Math.round(inp.requestedLtvPct)}LTV`;
-      if (memoRefEl) memoRefEl.textContent = `NP-${inp.taxYear}-${regCode}-${priceTag}-${ltvTag}`;
-      if (memoPriceEl) {
-        memoPriceEl.textContent = `${eurRound.format(inp.purchasePrice)} · ${inp.region === 'islands' ? 'Azores / Madeira' : 'Mainland PT'}`;
-      }
-      if (memoProfileEl) memoProfileEl.textContent = `${profileShortMap[inp.profile] ?? inp.profile} · ${inp.taxYear}`;
-      if (memoLtvEl) {
-        memoLtvEl.textContent = isCash
-          ? '100% Cash · No Mortgage'
-          : `${inp.requestedLtvPct}% LTV · ${inp.bankValuationPct}% Val.`;
-      }
-      if (memoRateEl) {
-        const rateLbl = rateShortMap[inp.rateStructure] ?? 'Var';
-        memoRateEl.textContent = isCash
-          ? 'N/A (Unlevered)'
-          : `${eurRound.format(inp.monthlyNetIncome)}/mo · ${inp.interestRatePct.toFixed(2)}% ${rateLbl}`;
-      }
 
       const tot = Math.max(1, res.totalCashToClose);
       const stamps = res.purchaseStampDuty + res.loanStampDuty;
@@ -1143,14 +1302,22 @@ import { siteConfig } from '../../config/site';
       const refundCallout = document.getElementById('callout-refund') as HTMLElement;
       const refundText = document.getElementById('out-refund-text') as HTMLElement;
       if (inp.profile === 'non-resident' && res.potentialTwoYearImtRefund > 0) {
-        const modRentCap = inp.taxYear === '2027' ? '€2,425/mo (2.5× 2027 RMMG €970)' : '€2,300/mo (2.5× 2026 RMMG €920)';
+        const modRentCap =
+          inp.taxYear === '2027'
+            ? '€2,425/mo (2.5× 2027 Cabinet-approved €970 RMMG, pending final DR decree)'
+            : '€2,300/mo (2.5× 2026 RMMG €920)';
         refundCallout.style.display = 'grid';
         refundText.textContent =
           `Upfront 7.5% IMT (DL 97/2026) adds ${eur.format(res.potentialTwoYearImtRefund)} vs. Resident HPP (${eur.format(res.comparableResidentHppImt)}) ` +
           `or ${eur.format(res.potentialRentalImtRefund)} vs. Secondary/Rental (${eur.format(res.comparableSecondaryImt)}). ` +
-          `Claim the difference via reclamação graciosa within 6 months if relocating PT tax residency within 2 years (vs. HPP) or starting a moderate-rent lease (${modRentCap}, subject to NRAU updates) within 6 months for 36 months over 5 years (vs. Secondary, Art. 17.º n.º 11–12 CIMT).`;
+          `Claim the difference via an administrative tax refund filing (reclamação graciosa) within 6 months if relocating PT tax residency within 2 years (vs. HPP) or starting a moderate-rent lease (${modRentCap}) within 6 months for 36 months over 5 years (vs. Secondary, Art. 17.º n.º 11–12 CIMT).`;
       } else {
         refundCallout.style.display = 'none';
+      }
+
+      const exemptCallout = document.getElementById('callout-exempt-evidence') as HTMLElement | null;
+      if (exemptCallout) {
+        exemptCallout.style.display = inp.profile === 'non-resident-exempt' ? 'grid' : 'none';
       }
 
       if (!isCash) {
@@ -1159,10 +1326,36 @@ import { siteConfig } from '../../config/site';
           : `${res.effectiveTermYears}y Term`;
         (document.getElementById('out-effective-term') as HTMLElement).textContent =
           `${res.effectiveTermYears} yrs (BdP ${res.statutoryMaxTermByAge}y · bank ≤age 75 · matures age ${res.finalAgeAtMaturity})`;
+
+        const incomeNotes: string[] = [];
+        if (res.foreignIncomeHaircutPct > 0) incomeNotes.push(`−${res.foreignIncomeHaircutPct}% FX haircut`);
+        if (res.post70IncomeReductionPct > 0) incomeNotes.push(`−${res.post70IncomeReductionPct.toFixed(1)}% post-70 BdP cut`);
+        const underwrittenIncome =
+          res.post70IncomeReductionPct > 0 ? res.stressedMonthlyNetIncome : res.adjustedMonthlyNetIncome;
         (document.getElementById('out-adj-income') as HTMLElement).textContent =
-          res.post70IncomeReductionPct > 0
-            ? `${eur.format(res.stressedMonthlyNetIncome)} / mo (incl. −${res.post70IncomeReductionPct.toFixed(1)}% post-70 BdP cut)`
-            : `${eur.format(res.adjustedMonthlyNetIncome)} / mo`;
+          incomeNotes.length > 0
+            ? `${eur.format(underwrittenIncome)} / mo (${incomeNotes.join(', ')})`
+            : `${eur.format(underwrittenIncome)} / mo (0% FX haircut)`;
+
+        const rowExistingDebt = document.getElementById('row-existing-debt') as HTMLElement | null;
+        const outExistingDebt = document.getElementById('out-existing-debt') as HTMLElement | null;
+        if (rowExistingDebt) rowExistingDebt.style.display = res.existingMonthlyDebt > 0 ? 'flex' : 'none';
+        if (outExistingDebt) outExistingDebt.textContent = `${eur.format(res.existingMonthlyDebt)} / mo`;
+
+        const maxLoanCallout = document.getElementById('callout-max-loan') as HTMLElement | null;
+        const maxLoanSolverEl = document.getElementById('out-max-loan-solver') as HTMLElement | null;
+        if (maxLoanCallout && maxLoanSolverEl) {
+          if (!res.dstiPass && !res.incomeMissing) {
+            maxLoanCallout.style.display = 'grid';
+            maxLoanSolverEl.textContent =
+              res.maxLoanAt45Dsti > 0
+                ? `At your current underwritten income (${eur.format(underwrittenIncome)}/mo) and €${Math.round(res.existingMonthlyDebt)}/mo existing debt, the maximum loan passing Portugal’s 45% stress cap is ${eurRound.format(res.maxLoanAt45Dsti)} — requiring ${eurRound.format(res.extraEquityFor45Dsti)} more down payment (or lower existing debt / longer term) to pass without a lender exception.`
+                : `Existing monthly debt (€${Math.round(res.existingMonthlyDebt)}/mo) already absorbs 45% or more of your underwritten net income (${eur.format(underwrittenIncome)}/mo). Clear existing credit lines or update the FX haircut / income fields above.`;
+          } else {
+            maxLoanCallout.style.display = 'none';
+          }
+        }
+
         (document.getElementById('out-base-pmt') as HTMLElement).textContent = eur.format(res.baseMonthlyPayment);
         (document.getElementById('out-stress-rate') as HTMLElement).textContent =
           `${res.stressedInterestRatePct.toFixed(2)}% (+${res.stressRateShockPct.toFixed(2)} pp)`;
@@ -1417,6 +1610,7 @@ import { siteConfig } from '../../config/site';
         financingStage: g('rd-financing').value as ReadinessInput['financingStage'],
         urbanLicensingCheck: g('rd-licensing').value as ReadinessInput['urbanLicensingCheck'],
         cpcvStatus: g('rd-cpcv').value as ReadinessInput['cpcvStatus'],
+        visaFirst: isVisaFirstMode,
       };
     }
 
@@ -1429,23 +1623,70 @@ import { siteConfig } from '../../config/site';
 
     let isVisaFirstMode = false;
 
+    function updateVisaHousehold() {
+      const adults = Number((document.getElementById('visa-adults') as HTMLSelectElement | null)?.value ?? '0') || 0;
+      const children = Number((document.getElementById('visa-children') as HTMLSelectElement | null)?.value ?? '0') || 0;
+      const mult = 1 + adults * 0.5 + children * 0.3;
+      const d7Mo26 = Math.round(920 * mult);
+      const d7Mo27 = Math.round(970 * mult);
+      const d7Yr26 = d7Mo26 * 12;
+      const d7Yr27 = d7Mo27 * 12;
+      const d8Mo26 = 3680;
+      const d8Mo27 = 3880;
+      const d8FamilySavings26 = Math.round(920 * (adults * 0.5 + children * 0.3) * 12);
+      const d8FamilySavings27 = Math.round(970 * (adults * 0.5 + children * 0.3) * 12);
+
+      const d7Val = document.getElementById('visa-d7-val');
+      const d7Sub = document.getElementById('visa-d7-sub');
+      const d8Val = document.getElementById('visa-d8-val');
+      const d8Sub = document.getElementById('visa-d8-sub');
+      if (d7Val) d7Val.textContent = `${eurRound.format(d7Mo26)} → ${eurRound.format(d7Mo27)}/mo`;
+      if (d7Sub) {
+        d7Sub.textContent = `12m PT bank savings (${mult.toFixed(1).replace(/\.0$/, '')}× RMMG): ${eurRound.format(d7Yr26)} (2026) → ${eurRound.format(d7Yr27)} (2027 Cabinet €970 decree)`;
+      }
+      if (d8Val) d8Val.textContent = `${eurRound.format(d8Mo26)} → ${eurRound.format(d8Mo27)}/mo`;
+      if (d8Sub) {
+        d8Sub.textContent =
+          adults + children > 0
+            ? `Main applicant 4× RMMG remote income + est. ${eurRound.format(d8FamilySavings26)}–${eurRound.format(d8FamilySavings27)} accompanying family 12m savings buffer`
+            : `Mainland Portugal · avg. last 3 months remote income (verify post-specific bank proof)`;
+      }
+    }
+
+    function setVisaMode(active: boolean) {
+      isVisaFirstMode = active;
+      const visaBanner = document.getElementById('visa-runway-banner') as HTMLElement | null;
+      const toggleBtn = document.getElementById('btn-toggle-visa') as HTMLButtonElement | null;
+      if (visaBanner) visaBanner.style.display = active ? 'grid' : 'none';
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', String(active));
+        toggleBtn.textContent = active ? 'Visa-First Mode: On ✓' : 'Visa-First Mode (D7 / D8)';
+      }
+      updateVisaHousehold();
+      renderReadiness();
+    }
+
     function renderReadiness() {
       const inp = getReadinessInput();
       const bankLabel = document.getElementById('rd-bank-label') as HTMLElement;
-      const isCashReady = inp.financingStage === 'cash-buyer';
-      bankLabel.textContent = isCashReady
-        ? '3. Portuguese Settlement Account Status'
-        : '3. Portuguese Lending Bank Account Status';
+      const isCashReady = isVisaFirstMode || inp.financingStage === 'cash-buyer';
+      bankLabel.textContent = isVisaFirstMode
+        ? '3. Portuguese Consular Bank Account Status'
+        : isCashReady
+          ? '3. Portuguese Settlement Account Status'
+          : '3. Portuguese Lending Bank Account Status';
       const nonLenderOpt = (document.getElementById('rd-bank') as HTMLSelectElement).querySelector(
         'option[value="non-lender-pt-bank"]',
       );
       if (nonLenderOpt) {
         nonLenderOpt.textContent = isCashReady
-          ? 'Have PT account, AML / large-wire limits not yet confirmed'
+          ? 'Have PT account, AML / funding confirmation pending'
           : 'Have PT account, not yet aligned with mortgage lender';
       }
 
       const res = evaluateReadiness(inp);
+      latestReadyInp = inp;
+      latestReadyRes = res;
 
       // Update 4-Gate Traffic-Light Scoreboard directly from engine (single source of truth)
       setGateTile(1, res.gateStates.g1);
@@ -1467,6 +1708,8 @@ import { siteConfig } from '../../config/site';
       (document.getElementById('rd-score') as HTMLElement).textContent = `Readiness Index: ${res.readyScorePct}%`;
 
       renderGantt(res);
+      syncMobileBar();
+      syncPrintMemo();
 
       const container = document.getElementById('rd-blockers') as HTMLElement;
       container.replaceChildren(
@@ -1523,13 +1766,19 @@ import { siteConfig } from '../../config/site';
           : inp.nifStatus !== 'none'
             ? 'NIF ready, PT Bank pending'
             : 'Neither NIF nor PT Bank ready';
+      const timelineLabel =
+        routeTimeline === 'urgent' || inp.cpcvStatus === 'draft-no-financing-clause' || inp.cpcvStatus === 'already-signed'
+          ? 'Urgent (<60 days / near CPCV)'
+          : routeTimeline === 'planned'
+            ? '3–9 months (planning ahead)'
+            : 'Active preparation';
 
       latestReadySummary =
         `[Planner · Readiness Diagnostic]\n` +
-        (isVisaFirstMode ? `• Mode: Visa-First Relocation (D7 / D8 / D2)\n` : '') +
-        `• Corridor: ${corridorLabel} | Day-Zero: ${dayZeroLabel}\n` +
+        (isVisaFirstMode ? `• Mode: Visa-First Relocation (D7 / D8)\n` : '') +
+        `• Corridor: ${corridorLabel} | Timeline: ${timelineLabel} | Day-Zero: ${dayZeroLabel}\n` +
         `• Verdict: ${res.verdict} (${res.readyScorePct}% index) | Est. Lead Time: ${res.minWeeksToDeed}–${res.maxWeeksToDeed} weeks\n` +
-        `• Blockers:\n` +
+        `• Priority items:\n` +
         res.blockers.map((b) => `  - ${b.gate}: ${b.issue}`).join('\n');
     }
 
@@ -1555,7 +1804,25 @@ import { siteConfig } from '../../config/site';
         renderCash();
       }
     });
-    document.getElementById('readiness-form')?.addEventListener('change', renderReadiness);
+    document.getElementById('readiness-form')?.addEventListener('change', (e) => {
+      const target = e.target as HTMLSelectElement | null;
+      if (target && target.id === 'rd-financing') {
+        const ltvInput = g('inp-ltv') as HTMLInputElement;
+        if (target.value === 'cash-buyer' && Number(ltvInput.value) !== 0) {
+          ltvInput.value = '0';
+          setActivePreset(null);
+          renderCash();
+        } else if (target.value !== 'cash-buyer' && Number(ltvInput.value) === 0) {
+          ltvInput.value = '70';
+          setActivePreset(null);
+          renderCash();
+        }
+      }
+      renderReadiness();
+    });
+
+    document.getElementById('visa-adults')?.addEventListener('change', updateVisaHousehold);
+    document.getElementById('visa-children')?.addEventListener('change', updateVisaHousehold);
 
     const shareParamMap: Array<[string, string]> = [
       ['profile', 'inp-profile'],
@@ -1588,6 +1855,9 @@ import { siteConfig } from '../../config/site';
       if (isVisaFirstMode) {
         url.searchParams.set('mode', 'visa');
       }
+      if (routeTimeline) {
+        url.searchParams.set('timeline', routeTimeline);
+      }
       for (const [param, id] of shareParamMap) {
         const el = g(id);
         if (el && el.value !== '') {
@@ -1615,13 +1885,17 @@ import { siteConfig } from '../../config/site';
     function carryToContact(forceVisa = false) {
       renderCash();
       renderReadiness();
-      const visaHeader =
-        forceVisa || isVisaFirstMode
-          ? `[Visa-First Relocation Runway · D7 / D8 / D2]\n• Mode: Visa-First Relocation\n• D7 Anchor: €920/mo (2026) → €970/mo (2027) | D8 Anchor: €3,680 → €3,880/mo\n• Focus: Day-Zero NIF, Portuguese bank account planning, visa health cover (€30k Schengen floor / 12m consulate practice), and 90-day criminal record sequencing.\n\n`
-          : '';
-      const combined =
-        activeTab === 'readiness' || forceVisa
-          ? `${visaHeader}${latestReadySummary}\n\n${latestCashSummary}`
+      const useVisaOnly = forceVisa || (isVisaFirstMode && activeTab === 'readiness');
+      const d7Txt = document.getElementById('visa-d7-val')?.textContent ?? '€920 → €970/mo';
+      const d7SubTxt = document.getElementById('visa-d7-sub')?.textContent ?? '';
+      const visaHeader = useVisaOnly
+        ? `[Visa-First Relocation Runway · D7 / D8]\n• Mode: Visa-First Relocation (Rent / Move First)\n• D7 Household Anchor: ${d7Txt} (${d7SubTxt})\n• D8 Remote Work Anchor: €3,680 → €3,880/mo\n• Focus: Day-Zero NIF, funded PT bank account planning, 12m registered lease, visa health cover, and 90-day criminal record timing.\n\n`
+        : '';
+      // Never inject fake €400k mortgage math into a Visa-First renter brief
+      const combined = useVisaOnly
+        ? `${visaHeader}${latestReadySummary}`
+        : activeTab === 'readiness'
+          ? `${latestReadySummary}\n\n${latestCashSummary}`
           : `${latestCashSummary}\n\n${latestReadySummary}`;
       try {
         sessionStorage.setItem('np_planner_brief', combined);
@@ -1645,19 +1919,23 @@ import { siteConfig } from '../../config/site';
       switchTab('cash');
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
+    document.getElementById('btn-jump-readiness')?.addEventListener('click', () => {
+      switchTab('readiness');
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
 
-    const visaBanner = document.getElementById('visa-runway-banner') as HTMLElement | null;
+    document.getElementById('btn-toggle-visa')?.addEventListener('click', () => {
+      setVisaMode(!isVisaFirstMode);
+    });
     document.getElementById('btn-dismiss-visa')?.addEventListener('click', () => {
-      isVisaFirstMode = false;
-      if (visaBanner) visaBanner.style.display = 'none';
-      renderReadiness();
+      setVisaMode(false);
     });
 
     // Apply URL preset, then safely validate any explicit share/route-finder query overrides, then hash
     const params = new URLSearchParams(window.location.search);
-    if (params.get('mode') === 'visa') {
-      isVisaFirstMode = true;
-      if (visaBanner) visaBanner.style.display = 'grid';
+    const tlParam = params.get('timeline');
+    if (tlParam === 'urgent' || tlParam === 'planned') {
+      routeTimeline = tlParam;
     }
 
     const urlPreset = params.get('preset');
@@ -1691,6 +1969,12 @@ import { siteConfig } from '../../config/site';
           }
         }
       }
+    }
+
+    if (params.get('mode') === 'visa') {
+      setVisaMode(true);
+    } else {
+      updateVisaHousehold();
     }
 
     if (hydrated && !(urlPreset && validPresets.has(urlPreset))) {

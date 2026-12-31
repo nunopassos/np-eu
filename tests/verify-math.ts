@@ -352,4 +352,73 @@ const signedPreApproval = evaluateReadiness({
 assert.equal(signedPreApproval.gateStates.g4, 'warn');
 assert.ok(signedPreApproval.blockers.some((b) => b.gate.includes('Gate 04')), 'Signed CPCV with pre-approval emits a Gate 04 action card');
 
+// 10. Wave 1 Engine Fixes: IMT Jovem Age > 35, Max Loan Reverse Solver, Early Searcher, Visa-First, Cash Leakage
+const jovemOver35 = calculateScenario({
+  taxYear: '2027',
+  region: 'mainland',
+  profile: 'resident-jovem',
+  purchasePrice: 300000,
+  requestedLtvPct: 70,
+  rateStructure: 'variable',
+  interestRatePct: 4.0,
+  borrowerAge: 38,
+  requestedTermYears: 30,
+  monthlyNetIncome: 6500,
+});
+assert.equal(jovemOver35.jovemIneligibleByAge, true, 'Age 38 must flag jovemIneligibleByAge');
+assertClose(jovemOver35.imt.imtAmount, 10301.5, 'Age 38 IMT Jovem falls back to 2027 Resident HPP IMT (€10,301.50, not €0)');
+assertClose(jovemOver35.jovemStampDutyCredit, 0, 'Age 38 IMT Jovem stamp credit must be €0');
+assertClose(jovemOver35.purchaseStampDuty, 2400, 'Age 38 purchase stamp duty = full 0.8% (€2,400)');
+
+assert.ok(tightDsti.maxLoanAt45Dsti > 0 && tightDsti.maxLoanAt45Dsti < tightDsti.effectiveMaxLoan, 'Failing DSTI exposes lower Max Loan at 45%');
+assertClose(
+  tightDsti.extraEquityFor45Dsti,
+  tightDsti.effectiveMaxLoan - tightDsti.maxLoanAt45Dsti,
+  'extraEquityFor45Dsti bridges requested loan to maxLoanAt45Dsti',
+);
+
+const earlySearcher = evaluateReadiness({
+  nifStatus: 'nif-only',
+  bankStatus: 'non-lender-pt-bank',
+  originCorridor: 'uk-us-other',
+  paperworkStatus: 'origin-gathered',
+  financingStage: 'online-sim-only',
+  urbanLicensingCheck: 'unverified',
+  cpcvStatus: 'searching',
+});
+assert.equal(earlySearcher.gateStates.g4, 'warn', 'Searching buyer without target property gets Watch, not RED Blocker');
+assert.equal(earlySearcher.verdictLevel, 'warn', 'Searching buyer without live CPCV should not get High Deposit Exposure');
+
+const visaRenter = evaluateReadiness({
+  nifStatus: 'none',
+  bankStatus: 'none',
+  originCorridor: 'uk-us-other',
+  paperworkStatus: 'origin-gathered',
+  financingStage: 'cash-buyer',
+  urbanLicensingCheck: 'unverified',
+  cpcvStatus: 'searching',
+  visaFirst: true,
+});
+assert.equal(visaRenter.gateStates.g1, 'ok', 'Visa-first renter does not fail mortgage Gate 01');
+assert.equal(visaRenter.gateStates.g4, 'warn', 'Visa-first renter gets consular/lease Gate 04 Watch (not RED licensing blocker)');
+assert.ok(
+  visaRenter.blockers.every((b) => !/Post-Simplex|Caderneta/i.test(b.gate + b.issue)),
+  'Visa-first renter must never see property-licensing Caderneta blockers',
+);
+
+const cashAllGreenText = cashNoFinClause.blockers.map((b) => `${b.issue} ${b.action}`).join(' ');
+assert.ok(!/FINE|CMVM/i.test(cashAllGreenText), 'All-green cash buyer must never see FINE or CMVM mortgage text');
+
+const cashSignedUnverified = evaluateReadiness({
+  nifStatus: 'nif-and-portal',
+  bankStatus: 'pt-lender-active',
+  originCorridor: 'eu-eea',
+  paperworkStatus: 'apostilled-translated',
+  financingStage: 'cash-buyer',
+  urbanLicensingCheck: 'pending-review',
+  cpcvStatus: 'already-signed',
+});
+const cashSignedText = cashSignedUnverified.blockers.map((b) => `${b.issue} ${b.action}`).join(' ');
+assert.ok(!/FINE|CMVM/i.test(cashSignedText), 'Signed-CPCV cash buyer must never see FINE or CMVM mortgage text');
+
 console.log('All deterministic tax, BdP stress-test, edge-case, and readiness assertions passed.');
